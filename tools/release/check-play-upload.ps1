@@ -108,7 +108,13 @@ try {
     else { Add-Row 'play-reach' 'PASS' 'no new required feature, no higher minSdk, no dropped ABI against the release before' }
 
     # --- rule 22 --------------------------------------------------------------------------------
+    # The App content form lists only the types of a bundle Play already holds: for an app that has never had a bundle on a
+    # track (lastRelease null) an undeclared type cannot be declared before the upload, so it is OPEN with the order that
+    # works - upload into a draft release, declare, then commit - instead of a FAIL nothing could clear. The owner's choice
+    # of 2026-11-17 (S0027), a dated exception of GOOGLE-PLAY 0.1 rule 22 in the catalog registry until the clarification
+    # StreamsPlayer Android proposed that day is decided. An update (lastRelease set) keeps the FAIL.
     $problems = @()
+    $opens = @()
     $seen = @()
     foreach ($group in $packages | Group-Object applicationId) {
         $app = Get-Prop $hist.apps $group.Name
@@ -122,13 +128,22 @@ try {
                 foreach ($x in $perms) { if ($x -notin @($before.fgsPermissions)) { $problems += "$($p.key) gains $x" } }
             }
             foreach ($t in $types) {
-                if ($t -notin $declared) { $problems += "$($p.key) type $t is not declared in App content (read $(Get-Prop $app 'declaredFgsReadOn'))" }
+                if ($t -in $declared) { continue }
+                if ($null -eq (Get-Prop $app 'lastRelease')) {
+                    $opens += "$($p.key) type $t - first bundle of $($group.Name): upload it into a draft release, declare $t in App content > Foreground service permissions, then commit the release (read $(Get-Prop $app 'declaredFgsReadOn'))"
+                } else {
+                    $problems += "$($p.key) type $t is not declared in App content (read $(Get-Prop $app 'declaredFgsReadOn'))"
+                }
             }
             if ($types.Count) { $seen += "$($p.key): $($types -join ', ')" }
         }
     }
     $problems = @($problems | Select-Object -Unique)
-    Add-Row 'play-fgs' $(if ($problems.Count) { 'FAIL' } else { 'PASS' }) $(if ($problems.Count) { $problems -join '; ' } elseif ($seen.Count) { "declared and unchanged: $($seen -join '; ')" } else { 'no foreground-service type in any Play-bound package' })
+    $opens = @($opens | Select-Object -Unique)
+    $fgsStatus = if ($problems.Count) { 'FAIL' } elseif ($opens.Count) { 'OPEN' } else { 'PASS' }
+    $fgsDetail = if ($problems.Count) { $problems -join '; ' } elseif ($opens.Count) { $opens -join '; ' }
+        elseif ($seen.Count) { "declared and unchanged: $($seen -join '; ')" } else { 'no foreground-service type in any Play-bound package' }
+    Add-Row 'play-fgs' $fgsStatus $fgsDetail
 
     if ($OutFile) {
         [ordered]@{ version = $candidate.version; judgedAt = (Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz'); rows = $rows } |

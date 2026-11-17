@@ -62,12 +62,13 @@ try {
     Invoke-Case 'shared code in one app' (New-Facts -Wear @{ versionCode = 261115203 }) (New-History) 1 @('share code 261115203')
     Invoke-Case 'below the target floor' (New-Facts -Wear @{ targetSdk = 34 }) (New-History) 1 @('wear-store targets 34, floor 35')
     Invoke-Case 'stale floors' (New-Facts) (New-History -ReadOn '2026-09-01') 4 @('PLAY-UPLOAD OPEN', 're-read')
-    Invoke-Case 'undeclared type' (New-Facts) (New-History -Declared @()) 1 @('type mediaPlayback is not declared in App content')
+    Invoke-Case 'first bundle, undeclared type' (New-Facts) (New-History -Declared @()) 4 @('PLAY-UPLOAD OPEN', 'first bundle of com.sza.tourist', 'draft release')
 
     $last = [ordered]@{ version = '2.61.1101.000'; packages = [ordered]@{
         'phone-store' = [ordered]@{ minSdk = 26; nativeCode = @(); requiredFeatures = @('android.hardware.faketouch'); fgsPermissions = @('android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK'); fgsTypes = @('mediaPlayback') }
         'wear-store' = [ordered]@{ minSdk = 28; nativeCode = @(); requiredFeatures = @('android.hardware.type.watch'); fgsPermissions = @(); fgsTypes = @() } } }
     Invoke-Case 'update, unchanged' (New-Facts) (New-History -Used @(261101000, 261101006) -Last $last) 0 @('no new required feature')
+    Invoke-Case 'update, undeclared type' (New-Facts) (New-History -Used @(261101000) -Declared @() -Last $last) 1 @('type mediaPlayback is not declared in App content')
     Invoke-Case 'update, new required feature' (New-Facts -Phone @{ requiredFeatures = @('android.hardware.faketouch', 'android.hardware.screen.portrait') }) `
         (New-History -Used @(261101000) -Last $last) 1 @('phone-store now requires android.hardware.screen.portrait')
     Invoke-Case 'update, higher minSdk' (New-Facts -Wear @{ minSdk = 30 }) (New-History -Used @(261101000) -Last $last) 1 @('wear-store minSdk 28 -> 30')

@@ -142,16 +142,27 @@ function Get-FileSha256 {
     return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
 }
 
+function Get-TextSha256 {
+    # The hash of a text file's content with CRLF read as LF. The capture records are written from a Windows working copy,
+    # where an editor may leave CRLF, and judged by the release pre-flight on the commit's archive, where .gitattributes
+    # makes every .xml and .kt LF: hashing raw bytes made every page look stale there although nothing had changed.
+    param([Parameter(Mandatory)][string]$Path)
+    $bytes = [System.IO.File]::ReadAllBytes($Path)
+    $text = [System.Text.Encoding]::UTF8.GetString($bytes).Replace("`r`n", "`n")
+    $normal = [System.Text.Encoding]::UTF8.GetBytes($text)
+    return ([System.BitConverter]::ToString([System.Security.Cryptography.SHA256]::HashData($normal)) -replace '-', '').ToLowerInvariant()
+}
+
 function Get-LayoutsHash {
     # Include styles/tokens and the programmatically composed settings pages as rendering inputs.
     $parts = Get-ChildItem -LiteralPath $script:ResRoot -Recurse -File -Include '*.xml' |
         Where-Object { $_.Directory.Name -like 'layout*' -or $_.Directory.Name -like 'drawable*' -or $_.Directory.Name -eq 'menu' -or
             ($_.Directory.Name -like 'values*' -and $_.Name -ne 'strings.xml') } |
         Sort-Object FullName |
-        ForEach-Object { $_.FullName.Substring($script:ResRoot.Length) + ':' + (Get-FileSha256 $_.FullName) }
+        ForEach-Object { $_.FullName.Substring($script:ResRoot.Length) + ':' + (Get-TextSha256 $_.FullName) }
     foreach ($source in @('SettingsActivity.kt', 'SettingsPages.kt')) {
         $file = Join-Path $script:PhoneMain "java/com/sza/tourist/ui/settings/$source"
-        $parts += $source + ':' + (Get-FileSha256 $file)
+        $parts += $source + ':' + (Get-TextSha256 $file)
     }
     $bytes = [System.Text.Encoding]::UTF8.GetBytes(($parts -join "`n"))
     return ([System.BitConverter]::ToString([System.Security.Cryptography.SHA256]::HashData($bytes)) -replace '-', '').ToLowerInvariant()
@@ -162,7 +173,7 @@ function Get-StringsHash {
     param([Parameter(Mandatory)][string]$Locale)
     $files = @(Join-Path $script:ResRoot 'values\strings.xml')
     if ($Locale -ne 'en') { $files += (Join-Path $script:ResRoot "values-$Locale\strings.xml") }
-    $parts = $files | ForEach-Object { Get-FileSha256 $_ }
+    $parts = $files | ForEach-Object { Get-TextSha256 $_ }
     $bytes = [System.Text.Encoding]::UTF8.GetBytes(($parts -join "`n"))
     return ([System.BitConverter]::ToString([System.Security.Cryptography.SHA256]::HashData($bytes)) -replace '-', '').ToLowerInvariant()
 }
