@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- "Tourist" is the working name; the store name is an open owner decision (S0010). -->
+    <!-- "Tourist" is the product name; the store name "Tourist: Hiking Kit" lives only in the listing (decision 4.6, 2026-11-13). -->
     <string name="app_name">Tourist</string>
-    <string name="skeleton_placeholder">The hike kit is not here yet; this placeholder is replaced by the start screen of a later phase.</string>
     <string name="distribution_store">store edition</string>
     <string name="distribution_no_legal">noLegal edition</string>
     <string name="unit_speed_kmh">%1$s km/h</string>
@@ -188,7 +187,7 @@
     <string name="front_flashlight_brightness_level">Brightness %1$d of %2$d</string>
     <string name="physical_flashlight_unavailable">Camera flashlight is unavailable. Try again.</string>
     <string name="water_flashlight_title">Water flashlight</string>
-    <string name="water_flashlight_locked_hint">Locked. Use the buttons</string>
+    <string name="water_flashlight_locked_hint">Locked. To exit, hold a volume key for 2 seconds or press it 3 times fast</string>
     <string name="widget_front_flashlight_label">Front Flashlight</string>
     <string name="widget_front_flashlight_description">Turns the screen into a lamp in one tap</string>
     <string name="widget_water_flashlight_label">Water flashlight</string>
@@ -296,6 +295,23 @@
     <string name="settings_resource_index">Resources: offline help and the MIT license. The companion watch face includes its fonts and third-party notices.</string>
     <string name="settings_related">Related products</string>
     <string name="settings_related_description">FastMediaSorter organizes and plays media. StreamsPlayer plays audio and video streams. Tourist is an independent application.</string>
+    <!-- Watch install offer and watch face action (S0066): ported from FastMediaSorter S4009 and S4012. -->
+    <string name="later">Later</string>
+    <string name="settings_watch">Watch</string>
+    <string name="settings_watch_description">A Tourist watch face for Wear OS 6 and newer. The button sends its Google Play page to your paired watch, or opens it here when no watch answers.</string>
+    <string name="wear_watchface_button">Get the watch face</string>
+    <string name="wear_watchface_opened">Opened on %1$s - tap Install on the watch.</string>
+    <string name="wear_watchface_no_watch">No watch connected - opening the watch face page here instead.</string>
+    <string name="wear_watchface_no_store">The watch has no Google Play - opening the watch face page here instead.</string>
+    <string name="wear_install_offer_title">A watch is connected</string>
+    <string name="wear_install_offer_message">%1$s is connected to this phone. Install Tourist on the watch to use the dashboard, SOS, the water flashlight and the stopwatch right from your wrist, and get the Tourist watch face.</string>
+    <string name="wear_install_offer_message_face_only">Tourist is already on %1$s. Get the Tourist watch face too?</string>
+    <string name="wear_install_offer_app">Install on watch</string>
+    <string name="wear_install_offer_face">Watch face</string>
+    <string name="wear_install_offer_app_no_watch">No watch connected - opening the watch app page here instead.</string>
+    <string name="wear_install_offer_app_no_store">The watch has no Google Play - opening the watch app page here instead.</string>
+    <string name="wear_install_failed">Could not reach the watch. Try again.</string>
+    <string name="wear_install_no_browser">No browser found to open the store page.</string>
     <string name="group_state_expanded">Expanded</string>
     <string name="group_state_collapsed">Collapsed</string>
     <string name="settings_license_title">License</string>

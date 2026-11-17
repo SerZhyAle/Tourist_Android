@@ -85,6 +85,13 @@ fun TouristMetricType.isOffered(state: WearTouristState): Boolean = when (this) 
     -> true
 }
 
+/**
+ * S0064: whether [this] metric is a body-sensor reading - the two a build that withholds the body sensors
+ * (`WearRestrictedCapabilities.offersBodySensorReadings`) never shows, asks for or reports.
+ */
+fun TouristMetricType.isBodySensorReading(): Boolean =
+    this == TouristMetricType.HEART_RATE || this == TouristMetricType.BODY_TEMPERATURE
+
 /** S4152: the headline value of a weather metric in [weather], or null for a non-weather metric or a gap. */
 fun TouristMetricType.weatherValue(weather: WearTouristWeatherPayload): Number? = when (this) {
     TouristMetricType.WIND -> weather.windSpeedKmh

@@ -24,7 +24,8 @@ foreach ($file in Get-ChildItem -LiteralPath (Join-Path $main 'res') -Recurse -F
     $checkboxes += $xml.SelectNodes('//com.sza.tourist.ui.common.widget.SettingsCheckboxRow').Count
     if ($xml.SelectNodes('//com.sza.tourist.ui.common.widget.SettingsToggleRow').Count) { $issues.Add("$($file.Name): retired switch row") }
 }
-if ($buttons -eq 0 -or $checkboxes -ne 4) { $issues.Add("Unexpected surface count: buttons=$buttons checkboxes=$checkboxes") }
+# SettingsCheckboxRow nodes in res: 4 before S0070; +1 for the counter's landscape twin (layout-land/activity_tourist_counter.xml, S0070).
+if ($buttons -eq 0 -or $checkboxes -ne 5) { $issues.Add("Unexpected surface count: buttons=$buttons checkboxes=$checkboxes") }
 $localeKeys = @{}
 foreach ($locale in @('values', 'values-ru', 'values-uk')) {
     $xml = [xml](Get-Content -LiteralPath (Join-Path $main "res/$locale/strings.xml") -Raw)

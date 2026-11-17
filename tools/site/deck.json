@@ -64,7 +64,7 @@
         "scenarios": [
           { "t": "Check where you are heading", "x": "Open the dashboard: a compass tile with your heading, then speed, altitude, coordinates, satellites, sunrise and sunset, steps, trip distance and the weather at your position." },
           { "t": "Make yourself noticed", "x": "One button starts a siren and a Morse SOS strobe on the phone and on the paired watch. It sends no SMS and makes no call." },
-          { "t": "Keep a light on in the rain", "x": "The water flashlight is a full-screen light that no wet touch can switch off. A volume key puts it out. It is a touch lock, not waterproofing." },
+          { "t": "Keep a light on in the rain", "x": "The water flashlight is a full-screen light that no wet touch can switch off. Hold a volume key for two seconds, or press it three times fast, to put it out. It is a touch lock, not waterproofing." },
           { "t": "Time the whole group", "x": "A stopwatch for one, two or four participants, each with their own laps, and a result you can share." }
         ],
         "shots": [
@@ -90,7 +90,7 @@
           { "id": "water", "t": "A flashlight that stays on in the rain", "x": "<p>The water flashlight is a full-screen light that no wet touch can switch off: rain, snow or a wet glove leave it on. You switch it off with a deliberate key press.</p><p>It is a touch lock, not waterproofing. Android asks you to pin the app before the light starts.</p>" },
           { "id": "lights", "t": "Screen and camera lights", "x": "<p>A screen light in any colour, the camera flash as a torch, home screen widgets and a shortcut in the notification shade.</p>" },
           { "id": "stopwatch", "t": "A stopwatch for the group", "x": "<p>A stopwatch for one, two or four participants with laps and results, music of your choice while it runs, and a home screen widget. On the watch it keeps running as an ongoing activity.</p>" },
-          { "id": "watch", "t": "Phone and watch together", "x": "<p>The Wear OS app brings SOS, the water flashlight and the stopwatch to your wrist, with or without the phone nearby. The Tourist watch face is a separate package for the watch.</p>" }
+          { "id": "watch", "t": "Phone and watch together", "x": "<p>The Wear OS app brings the Tourist dashboard with the compass, speed, the trip, steps and the weather from your phone, SOS, the water flashlight and the stopwatch to your wrist, with or without the phone nearby. The Tourist watch face is a separate package for the watch.</p>" }
         ],
         "guidesTitle": "Guides",
         "guidesText": "<p>The <a href=\"{{guide}}\">guide</a> takes the tools one task at a time. <a href=\"{{support}}\">Support</a> says where to ask and what to include. The <a href=\"{{privacy}}\">privacy policy</a> lists what the apps read, store and send. Help is also built into every screen of the phone app and works offline.</p>",
@@ -137,7 +137,7 @@
           { "t": "ol", "x": [
             "Open <strong>Lights</strong> and choose <strong>Water flashlight</strong>. Android asks you to pin the app: confirm it before you use the light with wet hands.",
             "The camera flash and the white screen come on together, and the screen shows the time and a hint that it is locked. Touches and Back do not close the lamp.",
-            "To put it out press a volume key. The light goes out and you are back where you came from."
+            "To put it out hold a volume key for two seconds, or press it three times fast. The light goes out and you are back where you came from. One press leaves the light on."
           ] },
           { "t": "p", "x": "The home screen widget <strong>Water flashlight</strong> opens it in one tap." },
           { "t": "note", "tag": "The point", "x": "A touch lock, not waterproofing: it keeps raindrops and wet gloves from pressing buttons. It does not protect the phone from water." },
@@ -156,7 +156,7 @@
           ] },
           { "t": "note", "tag": "The point", "x": "The times are not kept: leaving the screen with Back clears them. The stopwatch is for everyday timing, not an official timing device." },
           { "t": "h2", "id": "watch", "x": "On the watch" },
-          { "t": "p", "x": "The Tourist watch app for Wear OS brings the <strong>Water flashlight</strong>, <strong>SOS</strong> and the <strong>Stopwatch</strong> to your wrist, with or without the phone nearby. SOS started on the phone starts on the paired watch, and the other way round. The Tourist watch face is a separate package." },
+          { "t": "p", "x": "The Tourist watch app for Wear OS brings the <strong>Tourist</strong> dashboard, the <strong>Water flashlight</strong>, <strong>SOS</strong> and the <strong>Stopwatch</strong> to your wrist, with or without the phone nearby. SOS started on the phone starts on the paired watch, and the other way round. The Tourist watch face is a separate package." },
           { "t": "h2", "id": "settings", "x": "Settings and languages" },
           { "t": "p", "x": "<strong>Settings</strong> holds the theme, the language, the units, the screen-awake setting and About. Changes apply at once. The interface is available in English, Russian and Ukrainian." },
           { "t": "h2", "id": "permissions", "x": "What Tourist asks for" },
@@ -230,7 +230,7 @@
         "scenarios": [
           { "t": "Проверьте, куда вы идёте", "x": "Откройте панель: плитка с компасом и вашим направлением, затем скорость, высота, координаты, спутники, восход и закат, шаги, пройденное расстояние и погода в вашем месте." },
           { "t": "Дайте о себе знать", "x": "Одна кнопка включает сирену и стробоскоп азбукой Морзе на телефоне и на сопряжённых часах. Она не отправляет SMS и не звонит." },
-          { "t": "Держите свет под дождём", "x": "Водный фонарь - полноэкранный свет, который не выключить мокрым касанием. Выключается клавишей громкости. Это блокировка касаний, а не водонепроницаемость." },
+          { "t": "Держите свет под дождём", "x": "Водный фонарь - полноэкранный свет, который не выключить мокрым касанием. Чтобы выключить, удерживайте клавишу громкости две секунды или быстро нажмите её три раза. Это блокировка касаний, а не водонепроницаемость." },
           { "t": "Засеките время всей группы", "x": "Секундомер на одного, двух или четырёх участников с кругами у каждого и итогом, которым можно поделиться." }
         ],
         "shots": [
@@ -256,7 +256,7 @@
           { "id": "water", "t": "Фонарик, который не гаснет под дождём", "x": "<p>Водный фонарь - полноэкранный свет, который не выключить мокрым касанием: дождь, снег или мокрая перчатка оставляют его включённым. Выключается он осознанным нажатием клавиши.</p><p>Это блокировка касаний, а не водонепроницаемость. Перед включением света Android просит закрепить приложение.</p>" },
           { "id": "lights", "t": "Экранный фонарик и фонарик камеры", "x": "<p>Экранный свет любого цвета, вспышка камеры как фонарик, виджеты на главном экране и ярлык в шторке уведомлений.</p>" },
           { "id": "stopwatch", "t": "Секундомер на группу", "x": "<p>Секундомер на одного, двух или четырёх участников с кругами и итогами, музыка по вашему выбору, пока он идёт, и виджет на главном экране. На часах он продолжает идти как текущее действие.</p>" },
-          { "id": "watch", "t": "Телефон и часы вместе", "x": "<p>Приложение для Wear OS приносит на запястье SOS, водный фонарь и секундомер - с телефоном рядом или без него. Циферблат Tourist - отдельный пакет для часов.</p>" }
+          { "id": "watch", "t": "Телефон и часы вместе", "x": "<p>Приложение для Wear OS приносит на запястье панель Tourist с компасом, скоростью, поездкой, шагами и погодой с телефона, SOS, водный фонарь и секундомер - с телефоном рядом или без него. Циферблат Tourist - отдельный пакет для часов.</p>" }
         ],
         "guidesTitle": "Руководства",
         "guidesText": "<p><a href=\"{{guide}}\">Руководство</a> разбирает инструменты по одной задаче. <a href=\"{{support}}\">Поддержка</a> говорит, куда обратиться и что указать. <a href=\"{{privacy}}\">Политика конфиденциальности</a> перечисляет, что приложения читают, хранят и отправляют. Справка также встроена в каждый экран приложения для телефона и работает без сети.</p>",
@@ -303,7 +303,7 @@
           { "t": "ol", "x": [
             "Откройте <strong>Фонари</strong> и выберите <strong>Водный фонарь</strong>. Android просит закрепить приложение: подтвердите это, прежде чем пользоваться светом мокрыми руками.",
             "Вспышка камеры и белый экран включаются вместе, на экране видны время и подсказка, что он заблокирован. Касания и кнопка Назад лампу не закрывают.",
-            "Чтобы погасить свет, нажмите клавишу громкости. Свет гаснет, и вы возвращаетесь туда, откуда пришли."
+            "Чтобы погасить свет, удерживайте клавишу громкости две секунды или быстро нажмите её три раза. Свет гаснет, и вы возвращаетесь туда, откуда пришли. Одно нажатие оставляет свет включённым."
           ] },
           { "t": "p", "x": "Виджет главного экрана <strong>Водный фонарь</strong> открывает его одним касанием." },
           { "t": "note", "tag": "Главное", "x": "Это блокировка касаний, а не водонепроницаемость: капли дождя и мокрые перчатки не нажимают кнопки. Телефон от воды она не защищает." },
@@ -322,7 +322,7 @@
           ] },
           { "t": "note", "tag": "Главное", "x": "Время не сохраняется: выход с экрана кнопкой Назад стирает его. Секундомер рассчитан на обычный хронометраж, а не на официальный." },
           { "t": "h2", "id": "watch", "x": "На часах" },
-          { "t": "p", "x": "Приложение Tourist для Wear OS приносит на запястье <strong>водный фонарь</strong>, <strong>SOS</strong> и <strong>секундомер</strong> - с телефоном рядом или без него. SOS, запущенный на телефоне, запускается на сопряжённых часах, и наоборот. Циферблат Tourist - отдельный пакет." },
+          { "t": "p", "x": "Приложение Tourist для Wear OS приносит на запястье панель <strong>Турист</strong>, <strong>водный фонарь</strong>, <strong>SOS</strong> и <strong>секундомер</strong> - с телефоном рядом или без него. SOS, запущенный на телефоне, запускается на сопряжённых часах, и наоборот. Циферблат Tourist - отдельный пакет." },
           { "t": "h2", "id": "settings", "x": "Настройки и языки" },
           { "t": "p", "x": "<strong>Настройки</strong> содержат тему, язык, единицы измерения, режим «Не выключать экран» и раздел «О программе». Изменения применяются сразу. Интерфейс доступен на английском, русском и украинском." },
           { "t": "h2", "id": "permissions", "x": "Что просит Tourist" },
@@ -396,7 +396,7 @@
         "scenarios": [
           { "t": "Перевірте, куди ви йдете", "x": "Відкрийте панель: плитка з компасом і вашим напрямком, далі швидкість, висота, координати, супутники, схід і захід сонця, кроки, пройдена відстань і погода у вашому місці." },
           { "t": "Дайте про себе знати", "x": "Одна кнопка вмикає сирену та стробоскоп абеткою Морзе на телефоні й на спареному годиннику. Вона не надсилає SMS і не телефонує." },
-          { "t": "Тримайте світло під дощем", "x": "Водний ліхтар - повноекранне світло, яке не вимкнути мокрим дотиком. Вимикається клавішею гучності. Це блокування дотиків, а не водонепроникність." },
+          { "t": "Тримайте світло під дощем", "x": "Водний ліхтар - повноекранне світло, яке не вимкнути мокрим дотиком. Щоб вимкнути, утримуйте клавішу гучності дві секунди або швидко натисніть її тричі. Це блокування дотиків, а не водонепроникність." },
           { "t": "Засічіть час усієї групи", "x": "Секундомір на одного, двох чи чотирьох учасників із колами в кожного й підсумком, яким можна поділитися." }
         ],
         "shots": [
@@ -422,7 +422,7 @@
           { "id": "water", "t": "Ліхтарик, який не гасне під дощем", "x": "<p>Водний ліхтар - повноекранне світло, яке не вимкнути мокрим дотиком: дощ, сніг чи мокра рукавиця лишають його ввімкненим. Вимикається він свідомим натисканням клавіші.</p><p>Це блокування дотиків, а не водонепроникність. Перед увімкненням світла Android просить закріпити застосунок.</p>" },
           { "id": "lights", "t": "Екранний ліхтарик і ліхтарик камери", "x": "<p>Екранне світло будь-якого кольору, спалах камери як ліхтарик, віджети на головному екрані та ярлик у шторці сповіщень.</p>" },
           { "id": "stopwatch", "t": "Секундомір на групу", "x": "<p>Секундомір на одного, двох чи чотирьох учасників із колами й підсумками, музика на ваш вибір, поки він іде, і віджет на головному екрані. На годиннику він продовжує йти як поточна дія.</p>" },
-          { "id": "watch", "t": "Телефон і годинник разом", "x": "<p>Застосунок для Wear OS приносить на зап'ясток SOS, водний ліхтар і секундомір - із телефоном поруч чи без нього. Циферблат Tourist - окремий пакет для годинника.</p>" }
+          { "id": "watch", "t": "Телефон і годинник разом", "x": "<p>Застосунок для Wear OS приносить на зап'ясток панель Tourist із компасом, швидкістю, подорожжю, кроками й погодою з телефона, SOS, водний ліхтар і секундомір - із телефоном поруч чи без нього. Циферблат Tourist - окремий пакет для годинника.</p>" }
         ],
         "guidesTitle": "Посібники",
         "guidesText": "<p><a href=\"{{guide}}\">Посібник</a> розбирає інструменти по одному завданню. <a href=\"{{support}}\">Підтримка</a> каже, куди звернутися й що вказати. <a href=\"{{privacy}}\">Політика конфіденційності</a> перелічує, що застосунки читають, зберігають і надсилають. Довідка також вбудована в кожен екран застосунку для телефона й працює без мережі.</p>",
@@ -469,7 +469,7 @@
           { "t": "ol", "x": [
             "Відкрийте <strong>Ліхтарики</strong> і виберіть <strong>Водний ліхтар</strong>. Android просить закріпити застосунок: підтвердьте це, перш ніж користуватися світлом мокрими руками.",
             "Спалах камери та білий екран вмикаються разом, на екрані видно час і підказку, що він заблокований. Дотики й кнопка Назад лампу не закривають.",
-            "Щоб погасити світло, натисніть клавішу гучності. Світло гасне, і ви повертаєтеся туди, звідки прийшли."
+            "Щоб погасити світло, утримуйте клавішу гучності дві секунди або швидко натисніть її тричі. Світло гасне, і ви повертаєтеся туди, звідки прийшли. Одне натискання залишає світло ввімкненим."
           ] },
           { "t": "p", "x": "Віджет головного екрана <strong>Водний ліхтар</strong> відкриває його одним дотиком." },
           { "t": "note", "tag": "Головне", "x": "Це блокування дотиків, а не водонепроникність: краплі дощу й мокрі рукавиці не натискають кнопки. Телефон від води вона не захищає." },
@@ -488,7 +488,7 @@
           ] },
           { "t": "note", "tag": "Головне", "x": "Час не зберігається: вихід з екрана кнопкою Назад стирає його. Секундомір розрахований на звичайний хронометраж, а не на офіційний." },
           { "t": "h2", "id": "watch", "x": "На годиннику" },
-          { "t": "p", "x": "Застосунок Tourist для Wear OS приносить на зап'ясток <strong>водний ліхтар</strong>, <strong>SOS</strong> і <strong>секундомір</strong> - із телефоном поруч чи без нього. SOS, запущений на телефоні, запускається на спареному годиннику, і навпаки. Циферблат Tourist - окремий пакет." },
+          { "t": "p", "x": "Застосунок Tourist для Wear OS приносить на зап'ясток панель <strong>Турист</strong>, <strong>водний ліхтар</strong>, <strong>SOS</strong> і <strong>секундомір</strong> - із телефоном поруч чи без нього. SOS, запущений на телефоні, запускається на спареному годиннику, і навпаки. Циферблат Tourist - окремий пакет." },
           { "t": "h2", "id": "settings", "x": "Налаштування та мови" },
           { "t": "p", "x": "<strong>Налаштування</strong> містять тему, мову, одиниці виміру, режим «Не вимикати екран» та розділ «Про програму». Зміни застосовуються одразу. Інтерфейс доступний англійською, російською та українською." },
           { "t": "h2", "id": "permissions", "x": "Що просить Tourist" },

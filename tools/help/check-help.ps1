@@ -15,7 +15,11 @@
         <a href>, a remote script, font or image), a missing lang, dir or referrer meta, a missing alt;
       - a link that does not resolve (file, or fragment of a page);
       - prose that promises what is not built, or breaks the house text style (.. never ..., plain hyphen);
-      - a WebView that could load the network or run script, or help code that opens a connection.
+      - a WebView that could load the network or run script, or help code that opens a connection;
+      - the port ledger's mapping to help (S0049, PORT-LEDGER 0.1 rule 2): a `docs` entry of a ledger row that is
+        malformed, names no page of the map, or names a file that does not exist; a page of the map that no row
+        names, unless docs/help/help.config.json lists it under portedBehaviour.exemptPages with a reason; an
+        exemption that is unknown, has no reason, or that a row now contradicts.
     Over-claim words are advisories for the owner's wording review, not failures.
 
     Accepted debt lives in docs/help/baseline.json and may only fall (CHECK-BASELINE): a finding the baseline does
@@ -28,7 +32,9 @@ param(
     # Rung 2's freshness (a capture older than the layouts or strings it shows) becomes an advisory: for the unit-test
     # run, where a layout change by another ticket must not turn the build red before a device is at hand. The release
     # pre-flight runs the gate without it.
-    [switch]$SkipFreshness
+    [switch]$SkipFreshness,
+    # The port ledger whose `docs` mapping is checked; defaults to docs/port-ledger.jsonl (a path is for trying the gate on a copy).
+    [string]$Ledger
 )
 
 $ErrorActionPreference = 'Stop'
@@ -75,7 +81,9 @@ foreach ($f in Get-ChildItem -LiteralPath (Join-Path $script:PhoneMain 'java') -
     }
 }
 
-$hostRows = @($surfaces | Where-Object { Get-Prop $_ 'host' })
+# The phone's rows: a row of the watch app (app: wear, S0061) names a class of the wear module and is judged in 1b.
+$watchRows = @($surfaces | Where-Object { (Get-Prop $_ 'app') -eq 'wear' })
+$hostRows = @($surfaces | Where-Object { (Get-Prop $_ 'app') -ne 'wear' -and (Get-Prop $_ 'host') })
 $rowHosts = @($hostRows | ForEach-Object { ([string]$_.host) })
 foreach ($h in $enumerated.Keys) {
     if ($rowHosts -notcontains $h) { Add-Finding "surface-without-row:$h" "The product draws $h ($($enumerated[$h])) and the help map has no row for it." }
@@ -96,6 +104,68 @@ foreach ($row in $hostRows) {
 $ids = @($surfaces | ForEach-Object { $_.id })
 if (@($ids | Group-Object | Where-Object Count -gt 1).Count -gt 0) { Add-Finding 'duplicate-surface-id' 'Two rows of the map share an id.' }
 
+# ---------------------------------------------------------------- 1b. the watch app's screens (S0061, CONTEXT-HELP 0.4 items L and M)
+# A Wear OS screen is a surface. The watch carries no help button and answers no key, so each of its rows is `inherit`
+# (from the phone surface of the same program, whose page names the screen) or `none` (a confirmation whose text is its
+# whole explanation); a `page` row would promise a page the watch cannot show. The surfaces are enumerated from the wear
+# source, as the phone's are from its manifest: every navigation route of WearRoutes, every public top-level composable
+# of ui/apps that ends in Screen, Sheet, Page, Overlay or Dialog, and every StandardWearAlertDialog call site.
+$watchHosts = @{}    # fully qualified composable -> its name
+$watchSites = @{}    # fully qualified top composable of a file -> its number of confirmation dialogs
+$wearJava = Join-Path $script:WearMain 'java'
+$wearRoutes = @{}    # route value -> constant name
+$routesFile = Get-ChildItem -LiteralPath $wearJava -Recurse -Filter 'WearRoutes.kt' | Select-Object -First 1
+if ($routesFile) {
+    foreach ($m in [regex]::Matches((Get-Content -LiteralPath $routesFile.FullName -Raw -Encoding utf8), 'const\s+val\s+(\w+)\s*=\s*"([^"]+)"')) { $wearRoutes[$m.Groups[2].Value] = $m.Groups[1].Value }
+}
+foreach ($f in Get-ChildItem -LiteralPath $wearJava -Recurse -Filter '*.kt') {
+    $text = Get-Content -LiteralPath $f.FullName -Raw -Encoding utf8
+    $pkg = if ($text -match '(?m)^package\s+([\w.]+)') { $Matches[1] } else { '' }
+    if ($f.FullName -match '[\\/]ui[\\/]apps[\\/]') {
+        foreach ($m in [regex]::Matches($text, '(?m)^@Composable(?:\s*@\w+(?:\([^)]*\))?)*\s*fun\s+(\w+(?:Screen|Sheet|Page|Overlay|Dialog))\s*\(')) { $watchHosts["$pkg.$($m.Groups[1].Value)"] = $m.Groups[1].Value }
+    }
+    if ($f.Name -ne 'StandardWearAlertDialog.kt') {
+        $dialogs = [regex]::Matches($text, '(?m)^\s+StandardWearAlertDialog\(').Count
+        if ($dialogs -gt 0) {
+            $top = [regex]::Match($text, '(?m)^fun\s+(\w+)\s*\(')
+            if ($top.Success) { $watchSites["$pkg.$($top.Groups[1].Value)"] = $dialogs }
+            else { Add-Finding "watch-dialog-site:$($f.Name)" "$($f.Name) builds $dialogs confirmation dialog(s) outside a public top-level composable the gate can name." }
+        }
+    }
+}
+$watchRowHosts = @($watchRows | Where-Object { Get-Prop $_ 'host' } | ForEach-Object { [string]$_.host })
+$watchRowRoutes = @($watchRows | Where-Object { Get-Prop $_ 'route' } | ForEach-Object { [string]$_.route })
+foreach ($h in $watchHosts.Keys) {
+    if ($watchRowHosts -notcontains $h) { Add-Finding "watch-surface-without-row:$h" "The watch app draws $h and the help map has no row for it (CONTEXT-HELP 0.4 item L)." }
+}
+foreach ($r in $wearRoutes.Keys) {
+    if ($watchRowRoutes -notcontains $r) { Add-Finding "watch-route-without-row:$r" "The watch app routes '$r' ($($wearRoutes[$r])) and no row of the help map names that route." }
+}
+foreach ($site in $watchSites.Keys) {
+    $n = @($watchRowHosts | Where-Object { $_.StartsWith("$site#") }).Count
+    if ($n -lt $watchSites[$site]) { Add-Finding "watch-dialog-without-row:$site" "$site builds $($watchSites[$site]) confirmation dialog(s) and the map has $n row(s) for them (Class#member)." }
+}
+$wearEn = Read-WearStrings 'en'
+foreach ($row in $watchRows) {
+    $id = $row.id
+    $h = [string](Get-Prop $row 'host' '')
+    if (-not $h) { Add-Finding "watch-no-host:$id" "Watch row $id names no host." }
+    elseif ($h.Contains('#')) {
+        if (-not $watchSites.ContainsKey($h.Split('#')[0])) { Add-Finding "watch-row-without-surface:$id" "Watch row $id names $h, which is not a confirmation dialog call site of the watch source." }
+    }
+    elseif (-not $watchHosts.ContainsKey($h)) { Add-Finding "watch-row-without-surface:$id" "Watch row $id names $h, which the watch app no longer draws." }
+    $route = Get-Prop $row 'route'
+    if ($route -and -not $wearRoutes.ContainsKey([string]$route)) { Add-Finding "watch-route-unknown:$id" "Watch row $id names the route '$route', which WearRoutes does not declare." }
+    $form = Get-Prop $row 'form' ''
+    if ($form -notin @('inherit', 'none')) { Add-Finding "watch-form:$id" "Watch row $id has form '$form'; the watch shows no page, so its rows are inherit or none (CONTEXT-HELP 0.4 item L)." }
+    if ($form -eq 'inherit') {
+        if (-not (Get-Prop $row 'anchor')) { Add-Finding "watch-no-anchor:$id" "Watch row $id inherits and names no anchor: the entry of the companion page that names this screen (CONTEXT-HELP 0.4 item M)." }
+        $res = Get-Prop $row 'nameRes'
+        if (-not $res) { Add-Finding "watch-no-name:$id" "Watch row $id inherits and names no nameRes: the watch string the companion page must carry." }
+        elseif (-not $wearEn.ContainsKey([string]$res)) { Add-Finding "watch-name-unknown:$id" "Watch row $id names the watch string '$res', which wear/src/main/res/values/strings.xml does not declare." }
+    }
+}
+
 # ---------------------------------------------------------------- 2. forms, reasons, parents
 foreach ($row in $surfaces) {
     $form = Get-Prop $row 'form' ''
@@ -103,6 +173,16 @@ foreach ($row in $surfaces) {
         'page' {
             if (-not (Get-Prop $row 'help')) { Add-Finding "page-without-help:$($row.id)" "Row $($row.id) is a page and has no help id." }
             if (@(Get-Prop $row 'elements' @()).Count -eq 0) { Add-Finding "page-without-elements:$($row.id)" "Row $($row.id) lists no elements." }
+            # S0061: an element that explains something on the watch is no part of the phone's screenshot
+            foreach ($e in @(Get-Prop $row 'elements' @())) {
+                $on = Get-Prop $e 'on'
+                if ($null -eq $on) { continue }
+                if ($on -ne 'watch') { Add-Finding "element-on:$($row.id)#$($e.anchor)" "Element $($e.anchor) of $($row.id) has on='$on'; the only value built is 'watch'." }
+                if ((Get-Prop $e 'shot' $true) -ne $false -or (Get-Prop $e 'view')) { Add-Finding "element-on-shot:$($row.id)#$($e.anchor)" "Element $($e.anchor) of $($row.id) is on the watch, so it has shot: false and no view." }
+                if (@($watchRows | Where-Object { (Get-Prop $_ 'parent') -eq $row.id -and (Get-Prop $_ 'anchor') -eq $e.anchor }).Count -eq 0) {
+                    Add-Finding "element-on-unused:$($row.id)#$($e.anchor)" "Element $($e.anchor) of $($row.id) is on the watch and no watch row inherits from it."
+                }
+            }
         }
         'inherit' {
             $parent = Get-Prop $row 'parent'
@@ -114,7 +194,8 @@ foreach ($row in $surfaces) {
     }
     if ((Get-Prop $row 'ask') -eq 'off' -and -not (Get-Prop $row 'reason')) { Add-Finding "no-reason:$($row.id)" "Row $($row.id) turns the ask off and gives no reason." }
 }
-$pageRows = @($surfaces | Where-Object { (Get-Prop $_ 'form') -eq 'page' })
+# a page row with no help id is already a finding above; leaving it out here keeps the gate from stopping on the missing member
+$pageRows = @($surfaces | Where-Object { (Get-Prop $_ 'form') -eq 'page' -and (Get-Prop $_ 'help') })
 $helpIds = @($pageRows | ForEach-Object { $_.help })
 foreach ($row in @($surfaces | Where-Object { (Get-Prop $_ 'form') -eq 'inherit' })) {
     $p = @($surfaces | Where-Object { $_.id -eq (Get-Prop $row 'parent') })[0]
@@ -236,6 +317,31 @@ foreach ($css in @('sza-kit.css', 'help.css')) {
     if ($c -match '@import|url\(\s*["'']?https?:') { Add-Finding "css-remote:$css" "$css makes a request (@import or a remote url)." }
 }
 
+# ---------------------------------------------------------------- 3b. the page names each watch screen (S0061, CONTEXT-HELP 0.4 item M)
+# A watch row inherits from the phone surface of the same program; that surface's page must name the screen. Named means
+# the entry the row points at carries the name the watch shows, in every shipped locale, taken from the watch's own
+# strings ({wear:name} in the prose), so a renamed watch label cannot leave its help behind.
+$namedWatch = 0
+foreach ($row in @($watchRows | Where-Object { (Get-Prop $_ 'form') -eq 'inherit' })) {
+    $res = [string](Get-Prop $row 'nameRes' ''); $anchor = [string](Get-Prop $row 'anchor' '')
+    if (-not $res -or -not $anchor) { continue }
+    $page = @($surfaces | Where-Object { $_.id -eq (Get-Prop $row 'parent') })[0]
+    for ($depth = 0; $page -and (Get-Prop $page 'form') -eq 'inherit' -and $depth -lt 8; $depth++) {
+        $page = @($surfaces | Where-Object { $_.id -eq (Get-Prop $page 'parent') })[0]
+    }
+    if (-not $page -or (Get-Prop $page 'form') -ne 'page') { Add-Finding "watch-no-page:$($row.id)" "Watch row $($row.id) inherits from a chain that does not end in a page."; continue }
+    foreach ($loc in $locales) {
+        $name = (Read-WearStrings $loc)[$res]
+        $file = Join-Path (Join-Path $script:AssetHelp $loc) "$($page.help).html"
+        if (-not $name -or -not (Test-Path -LiteralPath $file)) { continue }
+        $html = Get-Content -LiteralPath $file -Raw -Encoding utf8
+        $entry = [regex]::Match($html, '<details class="el" id="' + [regex]::Escape($anchor) + '">(.*?)</details>', 'Singleline')
+        $text = if ($entry.Success) { [System.Net.WebUtility]::HtmlDecode(([regex]::Replace($entry.Groups[1].Value, '<[^>]+>', ' '))) } else { '' }
+        if (-not $text.Contains($name)) { Add-Finding "watch-unnamed:$loc/$($row.id)" "$loc/$($page.help).html (entry $anchor) does not name the watch screen '$name' ($($row.id)); write {wear:$res} into it (CONTEXT-HELP 0.4 item M)." }
+        else { $namedWatch++ }
+    }
+}
+
 # ---------------------------------------------------------------- 4. prose sources: style and promises (every locale)
 foreach ($f in Get-ChildItem -LiteralPath $script:SrcRoot -Filter '*.json') {
     $raw = Get-Content -LiteralPath $f.FullName -Raw -Encoding utf8
@@ -267,6 +373,65 @@ if ($helpCode -match 'okhttp|HttpURLConnection|java\.net\.URL\b|Socket\(|retrofi
 if ($helpCode -match 'addJavascriptInterface|setWebContentsDebuggingEnabled') { Add-Finding 'viewer-bridge' 'The help viewer exposes a script bridge.' }
 if ($helpCode -match 'KEYCODE_F1' -and (Get-Content (Join-Path $script:PhoneMain 'AndroidManifest.xml') -Raw) -match 'F1') { Add-Finding 'f1-global' 'F1 is mentioned in the manifest; it must never be a system-wide chord.' }
 
+# ---------------------------------------------------------------- 5b. ported behaviour reaches its help (S0049)
+# A ledger row's `docs` names the help pages that describe the behaviour it ports (PORT-LEDGER 0.1 rule 2), so a carried
+# change finds its help (check-drift.ps1 prints it). The gate keeps that mapping honest from both ends: no entry may
+# point at nothing, and no page may be orphaned from the ledger.
+$ledgerFile = if ($Ledger) { $Ledger } else { $script:LedgerFile }
+$namedPages = @{}
+$mappedRows = 0
+if (-not (Test-Path -LiteralPath $ledgerFile -PathType Leaf)) {
+    Add-Finding 'ledger-missing' "The port ledger $ledgerFile does not exist, so no page can be tied to ported behaviour."
+} else {
+    $lineNo = 0
+    foreach ($line in [System.IO.File]::ReadAllLines($ledgerFile)) {
+        $lineNo++
+        if ($line -notmatch '"docs"\s*:') { continue }
+        $ledgerRow = $null
+        try { $ledgerRow = $line | ConvertFrom-Json } catch { Add-Finding "ledger-bad-json:$lineNo" "Line $lineNo of the port ledger is not valid JSON."; continue }
+        $dest = [string](Get-Prop $ledgerRow 'destination' "line $lineNo")
+        $docsProp = $ledgerRow.PSObject.Properties['docs']
+        if ($null -eq $docsProp) { continue }
+        $entries = $docsProp.Value
+        $mappedRows++
+        if ($entries -isnot [System.Array]) { Add-Finding "docs-bad:$dest" "The ledger row of $dest has a 'docs' that is not a list."; continue }
+        if ($entries.Count -eq 0) { Add-Finding "docs-bad:$dest" "The ledger row of $dest has an empty 'docs' list; name a page or remove the field."; continue }
+        foreach ($entry in $entries) {
+            if ($entry -isnot [string] -or [string]::IsNullOrWhiteSpace($entry)) { Add-Finding "docs-bad:$dest" "The ledger row of $dest has a 'docs' entry that is not a non-empty string."; continue }
+            $text = $entry.Trim()
+            if ($text.Contains('/') -or $text.Contains('\')) {
+                $relative = ($text -replace '\\', '/')
+                $escapes = $relative.StartsWith('/') -or ($relative -match '^[A-Za-z]:') -or (@($relative -split '/') -contains '..')
+                $inHelpArea = $relative -match '^(phone/src/main/assets/help/|docs/help/src/)'
+                if ($escapes -or -not $inHelpArea -or -not (Test-Path -LiteralPath (Join-Path $script:RepoRoot ($relative -replace '/', '\')) -PathType Leaf)) {
+                    Add-Finding "docs-path-missing:${dest}:$relative" "The ledger row of $dest names the file '$relative' in 'docs', and it is not a help page file of this repository (an existing file under phone/src/main/assets/help/ or docs/help/src/)."
+                    continue
+                }
+                $stem = [System.IO.Path]::GetFileNameWithoutExtension($relative)
+                if ($helpIds -contains $stem) { $namedPages[$stem] = 1 + $(if ($namedPages.ContainsKey($stem)) { $namedPages[$stem] } else { 0 }) }
+            }
+            elseif ($helpIds -contains $text) { $namedPages[$text] = 1 + $(if ($namedPages.ContainsKey($text)) { $namedPages[$text] } else { 0 }) }
+            else { Add-Finding "docs-page-unknown:${dest}:$text" "The ledger row of $dest names the help page '$text' in 'docs', and the help map has no such page." }
+        }
+    }
+    $exempt = @{}
+    $helpConfig = if (Test-Path -LiteralPath $script:HelpConfigFile) { Read-Json $script:HelpConfigFile } else { $null }
+    foreach ($e in @(Get-Prop (Get-Prop $helpConfig 'portedBehaviour') 'exemptPages' @())) {
+        $id = [string](Get-Prop $e 'help' '')
+        if ($helpIds -notcontains $id) { Add-Finding "exempt-unknown:$id" "help.config.json exempts '$id' from the ledger mapping, and the help map has no such page." }
+        if (-not (Get-Prop $e 'reason')) { Add-Finding "exempt-no-reason:$id" "help.config.json exempts '$id' from the ledger mapping and gives no reason." }
+        $exempt[$id] = $true
+    }
+    foreach ($helpId in $helpIds) {
+        if ($exempt.ContainsKey($helpId)) {
+            if ($namedPages.ContainsKey($helpId)) { Add-Finding "exempt-mapped:$helpId" "help.config.json exempts '$helpId' from the ledger mapping, and $($namedPages[$helpId]) ledger row(s) now name it; remove the exemption." }
+        }
+        elseif (-not $namedPages.ContainsKey($helpId)) {
+            Add-Finding "page-unmapped:$helpId" "No ledger row names the help page '$helpId' in 'docs': map the rows that port its behaviour (tools/port-ledger/map-docs.ps1), or exempt the page with a reason in help.config.json."
+        }
+    }
+}
+
 # ---------------------------------------------------------------- 6. baseline (accepted debt, may only fall)
 $accepted = @()
 if (Test-Path $script:BaselineFile) { $accepted = @((Read-Json $script:BaselineFile).accepted | Where-Object { $_ }) }
@@ -279,7 +444,7 @@ foreach ($s in $stale) { $fatal += [pscustomobject]@{ Key = "stale-baseline:$s";
 foreach ($f in $fatal) { Write-Host "FAIL  $($f.Text)" }
 foreach ($b in $baselined) { $advisories.Add("accepted in the baseline: $($b.Text)") }
 foreach ($a in $advisories) { Write-Host "NOTE  $a" }
-$counts = "$($surfaces.Count) surfaces, $($pageRows.Count) pages x $($locales.Count) locales, $checkedLinks links, $($baselined.Count) baselined"
+$counts = "$($surfaces.Count) surfaces ($($watchRows.Count) on the watch, $namedWatch named on a page), $($pageRows.Count) pages x $($locales.Count) locales, $checkedLinks links, $mappedRows ledger rows mapped to help, $($baselined.Count) baselined"
 if ($fatal.Count -gt 0) {
     Write-Host "help-check: FAIL ($($fatal.Count) finding(s); $counts)"
     exit 1

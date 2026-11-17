@@ -5,8 +5,8 @@
 
     <!--
         S0008: this file is the permission surface both editions share. Only what a shipped surface
-        uses is declared, each with its reason. The sideload-only declarations (heart rate, activity
-        recognition, location - all read by the Tourist dashboard alone, owner decision 4.3) live in
+        uses is declared, each with its reason. The sideload-only declarations (heart rate and the body
+        sensors, read by the Tourist dashboard alone; owner, 2026-11-14, S0064) live in
         wear/src/noLegal/AndroidManifest.xml, and the store edition removes them explicitly in
         wear/src/store/AndroidManifest.xml.
 
@@ -23,6 +23,17 @@
     <uses-permission
         android:name="android.permission.POST_NOTIFICATIONS"
         android:minSdkVersion="33" />
+
+    <!--
+        S0064 (owner, 2026-11-14): the Tourist dashboard is in both editions. Foreground only - every reading
+        exists while the dashboard is open; no background location.
+    -->
+    <!-- The dashboard is a GPS instrument: speed, altitude, coordinates, satellites, trip distance and sunrise/sunset come from a location fix. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- S2458: the step counter and step detector behind the steps and cadence tiles. -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
 
     <application
         android:name=".TouristWearApplication"

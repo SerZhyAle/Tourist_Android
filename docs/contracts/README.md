@@ -4,27 +4,51 @@ One pointer per shared contract this product produces, consumes or adopts: id, v
 this repository owes to stay conformant. The contract text lives only in the shared contracts catalog, which
 `CLAUDE.md` locates; nothing here restates it. Cite a contract by id and section, never by link or path.
 Versions were read from the catalog registry on 2026-10-02, for the rule-adoption family again on 2026-10-25
-(S0011), and for the whole table again on 2026-10-26 (S0016, the 2026-10-17 proposal consolidation) - re-read
-the registry, not this table, before work at a boundary. The five unified UI contracts (`UI-SIZING`, `BUTTONS`,
-`BOOLEAN-OPTION`, `COLLAPSIBLE-GROUP`, `SETTINGS-NAVIGATION`) apply to this product and are migrated under
-ticket S0015 (dated plan in `PLAN/S0015_unified-ui-contracts/migration-plan.md`, deadline 2026-11-08); the
+(S0011), for the whole table on 2026-10-26 (S0016, the 2026-10-17 proposal consolidation) and again on 2026-11-14
+(S0047): every contract that moved since its pointer was read from the pointer's version to the registry's, and the
+`Read` column dates each pointer so the next gap is visible. Re-read the registry, not this table, before work at
+a boundary. The five unified UI contracts (`UI-SIZING`, `BUTTONS`, `BOOLEAN-OPTION`, `COLLAPSIBLE-GROUP`,
+`SETTINGS-NAVIGATION`) apply to this product and are migrated under ticket S0015 (plan in
+`PLAN/S0015_unified-ui-contracts/migration-plan.md`, no end dates: each milestone stands until it is
+closed); the
 pointer is [UNIFIED-UI.md](UNIFIED-UI.md), with scope and evidence limits recorded explicitly.
 
 **Contracts owned here: none.** The kit's behaviour is written in no catalog contract (handoff section 6a item
-3), so the port ledger is the whole guarantee. If a behaviour must be shared with a third product - the SOS
-signal or its Data Layer messages, for example - it is written in the catalog first, and a pointer appears here.
+3; decision of S0046, 2026-11-14, in `CLAUDE.md` section 2 item 3), so the port ledger is the whole guarantee for the
+SOS signal, the dashboard, its tiles and the stopwatch: they touch no second product. Two catalog contracts bind the
+kit's edges - `INPUT-PARITY` 0.7 section 3.3 (the water flashlight as a touch-locked screen) and `PORT-LEDGER` 0.1
+(the ledger itself) - both accepted on this product's proposals of 2026-11-13. If a behaviour must be shared with a
+third product - the SOS signal or its Data Layer messages, for example - it is written in the catalog first, and a
+pointer appears here.
 
-| Pointer | Contract | Version | Role | State |
-| --- | --- | --- | --- | --- |
-| [PACKAGE-VERSIONING.md](PACKAGE-VERSIONING.md) | `PACKAGE-VERSIONING` | 0.2 | consumer (Android profile) | families not registered yet; S0002 |
-| [INPUT-PARITY.md](INPUT-PARITY.md) | `INPUT-PARITY` | 0.4 | adopter | declared; S0004 onward; 0.4 read 2026-10-26 (S0016), no new surface binds |
-| [ICONOGRAPHY.md](ICONOGRAPHY.md) | `ICON-SET`, `ICON-RENDER` | 0.36 / 0.24 | consumer | the ported screens keep the contract glyphs; usage rows filed with the catalog 2026-10-23 (S0004); `app.help` is drawn by the help button (S0014); 0.17-0.36 / 0.15-0.24 read 2026-10-26 (S0016) |
-| [DIAGNOSTIC-REPORT.md](DIAGNOSTIC-REPORT.md) | `DIAGNOSTIC-REPORT` | 0.14 | producer | explicit allowlisted ZIP export from About; S0015 |
-| [INSTALL-TRUST.md](INSTALL-TRUST.md) | `INSTALL-TRUST` | 1.1 | adopter, conditional | only if a sideload page ships (decision 4.5) |
-| [RULE-ADOPTION.md](RULE-ADOPTION.md) | `REPO-STAMP`, `HARNESS-PROFILE`, `REPO-LAYOUT`, `RULE-DELIVERY` | 0.13 / 0.13 / 0.11 / 0.12 | adopter | adopted in S0001, re-read 2026-10-25 (S0011) |
-| [PRODUCT-WEB-PAGES.md](PRODUCT-WEB-PAGES.md) | `PAGE-CONTENT`, `PAGE-STYLE`, `SITE-FAMILY-MAP` | 1.2 / 1.2 / 1.2 | adopter, conditional | only if the owner decides on a site (decision 4.9) |
-| [CONTEXT-HELP.md](CONTEXT-HELP.md) | `CONTEXT-HELP` | 0.1 | consumer | F1 and a `?` button on the phone screens, bundled pages in EN, RU and UK, the help map and its gate (S0014); the watch is out |
-| [TEST-LAB.md](TEST-LAB.md) | `TEST-LAB` | 0.1 | reporter | report filed 2026-10-23 (S0017), proposed |
-| [DOCUMENTATION-QUALITY.md](DOCUMENTATION-QUALITY.md) | `DOC-INTERNAL-QUALITY`, `DOC-EXTERNAL-QUALITY` | 0.11 / 0.13 | consumer, internal corpus only | rules 1-3, 5, 6 held by `tools/docs/check-docs.ps1` since S0029 (2026-10-29), rule 4 by the help gate, rule 7 in fact; the 2026-10-26 exception closed; external not applicable until a site opens (decision 4.9) |
+**No pointer, on purpose.** `FUNCTION-PARITY` 0.1 (the register of the FastMediaSorter family, since 2026-11-13) has
+no pointer and no registry row for this product: a derived product joins by adding its column, which is the owner's
+act and rides on S0050 and S0051, not a reading of this table.
+
+| Pointer | Contract | Version | Read | Role | State |
+| --- | --- | --- | --- | --- | --- |
+| [GOOGLE-PLAY.md](GOOGLE-PLAY.md) | `GOOGLE-PLAY` | 0.1 | 2026-11-15 | producer (P), two console apps | all 27 rules read (S0079); the row is `partial 0.1`: rung 1 is `docs/play/PLAY_RELEASE_RECORD.md`, rung 2 the pre-flight's `play-*` rows (`tools/release/check-play-upload.ps1`), rung 3 the console record and `read-play-public.ps1`; nothing uploaded, so no rung has evidence on a real bundle yet - dated exceptions in the registry; S0027, S0054, S0064, S0080 |
+| [PACKAGE-VERSIONING.md](PACKAGE-VERSIONING.md) | `PACKAGE-VERSIONING` | 0.8 | 2026-11-15 | consumer (Android profile) | families registered in 0.6 and the bands of `VersionStamp.kt` equal the table; read at 0.8 (S0078); the suite run and the built-artifact read-back are RELEASE items; S0010, S0054 |
+| [INPUT-PARITY.md](INPUT-PARITY.md) | `INPUT-PARITY` | 0.7 | 2026-11-14 | adopter | declared; S0004 onward; 0.4 read 2026-10-26 (S0016); 0.5 and 0.6 read 2026-11-14 (S0047), nothing owed; section 3.3 (touch-locked screen) read 2026-11-14 (S0046): the watch gate meets it, the phone's exit is a gap (S0058, a dated exception in the registry), the Play listing wording a gap (S0059) |
+| [PORT-LEDGER.md](PORT-LEDGER.md) | `PORT-LEDGER`, `HARNESS-PROFILE` rule 13 | 0.1 / 0.17 | 2026-11-14 | consumer | read 2026-11-14 (S0046): rules 1-4, 6, 7, 9, 10 held; gaps recorded: no scope file and no `NEW SOURCE` (rule 5, S0052), `SZA_PORT_SOURCE_ROOT` not read (rule 8), no `extraction` block (rule 12); no conformance case exists (rule 13) |
+| [ICONOGRAPHY.md](ICONOGRAPHY.md) | `ICON-SET`, `ICON-RENDER` | 0.41 / 0.25 | 2026-11-15 | consumer | usage record accepted in 0.37; 0.41 names DeviceInfo Android's meanings, none drawn here; `ICON-RENDER` section 25 (sibling sets) not walked against this product, the row `partial 0.25` (S0078); S0015 |
+| [DIAGNOSTIC-REPORT.md](DIAGNOSTIC-REPORT.md) | `DIAGNOSTIC-REPORT` | 0.15 | 2026-11-14 | producer | explicit allowlisted ZIP export from About; 0.15 owes nothing; S0015 |
+| [INSTALL-TRUST.md](INSTALL-TRUST.md) | `INSTALL-TRUST` | 1.2 | 2026-11-15 | adopter, conditional | the row is `partial 1.2` (S0078): the page rides the release that opens the ordered sideload channel; no package distributed yet; S0054 |
+| [RULE-ADOPTION.md](RULE-ADOPTION.md) | `REPO-STAMP`, `HARNESS-PROFILE`, `REPO-LAYOUT`, `RULE-DELIVERY` | 0.13 / 0.17 / 0.11 / 0.12 | 2026-11-14 | adopter | adopted in S0001, re-read 2026-10-25 (S0011); profile 0.14 to 0.17 read and the canon re-sync done 2026-11-14 (S0047) |
+| [PRODUCT-WEB-PAGES.md](PRODUCT-WEB-PAGES.md) | `PAGE-CONTENT`, `PAGE-STYLE`, `SITE-FAMILY-MAP` | 1.5 / 3.10 / 1.12 | 2026-11-15 | adopter | privacy pages hosted; landing, guide and support rendered in en, ru, uk by `tools/site/` and live since 2026-11-14 (commit `ce78efe`); rows normalised 2026-11-15 (S0078); the catalog map row is accepted and deferred until the first install channel; S0028 |
+| [CONTEXT-HELP.md](CONTEXT-HELP.md) | `CONTEXT-HELP` | 0.4 | 2026-11-15 | consumer | F1 and a `?` button on the phone screens, bundled pages in EN, RU and UK, the help map and its gate (S0014); the focused help button (0.3, S0060) and the watch screens as inherited surfaces named on the companion pages (0.4, S0061) are closed in code; the row moved to `0.4` on 2026-11-15 (S0078) |
+| [TEST-LAB.md](TEST-LAB.md) | `TEST-LAB` | 0.1 | 2026-11-14 | reporter | report filed 2026-10-23 (S0017), proposed; the version is unchanged in the catalog |
+| [DOCUMENTATION-QUALITY.md](DOCUMENTATION-QUALITY.md) | `DOC-INTERNAL-QUALITY`, `DOC-EXTERNAL-QUALITY` | 0.13 / 0.14 | 2026-11-14 | consumer; internal corpus, and the site guide since S0026 | internal: rules 1-3, 5, 6 held by `tools/docs/check-docs.ps1` since S0029 (2026-10-29), rule 4 by the help gate, rule 7 in fact; 0.12 and 0.13 read 2026-11-14, nothing owed. External (the guide and support pages of the site, 2026-11-14): rules 2, 5 and 7 held by `tools/site/check-site.ps1`, rule 3 structurally, rule 4 against the app's own strings, rules 1 and 6 in part - see the pointer |
 
 Unified component/navigation contracts: [UNIFIED-UI.md](UNIFIED-UI.md).
+
+## Version exceptions
+
+The release gate `tools/release/check-contract-versions.ps1` (S0053) fails when a pointer above names an older version
+than the catalog registry. A pointer that is knowingly behind is covered by a row here, pinned to the catalog version
+it was written against; when the catalog moves again, the row covers nothing. An exception has no end date and no
+renewal (the catalog's no-deadlines rule, 2026-11-16; S0084): the `Until` column and its date comparison are gone,
+and no release of this product is blocked because a date passed. No pointer is behind today, so the table is empty.
+
+| Contract | Catalog version decided against | Reason |
+| --- | --- | --- |

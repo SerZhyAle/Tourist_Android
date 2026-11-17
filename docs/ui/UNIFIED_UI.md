@@ -28,6 +28,26 @@ Recorded 2026-10-27 for S0015. Contract text is referenced by id; this record co
 - The watch face has no product configuration activity or UserConfigurations node. System complication
   selection is system-owned UI. No watch-face button or settings editor is migrated by this ticket.
 
+## Watch profile
+
+Recorded 2026-11-14 for S0047, the size-profile record that the Wear OS amendment of 2026-11-13 asks for.
+
+- The watch app takes the same stable touch profile as the phone: 48 x 48 dp smallest target, one interface scale,
+  one localized name per command.
+- Permanent variant: the watch draws its commands, cards and lists with the Wear Material toolkit - chips
+  (`StandardWearChip`, `StandardWearLongPressChip`), cards (`StandardWearCard`) and the module's lists
+  (`WearListColumn`) - and keeps the toolkit's pill ends and round-display edge scaling. Review condition: this record
+  is read again when the pinned Wear Compose Material version changes or when the contracts' watch profile changes;
+  it carries no expiry date. A button or group header the product draws itself on the watch keeps the phone geometry.
+- The watch draws no collapsible group header, so the group-header variant is not recorded.
+- The counter's extra-steps option is a product-drawn checkbox row (`StandardWearToggleChip` with `radio = false`),
+  not the toolkit's toggle chip. The library `ToggleChip` branch of the same function has no caller; the first
+  caller needs a dated exception in the registry before it ships. FastMediaSorter S4627 (2026-11-14) draws its boolean
+  row as a leading checkbox inside that toolkit chip, with the trailing slot left empty; carrying that construction would
+  make the counter row the first caller this sentence waits on, so it is not carried and the difference is recorded as
+  `LD0033` and a drift decision (S0075, 2026-11-15).
+- The watch face draws no control.
+
 About resource inventory:
 
 | Resource | Owning source or action |
@@ -46,6 +66,8 @@ About resource inventory:
 
 The owner explicitly retained the last three entries in S0010 on 2026-10-27. No invented URL or inactive
 control represents them. Their absence keeps SETTINGS-NAVIGATION section 3.3 and S0015 open.
+
+Where Tourist's look differs from FastMediaSorter's and why: [family look record](FAMILY_LOOK.md) (S0048).
 
 Evidence procedure: [UI tools](../../tools/ui/README.md). RTL is not shipped (EN/RU/UK only); desktop
 pointer, browser zoom and Windows high contrast have no applicable surface. Android accessible text,

@@ -11,8 +11,8 @@ import javax.inject.Inject
  * a debug build of this variant is the same product one step earlier. Keeping a debug carve-out would mean
  * the shipped answer is never the one exercised during development.
  *
- * Owner decision 4.3 of 2026-10-25 (S0008): the Tourist dashboard is withheld, SOS and the water
- * flashlight are offered.
+ * Owner decision 4.3 of 2026-10-25 (S0008), narrowed on 2026-11-14 (S0064): the Tourist dashboard, SOS
+ * and the water flashlight are offered; the dashboard's body-sensor readings are withheld.
  */
 class StoreWearRestrictedCapabilities @Inject constructor() : WearRestrictedCapabilities {
 
@@ -23,11 +23,17 @@ class StoreWearRestrictedCapabilities @Inject constructor() : WearRestrictedCapa
     override val locksSystemShade: Boolean = false
 
     /**
-     * S2995: the dashboard reads heart rate, steps and location, and Play counts those as health and
-     * sensitive data. Sideload-only, which also keeps `BODY_SENSORS`, `health.READ_HEART_RATE`,
-     * `ACTIVITY_RECOGNITION` and the location pair out of this edition's manifest.
+     * S0064 (owner, 2026-11-14, reversing S0008 decision 4.3 for the dashboard): offered. The dashboard
+     * reads steps, cadence and a foreground location fix, so the shared manifest declares
+     * `ACTIVITY_RECOGNITION` and the location pair; each is a Play Console declaration and a review item.
      */
-    override val offersHealthFeatures: Boolean = false
+    override val offersHealthFeatures: Boolean = true
+
+    /**
+     * S0064 (owner, 2026-11-14): withheld. No heart rate and no body temperature in the store edition, so
+     * `BODY_SENSORS` and `health.READ_HEART_RATE` stay removed from its manifest.
+     */
+    override val offersBodySensorReadings: Boolean = false
 
     /**
      * Owner decision 4.3: offered. The touch lock is the product's signature; the Wear OS review items

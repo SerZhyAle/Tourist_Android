@@ -14,7 +14,11 @@ $script:MapFile = Join-Path $script:AssetHelp 'help-map.json'
 $script:SrcRoot = Join-Path $script:RepoRoot 'docs\help\src'
 $script:ShotsRoot = Join-Path $script:RepoRoot 'docs\help\shots'
 $script:BaselineFile = Join-Path $script:RepoRoot 'docs\help\baseline.json'
+$script:HelpConfigFile = Join-Path $script:RepoRoot 'docs\help\help.config.json'
+$script:LedgerFile = Join-Path $script:RepoRoot 'docs\port-ledger.jsonl'
 $script:ResRoot = Join-Path $script:PhoneMain 'res'
+$script:WearMain = Join-Path $script:RepoRoot 'wear\src\main'
+$script:WearResRoot = Join-Path $script:WearMain 'res'
 $script:ThemeNames = @('light', 'dark')
 
 function Get-Prop {
@@ -87,13 +91,11 @@ function ConvertFrom-AndroidString {
     return $sb.ToString()
 }
 
-function Read-Strings {
-    # name -> text for a locale, the source locale underneath: what the UI shows in that language.
-    param([Parameter(Mandatory)][string]$Locale)
+function Read-StringFiles {
+    # name -> text from strings.xml files read in order, a later file overriding an earlier one.
+    param([string[]]$Files)
     $table = @{}
-    $files = @(Join-Path $script:ResRoot 'values\strings.xml')
-    if ($Locale -ne 'en') { $files += (Join-Path $script:ResRoot "values-$Locale\strings.xml") }
-    foreach ($f in $files) {
+    foreach ($f in $Files) {
         if (-not (Test-Path -LiteralPath $f)) { continue }
         $xml = New-Object System.Xml.XmlDocument
         $xml.Load($f)
@@ -102,6 +104,23 @@ function Read-Strings {
         }
     }
     return $table
+}
+
+function Read-Strings {
+    # name -> text for a locale, the source locale underneath: what the UI shows in that language.
+    param([Parameter(Mandatory)][string]$Locale)
+    $files = @(Join-Path $script:ResRoot 'values\strings.xml')
+    if ($Locale -ne 'en') { $files += (Join-Path $script:ResRoot "values-$Locale\strings.xml") }
+    return Read-StringFiles $files
+}
+
+function Read-WearStrings {
+    # The same for the watch app (S0061): what the watch shows in that language, the source locale underneath.
+    # A help page names a watch screen by these strings ({wear:name}), never by a copy of the words.
+    param([Parameter(Mandatory)][string]$Locale)
+    $files = @(Join-Path $script:WearResRoot 'values\strings.xml')
+    if ($Locale -ne 'en') { $files += (Join-Path $script:WearResRoot "values-$Locale\strings.xml") }
+    return Read-StringFiles $files
 }
 
 function ConvertTo-HtmlText {

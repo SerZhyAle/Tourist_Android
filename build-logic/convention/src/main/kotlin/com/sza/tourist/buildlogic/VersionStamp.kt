@@ -7,8 +7,7 @@ import java.time.format.ResolverStyle
 
 /**
  * The package families of this product, as PACKAGE-VERSIONING (Android profile, rule 3) has them. The three
- * Tourist rows are filed with the catalog as PROPOSAL-2026-10-23-tourist-android-bands and join the band
- * table when its owner folds the proposal in; the maps below are the ones proposed there.
+ * Tourist rows were registered in the band table in version 0.6; the maps below are those rows.
  *
  * Phone and watch share one application id, so their bands of the last versionCode digit are disjoint; the
  * watch face has an application id of its own and keeps its own namespace of codes. The `partition` of a

@@ -30,6 +30,15 @@
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
 
+    <!-- S0027, GOOGLE-PLAY rule 9: CAMERA implies a required camera with autofocus, which would hide the kit from every
+         phone or tablet without one. The torch and the location fix are optional halves of the kit (TorchController
+         finds no flash, the dashboard shows no fix), so nothing here is required and Play's device filter keeps them. -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
     <application
         android:name=".TouristApplication"
         android:allowBackup="false"

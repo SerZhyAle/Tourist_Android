@@ -1,0 +1,27 @@
+{
+  "$comment": "GOOGLE-PLAY 0.1 section 4 rung 2 (S0079): what tools/release/check-play-upload.ps1 judges a candidate against. usedVersionCodes lists every versionCode that reached any track of the console app, phone and watch bundles together (rule 6), including a release later cancelled. lastRelease is the required-feature, minSdk, ABI and foreground-service set of the release before, per package key, read from the universal APK of that release's bundle (rules 9, 22); null until the first bundle reaches a track. declaredFgsTypes is what App content > Foreground service permissions holds, as the owner last read it in the console (rule 22). targetApiFloors is Play's target-API page read on readOn (rule 8). The release that uploads a bundle adds its codes and its lastRelease here in the same change that records it in docs/play/PLAY_RELEASE_RECORD.md.",
+  "targetApiFloors": {
+    "readOn": "2026-11-15",
+    "source": "https://developer.android.com/google/play/requirements/target-sdk",
+    "note": "From 2026-08-31: new apps and updates target API 36, Wear OS and Android Automotive OS 35; the watch face is a Wear OS app.",
+    "phone": 36,
+    "wear": 35,
+    "watchface": 35
+  },
+  "apps": {
+    "com.sza.tourist": {
+      "packages": ["phone-store", "wear-store"],
+      "usedVersionCodes": [],
+      "declaredFgsTypes": [],
+      "declaredFgsReadOn": "2026-11-17",
+      "lastRelease": null
+    },
+    "com.sza.tourist.watchface": {
+      "packages": ["watchface"],
+      "usedVersionCodes": [],
+      "declaredFgsTypes": [],
+      "declaredFgsReadOn": "2026-11-13",
+      "lastRelease": null
+    }
+  }
+}

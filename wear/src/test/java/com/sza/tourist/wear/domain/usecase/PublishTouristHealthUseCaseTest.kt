@@ -21,6 +21,7 @@ class PublishTouristHealthUseCaseTest {
     private fun capabilities(offersHealth: Boolean) = object : WearRestrictedCapabilities {
         override val locksSystemShade: Boolean = false
         override val offersHealthFeatures: Boolean = offersHealth
+        override val offersBodySensorReadings: Boolean = offersHealth
         override val offersScreenTakeoverPrograms: Boolean = true
     }
 

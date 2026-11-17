@@ -11,6 +11,9 @@ application id - the phone app and the Wear OS app - plus a watch face.
 It is an independent product: it shares no application code with the other products of the family, only
 the published contracts.
 
+Website, with a guide and support, in English, Russian and Ukrainian:
+[serzhyale.github.io/Tourist_Android](https://serzhyale.github.io/Tourist_Android/).
+
 ## Status
 
 The phone, Wear OS and watch-face modules build with Gradle. The ticket store and release plan are in
@@ -32,7 +35,9 @@ Command rows wrap at narrow widths and large text sizes. Stopwatch settings keep
 Every screen of the phone app has a `?` button in its top-right corner, and F1 does the same on a connected
 keyboard - except the two full-screen lights, which no touch may end, and whose help is the Lights page. Each
 opens a page about that screen, with a picture and the usual order of use, in English, Russian
-or Ukrainian. The pages are inside the app and need no network. Where they come from and how to rebuild them:
+or Ukrainian. The pages are inside the app and need no network. The watch app has no help button and answers no
+key; the page of the matching phone screen describes the watch's screen of the same program in an entry marked
+"On the watch". Where they come from and how to rebuild them:
 [tools/help/README.md](tools/help/README.md); the prose lives in `docs/help/src`.
 
 ## Privacy

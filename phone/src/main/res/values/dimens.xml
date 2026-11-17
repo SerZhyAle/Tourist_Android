@@ -97,8 +97,9 @@
     <!-- Geometry of the SOS distress signal (FastMediaSorter pins, S0006). -->
     <dimen name="sos_glyph_size">96dp</dimen>
     <dimen name="sos_stop_button_height">88dp</dimen>
-    <dimen name="dialog_action_button_min_height">48dp</dimen>
-    <dimen name="dialog_confirm_button_min_width">48dp</dimen>
+    <!-- Dialog action pair: FastMediaSorter's values (S0538 height, S0684 width), so confirm is taller and wider than cancel. -->
+    <dimen name="dialog_action_button_min_height">56dp</dimen>
+    <dimen name="dialog_confirm_button_min_width">120dp</dimen>
 
     <!-- Geometry of the stopwatch and its widget (FastMediaSorter pins, S0007). -->
     <dimen name="text_size_normal">16sp</dimen>

@@ -42,6 +42,11 @@ androidx-fragment-ktx = "1.6.2"
 # Pins the SOS Wear Data Layer port reads at FastMediaSorter's values (S0006).
 google-gms-play-services-wearable = "18.1.0"
 
+# Pins the watch install offer port reads at FastMediaSorter's values (S0066): the remote store start and the
+# ListenableFuture await that FastMediaSorter's phone module gets through other libraries.
+androidx-wear-remote-interactions = "1.1.0"
+androidx-concurrent-futures-ktx = "1.2.0"
+
 # Pins the watch app port reads at FastMediaSorter's values (S0008).
 accompanist-permissions = "0.34.0"
 androidx-datastore-preferences = "1.1.7"
@@ -77,6 +82,8 @@ androidx-wear-compose-navigation = { group = "androidx.wear.compose", name = "co
 androidx-wear-input = { group = "androidx.wear", name = "wear-input", version.ref = "androidx-wear-input" }
 androidx-wear-ongoing = { group = "androidx.wear", name = "wear-ongoing", version.ref = "androidx-wear-ongoing" }
 androidx-wear-wear = { group = "androidx.wear", name = "wear", version.ref = "androidx-wear-wear" }
+androidx-wear-remote-interactions = { group = "androidx.wear", name = "wear-remote-interactions", version.ref = "androidx-wear-remote-interactions" }
+androidx-concurrent-futures-ktx = { group = "androidx.concurrent", name = "concurrent-futures-ktx", version.ref = "androidx-concurrent-futures-ktx" }
 androidx-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "androidx-hilt-navigation-compose" }
 androidx-datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "androidx-datastore-preferences" }
 androidx-lifecycle-viewmodel-compose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "androidx-lifecycle" }

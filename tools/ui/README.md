@@ -4,6 +4,12 @@
 new-string parity, help registration and watch-face applicability, after `tools/strings/check-string-tables.ps1`
 (double-encoded text in any string table, S0042). It proves source properties only.
 
+`pwsh -NoProfile -File tools/ui/compare-family-look.ps1` (S0048) is a read-only reading of how the phone resources, the
+palette and the ported `ui/` Kotlin files differ from FastMediaSorter's (1 s measured 2026-11-14, exit 0; it never
+writes to either tree). Its counts are the ones `docs/ui/FAMILY_LOOK.md` quotes in section 2: re-read the record when
+they change. `-Show res/layout/activity_sos.xml` prints the changed lines of one file. It proves source properties
+only; the rendered half is the release run below.
+
 At release, build and install the phone noLegal debug APK, then run:
 
 ```powershell

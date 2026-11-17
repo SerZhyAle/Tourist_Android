@@ -59,7 +59,9 @@ fun StandardWearToggleChip(
                     .toggleable(checked, role = Role.Checkbox, onValueChange = onCheckedChange)
                     .semantics { contentDescription = accessibilityLabel }
                     .padding(vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                // BOOLEAN-OPTION 2.2 section 2 rule 1: the checkbox aligns with the first caption line,
+                // not with the vertical center of a caption that wraps (S0077, the S0015 watch profile).
+                verticalAlignment = Alignment.Top,
             ) {
                 Icon(
                     imageVector = if (checked) Icons.Filled.CheckBox else Icons.Filled.CheckBoxOutlineBlank,

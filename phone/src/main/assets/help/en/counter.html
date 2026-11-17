@@ -21,7 +21,7 @@
 </header>
 <figure class="shot">
   <div class="frame">
-    <img class="on-dark" src="img/counter-dark.jpg" width="540" height="768" alt="The Counter screen: the count in large figures with the starting number under it, the buttons -1 and +1, the More buttons: +3 to +1000 switch, the buttons Starting number and Reset, and the History list; the Help button is in the top-right corner.">
+    <img class="on-dark" src="img/counter-dark.jpg" width="540" height="768" alt="The Counter screen: the count in large figures with the starting number under it, the buttons -1 and +1, the More buttons: +3 to +1000 checkbox, the buttons Starting number and Reset, and the History list; the Help button is in the top-right corner.">
     <img class="on-light" src="img/counter-light.jpg" width="540" height="768" alt="">
       <a class="pin" style="--x:90.04%;--y:27.86%" href="#e-value" aria-label="1, The count">1</a>
       <a class="pin" style="--x:36.99%;--y:49.22%" href="#e-plus-one" aria-label="2, Add one">2</a>
@@ -39,7 +39,7 @@
   <li>Read the count <a class="ref" href="#e-value">1</a>: the large number is the current count, with the starting number under it.</li>
   <li>If the count should not begin at 0, press <b>Starting number</b> <a class="ref" href="#e-start">5</a> first: the number you enter becomes the count at once.</li>
   <li>Tap the <b>+1</b> button <a class="ref" href="#e-plus-one">2</a> for each item you count, and the <b>-1</b> button <a class="ref" href="#e-minus-one">3</a> to correct a miscount.</li>
-  <li>For larger steps switch on <b>More buttons: +3 to +1000</b> <a class="ref" href="#e-extra-steps">4</a> and use the extra buttons.</li>
+  <li>For larger steps turn on <b>More buttons: +3 to +1000</b> <a class="ref" href="#e-extra-steps">4</a> and use the extra buttons.</li>
   <li>When one count is finished, press <b>Reset</b> <a class="ref" href="#e-reset">6</a> and confirm: the result goes to the history and the count returns to the starting number.</li>
   <li>Look up earlier results in <b>History</b> <a class="ref" href="#e-history">7</a>; the <b>Clear</b> button there empties the list after you confirm.</li>
   <li>Press <a class="ref" href="#e-help">8</a> to read this page again.</li>
@@ -83,11 +83,11 @@
   <details class="el" id="e-extra-steps">
     <summary><span class="mk">4</span><span><span class="name">More buttons: +3 to +1000</span><span class="one">Shows buttons for larger steps.</span></span></summary>
     <div class="full">
-      <p>A switch that shows or hides six more buttons - <b>+3</b>, <b>+5</b>, <b>+10</b>, <b>+50</b>, <b>+100</b> and <b>+1000</b> - each adding that many at once. They only add; there are no larger subtract buttons.</p>
+      <p>A checkbox that shows or hides six more buttons - <b>+3</b>, <b>+5</b>, <b>+10</b>, <b>+50</b>, <b>+100</b> and <b>+1000</b> - each adding that many at once. They only add; there are no larger subtract buttons.</p>
       <dl class="facts">
         <dt>Why</dt><dd>Use them when you count in groups or the number is large.</dd>
         <dt>Next</dt><dd>The checkbox is remembered, so the buttons are still there the next time you open the counter.</dd>
-        <dt>Undo</dt><dd>Switching it off hides the buttons and changes no number.</dd>
+        <dt>Undo</dt><dd>Turning it off hides the buttons and changes no number.</dd>
       </dl>
     </div>
   </details>
@@ -136,6 +136,18 @@
         <dt>Undo</dt><dd>Opening it changes nothing; Back closes it.</dd>
         <dt>Shortcut</dt><dd><kbd>F1</kbd> on a connected keyboard does the same.</dd>
       </dl>
+    </div>
+  </details>
+  <details class="el" id="e-watch">
+    <summary><span class="mk">9</span><span><span class="name">The watch</span> <span class="pill">On the watch</span><span class="one">The watch has its own counter, opened from the dashboard.</span></span></summary>
+    <div class="full">
+      <p>On the watch the program <b>Counter</b> opens from the tile <b>Counter</b> of the watch dashboard. It shows the count in large type, a big <b>Add one</b> button with a small <b>Subtract one</b> button beside it, the checkbox <b>More steps</b> for larger steps, the chips <b>Starting number</b> and <b>Reset</b>, and below them the <b>History</b> of finished counts. The watch keeps its own count; it is not shared with the counter of the phone.</p>
+      <dl class="facts">
+        <dt>Why</dt><dd>Tally people, laps or anything else from the wrist, without taking the phone out.</dd>
+        <dt>Next</dt><dd>The count changes at once and is kept after the program closes. <b>Reset</b> and <b>Clear history</b> ask for confirmation first. The arrow <b>Go back</b> at the left edge returns to the dashboard.</dd>
+        <dt>Undo</dt><dd><b>Subtract one</b> takes one off. A reset saves the current count to the <b>History</b>; <b>Clear history</b> deletes that list for good.</dd>
+      </dl>
+      <div class="note"><span class="tag">Tip</span><p>The counter is on the watch only in the edition installed outside the store, because the dashboard tile is what opens it.</p></div>
     </div>
   </details>
 </div>

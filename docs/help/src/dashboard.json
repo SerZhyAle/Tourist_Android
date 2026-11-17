@@ -82,7 +82,16 @@
           "why": "Without location the dashboard cannot show speed, altitude, coordinates and sun times, and without physical activity it cannot count steps; the card names which one is missing.",
           "next": "{ui:tourist_permission_grant} opens the system permission dialog; {ui:tourist_permission_open_settings} opens the app's page in the system settings, which leaves this app. Once the access is granted and you are back on the dashboard, the card disappears.",
           "undo": "You can withdraw the access later in the system settings; the card then returns.",
-          "tip": "The dashboard needs precise location: if you allow only approximate location, the card stays. Location is read only while this screen is open, never in the background."
+          "tip": "The dashboard works with approximate location: its readings are then less precise, and the satellites and the sun times appear only with the precise one. Location is read only while this screen is open, never in the background."
+        },
+        "e-watch": {
+          "name": "The watch",
+          "one": "The watch has its own dashboard, with a lock for the screen.",
+          "what": "On the watch the program {wear:wear_tourist_app} is the dashboard in small: a big card with the reading you picked, the chips {wear:wear_tourist_action_reset_trip}, {wear:wear_tourist_action_reset_steps}, {wear:wear_tourist_athlete_mode} and {wear:wear_tourist_action_sos}, then tiles for the other readings, ending with the tiles {wear:wear_app_stopwatch} and {wear:wear_tourist_counter}, which open those programs. A tap on a tile puts it on the big card, and {wear:wear_tourist_athlete_mode} switches to a high-contrast card with large digits for reading on the move. The readings come from the watch's own sensors and GPS; the weather arrives through the paired phone. When the screen opens, the watch asks for location and activity access, and for heart-rate access in the edition installed outside the store, and until location is granted a {wear:wear_tourist_permission_grant} chip stays at the top. Location is read only while the screen is open.",
+          "why": "Read speed, direction and the trip on the wrist, and keep the reading steady while the wrist is wet or moving.",
+          "next": "{wear:wear_tourist_action_sos} opens the watch's SOS screen, and the tiles {wear:wear_app_stopwatch} and {wear:wear_tourist_counter} open those programs; the SOS, stopwatch and counter pages describe them.",
+          "undo": "The arrow {wear:wear_navigate_back} at the left edge, or the Back swipe of the watch, returns to the program list. While the lock is on the arrow is not drawn, and any watch button lifts the lock. {wear:wear_tourist_action_reset_trip} and {wear:wear_tourist_action_reset_steps} ask for no confirmation, and a reset cannot be undone, as on the phone.",
+          "tip": "The control {wear:wear_tourist_lock_screen} on the big card locks the screen: every touch and every turn of the bezel or crown is ignored, so a wet or sweaty wrist changes nothing, the readings stay live, and a hint says to press a watch button to unlock. The heart-rate and body-temperature tiles are on the watch only in the edition installed outside the store; the edition from Google Play shows every other reading."
         }
       },
       "related": [
@@ -173,7 +182,16 @@
           "why": "Без геолокации дашборд не может показать скорость, высоту, координаты и время восхода, а без физической активности - считать шаги; карточка называет, чего именно нет.",
           "next": "{ui:tourist_permission_grant} открывает системное окно запроса, {ui:tourist_permission_open_settings} - страницу приложения в настройках системы, то есть выводит из приложения. Когда доступ выдан и вы вернулись на дашборд, карточка исчезает.",
           "undo": "Доступ можно отозвать позже в настройках системы; тогда карточка вернётся.",
-          "tip": "Дашборду нужна точная геолокация: если разрешить только приблизительную, карточка останется. Местоположение читается, только пока экран открыт, и никогда в фоне."
+          "tip": "Дашборд работает и с приблизительной геолокацией: его показания тогда менее точные, а спутники и время восхода появятся только с точной. Местоположение читается, только пока экран открыт, и никогда в фоне."
+        },
+        "e-watch": {
+          "name": "Часы",
+          "one": "На часах есть свой дашборд и блокировка экрана.",
+          "what": "На часах программа {wear:wear_tourist_app} - это дашборд в малом виде: крупная карточка с выбранным значением, кнопки {wear:wear_tourist_action_reset_trip}, {wear:wear_tourist_action_reset_steps}, {wear:wear_tourist_athlete_mode} и {wear:wear_tourist_action_sos}, ниже плитки с остальными значениями, а в конце плитки {wear:wear_app_stopwatch} и {wear:wear_tourist_counter}, которые открывают эти программы. Нажатие на плитку переносит её в крупную карточку, а {wear:wear_tourist_athlete_mode} переключает на контрастную карточку с крупными цифрами для чтения на ходу. Значения берутся из датчиков и GPS самих часов, а погода приходит через подключённый телефон. При открытии экрана часы запрашивают доступ к местоположению и физической активности, а в сборке, установленной не из магазина, ещё и к пульсу; пока местоположение не разрешено, вверху остаётся кнопка {wear:wear_tourist_permission_grant}. Местоположение читается, только пока экран открыт.",
+          "why": "Смотрите скорость, направление и поездку на запястье и не теряйте показания, пока рука мокрая или в движении.",
+          "next": "{wear:wear_tourist_action_sos} открывает экран SOS на часах, а плитки {wear:wear_app_stopwatch} и {wear:wear_tourist_counter} - эти программы; они описаны на страницах SOS, секундомера и счётчика.",
+          "undo": "Стрелка {wear:wear_navigate_back} у левого края или жест «назад» на часах возвращает к списку программ. Пока блокировка включена, стрелка не рисуется, а любая кнопка часов снимает блокировку. Кнопки {wear:wear_tourist_action_reset_trip} и {wear:wear_tourist_action_reset_steps} подтверждения не спрашивают, и сброс нельзя отменить - как и на телефоне.",
+          "tip": "Кнопка {wear:wear_tourist_lock_screen} на крупной карточке блокирует экран: все касания и любое вращение безеля или коронки игнорируются, поэтому мокрое или потное запястье ничего не меняет, показания продолжают обновляться, а подсказка просит нажать кнопку часов, чтобы разблокировать. Плитки пульса и температуры тела есть на часах только в сборке, установленной не из магазина; сборка из Google Play показывает все остальные значения."
         }
       },
       "related": [
@@ -264,7 +282,16 @@
           "why": "Без геолокації дашборд не може показати швидкість, висоту, координати й час сходу, а без фізичної активності - рахувати кроки; картка називає, чого саме бракує.",
           "next": "{ui:tourist_permission_grant} відкриває системне вікно запиту, {ui:tourist_permission_open_settings} - сторінку застосунку в налаштуваннях системи, тобто виводить із застосунку. Коли доступ надано і ви повернулися на дашборд, картка зникає.",
           "undo": "Доступ можна відкликати згодом у налаштуваннях системи; тоді картка повернеться.",
-          "tip": "Дашборду потрібна точна геолокація: якщо дозволити лише приблизну, картка залишиться. Місцеположення читається, лише поки екран відкритий, і ніколи у фоні."
+          "tip": "Дашборд працює й із приблизною геолокацією: його покази тоді менш точні, а супутники й час сходу з’являться лише з точною. Місцеположення читається, лише поки екран відкритий, і ніколи у фоні."
+        },
+        "e-watch": {
+          "name": "Годинник",
+          "one": "На годиннику є власний дашборд і блокування екрана.",
+          "what": "На годиннику програма {wear:wear_tourist_app} - це дашборд у малому вигляді: велика картка з обраним значенням, кнопки {wear:wear_tourist_action_reset_trip}, {wear:wear_tourist_action_reset_steps}, {wear:wear_tourist_athlete_mode} і {wear:wear_tourist_action_sos}, нижче плитки з рештою значень, а наприкінці плитки {wear:wear_app_stopwatch} і {wear:wear_tourist_counter}, які відкривають ці програми. Натискання на плитку переносить її на велику картку, а {wear:wear_tourist_athlete_mode} перемикає на контрастну картку з великими цифрами для читання на ходу. Значення беруться з датчиків і GPS самого годинника, а погода приходить через підключений телефон. Під час відкриття екрана годинник запитує доступ до місцеположення та фізичної активності, а у збірці, встановленій не з магазину, ще й до пульсу; поки місцеположення не дозволено, вгорі лишається кнопка {wear:wear_tourist_permission_grant}. Місцеположення читається, лише поки екран відкритий.",
+          "why": "Дивіться швидкість, напрямок і подорож на зап’ясті та не втрачайте показання, поки рука мокра чи в русі.",
+          "next": "{wear:wear_tourist_action_sos} відкриває екран SOS на годиннику, а плитки {wear:wear_app_stopwatch} і {wear:wear_tourist_counter} - ці програми; вони описані на сторінках SOS, секундоміра та лічильника.",
+          "undo": "Стрілка {wear:wear_navigate_back} біля лівого краю або жест «назад» на годиннику повертає до списку програм. Поки блокування ввімкнене, стрілка не малюється, а будь-яка кнопка годинника знімає блокування. Кнопки {wear:wear_tourist_action_reset_trip} і {wear:wear_tourist_action_reset_steps} підтвердження не питають, і скидання не можна скасувати - як і на телефоні.",
+          "tip": "Кнопка {wear:wear_tourist_lock_screen} на великій картці блокує екран: усі дотики та будь-яке обертання безеля чи коронки ігноруються, тому мокре або спітніле зап’ястя нічого не змінює, показання далі оновлюються, а підказка просить натиснути кнопку годинника, щоб розблокувати. Плитки пульсу й температури тіла є на годиннику лише у збірці, встановленій не з магазину; збірка з Google Play показує всі інші значення."
         }
       },
       "related": [

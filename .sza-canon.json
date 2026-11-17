@@ -1,11 +1,12 @@
 {
-  "$comment": "Overlay B (Android), new repo adopted 2026-10-02. Nothing ships yet: no tags (tagRegex null), no changelog ledger yet; the play channel, the privacy site and sensitiveAccess are declared below ($comment_presence). Shapes: flavor - two variants, store and noLegal, of one codebase; wear and watchface are sibling modules of the same build, not editions.",
+  "schemaVersion": "1.0",
+  "$comment": "Overlay B (Android), new repo adopted 2026-10-02. The declared tag shape and channels describe the ordered first release; nothing is tagged or distributed yet. No changelog ledger is kept. Shapes: flavor - two variants, store and noLegal, of one codebase; wear and watchface are sibling modules of the same build, not editions.",
 
   "canon": {
-    "version": "2026.10.17.1",
-    "coreDigest": "sha256:b467aefe4ce6917cc75c2cca56a0dcc4b3a74e793ef056112f37dee6d12456fa",
+    "version": "2026.11.13.8",
+    "coreDigest": "sha256:75bd013b178458975621d0e8bed87ad098185ce50d510a0fa8bdf022f680aafb",
     "adoptedOn": "2026-10-02",
-    "reconciledOn": "2026-10-17",
+    "reconciledOn": "2026-11-14",
     "model": "reference",
     "contribRecord": "contrib/tourist_mob.md"
   },
@@ -17,7 +18,7 @@
   "editions": [],
 
   "versionShape": {
-    "tagRegex": null,
+    "tagRegex": "^v\\d\\.\\d{2}\\.\\d{4}\\.\\d{3}$",
     "editionTagPrefixes": []
   },
 
@@ -27,13 +28,18 @@
   "docRegistryShape": 1,
   "docRegistryFile": "docs/DOCUMENT_REGISTRY.jsonl",
 
-  "$comment_presence": "Owner's order of 2026-11-13 (the public presence of DeviceInfo and StreamsPlayer): channel play (the store variant of phone and wear under com.sza.tourist, and the watch face com.sza.tourist.watchface; the Play Console apps exist, nothing is uploaded), the hand-written privacy pages in site/ on GitHub Pages, and sensitiveAccess true because the phone reads location (sent to Open-Meteo for the weather) and drives the camera torch. The sideload channel of the noLegal variant is declared with its first release (S0010).",
-  "channels": ["play"],
+  "$comment_presence": "The ordered first release has Play for the store variant and GitHub sideload for the noLegal variant. The Play Console apps and public GitHub repository exist; no package is uploaded or distributed. The hand-written privacy pages live in site/ on GitHub Pages. sensitiveAccess is true because the phone reads location (sent to Open-Meteo for weather) and drives the camera torch.",
+  "channels": ["github", "play"],
 
   "site": {
     "kind": "product",
     "root": "site",
-    "pages": ["privacy.html", "privacy-ru.html", "privacy-uk.html"]
+    "pages": [
+      "index.html", "ru/index.html", "uk/index.html",
+      "guide.html", "ru/guide.html", "uk/guide.html",
+      "support.html", "ru/support.html", "uk/support.html",
+      "privacy.html", "privacy-ru.html", "privacy-uk.html"
+    ]
   },
 
   "privacy": {

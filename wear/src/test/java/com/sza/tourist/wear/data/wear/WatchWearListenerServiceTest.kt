@@ -139,6 +139,7 @@ class WatchWearListenerServiceTest {
     private class FakeCapabilities(
         override val offersScreenTakeoverPrograms: Boolean,
         override val offersHealthFeatures: Boolean = true,
+        override val offersBodySensorReadings: Boolean = true,
         override val locksSystemShade: Boolean = false,
     ) : WearRestrictedCapabilities
 }

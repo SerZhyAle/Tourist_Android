@@ -64,6 +64,24 @@ class HelpResolverTest {
     }
 
     @Test
+    fun `a focused help button sends the key to the top of the page, never to its own entry`() {
+        // CONTEXT-HELP 0.3 item K: the entry that explains the button stays on the page, but F1 on the button
+        // opens the place its tap opens (rule 3). Each of the three entry names is covered by one window.
+        val windows = mapOf(
+            "com.sza.tourist.ui.sos.SosActivity" to "helpButton",
+            "com.sza.tourist.ui.flashlight.LightsActivity" to "action_help",
+            "com.sza.tourist.ui.stopwatch.StopwatchSettingsDialogFragment" to "helpDialogButton",
+        )
+        for ((host, view) in windows) {
+            val tapped = HelpResolver.resolveHost(map, host)
+            assertNotNull("$host has help", tapped)
+            assertNull("$host: the tap opens the top", tapped!!.anchor)
+            assertEquals("$host: F1 on its button opens the same target", tapped, HelpResolver.resolveHost(map, host, view))
+        }
+        assertTrue("the button's own entry stays on the sos page", map.surface("sos")!!.elements.any { it.anchor == "e-help" })
+    }
+
+    @Test
     fun `a class that is not a surface asks for nothing`() {
         assertNull(HelpResolver.resolveHost(map, "com.sza.tourist.ui.dialog.ColorPickerDialog"))
         assertNull(HelpResolver.resolveHost(map, "com.example.Elsewhere"))

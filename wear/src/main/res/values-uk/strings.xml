@@ -57,6 +57,8 @@
     <string name="wear_tourist_metric_uv_index">УФ-індекс</string>
     <string name="wear_tourist_detail_declination">Компас показує магнітну північ; справжня відрізняється на %1$s°</string>
     <string name="wear_section_apps">Програми</string>
+    <string name="wear_navigate_back">Назад</string>
+    <string name="wear_close_app">Вийти</string>
     <string name="wear_tourist_metric_feels_like">Відчувається</string>
     <string name="wear_stopwatch_start_all">Запустити всі</string>
     <string name="wear_tourist_metric_sun">Сонце</string>

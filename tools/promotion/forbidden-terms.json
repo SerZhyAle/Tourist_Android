@@ -1,0 +1,77 @@
+{
+  "$comment": "S0012 P3 - the forbidden terms of canon PROMOTION.md section 1 rules 1 to 4 and of S0012 section 2.1. This file is the one place in the tracked tree where other products' names are written; it is a gate fixture, never a published source (tools/promotion/README.md). Fields of an entry: id (unique), scope (published = every published source and every discoverability field; fields = only the discoverability fields: Play title and short description, GitHub description, topics, search terms; build = the build files and manifests), pattern (a .NET regular expression; IgnoreCase unless caseSensitive is true), unless (optional: a regular expression that excuses a match when the sentence up to the match carries it - used by the over-claim entries, so that a disclaimer such as 'does not replace calling the emergency services' passes and the claim itself does not), reason (at least four words).",
+  "version": 1,
+  "terms": [
+    {
+      "id": "competitor-product-names",
+      "scope": "published",
+      "pattern": "\\b(?:AllTrails|Komoot|Gaia\\s+GPS|Wikiloc|OsmAnd|Locus\\s+Map|Organic\\s+Maps|maps\\.me|Strava|Outdooractive|ViewRanger|Garmin|Suunto|Polar\\s+(?:Flow|Beat|Grit|Vantage)|Coros|Fitbit|Samsung\\s+Health|Samsung\\s+Compass|Google\\s+Fit|Trail\\s+Sense|HiiKER|WristNav|Trekker\\s+Compass)\\b|Гармин|Страва|Комут|Фитбит|Фітбіт",
+      "reason": "no competitor product or brand name in anything published (canon PROMOTION.md section 1 rule 4, owner 2026-10-09)"
+    },
+    {
+      "id": "versus-phrasing",
+      "scope": "published",
+      "caseSensitive": true,
+      "pattern": "(?i:\\b(?:alternatives?\\s+(?:to|for)|replacements?\\s+for|instead\\s+of|versus|vs\\.?|like))\\s+[A-Z0-9][\\w.]*|(?i:аналог|альтернатива|замена|вместо|замість)\\s+\\p{Lu}[\\p{L}\\d.]*",
+      "reason": "no 'X alternative', 'vs X', 'instead of X', 'replacement for X' or 'like X' phrasing in anything published (S0012 section 2.1)"
+    },
+    {
+      "id": "ranking-words",
+      "scope": "published",
+      "pattern": "(?<![\\w-])(?:best|no\\.\\s?1|number\\s+one|top[- ]rated)(?![\\w-])|(?<![\\w#-])#\\s?1(?![\\w-])|(?<!\\p{L})(?:лучш\\p{L}*|номер\\s+один|найкращ\\p{L}*)|№\\s?1",
+      "reason": "no ranking or superlative claim in a listing, a page or a README (canon PROMOTION.md section 1 rule 4, Play metadata policy)"
+    },
+    {
+      "id": "over-claim-emergency-service",
+      "scope": "published",
+      "pattern": "\\b(?:emergency|rescue)\\s+services?\\b|\\brescue\\s+(?:app|beacon)\\b|\\blife[- ]?saving\\b|экстренн\\p{L}*\\s+служб|спасательн\\p{L}*\\s+служб|екстрен\\p{L}*\\s+служб|рятувальн\\p{L}*\\s+служб",
+      "unless": "\\b(?:not|no|never|without|n't|neither|nor)\\b|(?<!\\p{L})(?:не|нет|без|ни|немає|ні)(?!\\p{L})",
+      "reason": "SOS is not an emergency or rescue service: the claim is allowed only inside a negation (S0012 section 2.1)"
+    },
+    {
+      "id": "over-claim-sms-or-call",
+      "scope": "published",
+      "pattern": "\\bsends?\\s+(?:an?\\s+)?(?:SMS|text\\s+messages?)\\b|\\bcalls?\\s+(?:the\\s+)?(?:emergency|police|112|911|ambulance)\\b|отправляет\\s+SMS|звонит\\s+в\\s|надсилає\\s+SMS|телефонує\\s+(?:до|в)\\s",
+      "unless": "\\b(?:not|no|never|without|n't|neither|nor)\\b|(?<!\\p{L})(?:не|нет|без|ни|немає|ні)(?!\\p{L})",
+      "reason": "SOS sends no SMS and makes no call: such a claim is allowed only inside a negation (S0012 section 2.1)"
+    },
+    {
+      "id": "over-claim-waterproof",
+      "scope": "published",
+      "pattern": "\\bwater-?(?:proof|proofing|resistan\\p{L}*)\\b|водонепроницаем\\p{L}*|водостойк\\p{L}*|влагозащищ\\p{L}*|водонепроникн\\p{L}*|водостійк\\p{L}*",
+      "unless": "\\b(?:not|no|never|without|n't|neither|nor)\\b|(?<!\\p{L})(?:не|нет|без|ни|немає|ні)(?!\\p{L})",
+      "reason": "the water flashlight is a touch lock, not waterproofing: the word is allowed only inside a negation (S0012 section 2.1)"
+    },
+    {
+      "id": "over-claim-instrument",
+      "scope": "published",
+      "pattern": "\\bcertified\\b|\\bcalibrated\\s+(?:instrument|compass)\\b|\\bprofessional[- ]grade\\b|поверенн\\p{L}*|сертифицированн\\p{L}*|сертифікован\\p{L}*",
+      "unless": "\\b(?:not|no|never|without|n't|neither|nor)\\b|(?<!\\p{L})(?:не|нет|без|ни|немає|ні)(?!\\p{L})",
+      "reason": "readings are sensor and GNSS readings, not a certified instrument: the claim is allowed only inside a negation (S0012 section 2.1)"
+    },
+    {
+      "id": "tracker-parameter-or-redirector",
+      "scope": "published",
+      "pattern": "\\butm_[a-z]+=|\\b(?:bit\\.ly|tinyurl\\.com|goo\\.gl|lnkd\\.in|t\\.co)/",
+      "reason": "no utm_ parameter and no click redirector on any published link (canon PROMOTION.md section 1 rule 2)"
+    },
+    {
+      "id": "promo-or-price-wording",
+      "scope": "fields",
+      "pattern": "(?<![\\w-])(?:free|sale|discount|offers?|download\\s+now|install\\s+now|top|hot|win|prize)(?![\\w-])|бесплатн\\p{L}*|скидк\\p{L}*|безкоштовн\\p{L}*|знижк\\p{L}*",
+      "reason": "Play metadata policy: no price, promotion or call-to-action wording in the title, the short description or a keyword"
+    },
+    {
+      "id": "framing-against-another-product",
+      "scope": "fields",
+      "pattern": "(?<![\\w-])(?:alternatives?|vs|versus|instead|replacement)(?![\\w-])|аналог\\p{L}*|альтернатив\\p{L}*|замен\\p{L}*",
+      "reason": "a topic or a search term must not frame the product against another one (S0012 section 2.1)"
+    },
+    {
+      "id": "analytics-or-ad-sdk",
+      "scope": "build",
+      "pattern": "firebase|crashlytics|mixpanel|appsflyer|amplitude|segment\\.analytics|sentry|bugsnag|flurry|play-services-ads|admob|posthog|matomo|countly|onesignal|datadog|com\\.adjust|io\\.adjust|branch\\.io|com\\.facebook",
+      "reason": "no analytics, crash-reporting or advertising SDK in a build file or a manifest (S0012 acceptance 9, canon PROMOTION.md section 1 rule 2)"
+    }
+  ]
+}

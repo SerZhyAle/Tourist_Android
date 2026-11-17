@@ -5,17 +5,21 @@ import android.os.BadParcelableException
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -37,14 +41,19 @@ import com.sza.tourist.wear.ui.apps.AppsScreen
 import com.sza.tourist.wear.ui.apps.sos.SosScreen
 import com.sza.tourist.wear.ui.apps.stopwatch.WearStopwatchScreen
 import com.sza.tourist.wear.ui.apps.tourist.TouristScreen
+import com.sza.tourist.wear.ui.apps.tourist.TouristViewModel
 import com.sza.tourist.wear.ui.apps.tourist.counter.TouristCounterScreen
 import com.sza.tourist.wear.ui.apps.waterflashlight.WaterFlashlightScreen
 import com.sza.tourist.wear.ui.common.LocalWearDateTimeFormatter
 import com.sza.tourist.wear.ui.common.LocalWearListPositions
 import com.sza.tourist.wear.ui.common.LocalWearRotaryFocusStack
 import com.sza.tourist.wear.ui.common.LocalWearUnitSystem
+import com.sza.tourist.wear.ui.common.WearBackAffordance
+import com.sza.tourist.wear.ui.common.WearBackAffordanceRole
 import com.sza.tourist.wear.ui.common.WearListPositionStore
 import com.sza.tourist.wear.ui.common.WearRotaryFocusStack
+import com.sza.tourist.wear.ui.common.rememberCloseAppAction
+import com.sza.tourist.wear.ui.common.wearBackAffordanceInset
 import com.sza.tourist.wear.ui.navigation.WearLaunchRoutes
 import com.sza.tourist.wear.ui.navigation.WearRoutes
 import com.sza.tourist.wear.ui.theme.WearAppTheme
@@ -76,9 +85,12 @@ data class WearLaunchEntry(
  * all enter here, and the first two name a destination in the intent (see [WearLaunchTarget]).
  *
  * Trimmed from FastMediaSorter's composition root: the brand frame, onboarding and permission walks, the
- * wallpaper and colour-scheme layers, the rim back and screen-off affordances, the test-launch override
+ * wallpaper and colour-scheme layers, the rim screen-off affordance, the test-launch override
  * and the stream, file and tile entrances belong to surfaces this product does not carry. The program
  * list is the start screen, and the routes the capabilities withhold are not registered at all.
+ *
+ * S0065: the left-rim control is drawn by the route that carries it - the exit control on the program
+ * list, the back arrow on the dashboard and the counter - see [WithRimAffordance].
  */
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -203,6 +215,9 @@ fun MainNavigation(
         (navController.context as? android.app.Activity)?.moveTaskToBack(true)
     }
 
+    // S1975: resolved here, not inside the route block, so the action is not rebuilt on every recomposition.
+    val closeApp = rememberCloseAppAction()
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -213,7 +228,10 @@ fun MainNavigation(
             startDestination = WearRoutes.HOME,
         ) {
             composable(WearRoutes.HOME) {
-                AppsScreen(navController = navController)
+                // S1975: the start screen cannot go back, so its control ends the app and drops the task.
+                WithRimAffordance(role = WearBackAffordanceRole.Close, onClick = closeApp) {
+                    AppsScreen(navController = navController)
+                }
             }
 
             programRoutes(navController = navController, capabilities = capabilities)
@@ -269,8 +287,69 @@ private fun navigateGuarded(navController: NavHostController, route: String) {
 }
 
 /**
+ * One screen of the watch with the left-rim control standing over it (S2472, S1975).
+ *
+ * The control is declared AFTER the screen, and that order is the whole of whether it works: siblings of a
+ * Box are hit-tested back to front, so a full-size scrolling list declared after the control would take every
+ * pointer over it and leave the glyph drawn and dead.
+ *
+ * Which routes carry a control is FastMediaSorter's own answer, read from its host: the program list carries
+ * the exit control, the dashboard and the counter carry the arrow, and three routes carry none. The stopwatch
+ * keeps its regions to the screen edge, and an arrow over one takes a tap meant for a participant. The water
+ * flashlight exists to have no touch target, and a control there would hand a wet wrist the exit the program
+ * withholds. SOS has no touch target while the signal runs. Each of the three keeps its own exit rule.
+ *
+ * @param visible false while the screen itself withholds touch (the dashboard lock).
+ */
+@Composable
+private fun WithRimAffordance(
+    role: WearBackAffordanceRole,
+    onClick: () -> Unit,
+    visible: Boolean = true,
+    content: @Composable () -> Unit,
+) {
+    Box(modifier = Modifier.fillMaxSize()) {
+        content()
+        if (visible) {
+            WearBackAffordance(
+                role = role,
+                onClick = onClick,
+                modifier = Modifier
+                    .align(Alignment.CenterStart)
+                    .padding(start = wearBackAffordanceInset())
+            )
+        }
+    }
+}
+
+/**
+ * [WithRimAffordance] with the arrow: one screen back, through the activity's back dispatcher so that a
+ * screen's own `BackHandler` still sees the press, and through the controller when there is no dispatcher.
+ */
+@Composable
+private fun WithBackAffordance(
+    navController: NavHostController,
+    visible: Boolean = true,
+    content: @Composable () -> Unit,
+) {
+    val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+    WithRimAffordance(
+        role = WearBackAffordanceRole.Back,
+        onClick = {
+            if (backDispatcher != null) {
+                backDispatcher.onBackPressed()
+            } else {
+                navController.popBackStack()
+            }
+        },
+        visible = visible,
+        content = content,
+    )
+}
+
+/**
  * The programs of the list. A route a capability withholds is not registered at all (owner decision 4.3,
- * S0008): the store edition carries no Tourist dashboard, and both editions carry the screen takeover pair.
+ * S0008, narrowed by S0064): both editions carry the Tourist dashboard and the screen takeover pair.
  */
 private fun NavGraphBuilder.programRoutes(
     navController: NavHostController,
@@ -281,19 +360,33 @@ private fun NavGraphBuilder.programRoutes(
         WearStopwatchScreen(onLeave = { navController.popBackStack() })
     }
 
-    // S2995: the dashboard reads heart rate, steps and location - sideload only.
+    // S2995 / S0064: the dashboard reads steps and location in both editions, and heart rate and body
+    // temperature only where offersBodySensorReadings answers true.
     if (capabilities.offersHealthFeatures) {
         // S4185: Tourist and the counter it opens. The counter is reached only from its Tourist tile,
         // so it is registered wherever Tourist is.
         composable(WearRoutes.TOURIST) {
-            TouristScreen(
-                onLaunchSos = { navigateGuarded(navController, WearRoutes.SOS) },
-                onLaunchStopwatch = { navigateGuarded(navController, WearRoutes.STOPWATCH) },
-                onLaunchCounter = { navigateGuarded(navController, WearRoutes.TOURIST_COUNTER) },
-            )
+            // S2472: the dashboard's touch lock is the one reason this route draws its own arrow. The lock overlay
+            // consumes every touch inside the screen's box, so an arrow drawn above the whole screen would stay live
+            // over a locked dashboard and its tap, through the back dispatcher, would lift the lock by touch. The
+            // state is read from the screen's own view model (one instance per back-stack entry) and the arrow is
+            // withheld while the lock is on.
+            val viewModel: TouristViewModel = hiltViewModel()
+            val state by viewModel.uiState.collectAsStateWithLifecycle()
+            WithBackAffordance(navController = navController, visible = !state.isScreenLocked) {
+                TouristScreen(
+                    onLaunchSos = { navigateGuarded(navController, WearRoutes.SOS) },
+                    onLaunchStopwatch = { navigateGuarded(navController, WearRoutes.STOPWATCH) },
+                    onLaunchCounter = { navigateGuarded(navController, WearRoutes.TOURIST_COUNTER) },
+                    offersBodySensorReadings = capabilities.offersBodySensorReadings,
+                    viewModel = viewModel,
+                )
+            }
         }
         composable(WearRoutes.TOURIST_COUNTER) {
-            TouristCounterScreen()
+            WithBackAffordance(navController = navController) {
+                TouristCounterScreen()
+            }
         }
     }
 

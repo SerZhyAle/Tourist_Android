@@ -36,6 +36,7 @@ import com.sza.tourist.wear.R
 import com.sza.tourist.wear.domain.bodysensor.heartRatePermission
 import com.sza.tourist.wear.domain.tourist.TouristMetricType
 import com.sza.tourist.wear.domain.tourist.WearTouristState
+import com.sza.tourist.wear.domain.tourist.isBodySensorReading
 import com.sza.tourist.wear.domain.tourist.isOffered
 import com.sza.tourist.wear.ui.common.WearListColumn
 import com.sza.tourist.wear.ui.common.WearScreenScaffold
@@ -54,6 +55,7 @@ fun TouristScreen(
     onLaunchSos: () -> Unit,
     onLaunchStopwatch: () -> Unit,
     onLaunchCounter: () -> Unit,
+    offersBodySensorReadings: Boolean,
     viewModel: TouristViewModel = hiltViewModel(),
     listState: ScalingLazyListState = rememberWearListState(positionKey = WearRoutes.TOURIST),
 ) {
@@ -64,12 +66,13 @@ fun TouristScreen(
     // Location is what the dashboard cannot work without. The heart rate and the step sensor are asked with it,
     // in the context of the screen that shows them: FastMediaSorter asks for those two in its first-run
     // onboarding walk, which this product does not carry (S0008). Declined sensors leave only their own tiles
-    // empty - the dashboard keys nothing but the location banner on the location grant.
+    // empty - the dashboard keys nothing but the location banner on the location grant. S0064: a build that
+    // withholds the body-sensor readings does not declare the heart-rate permission, so it is not asked.
     val permissionsState = rememberMultiplePermissionsState(
-        permissions = listOf(
+        permissions = listOfNotNull(
             Manifest.permission.ACCESS_FINE_LOCATION,
             Manifest.permission.ACCESS_COARSE_LOCATION,
-            heartRatePermission(),
+            heartRatePermission().takeIf { offersBodySensorReadings },
             Manifest.permission.ACTIVITY_RECOGNITION,
         ),
         onPermissionsResult = {
@@ -88,10 +91,8 @@ fun TouristScreen(
 
     // The telemetry source binds its location listeners when it is subscribed, so a permission granted
     // afterwards only takes effect once the source is re-subscribed.
-    LaunchedEffect(permissionsState.allPermissionsGranted) {
-        if (permissionsState.allPermissionsGranted) {
-            viewModel.refreshPermissionState()
-        }
+    LaunchedEffect(permissionsState.permissions.map { it.status }) {
+        viewModel.refreshPermissionState()
     }
 
     // A watch without the sensor drops the metric entirely rather than showing a dash or a zero.
@@ -103,8 +104,12 @@ fun TouristScreen(
         telemetry.hasLevelSensor,
         telemetry.hasLightSensor,
         telemetry.hasMagneticSensor,
+        offersBodySensorReadings,
     ) {
-        TouristMetricType.entries.filter { it != telemetry.focusedMetric && it.isOffered(telemetry) }
+        TouristMetricType.entries.filter {
+            it != telemetry.focusedMetric && it.isOffered(telemetry) &&
+                (offersBodySensorReadings || !it.isBodySensorReading())
+        }
     }
 
     val promoteMetric: (TouristMetricType) -> Unit = { metricType ->
@@ -126,6 +131,7 @@ fun TouristScreen(
                 state = telemetry,
                 isMetric = state.isMetricSystem,
                 isScreenLocked = state.isScreenLocked,
+                offersBodySensorReadings = offersBodySensorReadings,
                 onSelectMetric = { viewModel.selectMetric(it) },
                 onLockScreen = { viewModel.setScreenLocked(true) },
             )

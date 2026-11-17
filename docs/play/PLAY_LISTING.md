@@ -36,7 +36,7 @@ Stopwatch
 A stopwatch for several participants with laps and results, music of your choice while it runs, and a home screen widget. On the watch it keeps running as an ongoing activity.
 
 On your watch
-The Wear OS app brings SOS, the water flashlight and the stopwatch to your wrist, with or without the phone nearby. The Tourist watch face is a separate package for the watch.
+The Wear OS app brings the Tourist dashboard with the compass, speed, the trip, steps and the weather from your phone, SOS, the water flashlight and the stopwatch to your wrist, with or without the phone nearby. The Tourist watch face is a separate package for the watch.
 
 Privacy
 The developer receives none of your data: no account, no analytics, no advertising, no tracking. Location is read only while a Tourist screen is open, and only the weather requests leave the phone, to the Open-Meteo weather service.
@@ -47,12 +47,23 @@ Help is built into every screen of the phone app, offline. Interface languages: 
 
 Entered in the Play Console for `com.sza.tourist` from this file and its two translations: App name, short and full
 description in en-US (default), ru-RU and uk. Store settings: category Travel & Local, contact email `sza@ukr.net`,
-website empty until the landing `https://serzhyale.github.io/Tourist_Android/` answers (S0026), then the landing, never
-the repository. Graphics: `icon-512.png` and `feature-graphic-1024x500.png` beside this file, render targets of
+website `https://serzhyale.github.io/Tourist_Android/` (entered and saved on 2026-11-15 in the owner's signed-in session, S0054 item 4 / DO 3; nothing sent for review). Graphics: `icon-512.png` and `feature-graphic-1024x500.png` beside this file, render targets of
 `tools/store/render-store-assets.ps1`; the other languages fall back to them. Screenshots (uploaded the same day): phone 6 and Wear OS 4 per language, en-US,
 ru-RU and uk each with its own set from `docs/play/screenshots/` in the order of the file numbers. Form factors:
 Wear OS added (of its three steps the Wear screenshots are done; a Wear bundle on a testing track and the
 review-policy opt-in wait for the release); Android XR stays Active by Google's default. The watch face app `com.sza.tourist.watchface` has category
 Personalization, the same contact and the Wear OS form factor; the source of its listing is
-[PLAY_LISTING_WATCHFACE.md](PLAY_LISTING_WATCHFACE.md) and its translations (written 2026-11-14, not yet entered in the
-console). The App content answers are in [PLAY_DATA_SAFETY.md](PLAY_DATA_SAFETY.md), "Console record".
+[PLAY_LISTING_WATCHFACE.md](PLAY_LISTING_WATCHFACE.md) and its translations (written 2026-11-14, entered 2026-11-17, see
+that file). The App content answers are in [PLAY_DATA_SAFETY.md](PLAY_DATA_SAFETY.md), "Console record". Re-entered
+2026-11-15 (S0059): the water flashlight sentence of the full description was replaced with the touch-lock wording of
+this file and its two translations in en-US (default), ru-RU and uk, each saved as draft, nothing sent for review.
+The rest of the entered full description still reads as entered on 2026-11-13; the uncommitted "On your watch"
+paragraph of this file reaches the console only at its next entry.
+
+Compared and re-entered 2026-11-17 (S0054 pass record 8, browser session): App name and short description equalled the
+files byte for byte in all three languages, and so did the water flashlight paragraph. The full descriptions differed in
+one line each, the "On your watch" paragraph (the Tourist dashboard with the compass, speed, the trip, steps and the
+weather), at 1868 / 1906 / 1908 characters. The full description of en-US, ru-RU and uk was replaced from these files.
+Read back after the save, the counters are 19 / 78 / 1964 (en-US), 25 / 65 / 1983 (ru-RU) and 25 / 71 / 1988 (uk), and
+each field's SHA-256 equals the trimmed section body. Saved through the Review step with the AI asset declaration of
+2026-11-17 kept (icon and feature graphic labelled); the listing reads "Ready to send for review". Nothing was sent.

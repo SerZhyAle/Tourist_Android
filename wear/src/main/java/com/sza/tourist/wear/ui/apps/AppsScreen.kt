@@ -162,11 +162,9 @@ private fun AppCell(
         caption = label,
         onClick = onClick,
         modifier = modifier,
-        // Wrap, never ellipsize: strategic S2082, the rule S2042 set for the settings menu. A program
-        // name is a fixed label the user has to read, unlike the arbitrary-length file name the cell
-        // defaults to, so this screen asks for the second line the default deliberately withholds.
-        // Stays under the icon: each program has its own glyph, so covering it would lose the very
-        // distinction S2177 exists to preserve.
+        // Fixed program names get up to two lines. The caption shrinks to keep words intact and may
+        // use an ellipsis when the text cannot fit at the minimum size. Keep it below the icon so
+        // each program's glyph stays visible.
         captionLayout = CellCaption(maxLines = APP_LABEL_MAX_LINES)
     ) { glyphModifier ->
         Icon(

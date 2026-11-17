@@ -9,7 +9,8 @@
         "Open {ui:settings_pages} {e-pages} to select a page.",
         "Choose theme {e-theme}, language {e-language} and units {e-units}.",
         "Set {ui:settings_awake} {e-awake} for instrument screens.",
-        "Open {ui:settings_about} {e-about} for resources and diagnostic export."
+        "Open {ui:settings_about} {e-about} for resources and diagnostic export.",
+        "On {ui:settings_about}, {ui:wear_watchface_button} {e-watch-face} sends the Tourist watch face to a paired watch."
       ],
       "elements": {
         "e-pages": {
@@ -36,6 +37,10 @@
           "one": "About",
           "what": "Shows the running build, license, privacy, offline help and related products. Export diagnostics opens the system file destination picker and saves a ZIP containing build and platform values. It excludes coordinates, history, music paths and user text. Nothing is uploaded."
         },
+        "e-watch-face": {
+          "one": "Get the watch face",
+          "what": "The Watch group of the About page has the button {ui:wear_watchface_button}. It opens the Google Play page of the Tourist watch face on the paired watch - tap Install there - and opens the page on the phone when no watch or no store answers. The face needs Wear OS 6 or newer."
+        },
         "e-help": {
           "one": "Help",
           "what": "Opens this page. F1 on a connected keyboard does the same."
@@ -56,7 +61,8 @@
         "Откройте {ui:settings_pages} {e-pages} и выберите раздел.",
         "Выберите тему {e-theme}, язык {e-language} и единицы {e-units}.",
         "Настройте {ui:settings_awake} {e-awake} для экранов приборов.",
-        "Откройте {ui:settings_about} {e-about} для ресурсов и экспорта диагностики."
+        "Откройте {ui:settings_about} {e-about} для ресурсов и экспорта диагностики.",
+        "На странице {ui:settings_about} кнопка {ui:wear_watchface_button} {e-watch-face} отправляет циферблат «Турист» на сопряжённые часы."
       ],
       "elements": {
         "e-pages": {
@@ -83,6 +89,10 @@
           "one": "О программе",
           "what": "Показывает сборку, лицензию, сведения о конфиденциальности, автономную справку и другие продукты. Экспорт диагностики открывает системный выбор файла и сохраняет ZIP со сведениями о сборке и платформе. Координаты, история, пути к музыке и пользовательский текст исключены. Данные никуда не отправляются."
         },
+        "e-watch-face": {
+          "one": "Получить циферблат",
+          "what": "В группе «Часы» страницы {ui:settings_about} есть кнопка {ui:wear_watchface_button}. Она открывает страницу циферблата «Турист» в Google Play на сопряжённых часах - нажмите там «Установить» - а если часов или магазина на них нет, открывает страницу на телефоне. Циферблату нужна Wear OS 6 или новее."
+        },
         "e-help": {
           "one": "Справка",
           "what": "Открывает эту страницу. F1 на подключённой клавиатуре делает то же самое."
@@ -103,7 +113,8 @@
         "Відкрийте {ui:settings_pages} {e-pages} і виберіть розділ.",
         "Виберіть тему {e-theme}, мову {e-language} й одиниці {e-units}.",
         "Налаштуйте {ui:settings_awake} {e-awake} для екранів приладів.",
-        "Відкрийте {ui:settings_about} {e-about} для ресурсів та експорту діагностики."
+        "Відкрийте {ui:settings_about} {e-about} для ресурсів та експорту діагностики.",
+        "На сторінці {ui:settings_about} кнопка {ui:wear_watchface_button} {e-watch-face} надсилає циферблат «Турист» на сполучений годинник."
       ],
       "elements": {
         "e-pages": {
@@ -129,6 +140,10 @@
         "e-about": {
           "one": "Про програму",
           "what": "Показує збірку, ліцензію, відомості про конфіденційність, автономну довідку й інші продукти. Експорт діагностики відкриває системний вибір файла й зберігає ZIP із даними збірки та платформи. Координати, історія, шляхи до музики й користувацький текст виключено. Дані нікуди не надсилаються."
+        },
+        "e-watch-face": {
+          "one": "Отримати циферблат",
+          "what": "У групі «Годинник» сторінки {ui:settings_about} є кнопка {ui:wear_watchface_button}. Вона відкриває сторінку циферблата «Турист» у Google Play на сполученому годиннику - торкніться там «Установити» - а якщо годинника чи магазину на ньому немає, відкриває сторінку на телефоні. Циферблату потрібна Wear OS 6 або новіша."
         },
         "e-help": {
           "one": "Довідка",

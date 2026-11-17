@@ -14,8 +14,11 @@ class NoLegalWearRestrictedCapabilities @Inject constructor() : WearRestrictedCa
     /** S2812: the sideload build holds the shade shut under the water flashlight, as FastMediaSorter's does. */
     override val locksSystemShade: Boolean = true
 
-    /** The Tourist dashboard with its heart-rate and step readings. */
+    /** The Tourist dashboard with its step and location readings. */
     override val offersHealthFeatures: Boolean = true
+
+    /** S0064: the dashboard's heart-rate and body-temperature readings. */
+    override val offersBodySensorReadings: Boolean = true
 
     /** The water flashlight and the distress signal, as in the store edition (owner decision 4.3). */
     override val offersScreenTakeoverPrograms: Boolean = true

@@ -29,7 +29,11 @@ import java.util.Date
 import java.util.Locale
 
 /** Both destinations use the same shell and are prepared before navigation is enabled. */
-internal class SettingsPages(private val host: SettingsActivity, private val model: SettingsViewModel) {
+internal class SettingsPages(
+    private val host: SettingsActivity,
+    private val model: SettingsViewModel,
+    private val onGetWatchFace: () -> Unit,
+) {
     private lateinit var units: SettingsDropdownRow
     private lateinit var awake: SettingsCheckboxRow
     private var exporting = false
@@ -105,6 +109,12 @@ internal class SettingsPages(private val host: SettingsActivity, private val mod
                 }
             }.also { exportButton = it })
             resources.addView(text(host.getString(R.string.settings_resource_index), R.id.settings_resource_index))
+        })
+        body.addView(group("about.watch", R.string.settings_watch, R.id.settings_watch) { watch ->
+            watch.addView(text(host.getString(R.string.settings_watch_description), R.id.settings_watch_description))
+            watch.addView(command(R.string.wear_watchface_button, R.drawable.ic_share, R.id.settings_watch_face) {
+                onGetWatchFace()
+            })
         })
         body.addView(group("about.related", R.string.settings_related, R.id.settings_related) { related ->
             related.addView(text(host.getString(R.string.settings_related_description), R.id.settings_related_description))

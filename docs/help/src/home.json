@@ -48,6 +48,15 @@
         "e-settings": {
           "one": "Application settings.",
           "what": "Opens theme, language, units, screen-awake settings and About. Changes apply immediately."
+        },
+        "e-watch": {
+          "name": "The watch",
+          "one": "The watch app lists the same programs.",
+          "what": "The watch app opens on a list titled {wear:wear_section_apps}, with one row for each program the watch carries: {wear:wear_tourist_app}, {wear:wear_water_flashlight_app}, {wear:wear_app_sos} and {wear:wear_app_stopwatch}. A tap on a row opens that program on the watch. The watch app runs without the phone. The first time the phone app starts with a watch connected, a dialog offers to install Tourist on the watch and to get the Tourist watch face: the store page opens on the watch, or on the phone when no watch or no store answers. The dialog shows once; the button {ui:wear_watchface_button} on the {ui:settings_about} page of Settings opens the face's page again.",
+          "why": "Start a program from the wrist, with the phone in the bag or out of range.",
+          "next": "The program fills the watch screen. The arrow {wear:wear_navigate_back} at the left edge of the dashboard and the counter, or the Back swipe of the watch, returns to this list. The stopwatch, the water flashlight and SOS draw no arrow; the water flashlight and a running SOS signal also ignore a single swipe on purpose, and their pages say how to leave them.",
+          "undo": "Opening a program changes nothing; Back returns to the list. The control {wear:wear_close_app} at the left edge of the list ends the watch app, and the next start opens this list.",
+          "tip": "{wear:wear_tourist_app} is on the watch only in the edition installed outside the store: the list of a watch app from the store has the other three rows."
         }
       },
       "related": [
@@ -116,6 +125,15 @@
         "e-settings": {
           "one": "Настройки приложения.",
           "what": "Открывает тему, язык, единицы, параметр экрана и сведения о программе. Изменения применяются сразу."
+        },
+        "e-watch": {
+          "name": "Часы",
+          "one": "Приложение на часах показывает те же программы.",
+          "what": "Приложение на часах открывается списком {wear:wear_section_apps}: в нём по строке на каждую программу, которая есть на часах, - {wear:wear_tourist_app}, {wear:wear_water_flashlight_app}, {wear:wear_app_sos} и {wear:wear_app_stopwatch}. Нажатие на строку открывает программу на часах. Приложение на часах работает и без телефона. При первом запуске приложения на телефоне с подключёнными часами окно предлагает установить «Турист» на часы и получить циферблат «Турист»: страница магазина открывается на часах, а если часов или магазина на них нет - на телефоне. Окно показывается один раз; кнопка {ui:wear_watchface_button} на странице {ui:settings_about} настроек снова открывает страницу циферблата.",
+          "why": "Запускайте программу с запястья, даже если телефон в рюкзаке или вне зоны связи.",
+          "next": "Программа занимает весь экран часов. Стрелка {wear:wear_navigate_back} у левого края дашборда и счётчика или жест «назад» на часах возвращает к этому списку. У секундомера, водного фонаря и SOS стрелки нет; водный фонарь и работающий сигнал SOS к тому же игнорируют одиночный жест намеренно, и как выйти из них, написано на их страницах.",
+          "undo": "Открытие программы ничего не меняет; «назад» возвращает к списку. Кнопка {wear:wear_close_app} у левого края списка закрывает приложение на часах, и следующий запуск откроется этим списком.",
+          "tip": "Программа {wear:wear_tourist_app} есть на часах только в сборке, установленной не из магазина: в списке приложения на часах из магазина остальные три строки."
         }
       },
       "related": [
@@ -184,6 +202,15 @@
         "e-settings": {
           "one": "Налаштування застосунку.",
           "what": "Відкриває тему, мову, одиниці, параметр екрана й відомості про програму. Зміни застосовуються одразу."
+        },
+        "e-watch": {
+          "name": "Годинник",
+          "one": "Застосунок на годиннику показує ті самі програми.",
+          "what": "Застосунок на годиннику відкривається списком {wear:wear_section_apps}: у ньому по рядку на кожну програму, що є на годиннику, - {wear:wear_tourist_app}, {wear:wear_water_flashlight_app}, {wear:wear_app_sos} і {wear:wear_app_stopwatch}. Натискання на рядок відкриває програму на годиннику. Застосунок на годиннику працює і без телефона. Під час першого запуску застосунку на телефоні з підключеним годинником вікно пропонує встановити «Турист» на годинник і отримати циферблат «Турист»: сторінка магазину відкривається на годиннику, а якщо годинника чи магазину на ньому немає - на телефоні. Вікно показується один раз; кнопка {ui:wear_watchface_button} на сторінці {ui:settings_about} налаштувань знову відкриває сторінку циферблата.",
+          "why": "Запускайте програму із зап’ястка, навіть коли телефон у наплічнику чи поза зоною зв’язку.",
+          "next": "Програма займає весь екран годинника. Стрілка {wear:wear_navigate_back} біля лівого краю дашборда й лічильника або жест «назад» на годиннику повертає до цього списку. У секундоміра, водного ліхтаря та SOS стрілки немає; водний ліхтар і працюючий сигнал SOS до того ж ігнорують поодинокий жест навмисно, і як вийти з них, написано на їхніх сторінках.",
+          "undo": "Відкриття програми нічого не змінює; «назад» повертає до списку. Кнопка {wear:wear_close_app} біля лівого краю списку закриває застосунок на годиннику, і наступний запуск відкриється цим списком.",
+          "tip": "Програма {wear:wear_tourist_app} є на годиннику лише в збірці, встановленій не з магазину: у списку застосунку на годиннику з магазину решта три рядки."
         }
       },
       "related": [

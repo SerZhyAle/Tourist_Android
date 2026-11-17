@@ -10,8 +10,10 @@ package com.sza.tourist.wear.domain.capability
  * Trimmed from FastMediaSorter's interface to the two answers this product's screens ask for. The other
  * capabilities of that interface (media access, voice recording, remote sources, diagnostics, content
  * transfer and the rest) gate surfaces this product does not carry. The composition below is owner
- * decision 4.3 of 2026-10-25 (S0008): the Tourist dashboard stays sideload-only as in FastMediaSorter's
- * S3178, while SOS and the water flashlight are offered by both variants.
+ * decision 4.3 of 2026-10-25 (S0008), narrowed by the owner on 2026-11-14 (S0064): the Tourist dashboard,
+ * SOS and the water flashlight are offered by both variants, and the dashboard's body-sensor readings
+ * (heart rate, body temperature) stay sideload-only. FastMediaSorter keeps its S3178 split, where the
+ * whole dashboard is sideload-only.
  */
 interface WearRestrictedCapabilities {
 
@@ -30,14 +32,23 @@ interface WearRestrictedCapabilities {
     val locksSystemShade: Boolean
 
     /**
-     * S2995 / S3042: whether this build offers the Tourist dashboard, the one reader of the heart-rate,
+     * S2995 / S3042: whether this build offers the Tourist dashboard, the one reader of the
      * activity-recognition and location permissions.
      *
-     * Play Console declarations prohibit health features in store builds unless declared in Play Console.
-     * Withheld in `store`, offered in `noLegal`; when it is false the program row, the route, the launch
-     * address and the permissions of the dashboard all close together.
+     * Offered by both variants since S0064 (owner, 2026-11-14); when it is false the program row, the
+     * route, the launch address and the permissions of the dashboard all close together.
      */
     val offersHealthFeatures: Boolean
+
+    /**
+     * S0064: whether the dashboard reads the body sensors - heart rate and body temperature - and reports
+     * them to the phone. The one reader of `BODY_SENSORS` and `health.READ_HEART_RATE`.
+     *
+     * Offered in `noLegal`, withheld in `store` (owner, 2026-11-14): there the dashboard shows neither
+     * reading, asks for neither permission, registers neither sensor and publishes no health report, and
+     * the store manifest removes both permissions. Meaningful only while [offersHealthFeatures] is true.
+     */
+    val offersBodySensorReadings: Boolean
 
     /**
      * S3362: whether this build offers the programs that take the screen over - the water flashlight

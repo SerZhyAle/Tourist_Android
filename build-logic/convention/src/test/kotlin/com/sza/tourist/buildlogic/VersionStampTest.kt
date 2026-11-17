@@ -13,7 +13,7 @@ class VersionStampTest {
     fun `contract example renders the documented name and codes`() {
         // PACKAGE-VERSIONING rule 2: the instant 2609262322 (2026-09-26 23:22) is `2.60.9262.322`.
         assertEquals("2.60.9262.322", VersionStamp.versionName("2609262322"))
-        // Rule 3 with this product's proposed bands: phone floor(22/10)=2, watch 6+floor(22/15)=7,
+        // Rule 3 with this product's registered bands: phone floor(22/10)=2, watch 6+floor(22/15)=7,
         // watch face floor(22/10)=2.
         assertEquals(260926232, VersionStamp.versionCode(PackageFamily.PHONE, "2609262322"))
         assertEquals(260926237, VersionStamp.versionCode(PackageFamily.WATCH, "2609262322"))

@@ -41,4 +41,7 @@
     <item name="row_settings" type="id" />
     <item name="settings_license" type="id" />
     <item name="settings_privacy" type="id" />
+    <item name="settings_watch" type="id" />
+    <item name="settings_watch_description" type="id" />
+    <item name="settings_watch_face" type="id" />
 </resources>

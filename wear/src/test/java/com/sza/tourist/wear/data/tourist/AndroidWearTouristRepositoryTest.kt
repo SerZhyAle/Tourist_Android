@@ -9,6 +9,7 @@ import android.hardware.SensorManager
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
+import com.sza.tourist.wear.domain.capability.WearRestrictedCapabilities
 import com.sza.tourist.wear.domain.tourist.TouristMetricType
 import com.sza.tourist.wear.domain.tourist.WearElevationSource
 import com.sza.tourist.wear.domain.tourist.WearTouristState
@@ -88,10 +89,16 @@ class AndroidWearTouristRepositoryTest {
         every { tripTracker.slopePercent() } returns null
     }
 
-    private fun repository(): AndroidWearTouristRepository = AndroidWearTouristRepository(
+    private fun repository(bodySensors: Boolean = true): AndroidWearTouristRepository = AndroidWearTouristRepository(
         context = context,
         tripTracker = tripTracker,
         environmentSensors = WearTouristEnvironmentSensors(),
+        capabilities = object : WearRestrictedCapabilities {
+            override val locksSystemShade: Boolean = false
+            override val offersHealthFeatures: Boolean = true
+            override val offersBodySensorReadings: Boolean = bodySensors
+            override val offersScreenTakeoverPrograms: Boolean = true
+        },
         appScope = CoroutineScope(Job() + Dispatchers.Unconfined),
     )
 
@@ -314,6 +321,21 @@ class AndroidWearTouristRepositoryTest {
 
         assertFalse(states.first().hasBodyTemperatureSensor)
         assertTrue(sensorListeners.isEmpty())
+    }
+
+    @Test
+    fun `a build that withholds the body sensors claims and registers neither`() = runTest {
+        offer(heartSensor)
+        val skin = sensor(VENDOR_SENSOR_TYPE, sensorStringType = "com.vendor.sensor.skin_temperature", sensorName = "Skin")
+        sensorList = listOf(skin)
+        val states = collectTelemetry(repository(bodySensors = false))
+
+        deliver()
+
+        assertFalse(states.first().hasHeartRateSensor)
+        assertFalse(states.first().hasBodyTemperatureSensor)
+        verify(exactly = 0) { sensorManager.registerListener(any<SensorEventListener>(), heartSensor, any<Int>()) }
+        verify(exactly = 0) { sensorManager.registerListener(any<SensorEventListener>(), skin, any<Int>()) }
     }
 
     private companion object {

@@ -11,8 +11,8 @@ import org.junit.Assert.assertFalse
 import org.junit.Test
 
 /**
- * The store edition's side of owner decision 4.3 (S0008): the store watch has no Tourist dashboard and
- * sends no health report, so the phone does not offer the two watch tiles - whatever a stray report says.
+ * The store edition's side of owner decision 4.3 (S0008), narrowed by S0064: the store watch reads no body
+ * sensor and sends no health report, so the phone does not offer the two watch tiles - whatever a stray report says.
  * The mirror of `NoLegalWatchHealthCapabilityTest`.
  */
 class StoreWatchHealthCapabilityTest {

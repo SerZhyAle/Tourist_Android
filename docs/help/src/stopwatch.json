@@ -65,6 +65,14 @@
           "why": "While {ui:stopwatch_settings_volume_keys} is on, the volume keys run the stopwatch instead of changing the sound, so this slider is the way to change the volume.",
           "next": "The new level applies at once.",
           "undo": "Yes, move the slider back."
+        },
+        "e-watch": {
+          "name": "The watch",
+          "one": "The watch has its own stopwatch, with a menu and a result page.",
+          "what": "On the watch the program {wear:wear_app_stopwatch} times one, two or four people side by side. Each has an area with a time and two buttons: {wear:wear_stopwatch_start} (it becomes {wear:wear_stopwatch_lap} while the time runs) and {wear:wear_stopwatch_stop} (it becomes {wear:wear_stopwatch_reset} when stopped). Under the areas, the control {wear:wear_stopwatch_menu} opens a sheet with {wear:wear_stopwatch_start_all}, {wear:wear_stopwatch_stop_all}, {wear:wear_stopwatch_reset_all}, the number of {wear:wear_stopwatch_participants} (1, 2 or 4), {wear:wear_stopwatch_result} and {wear:wear_state_back}. {wear:wear_stopwatch_result} shows the finished measurement as text on the watch itself, because the watch has no file and no share sheet. The display stays on while a measurement runs.",
+          "why": "Time several people or legs from the wrist; the actions on the whole measurement sit behind one menu, so a stray tap cannot stop everyone at once.",
+          "next": "A tap on {wear:wear_stopwatch_menu} opens the sheet; a tap past its buttons or {wear:wear_state_back} closes it. Holding {wear:wear_stopwatch_menu} leaves the stopwatch.",
+          "undo": "{wear:wear_stopwatch_reset} and {wear:wear_stopwatch_reset_all} clear the time and the laps for good and ask for no confirmation."
         }
       },
       "related": [
@@ -138,6 +146,14 @@
           "why": "Пока включён пункт {ui:stopwatch_settings_volume_keys}, кнопки громкости управляют секундомером, а не звуком, и громкость меняют этим ползунком.",
           "next": "Новая громкость действует сразу.",
           "undo": "Да, верните ползунок назад."
+        },
+        "e-watch": {
+          "name": "Часы",
+          "one": "У часов свой секундомер с меню и страницей результата.",
+          "what": "На часах программа {wear:wear_app_stopwatch} засекает время одного, двух или четырёх человек рядом. У каждого своя область с временем и две кнопки: {wear:wear_stopwatch_start} (пока идёт отсчёт, она превращается в {wear:wear_stopwatch_lap}) и {wear:wear_stopwatch_stop} (когда отсчёт остановлен, она становится {wear:wear_stopwatch_reset}). Под областями кнопка {wear:wear_stopwatch_menu} открывает панель: {wear:wear_stopwatch_start_all}, {wear:wear_stopwatch_stop_all}, {wear:wear_stopwatch_reset_all}, число участников ({wear:wear_stopwatch_participants}: 1, 2 или 4), {wear:wear_stopwatch_result} и {wear:wear_state_back}. {wear:wear_stopwatch_result} показывает законченное измерение текстом прямо на часах, потому что на часах нет ни файла, ни окна отправки. Пока идёт отсчёт, экран не гаснет.",
+          "why": "Засекайте время нескольких людей или отрезков с запястья; действия над всем измерением спрятаны за одним меню, чтобы случайное касание не остановило всех сразу.",
+          "next": "Нажатие на {wear:wear_stopwatch_menu} открывает панель; касание мимо кнопок или {wear:wear_state_back} закрывает её. Если удерживать {wear:wear_stopwatch_menu}, секундомер закрывается.",
+          "undo": "{wear:wear_stopwatch_reset} и {wear:wear_stopwatch_reset_all} стирают время и круги насовсем и подтверждения не спрашивают."
         }
       },
       "related": [
@@ -211,6 +227,14 @@
           "why": "Поки ввімкнено пункт {ui:stopwatch_settings_volume_keys}, кнопки гучності керують секундоміром, а не звуком, і гучність змінюють цим повзунком.",
           "next": "Нова гучність діє одразу.",
           "undo": "Так, поверніть повзунок назад."
+        },
+        "e-watch": {
+          "name": "Годинник",
+          "one": "Годинник має власний секундомір із меню та сторінкою результату.",
+          "what": "На годиннику програма {wear:wear_app_stopwatch} міряє час однієї, двох або чотирьох людей поруч. У кожного своя ділянка з часом і дві кнопки: {wear:wear_stopwatch_start} (поки йде відлік, вона стає {wear:wear_stopwatch_lap}) і {wear:wear_stopwatch_stop} (коли відлік зупинено, вона стає {wear:wear_stopwatch_reset}). Під ділянками кнопка {wear:wear_stopwatch_menu} відкриває панель: {wear:wear_stopwatch_start_all}, {wear:wear_stopwatch_stop_all}, {wear:wear_stopwatch_reset_all}, кількість учасників ({wear:wear_stopwatch_participants}: 1, 2 або 4), {wear:wear_stopwatch_result} і {wear:wear_state_back}. {wear:wear_stopwatch_result} показує завершене вимірювання текстом просто на годиннику, бо на годиннику немає ні файлу, ні вікна надсилання. Поки йде відлік, екран не гасне.",
+          "why": "Міряйте час кількох людей чи відрізків із зап’ястка; дії над усім вимірюванням заховано за одним меню, щоб випадковий дотик не зупинив усіх одразу.",
+          "next": "Натискання на {wear:wear_stopwatch_menu} відкриває панель; дотик повз кнопки або {wear:wear_state_back} закриває її. Якщо утримувати {wear:wear_stopwatch_menu}, секундомір закривається.",
+          "undo": "{wear:wear_stopwatch_reset} і {wear:wear_stopwatch_reset_all} стирають час і кола назавжди й підтвердження не питають."
         }
       },
       "related": [

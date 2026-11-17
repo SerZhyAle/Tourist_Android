@@ -1,4 +1,8 @@
 {
   "$comment": "Product-level settings of the help pages. support.url is the one support path of SUPPORT_AND_FEEDBACK that every page footer links; it stays null until the owner opens one (S0010 decision 4.9 and the issue tracker), because a page never links an address that does not exist.",
-  "support": { "url": null }
+  "support": { "url": null },
+  "portedBehaviour": {
+    "$comment": "S0049: tools/help/check-help.ps1 expects every page of the help map to be named by at least one row of docs/port-ledger.jsonl in its `docs` field (PORT-LEDGER 0.1 rule 2), so a carried FastMediaSorter change finds the help it may stale. A page listed here has no ported behaviour behind it and says why; an exemption that a row now contradicts fails the gate.",
+    "exemptPages": []
+  }
 }

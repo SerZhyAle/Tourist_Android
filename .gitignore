@@ -50,3 +50,7 @@ desktop.ini
 
 # IDE compile output of the build-logic project (VS Code Java)
 build-logic/convention/bin/
+
+# Local specification workspace and archive.
+/PLAN/
+/PLAN/DONE/

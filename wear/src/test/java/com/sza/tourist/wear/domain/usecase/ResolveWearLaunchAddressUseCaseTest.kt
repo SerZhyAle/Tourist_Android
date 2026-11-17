@@ -11,6 +11,7 @@ import org.junit.Test
 private data class Capabilities(
     override val locksSystemShade: Boolean = true,
     override val offersHealthFeatures: Boolean = true,
+    override val offersBodySensorReadings: Boolean = true,
     override val offersScreenTakeoverPrograms: Boolean = true,
 ) : WearRestrictedCapabilities
 

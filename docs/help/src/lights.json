@@ -7,7 +7,7 @@
       "alt": "The {ui:program_lights} screen: three rows - {ui:water_flashlight_title}, {ui:front_flashlight_title} and {ui:physical_flashlight_title} - the checkbox {ui:flashlight_shortcut_settings_toggle_title} below them, and the Help button in the top bar.",
       "order": [
         "Choose the light: {e-water} for rain, a river or wet hands, {e-front} to read a map or look for something in a bag, {e-torch} for the plain beam of the camera flash.",
-        "Before you open {e-water}, remember its exit: the screen ignores every touch, and a volume key leaves it.",
+        "Before you open {e-water}, remember its exit: the screen ignores every touch, and only a volume key held for two seconds, or pressed three times fast, leaves it.",
         "Before you open {e-front}, remember that a tap on the screen outside its controls closes it; drag up or down to change the brightness.",
         "Tap {e-torch} to switch the camera flash on and tap it again to switch it off; no screen opens.",
         "Switch on {e-shade} to keep the camera flash one tap away in the notification shade."
@@ -18,9 +18,9 @@
           "what": "Android first asks you to pin the app. Confirm before using the light with wet hands; if you dismiss the system request, choose {ui:water_flashlight_start} to try again or {ui:cancel} to return. Once pinned, the camera flash and the white screen light together, and the time and hint {ui:water_flashlight_locked_hint} appear. Touches and BACK do not close the lamp.",
           "why": "Use it in rain, at a river or with wet hands, where drops on the glass would otherwise press buttons; the home-screen widget {ui:widget_water_flashlight_label} opens it in one tap.",
           "next": "The light stays on and the screen stays awake until you leave it.",
-          "undo": "Press a volume key: the light goes out and you are back where you came from.",
+          "undo": "Hold a volume key for two seconds, or press it three times fast: the light goes out and you are back where you came from. One press leaves the light on.",
           "shortcut": "[[Volume up]], [[Volume down]], or the mute, camera, headset or play/pause key if the phone has one.",
-          "tip": "This is a touch lock, not waterproofing: it does not protect the phone from water. Pinning blocks repeated Home and edge-back swipes. Android keeps its own emergency unpin escape: with gesture navigation, swipe up and hold; with buttons, follow Android's pinning instructions. If you leave the lamp through the system, the flash goes out. The power button turns the screen and flash off; a volume key unpins and closes the lamp. No help button or [[F1]] action interrupts this screen."
+          "tip": "This is a touch lock, not waterproofing: it does not protect the phone from water. Pinning blocks repeated Home and edge-back swipes. Android keeps its own emergency unpin escape: with gesture navigation, swipe up and hold; with buttons, follow Android's pinning instructions. If you leave the lamp through the system, the flash goes out. The power button turns the screen and flash off; a held or triple-pressed volume key unpins and closes the lamp. No help button or [[F1]] action interrupts this screen."
         },
         "e-front": {
           "one": "The screen as a lamp, in a colour you choose.",
@@ -51,6 +51,15 @@
           "what": "The question mark in the top bar opens the page for the list of lights. The two full-screen lights do not have this button.",
           "why": "It explains the screen you are looking at, with a picture, without leaving the app and without a network.",
           "shortcut": "[[F1]] on a connected keyboard does the same."
+        },
+        "e-watch": {
+          "name": "The watch",
+          "one": "The watch has its own water flashlight.",
+          "what": "On the watch the program {wear:wear_water_flashlight_app} turns the display into a white light. The watch has no flash unit, so the lit display is the whole light. While it is on, every touch is ignored and the screen stays lit, so a wet wrist cannot switch the light off. It is a touch lock, not protection from water.",
+          "why": "Use the watch as a light when the screen is wet and ordinary touches would put it out.",
+          "next": "To leave, swipe back three times in quick succession, or hold a watch button on a watch whose button reaches the app. The screen shows the hint {wear:wear_water_flashlight_exit_hint}.",
+          "undo": "Leaving turns the light off; the list of programs turns it on again.",
+          "tip": "It does not replace the watch's own water-lock mode, which no app can switch on."
         }
       },
       "related": [
@@ -64,7 +73,7 @@
       "alt": "Экран {ui:program_lights}: три строки - {ui:water_flashlight_title}, {ui:front_flashlight_title} и {ui:physical_flashlight_title} - под ними флажок {ui:flashlight_shortcut_settings_toggle_title} и кнопка справки в верхней панели.",
       "order": [
         "Выберите фонарь: {e-water} - для дождя, переправы и мокрых рук, {e-front} - чтобы прочитать карту или найти что-то в рюкзаке, {e-torch} - для обычного луча вспышки камеры.",
-        "Прежде чем открыть {e-water}, запомните выход: экран не реагирует ни на какие касания, а выйти из него можно клавишей громкости.",
+        "Прежде чем открыть {e-water}, запомните выход: экран не реагирует ни на какие касания, а выйти из него можно только клавишей громкости, удержанной две секунды или нажатой три раза подряд.",
         "Прежде чем открыть {e-front}, запомните: касание экрана вне его кнопок закрывает фонарь; яркость меняется движением пальца вверх или вниз.",
         "Нажмите {e-torch}, чтобы включить вспышку камеры, и ещё раз, чтобы выключить; отдельный экран не открывается.",
         "Включите {e-shade}, чтобы вспышка камеры была под рукой в шторке уведомлений."
@@ -75,9 +84,9 @@
           "what": "Android сначала предлагает закрепить приложение. Подтвердите закрепление, прежде чем пользоваться фонарём с мокрыми руками; если вы отклонили системный запрос, нажмите {ui:water_flashlight_start} для повтора или {ui:cancel} для возврата. После закрепления вспышка камеры и белый экран загораются вместе, появляются время и подсказка {ui:water_flashlight_locked_hint}. Касания и «Назад» не закрывают фонарь.",
           "why": "Нужен в дождь, у реки или с мокрыми руками, когда капли на стекле нажимали бы кнопки; виджет {ui:widget_water_flashlight_label} на домашнем экране открывает его одним касанием.",
           "next": "Свет горит, а экран не гаснет, пока вы не выйдете.",
-          "undo": "Нажмите клавишу громкости: свет погаснет, и вы вернётесь туда, откуда пришли.",
+          "undo": "Удерживайте клавишу громкости две секунды или быстро нажмите её три раза: свет погаснет, и вы вернётесь туда, откуда пришли. Одно нажатие оставляет свет включённым.",
           "shortcut": "[[Громкость +]], [[Громкость -]] или клавиша отключения звука, камеры, гарнитуры либо паузы/воспроизведения, если она есть на телефоне.",
-          "tip": "Это блокировка касаний, а не водонепроницаемость: она не защищает телефон от воды. Закрепление блокирует повторные жесты «Домой» и «Назад» от края экрана. Android сохраняет аварийный способ открепления: при навигации жестами проведите вверх и удерживайте палец; при навигации кнопками следуйте системной инструкции закрепления. Если выйти из фонаря через систему, вспышка погаснет. Кнопка питания гасит экран и вспышку; клавиша громкости открепляет приложение и закрывает фонарь. Кнопки справки здесь нет, а [[F1]] ничего не открывает."
+          "tip": "Это блокировка касаний, а не водонепроницаемость: она не защищает телефон от воды. Закрепление блокирует повторные жесты «Домой» и «Назад» от края экрана. Android сохраняет аварийный способ открепления: при навигации жестами проведите вверх и удерживайте палец; при навигации кнопками следуйте системной инструкции закрепления. Если выйти из фонаря через систему, вспышка погаснет. Кнопка питания гасит экран и вспышку; клавиша громкости, удержанная или нажатая три раза, открепляет приложение и закрывает фонарь. Кнопки справки здесь нет, а [[F1]] ничего не открывает."
         },
         "e-front": {
           "one": "Экран как лампа нужного цвета.",
@@ -97,7 +106,7 @@
         },
         "e-shade": {
           "one": "Вспышка камеры из шторки уведомлений.",
-          "what": "Переключатель; он виден только на телефоне со вспышкой. Когда он включён, в шторке уведомлений постоянно висит запись {ui:physical_flashlight_title}, и касание записи включает или гасит вспышку, не открывая приложение.",
+          "what": "Флажок; он виден только на телефоне со вспышкой. Когда он включён, в шторке уведомлений постоянно висит запись {ui:physical_flashlight_title}, и касание записи включает или гасит вспышку, не открывая приложение.",
           "why": "Нужен, чтобы добраться до фонарика с любого экрана.",
           "next": "На Android 13 и новее приложение сначала просит разрешение показывать уведомления, и пока вы его не дадите, флажок остаётся выключенным.",
           "undo": "Выключите флажок - запись исчезнет из шторки.",
@@ -108,6 +117,15 @@
           "what": "Знак вопроса в верхней панели открывает страницу об этом списке фонарей. На двух полноэкранных фонарях такой кнопки нет.",
           "why": "Она объясняет экран, на который вы смотрите, с картинкой, не выходя из приложения и без сети.",
           "shortcut": "[[F1]] на подключённой клавиатуре делает то же самое."
+        },
+        "e-watch": {
+          "name": "Часы",
+          "one": "У часов свой водный фонарь.",
+          "what": "На часах программа {wear:wear_water_flashlight_app} превращает экран в белый свет. Вспышки у часов нет, поэтому светящийся экран и есть весь фонарь. Пока он включён, все касания игнорируются, а экран не гаснет, так что мокрое запястье не выключит свет. Это блокировка касаний, а не защита от воды.",
+          "why": "Используйте часы как фонарь, когда экран мокрый и обычные касания его бы погасили.",
+          "next": "Чтобы выйти, трижды быстро смахните назад или удерживайте кнопку часов - на часах, у которых кнопка доходит до приложения. На экране стоит подсказка: {wear:wear_water_flashlight_exit_hint}.",
+          "undo": "Выход гасит свет; список программ включает его снова.",
+          "tip": "Программа не заменяет собственный режим блокировки от воды в часах: включить его из приложения нельзя."
         }
       },
       "related": [
@@ -121,7 +139,7 @@
       "alt": "Екран {ui:program_lights}: три рядки - {ui:water_flashlight_title}, {ui:front_flashlight_title} і {ui:physical_flashlight_title} - під ними прапорець {ui:flashlight_shortcut_settings_toggle_title} та кнопка довідки у верхній панелі.",
       "order": [
         "Оберіть ліхтар: {e-water} - для дощу, переправи й мокрих рук, {e-front} - щоб прочитати мапу або знайти щось у рюкзаку, {e-torch} - для звичайного променя спалаху камери.",
-        "Перш ніж відкрити {e-water}, запам’ятайте вихід: екран не реагує на жодні дотики, а вийти з нього можна клавішею гучності.",
+        "Перш ніж відкрити {e-water}, запам’ятайте вихід: екран не реагує на жодні дотики, а вийти з нього можна лише клавішею гучності, утримуваною дві секунди або натиснутою тричі поспіль.",
         "Перш ніж відкрити {e-front}, запам’ятайте: дотик до екрана поза його кнопками закриває ліхтар; яскравість змінюється рухом пальця вгору або вниз.",
         "Натисніть {e-torch}, щоб увімкнути спалах камери, і ще раз, щоб вимкнути; окремий екран не відкривається.",
         "Увімкніть {e-shade}, щоб спалах камери був під рукою у шторці сповіщень."
@@ -132,9 +150,9 @@
           "what": "Android спочатку пропонує закріпити застосунок. Підтвердьте закріплення, перш ніж користуватися ліхтарем із мокрими руками; якщо ви відхилили системний запит, натисніть {ui:water_flashlight_start} для повтору або {ui:cancel} для повернення. Після закріплення спалах камери й білий екран засвічуються разом, з’являються час і підказка {ui:water_flashlight_locked_hint}. Дотики й «Назад» не закривають ліхтар.",
           "why": "Потрібен під дощ, біля річки чи з мокрими руками, коли краплі на склі натискали б кнопки; віджет {ui:widget_water_flashlight_label} на домашньому екрані відкриває його одним дотиком.",
           "next": "Світло горить, а екран не гасне, доки ви не вийдете.",
-          "undo": "Натисніть клавішу гучності: світло згасне, і ви повернетеся туди, звідки прийшли.",
+          "undo": "Утримуйте клавішу гучності дві секунди або швидко натисніть її тричі: світло згасне, і ви повернетеся туди, звідки прийшли. Одне натискання залишає світло ввімкненим.",
           "shortcut": "[[Гучність +]], [[Гучність -]] або клавіша вимкнення звуку, камери, гарнітури чи паузи/відтворення, якщо вона є на телефоні.",
-          "tip": "Це блокування дотиків, а не водонепроникність: воно не захищає телефон від води. Закріплення блокує повторні жести «Додому» й «Назад» від краю екрана. Android зберігає аварійний спосіб відкріплення: за навігації жестами проведіть угору й утримуйте палець; за навігації кнопками дотримуйтеся системної інструкції закріплення. Якщо вийти з ліхтаря через систему, спалах згасне. Кнопка живлення гасить екран і спалах; клавіша гучності відкріплює застосунок і закриває ліхтар. Кнопки довідки тут немає, а [[F1]] нічого не відкриває."
+          "tip": "Це блокування дотиків, а не водонепроникність: воно не захищає телефон від води. Закріплення блокує повторні жести «Додому» й «Назад» від краю екрана. Android зберігає аварійний спосіб відкріплення: за навігації жестами проведіть угору й утримуйте палець; за навігації кнопками дотримуйтеся системної інструкції закріплення. Якщо вийти з ліхтаря через систему, спалах згасне. Кнопка живлення гасить екран і спалах; клавіша гучності, утримувана або натиснута тричі, відкріплює застосунок і закриває ліхтар. Кнопки довідки тут немає, а [[F1]] нічого не відкриває."
         },
         "e-front": {
           "one": "Екран як лампа потрібного кольору.",
@@ -154,7 +172,7 @@
         },
         "e-shade": {
           "one": "Спалах камери зі шторки сповіщень.",
-          "what": "Перемикач; він видимий лише на телефоні зі спалахом. Коли він увімкнений, у шторці сповіщень постійно висить запис {ui:physical_flashlight_title}, і дотик до нього вмикає або гасить спалах, не відкриваючи застосунок.",
+          "what": "Прапорець; він видимий лише на телефоні зі спалахом. Коли він увімкнений, у шторці сповіщень постійно висить запис {ui:physical_flashlight_title}, і дотик до нього вмикає або гасить спалах, не відкриваючи застосунок.",
           "why": "Потрібен, щоб дістатися до ліхтарика з будь-якого екрана.",
           "next": "На Android 13 і новіших версіях застосунок спершу просить дозвіл показувати сповіщення, і доки ви його не дасте, прапорець лишається вимкненим.",
           "undo": "Вимкніть прапорець - запис зникне зі шторки.",
@@ -165,6 +183,15 @@
           "what": "Знак питання у верхній панелі відкриває сторінку про цей перелік ліхтарів. На двох повноекранних ліхтарях такої кнопки немає.",
           "why": "Вона пояснює екран, на який ви дивитеся, з малюнком, не виходячи із застосунку й без мережі.",
           "shortcut": "[[F1]] на підключеній клавіатурі робить те саме."
+        },
+        "e-watch": {
+          "name": "Годинник",
+          "one": "Годинник має власний водний ліхтар.",
+          "what": "На годиннику програма {wear:wear_water_flashlight_app} перетворює екран на біле світло. Спалаху в годинника немає, тому світний екран і є весь ліхтар. Поки він увімкнений, усі дотики ігноруються, а екран не гасне, тож мокре зап’ястя не вимкне світло. Це блокування дотиків, а не захист від води.",
+          "why": "Користуйтеся годинником як ліхтарем, коли екран мокрий і звичайні дотики його б погасили.",
+          "next": "Щоб вийти, тричі швидко змахніть назад або утримуйте кнопку годинника - на годиннику, у якого кнопка доходить до застосунку. На екрані стоїть підказка: {wear:wear_water_flashlight_exit_hint}.",
+          "undo": "Вихід гасить світло; список програм вмикає його знову.",
+          "tip": "Програма не замінює власний режим блокування від води в годиннику: увімкнути його із застосунку не можна."
         }
       },
       "related": [

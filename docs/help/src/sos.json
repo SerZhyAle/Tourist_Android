@@ -38,6 +38,15 @@
           "why": "It explains the screen, with a picture, without leaving the app and without a network.",
           "next": "The signal goes on while you read; Back closes the page and returns to the screen.",
           "shortcut": "[[F1]] on a connected keyboard does the same."
+        },
+        "e-watch": {
+          "name": "The watch",
+          "one": "The watch has its own SOS screen.",
+          "what": "On the watch the program {wear:wear_app_sos} first asks what to signal with: {wear:wear_sos_mode_all}, {wear:wear_sos_mode_sound_only} or {wear:wear_sos_mode_light_only}. The choice starts the signal at once. It repeats the Morse SOS pattern: the siren, with the alarm volume raised to its maximum, in the modes with sound, and the flashing display in the modes with light. It sounds and flashes; it sends no message and calls no one.",
+          "why": "Be noticed when the phone is out of reach: the watch signals on its own.",
+          "next": "The signal runs until a watch button is pressed. When the phone starts SOS, the watch is asked to signal too, and stopping either device stops both.",
+          "undo": "A watch button stops the signal and closes the screen. Touches and turns of the bezel or crown do not, on purpose: a wet wrist must not end it.",
+          "tip": "The hint {wear:wear_sos_arming_hint} stands before a mode is chosen, and {wear:wear_sos_locked_hint} while the signal runs."
         }
       },
       "related": [
@@ -83,6 +92,15 @@
           "why": "Она объясняет экран с картинкой, не выходя из приложения и без сети.",
           "next": "Сигнал продолжается, пока вы читаете; «Назад» закрывает страницу и возвращает на экран.",
           "shortcut": "[[F1]] на подключённой клавиатуре делает то же самое."
+        },
+        "e-watch": {
+          "name": "Часы",
+          "one": "У часов свой экран SOS.",
+          "what": "На часах программа {wear:wear_app_sos} сначала спрашивает, чем подавать сигнал: {wear:wear_sos_mode_all}, {wear:wear_sos_mode_sound_only} или {wear:wear_sos_mode_light_only}. Выбор сразу включает сигнал. Он повторяет сигнал SOS азбукой Морзе: сиреной с громкостью будильника на максимуме - в режимах со звуком, вспышками экрана - в режимах со светом. Сигнал звучит и мигает; он не отправляет сообщений и никому не звонит.",
+          "why": "Чтобы вас заметили, даже когда телефон вне досягаемости: часы сигналят сами.",
+          "next": "Сигнал идёт, пока не нажата кнопка часов. Когда SOS включается на телефоне, часы тоже получают просьбу сигналить, а остановка любого из двух устройств останавливает оба.",
+          "undo": "Кнопка часов останавливает сигнал и закрывает экран. Касания и вращение безеля или коронки - нет, это сделано намеренно: мокрое запястье не должно его прервать.",
+          "tip": "Подсказка {wear:wear_sos_arming_hint} стоит до выбора режима, а {wear:wear_sos_locked_hint} - пока сигнал идёт."
         }
       },
       "related": [
@@ -128,6 +146,15 @@
           "why": "Вона пояснює екран з малюнком, не виходячи із застосунку й без мережі.",
           "next": "Сигнал триває, поки ви читаєте; «Назад» закриває сторінку й повертає на екран.",
           "shortcut": "[[F1]] на підключеній клавіатурі робить те саме."
+        },
+        "e-watch": {
+          "name": "Годинник",
+          "one": "Годинник має власний екран SOS.",
+          "what": "На годиннику програма {wear:wear_app_sos} спершу питає, чим подавати сигнал: {wear:wear_sos_mode_all}, {wear:wear_sos_mode_sound_only} або {wear:wear_sos_mode_light_only}. Вибір одразу вмикає сигнал. Він повторює сигнал SOS азбукою Морзе: сиреною з гучністю будильника на максимумі - в режимах зі звуком, спалахами екрана - в режимах зі світлом. Сигнал звучить і блимає; він не надсилає повідомлень і нікому не телефонує.",
+          "why": "Щоб вас помітили, навіть коли телефон поза досяжністю: годинник сигналить сам.",
+          "next": "Сигнал триває, доки не натиснуто кнопку годинника. Коли SOS вмикається на телефоні, годинник теж отримує прохання сигналити, а зупинка будь-якого з двох пристроїв зупиняє обидва.",
+          "undo": "Кнопка годинника зупиняє сигнал і закриває екран. Дотики й обертання безеля чи коронки - ні, це зроблено навмисно: мокре зап’ястя не повинне його перервати.",
+          "tip": "Підказка {wear:wear_sos_arming_hint} стоїть до вибору режиму, а {wear:wear_sos_locked_hint} - поки сигнал триває."
         }
       },
       "related": [

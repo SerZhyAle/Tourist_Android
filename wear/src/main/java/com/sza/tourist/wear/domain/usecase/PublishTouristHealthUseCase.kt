@@ -20,8 +20,8 @@ import javax.inject.Inject
  *
  * A Data Item rather than a message, mirroring FastMediaSorter's playback-state publisher (not carried by
  * this product): the phone needs only the latest reading, and a lost intermediate one is replaced by the
- * next. The build that withholds health features refuses here as well, so the Play declaration does not
- * depend on Tourist staying unreachable.
+ * next. The build that withholds health features or the body-sensor readings (S0064) refuses here as well,
+ * so the Play declaration does not depend on the dashboard never holding a reading.
  */
 class PublishTouristHealthUseCase @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -31,7 +31,7 @@ class PublishTouristHealthUseCase @Inject constructor(
     private val envelopeCodec = WearEventEnvelopeCodec()
 
     suspend operator fun invoke(heartRateBpm: Int?, bodyTemperatureCelsius: Float?) {
-        if (!capabilities.offersHealthFeatures) return
+        if (!capabilities.offersHealthFeatures || !capabilities.offersBodySensorReadings) return
         runCatching {
             val payload: WearTouristHealthPayload = WearTouristHealthPayload(heartRateBpm, bodyTemperatureCelsius)
             val envelope = WearEventEnvelope(

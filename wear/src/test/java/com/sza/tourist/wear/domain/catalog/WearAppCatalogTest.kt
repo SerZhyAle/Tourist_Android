@@ -13,6 +13,7 @@ import org.junit.Test
 private data class FakeCapabilities(
     override val locksSystemShade: Boolean = true,
     override val offersHealthFeatures: Boolean = true,
+    override val offersBodySensorReadings: Boolean = true,
     // S3362: defaulted to the offering build so every test keeps asserting the full kit; a test about a
     // withholding build pins the answer it is about.
     override val offersScreenTakeoverPrograms: Boolean = true,

@@ -20,6 +20,7 @@ import com.sza.tourist.databinding.ActivityWaterFlashlightBinding
 import com.sza.tourist.domain.model.AppSettings
 import com.sza.tourist.domain.model.Quantity
 import com.sza.tourist.domain.unit.UnitSystemProvider
+import com.sza.tourist.ui.flashlight.helpers.WaterFlashlightExitGate
 import com.sza.tourist.ui.flashlight.helpers.WaterFlashlightLockdownManager
 import com.sza.tourist.utils.collectOnLifecycle
 import dagger.hilt.android.AndroidEntryPoint
@@ -54,6 +55,8 @@ class WaterFlashlightActivity : BaseActivity<ActivityWaterFlashlightBinding>() {
     // Re-posted at each minute boundary rather than on a fixed tick, so the displayed minute changes
     // when it actually changes and the screen is not woken 60 times for one visible update.
     private val clockTick = Runnable { showTimeAndScheduleNext() }
+
+    private val exitGate = WaterFlashlightExitGate()
 
     override fun getViewBinding(): ActivityWaterFlashlightBinding =
         ActivityWaterFlashlightBinding.inflate(layoutInflater)
@@ -159,17 +162,20 @@ class WaterFlashlightActivity : BaseActivity<ActivityWaterFlashlightBinding>() {
 
     /**
      * Taken at dispatch rather than in `onKeyDown`: the volume keys must leave the lamp rather than
-     * change its volume. `KEYCODE_BACK` is absent on purpose - under gesture navigation it arrives
-     * from a swipe across the glass and cannot be told apart from the touch this screen ignores. The
-     * down event is swallowed too, so the exit press does not also move the volume.
+     * change its volume. `KEYCODE_BACK` is swallowed on purpose - under gesture navigation it arrives
+     * from a swipe across the glass and cannot be told apart from the touch this screen ignores. Every
+     * event of an exit key is swallowed too, so the exit press does not also move the volume.
      *
-     * Android owns the pinning confirmation before the lamp is armed. Once confirmed, these keys
-     * unpin the task before finishing so the previous screen and the launcher remain usable.
+     * What counts as leaving is [WaterFlashlightExitGate]: a hold or three presses, never one release.
+     *
+     * Android owns the pinning confirmation before the lamp is armed. Once confirmed, a leaving key
+     * unpins the task before finishing so the previous screen and the launcher remain usable.
      */
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (event.keyCode == KeyEvent.KEYCODE_BACK) return true
         if (event.keyCode !in EXIT_KEYS) return super.dispatchKeyEvent(event)
-        if (event.action == KeyEvent.ACTION_UP) {
+        val leaves = exitGate.shouldLeave(event.action, event.repeatCount, event.downTime, event.eventTime)
+        if (leaves && !isFinishing) {
             Timber.d("water flashlight left by hardware key %d", event.keyCode)
             lockdown.release(this)
             finish()

@@ -24,6 +24,7 @@ class NoLegalBoundaryTest {
     @Test
     fun `every capability is offered by the sideload build`() {
         assertTrue("health features", capabilities.offersHealthFeatures)
+        assertTrue("body-sensor readings", capabilities.offersBodySensorReadings)
         assertTrue("screen takeover programs", capabilities.offersScreenTakeoverPrograms)
     }
 
@@ -47,16 +48,22 @@ class NoLegalBoundaryTest {
         }
     }
 
-    /** The manifest half: the dashboard's permissions are declared here and in no other source set. */
+    /**
+     * The manifest half (S0064): the body-sensor permissions are declared here and in no other source set;
+     * the dashboard's location and activity-recognition permissions come from the shared manifest.
+     */
     @Test
-    fun `the sideload manifest declares what the dashboard reads and the shared one does not`() {
+    fun `the sideload manifest declares the body sensors and the shared one the rest of the dashboard`() {
         val root = repositoryRoot()
         val noLegal = File(root, "wear/src/noLegal/AndroidManifest.xml").readText()
         val main = File(root, "wear/src/main/AndroidManifest.xml").readText()
 
-        DASHBOARD_PERMISSIONS.forEach { permission ->
+        BODY_SENSOR_PERMISSIONS.forEach { permission ->
             assertTrue("noLegal must declare $permission", noLegal.contains("\"$permission\""))
             assertFalse("shared manifest must not declare $permission", main.contains(permission))
+        }
+        SHARED_DASHBOARD_PERMISSIONS.forEach { permission ->
+            assertTrue("shared manifest must declare $permission", main.contains("\"$permission\""))
         }
         assertFalse(
             "full-screen intent serves a feature this product does not carry",
@@ -74,9 +81,11 @@ class NoLegalBoundaryTest {
     }
 
     private companion object {
-        val DASHBOARD_PERMISSIONS = listOf(
+        val BODY_SENSOR_PERMISSIONS = listOf(
             "android.permission.BODY_SENSORS",
             "android.permission.health.READ_HEART_RATE",
+        )
+        val SHARED_DASHBOARD_PERMISSIONS = listOf(
             "android.permission.ACTIVITY_RECOGNITION",
             "android.permission.ACCESS_FINE_LOCATION",
             "android.permission.ACCESS_COARSE_LOCATION",

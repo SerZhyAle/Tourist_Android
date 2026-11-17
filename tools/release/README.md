@@ -8,10 +8,37 @@ the owner asks for that exact release.
 | --- | --- | --- |
 | `new-release-keys.ps1` | the owner, once | creates the app signing key and the upload key and the `keystore.properties` the build reads, in `P:\ANDROID\Tourist_credentials` |
 | `new-release-keys.ps1 -Rehearsal -Destination temp/<ticket>/keys` | a dry run | the same with throwaway keys and random passwords, under `temp/` only |
-| `preflight.ps1 [-Ref <commit>] [-Keys <file>]` | start of every release | builds and judges every package, writes the verdict (exit 0 PASS, 1 FAIL, 2 could not run) |
+| `preflight.ps1 [-Ref <commit>] [-Keys <file>] [-Version <name>] [-Bundletool <jar>]` | start of every release | builds and judges every package, writes the build verdict (exit 0 PASS, 1 FAIL, 2 could not run) |
 | `update-proof.ps1 -Serial <emulator> -Prior <apk> -Candidate <apk> [-NoLaunch]` | after a PASS | installs the candidate over a real prior install and checks version, install identity and data |
+| `finalize-release.ps1 -Preflight <json> -ManualReview <json> [-DryRun] [-ExcludeWatchFace]` | after the build, device and manual checks | combines the evidence and writes a version-specific verdict; never publishes |
+| `publish-apk.ps1 [-BuildType debug\|release\|all] [-Module <m,..>] [-Variant <v,..>] [-Release <version>] [-Path <apk,..>] [-Destination <dir>] [-WhatIf]` | after any Gradle build; after a pre-flight with `-Release` | copies the built APKs, raw, to the Drive work folder `c:\GD\WORK\Tourist` (`TOURIST_APK_DEST` or `-Destination` change it); builds nothing, never fails a build, leaves a byte-identical file alone, flags a stale output (below) |
+| `check-family-gate.ps1 [-Root <tree>] [-Version <name>] [-OutDir <dir>]` | run by `preflight.ps1`; by hand on request | the family gate (S0053): six release-blocking checks and one PASS or FAIL line naming the version (below) |
+| `check-contract-versions.ps1`, `check-help-docs.ps1`, `check-independence.ps1` | run by `check-family-gate.ps1`; by hand on request | gates 4, 5 and 6 of the family gate, each exit 0 PASS, 1 FAIL, 2 could not run |
+| `test-family-gate.ps1 [-Section contracts\|independence\|help\|gate\|gate-open]` | after editing the family gate scripts | self-test of the three checks and the verdict line on throw-away trees, 29 cases; each section is a run of 3 to 6 seconds |
+| `test-release.ps1` | after editing the reach comparison | checks reach-shrink and reach-expansion cases on synthetic packages |
+| `test-update-proof.ps1` | after editing update proof | checks that occupied or mismatched packages are refused before device writes, using synthetic tools |
+| `test-final-verdict.ps1` | after editing the final verdict | checks the verdict against synthetic passing and failing evidence |
 
 Run every script as `pwsh -NoProfile -File tools/release/<script>.ps1 ..` from the repository root.
+
+## Delivering APKs to the Drive folder
+
+`publish-apk.ps1` is the one script that puts APKs where they are picked up from; nobody copies them by hand. With no
+argument it takes every APK a Gradle build left under `phone`, `wear` and `watchface` (`build/outputs/apk`) and copies
+it as `Tourist_<module>_<variant>_<buildType>.apk`, an unversioned name that overwrites the previous build (for example
+`Tourist_phone_store_debug.apk`, `Tourist_watchface_debug.apk`). A release APK built without the keystore ends in
+`_unsigned` and cannot be installed. The console line of each file carries its size, the `versionName` read from
+`output-metadata.json` and the build time; an output older than 24 hours is flagged `STALE`, because the script copies
+what is on disk and does not build. `-Module phone,wear` and `-Variant store` narrow the set. The launcher at the repository
+root builds and delivers in one step: `.\a.ps1 d` (phone, store, debug), `nd`, `wd`, `wnd`, `wfd`, `da` (all five debug APKs);
+`.\a.ps1 pa` is this script alone (`tools/builders/build-debug.ps1` runs the Gradle call, `--no-daemon`, and then this script
+for exactly the APKs it built). `.\a.ps1` with no command lists every command.
+
+`-Release <version>` copies the APKs of that pre-flight (`temp/release/<version>/packages`) under their own versioned names;
+AABs are never copied. It is an explicit step after the verdict, never part of the pre-flight: the release builds are
+signed with the owner's keys and the folder syncs to the cloud. `-Path` copies named files under their own names;
+`-WhatIf` lists the copies and writes nothing. When `c:\GD\WORK` is not on the machine the script warns and exits 0, so a
+caller's build is never failed by its courtesy copy; a missing source or a failed copy exits 1.
 
 ## Keys and signatures
 
@@ -32,13 +59,16 @@ installed from Play does. The phone and the watch of one variant always share a 
 Layer needs. Without the properties file the release packages are built unsigned, with a warning; without
 the `upload.` keys the Play-bound ones are.
 
+APK signatures are verified with `apksigner`. AAB signatures are checked with `jarsigner` before their
+certificate is read; an altered archive, unsigned entry or multiple signers fails the signature check.
+
 Importing the app signing key into Play (the PEPK step) and keeping a backup of both keys are the owner's,
 in Play Console (S0027).
 
 ## The verdict
 
-`preflight.ps1` judges a commit extracted with `git archive` into `temp/rc/src` (never the working tree, which
-carries other tickets' work) and writes `temp/release/<versionName>/`: `preflight.json` and `preflight.md`
+`preflight.ps1` judges a commit extracted with `git archive` into a unique directory under `temp/rc/` and
+writes `temp/release/<versionName>/`: `preflight.json` and `preflight.md`
 (the verdict naming the version), `build.log`, `build-logic.log`, `drift.log`, one log per gate, `packages/`,
 `reach-candidate.json`, `permissions.md`.
 
@@ -46,13 +76,21 @@ The release is where the full build and every check above 5 seconds run (TESTING
 tier between releases is `tools/fast-check.ps1`, `CLAUDE.md` section 7). The pre-flight runs all of it on the
 judged source:
 
-- the port-ledger drift check;
+- the port-ledger drift check and, right after it, the family gate (the next section);
 - the script gates: the help gate with freshness (`check-help.ps1`), the UI source gate
-  (`check-unified-ui.ps1`), the documentation gate (`check-docs.ps1 -Check all`), and the self-tests
-  `test-docs.ps1` and `test-port-ledger.ps1`;
+  (`check-unified-ui.ps1`), the string and documentation gates, the site gate (`check-site.ps1`, S0057), the promotion gate
+  (`tools/promotion/assert-promotion.ps1`, S0012), and their self-tests, including
+  `test-release.ps1` for reach, `test-update-proof.ps1` for update-proof preconditions, and
+  `test-final-verdict.ps1` for the combined verdict, `test-family-gate.ps1` for the family gate, `tools/parity/test-parity.ps1`
+  for the parity map's check and `tools/promotion/test-promotion-gate.ps1` for the promotion gate;
 - the build-logic unit tests (`gradlew -p build-logic :convention:test`);
-- one Gradle invocation over `:phone:test`, `:wear:test`, `:watchface:test` (every variant's unit suite,
-  `HelpGateTest` and `UnifiedUiComponentsTest` included) and every release APK and AAB.
+- one Gradle invocation per family, each running its unit suite and release APK and AAB tasks. All three use
+  one instant and the corresponding family-specific pinned versionCode, including the watch's separate band.
+
+Without `-Version`, a tag ref `v<versionName>` supplies the version; otherwise a fresh local clock reading
+does. `-Version` pins an already chosen version for a retry and must match a version-bearing tag ref. A
+version's existing output is never overwritten: use another `-OutRoot` to retain both attempts. A failed or
+interrupted pre-flight keeps its scratch and any written verdict under a unique `pending-*` directory.
 
 Each check is PASS, WARN, OPEN or FAIL:
 
@@ -60,12 +98,17 @@ Each check is PASS, WARN, OPEN or FAIL:
   test, a missing or unsigned package, a debug or mixed signature, a wrong id or version, a reach shrink,
   native code without notices).
   Any FAIL makes the verdict FAIL.
-- **OPEN** is a release precondition outside the build: rehearsal keys, a working-tree snapshot, families not
-  registered in PACKAGE-VERSIONING, a contract row not verified, no privacy page, no channel declared. The
-  verdict can be PASS with OPEN checks; it is **shippable** only when it is PASS and nothing is OPEN.
+- **OPEN** includes rehearsal keys, a working-tree snapshot, missing family registration, unverified contract
+  rows and manual checks. Supply the standalone Android bundletool JAR with `-Bundletool` or
+  `TOURIST_BUNDLETOOL_JAR` to read each AAB's base manifest, version, permissions, SDK, features and native
+  base-module ABIs; without it bundle metadata is OPEN. Compare `permissions.md` with the privacy pages and Play data
+  safety, review the third-party inventory and notice contents, and check Play countries, age rating, form
+  factors and bundle targeting separately. Code or fonts without a notice file stay OPEN until inventoried.
 - **WARN** is the release plan not validating; reconcile it and carry on.
 
-`-WorkingTree` judges a snapshot of the tree for a dry run; its verdict is never shippable.
+`-WorkingTree` judges tracked and non-ignored untracked files, including `PLAN/`, as a snapshot for a dry run.
+The build verdict records `buildReady` only when it has no FAIL or OPEN checks. Its `shippable` field is
+always false: it does not combine the device and manual evidence into a final release verdict.
 
 The help pages are refreshed before the candidate commit is cut, so the pre-flight's help gate judges them:
 the debug build on an emulator, `tools/help/capture-help.ps1`, `build-help.ps1`, `check-help.ps1`
@@ -76,11 +119,98 @@ into the same folder:
 - the help walk, `tools/help/walk-help.ps1`, on the candidate's debug build;
 - the UI device matrix, `tools/ui/run-ui-contracts.ps1` on its `S0015_` AVD (`tools/ui/README.md`).
 
-A FAIL in any of them blocks the release.
+A FAIL in any of them blocks the release. `finalize-release.ps1` reads the build verdict, validates every
+packaged file against its recorded SHA-256 and requires the update proofs for both phone and watch variants
+and the face. Each proof names the exact candidate APK by hash. `-ExcludeWatchFace` is for a release whose
+owner has decided the face does not ship; it is not accepted for a dry run. A real release needs a commit
+source and no unresolved build, contract or key preconditions. A dry run may retain the external OPEN
+preconditions and writes `dry-run-verdict.json` with `shippable: false`.
+
+The manual review is a JSON file beside the evidence it names. `preflightSha256` is the SHA-256 of this run's
+`preflight.json`, in lowercase. Each evidence file lives inside the pre-flight output folder; its relative
+path and SHA-256 bind the review to the actual file. The reviewer records seven PASS checks: `privacy`,
+`distribution-reach`, `notices-review`, `help-walk`, `ui-matrix`, `independence-absent` and `independence-beside` (the last
+two are the device half of the independence proof, below). If an update proof cannot inspect data,
+add a `data-<package-key>` review with independent preservation evidence. A launcherless watch face with no
+prior data files needs no such review. If the `notices` check is OPEN, add a `notices` review with the
+completed inventory and its outcome; a FAIL for a missing required notice cannot be overridden. Example shape:
+
+```json
+{
+  "version": "<preflight version>",
+  "preflightSha256": "<sha256 of preflight.json>",
+  "reviewer": "<reviewer>",
+  "checks": [
+    { "id": "privacy", "status": "PASS", "evidence": "<what was checked>", "file": "reviews/privacy.txt", "sha256": "<sha256 of the evidence file>" }
+  ]
+}
+```
+
+Each of the other required checks uses the same shape. A missing or mismatched review, proof, artifact or
+required gate yields FAIL. A manual review cannot turn a failed build check into PASS. The real verdict is
+`release-verdict.json`; the release operation must consume its PASS for the same version before shipping.
 
 Beside the sweep and outside its verdict (S0013 decision 8.4: release candidate only, not a gate), the stand's
 measurements run on the candidate's debug build: the S0013 matrix (`PLAN/S0013_deep-dynamic-audit/INDEX.md`) and the
 soak re-measure of S0021 (section 6.4 of that ticket, about 2 hours of emulator time).
+
+## The family gate
+
+This product is one of a family: the standalone app of one FastMediaSorter sub-program, kept in step with it
+(`CLAUDE.md` section 2). The family gate (S0053, `check-family-gate.ps1`) is what keeps that true at every release. The
+pre-flight runs it on the judged source right after the drift check and records one row per gate, then the verdict line
+that `finalize-release.ps1` requires:
+
+```
+FAMILY GATE: PASS for <version> - 6 of 6 gates PASS
+FAMILY GATE: FAIL for <version> - 3 of 6 gates PASS; not PASS: family-drift, family-parity, ..
+```
+
+| Gate (check id) | Red when | Cleared by |
+| --- | --- | --- |
+| `family-drift` | a FastMediaSorter file the ledger ported has changed and nobody carried it or wrote a decision (`check-drift.ps1`, no lag budget) | `record-port.ps1 -Refresh` with the help and strings of the carry, or `decide-drift.ps1` |
+| `family-new-source` | a FastMediaSorter file inside `docs/port-scope.json` has no ledger row and no exclusion; no scope file is red too | `record-port.ps1` or `exclude-source.ps1` |
+| `family-parity` | an active FastMediaSorter feature record of the kit scope has no row in `docs/kit-parity.jsonl`, a row is invalid, or a `gap` row is open without an owner exception | the port ticket closes and the row becomes `present`; or the owner's acceptance, `record-parity.ps1 -AcceptGap` (`tools/parity/README.md`) |
+| `family-contracts` | a pointer of `docs/contracts/` names an older version than the catalog registry | read the contract's change rows and update the pointer; or a dated row in the pointer README's "Version exceptions" |
+| `family-help-docs` | a help page that a ledger row maps to is missing in a shipped locale or differs from its rebuild (`tools/help/build-help.ps1` from the prose and strings), or a `{ui:..}` name does not resolve | `build-help.ps1` and commit the pages |
+| `family-independence` | a file of the build surface (Gradle files, `build-logic`, `.github`, every module's main and test sources) names the FastMediaSorter tree or its `TOURIST_FMS_ROOT`, imports its package, or reaches into another product's folder, or a script outside the declared readers calls `Get-SourceRoot` | remove the reference; the drift and parity scripts are the only readers |
+
+A gate that cannot run (no FastMediaSorter root, no catalog) is `OPEN`, and the verdict is FAIL: no verdict stops the
+release. Measured 2026-11-14 on this workstation: drift 1.1 s, parity 0.8 s, contracts 0.3 s, help-docs 2.2 s,
+independence 0.5 s, all of them under 5 seconds each; the gate and its parts run only at the release (the between-releases
+rungs stay `tools/fast-check.ps1 -Area drift` and `-Area parity`).
+
+What the gate does not prove: that a help page's prose states what a carried change now does (a reading, written in the
+ticket audit of the carry), and that no Gradle plugin reads the other product (a static scan sees the build's own files).
+The device half below carries both ends of that.
+
+### Independence on a device (the device half)
+
+Handoff section 9 items 1, 4 and 5: the kit works with FastMediaSorter absent, installs and updates on its own. Run it on
+the candidate packages after the pre-flight PASS, on emulators or devices, and record each result as a review check of the
+manual review file (`finalize-release.ps1` requires both):
+
+1. **`independence-absent` - FastMediaSorter not installed.** On a device or emulator whose package list holds no
+   `com.sza.fastmediasorter*` package (`adb shell pm list packages | findstr fastmediasorter` prints nothing; keep that
+   output as the evidence file), install the candidate release packages (phone, watch app, watch face) and walk every
+   kit surface on both form factors: the Tourist dashboard with its compass tile and every other tile, SOS, the water
+   flashlight, the screen and camera flashlights, the stopwatch, the counter, the settings, the phone-to-watch unit
+   hand-over, the help. Every surface opens and does its work with no prompt that mentions another app. A watch pairs with
+   the phone of the same variant only.
+2. **`independence-beside` - installed beside FastMediaSorter.** The application ids differ, so both install. On one
+   device or emulator install a current FastMediaSorter build and the candidate packages together, then check there is no
+   clash: the notifications of SOS and of the lights are the Tourist app's own and open it; the home-screen widgets of each
+   app appear in the picker under their own names and work; with a phone paired to a watch, a Tourist SOS or unit change
+   from the watch reaches the Tourist phone only (the Data Layer paths are `/tourist/` here and `/fms/` there) and the
+   FastMediaSorter watch app is unaffected; the camera torch lit by one app is either taken or reported in use by the other,
+   never a crash and never left lit after both are closed. Then update the Tourist packages over a prior Tourist build with
+   FastMediaSorter still installed (`update-proof.ps1`, whose prior is always a Tourist package): FastMediaSorter's
+   `versionCode`, `lastUpdateTime` and data are unchanged, and Tourist's data survived.
+3. **The update itself** is the existing update proof of invariant 6 (one `update-proof.ps1` PASS per shipping package,
+   a real prior install, never only a fresh one); item 2 adds only that FastMediaSorter is untouched by it.
+
+A FAIL in either blocks the release like any other. The evidence of each is a file inside the pre-flight output folder,
+bound into the review by its path and SHA-256 (the shape above).
 
 ## Reach
 
@@ -90,10 +220,38 @@ is compared per package (phone and wear per variant, the watch face): a higher m
 required feature is a FAIL that needs an owner decision before the release. Countries and form factors are
 console settings and are checked in the console (S0027).
 
+## Google Play (`GOOGLE-PLAY` 0.1)
+
+The product's Play boundary is the shared contract `GOOGLE-PLAY` 0.1 (pointer `docs/contracts/GOOGLE-PLAY.md`, S0079).
+Its three rungs map to this folder and to the release record `docs/play/PLAY_RELEASE_RECORD.md`:
+
+- **Rung 1, the record.** Signing choice and both fingerprints, countries, the internal-testing join link, each review
+  batch and each verdict live in `docs/play/PLAY_RELEASE_RECORD.md`, per console app.
+- **Rung 2, before a bundle is offered.** The pre-flight builds a universal APK from each AAB (`bundletool build-apks
+  --mode=universal`; bundletool is required, otherwise the row is OPEN), reads its badging and its merged manifest with
+  `aapt2`, writes `play-facts.json`, and runs `check-play-upload.ps1` against `play-history.json`: `play-version`
+  (rule 6, every code above every code the console app used, phone and watch together), `play-target-api` (rule 8, the
+  floors of `targetApiFloors`, OPEN when read more than 30 days before the run: re-read Play's target-API page and update
+  them), `play-reach` (rule 9, no new required feature, no higher minSdk, no dropped ABI against the release before) and
+  `play-fgs` (rule 22, no foreground-service type the release before did not carry, and none that App content does not
+  declare). Its self-test is `test-play-upload.ps1` (14 cases, 1.6 s measured 2026-11-15).
+- **After an upload**, the release that put the bundles on a track adds their versionCodes to `usedVersionCodes` and the
+  `play-facts.json` packages as `lastRelease` in `play-history.json`, and the console's App content foreground-service
+  state to `declaredFgsTypes`, in the same change that records the batch in the release record.
+- **Rung 3, the read-back.** No Play Developer API publisher exists here: the owner uploads, saves and sends in the
+  console, so the track per versionCode (rules 12, 15) and the review mode (rule 18: `console, sent by the owner`) are read
+  from the console and written to the release record. The public half is `read-play-public.ps1`: one line per app and
+  listing language with the HTTP status, the title and the "Updated on" date; exit 0 only when every page answers 200
+  (1.3 s measured 2026-11-15, all six pages 404 while nothing is published). It runs after approval, and its output is
+  kept with the release.
+
 ## Update proof
 
-Emulator only: the script uninstalls the package first. The prior package is installed fresh and launched, the
-candidate goes over it with `adb install -r`, and the device must report the candidate's versionCode with the
-same `firstInstallTime`; on a userdebug image (`adb root`) every data file of the prior install must still be
-there, on a Wear image that refuses root the data step is SKIP. For a dry run the prior is the package of an
-earlier pre-flight; for a release it is the package last shipped on that channel.
+Emulator only: use a separate clean emulator for each package sharing an application id. The script refuses
+an existing install and does not uninstall it. It checks identity and version order before installing the
+prior package, then launches it and installs the candidate with `adb install -r`. The device must report the
+candidate's versionCode with the same `firstInstallTime`. On a userdebug image (`adb root`) every prior data
+file must remain with the same SHA-256, excluding caches. If root is refused, or a launcherless package
+has no files to compare, the data step is SKIP. For a dry run the prior is the package of an earlier
+pre-flight, at least 15 minutes before the candidate; for a release it is the package last shipped on that
+channel.

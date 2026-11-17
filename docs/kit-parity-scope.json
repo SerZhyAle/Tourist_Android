@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "inventory": "docs/ALL_FEATURES.jsonl",
+  "sourceRootVariable": "TOURIST_FMS_ROOT",
+  "areas": [
+    "Programs & Tools",
+    "Wear OS",
+    "Widgets",
+    "Permissions",
+    "Localization"
+  ],
+  "includeText": "(?i)tourist|\\bsos\\b|flashlight|\\btorch\\b|stopwatch|compass|altitude|sunrise|sunset|satellite|gnss|trip distance|touch lock|barometer|gyroscope|magnetometer|unit system|imperial|distress|hik(e|ing)",
+  "includeIds": [
+    "settings-navigation.color-theme-selection",
+    "settings-navigation.app-language-selection",
+    "settings-navigation.language-marked-by-endonym",
+    "ui.interface-languages",
+    "settings-navigation.custom-color-themes",
+    "settings-navigation.sos-and-taskbar-height-survive-a-backup-restore",
+    "settings-navigation.wear-os-companion-settings-sync",
+    "settings-navigation.wear-two-way-settings-sync",
+    "wear.selective-resource-transfer-to-watch",
+    "settings.power-saving-mode",
+    "settings.power-saving-no-battery-reason",
+    "settings.prevent-sleep-on-every-screen",
+    "settings.disable-animations",
+    "settings-navigation.player-only-keep-screen-on",
+    "settings-navigation.switched-off-programs-stay-closed-at-every-entry",
+    "settings-navigation.add-widget-to-home-screen-picker",
+    "ui.one-sub-program-registry-across-surfaces",
+    "ui.programs-menu-follows-the-sub-program-registry",
+    "ui.main_programs_panel",
+    "settings-navigation.quick-launch-panel-in-programs-menu",
+    "launcher.app-icon-shortcuts-sub-programs",
+    "settings-navigation.in-app-help-pages-f1-and-help-button",
+    "settings-navigation.in-app-help-pages-for-resources-programs-tools",
+    "settings-navigation.in-app-help-broadcast-control-page",
+    "settings-navigation.header-help-actions-for-screen-pages",
+    "user-interface.wear-round-safe-screen-layout",
+    "general.unit-system-value-row-placement",
+    "settings.unit-system-app-wide-with-wear-sync",
+    "settings.unit-system-drives-every-format",
+    "settings.unit-system-survives-a-settings-backup-and-restore"
+  ],
+  "groups": [
+    {
+      "key": "other-programs",
+      "basis": "handoff-non-goal",
+      "reason": "Another FastMediaSorter program (calculator, mini-game, live broadcast, notes, feedback) or a broadcast control. The kit is the Tourist dashboard, SOS, the lights and the stopwatch (handoff section 2 goal 1); everything else of FastMediaSorter is the sorter (non-goal 1)."
+    },
+    {
+      "key": "mirror-program",
+      "basis": "agent-decision",
+      "reason": "The lit front-camera mirror is a FastMediaSorter program next to the flashlights, but handoff section 2 does not list it and no owner decision names it. Kept out of the kit on the handoff goal list; the owner may turn it into a gap."
+    },
+    {
+      "key": "launcher-gadgets",
+      "basis": "handoff-non-goal",
+      "reason": "FastMediaSorter launcher-mode gadgets and desktop surfaces (handoff section 2 non-goal 2): they live in the launcher, not in the kit."
+    },
+    {
+      "key": "sorter-widgets",
+      "basis": "handoff-non-goal",
+      "reason": "A home-screen widget of a sorter function (camera, OCR, audio, slideshow, favourites, scheduled tasks, resource launch, calculator). The kit widgets (Tourist, stopwatch, both flashlights) are rows of their own."
+    },
+    {
+      "key": "program-registry-surfaces",
+      "basis": "handoff-source-map",
+      "reason": "The program registry that launches the kit inside FastMediaSorter (programs menu, programs panel, quick-launch panel, widget picker, app-icon shortcuts, per-program off switches) does not come along: this product has its own start screen and no off switches (handoff section 5 seams; ledger decision of BaseActivity.kt)."
+    },
+    {
+      "key": "sorter-wide-settings",
+      "basis": "agent-decision",
+      "reason": "A FastMediaSorter-wide setting or backup path (power saving, animations, settings backup and restore, custom colour themes, player-only keep-awake). The kit stores a handful of preferences (handoff section 5, Stored state) and has no settings backup. Recommended to confirm; the owner may turn a row into a gap."
+    },
+    {
+      "key": "phone-permissions-screen",
+      "basis": "agent-decision",
+      "reason": "The sorter's Settings > Permissions screen and its in-app explanations. The kit asks in context (the dashboard permission card, S0004; S0008 tactical decision 4) and declares four runtime permissions. Recommended to confirm; the owner may turn a row into a gap."
+    },
+    {
+      "key": "sorter-permissions",
+      "basis": "handoff-non-goal",
+      "reason": "A permission or service of a sorter function (contacts, SFTP host key, background data sync), none of which the kit has."
+    },
+    {
+      "key": "locales-beyond-three",
+      "basis": "owner-decision",
+      "reason": "The kit ships en, ru and uk; other locales are optional (handoff section 3, Localization: owner decision of 2026-10-02)."
+    },
+    {
+      "key": "network-monitor-and-speed",
+      "basis": "handoff-non-goal",
+      "reason": "Network Monitor, speed tests and network indicators are sorter diagnostics (handoff non-goal 1). The GNSS data source the dashboard reads was ported on its own (section 5)."
+    },
+    {
+      "key": "keyword-hit-not-kit",
+      "basis": "keyword-noise",
+      "reason": "The text mentions a kit word (a flashlight, a compass, a speed) but the function is not a kit function."
+    },
+    {
+      "key": "watch-media-and-home-sections",
+      "basis": "handoff-non-goal",
+      "reason": "Watch media browsing, players, files, thumbnails, transfer, favourites and the home sections and recent rows built from them, and the store-watch surface of those: the sorter's watch half, left behind by S0008 section 5.2 (handoff non-goal 1)."
+    },
+    {
+      "key": "watch-streams-broadcast-and-exchange",
+      "basis": "handoff-non-goal",
+      "reason": "Watch streams, live broadcast, listening, casting and the exchange server (handoff non-goal 1; S0008 section 5.2)."
+    },
+    {
+      "key": "watch-network-sources",
+      "basis": "handoff-non-goal",
+      "reason": "Network resources and endpoints on the watch (handoff non-goal 1; S0008 section 5.2)."
+    },
+    {
+      "key": "watch-other-programs",
+      "basis": "handoff-non-goal",
+      "reason": "Watch programs outside the kit: calculator, mini-game, voice recorder, Network Monitor, system information, motion monitor, heart-rate diagnostic, clipboard, screenshot, logs, scheduled messages, web portal (S0008 section 5.2)."
+    },
+    {
+      "key": "watch-companion-and-sync",
+      "basis": "handoff-source-map",
+      "reason": "The sorter's Wear companion window and its settings and resource sync, wallpaper and colour schemes: only the unit system crosses, phone to watch, one way (handoff section 5; S0008 section 5.2)."
+    },
+    {
+      "key": "watch-settings-and-onboarding",
+      "basis": "recorded-decision",
+      "reason": "The watch settings screens, the first-run welcome and permission walk, and the permissions screen of the watch: left behind by S0008 section 5.2; the dashboard asks for its own grants (S0008 tactical decision 4). Recommended to confirm; the owner may turn a row into a gap."
+    },
+    {
+      "key": "watch-tiles-complications",
+      "basis": "handoff-non-goal",
+      "reason": "Wear OS tiles and complications of the sorter (resources, streams, programs); tourist watch complications are a handoff non-goal (section 2) and S0008 section 5.2 left tiles and complications behind."
+    },
+    {
+      "key": "watch-face-customisation",
+      "basis": "recorded-decision",
+      "reason": "Watch-face slots, clock styles and the backdrop photo: this product's face has no style provider or customisation (ledger decision of watchface.xml, 2026-11-14) and its slots are system complications (S0009)."
+    }
+  ]
+}

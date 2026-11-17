@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Турист</string>
-    <string name="skeleton_placeholder">Походный набор ещё не приехал; этот экран-заполнитель заменит стартовый экран одной из следующих фаз.</string>
     <string name="distribution_store">издание store</string>
     <string name="distribution_no_legal">издание noLegal</string>
     <string name="unit_speed_kmh">%1$s км/ч</string>
@@ -187,7 +186,7 @@
     <string name="front_flashlight_brightness_level">Яркость %1$d из %2$d</string>
     <string name="physical_flashlight_unavailable">Фонарик камеры сейчас недоступен. Попробуйте ещё раз.</string>
     <string name="water_flashlight_title">Водный фонарь</string>
-    <string name="water_flashlight_locked_hint">Заблокировано. Используйте кнопки</string>
+    <string name="water_flashlight_locked_hint">Заблокировано. Чтобы выйти, удерживайте клавишу громкости 2 секунды или быстро нажмите её 3 раза</string>
     <string name="widget_front_flashlight_label">Экранный фонарик</string>
     <string name="widget_front_flashlight_description">Включает экранный фонарик в одно касание</string>
     <string name="widget_water_flashlight_label">Водный фонарь</string>
@@ -295,6 +294,23 @@
     <string name="settings_resource_index">Ресурсы: автономная справка и лицензия MIT. Сопутствующий циферблат содержит свои шрифты и уведомления сторонних компонентов.</string>
     <string name="settings_related">Другие продукты</string>
     <string name="settings_related_description">FastMediaSorter упорядочивает и воспроизводит медиа. StreamsPlayer воспроизводит аудио- и видеопотоки. Tourist - самостоятельное приложение.</string>
+    <!-- Предложение установить приложение и циферблат на часы (S0066): перенесено из FastMediaSorter S4009 и S4012. -->
+    <string name="later">Позже</string>
+    <string name="settings_watch">Часы</string>
+    <string name="settings_watch_description">Циферблат «Турист» для Wear OS 6 и новее. Кнопка отправляет его страницу в Google Play на подключённые часы или открывает её здесь, если часы не отвечают.</string>
+    <string name="wear_watchface_button">Получить циферблат</string>
+    <string name="wear_watchface_opened">Открыто на часах %1$s - нажмите «Установить» на часах.</string>
+    <string name="wear_watchface_no_watch">Часы не подключены - страница циферблата открывается здесь.</string>
+    <string name="wear_watchface_no_store">На часах нет Google Play - страница циферблата открывается здесь.</string>
+    <string name="wear_install_offer_title">Подключены часы</string>
+    <string name="wear_install_offer_message">Часы %1$s подключены к этому телефону. Установите «Турист» на часы, чтобы пользоваться панелью показаний, SOS, водным фонарём и секундомером прямо с запястья, и получите циферблат «Турист».</string>
+    <string name="wear_install_offer_message_face_only">«Турист» уже установлен на часах %1$s. Получить и циферблат «Турист»?</string>
+    <string name="wear_install_offer_app">Установить на часы</string>
+    <string name="wear_install_offer_face">Циферблат</string>
+    <string name="wear_install_offer_app_no_watch">Часы не подключены - страница приложения для часов открывается здесь.</string>
+    <string name="wear_install_offer_app_no_store">На часах нет Google Play - страница приложения для часов открывается здесь.</string>
+    <string name="wear_install_failed">Не удалось связаться с часами. Попробуйте ещё раз.</string>
+    <string name="wear_install_no_browser">Не найден браузер для открытия страницы магазина.</string>
     <string name="group_state_expanded">Развёрнуто</string>
     <string name="group_state_collapsed">Свёрнуто</string>
     <string name="settings_license_title">Лицензия</string>

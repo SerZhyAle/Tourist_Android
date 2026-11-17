@@ -33,17 +33,27 @@ $script:Problems = New-Object System.Collections.Generic.List[string]
 function Add-Problem([string]$Text) { $script:Problems.Add($Text); Write-Host "  problem: $Text" -ForegroundColor Red }
 
 $script:Ui = @{}
+$script:Wear = @{}
 $script:Where = ''
 
 function Expand-Ui {
-    # {ui:string_name} -> the name the UI shows in this locale, in bold (rule 13: one string source, so a
-    # renamed button is renamed in its help by the same edit).
+    # {ui:string_name} -> the name the phone UI shows in this locale, in bold (rule 13: one string source, so a
+    # renamed button is renamed in its help by the same edit). {wear:string_name} is the same for a name the
+    # watch app shows (S0061, CONTEXT-HELP 0.4): the page that names a watch screen takes its words from the
+    # watch's own strings.
     param([string]$Text)
-    return [regex]::Replace($Text, '\{ui:([A-Za-z0-9_]+)\}', {
+    $withUi = [regex]::Replace($Text, '\{ui:([A-Za-z0-9_]+)\}', {
             param($m)
             $k = $m.Groups[1].Value
             if ($script:Ui.ContainsKey($k)) { return '**' + $script:Ui[$k] + '**' }
             Add-Problem "$($script:Where) : unknown UI string '$k'"
+            return $m.Value
+        })
+    return [regex]::Replace($withUi, '\{wear:([A-Za-z0-9_]+)\}', {
+            param($m)
+            $k = $m.Groups[1].Value
+            if ($script:Wear.ContainsKey($k)) { return '**' + $script:Wear[$k] + '**' }
+            Add-Problem "$($script:Where) : unknown watch string '$k'"
             return $m.Value
         })
 }
@@ -98,6 +108,7 @@ foreach ($locale in $Locales) {
     Write-Host "== $locale"
     $strings = Read-Strings $locale
     $script:Ui = $strings
+    $script:Wear = Read-WearStrings $locale
     $chrome = $chromeAll.locales.$locale
     if ($null -eq $chrome) { Add-Problem "chrome.json has no '$locale' block"; continue }
     $product = $strings['app_name']
@@ -204,7 +215,10 @@ foreach ($locale in $Locales) {
             $sometimes = ((Get-Prop $e 'shot' $true) -eq $false)
             $null = $sb.AppendLine("  <details class=`"el`" id=`"$($e.anchor)`">")
             $notShown = @(Get-Prop $shot 'missing' @()) -contains $e.anchor
-            $pill = if ($sometimes) { ' <span class="pill">' + (ConvertTo-HtmlText $chrome.sometimes) + '</span>' }
+            $onWatch = ((Get-Prop $e 'on') -eq 'watch')
+            if ($onWatch -and -not (Get-Prop $chrome 'onWatch')) { Add-Problem "$helpId/$locale : chrome.json has no 'onWatch' label for element '$($e.anchor)'" }
+            $pill = if ($onWatch) { ' <span class="pill">' + (ConvertTo-HtmlText (Get-Prop $chrome 'onWatch' '')) + '</span>' }
+            elseif ($sometimes) { ' <span class="pill">' + (ConvertTo-HtmlText $chrome.sometimes) + '</span>' }
             elseif ($notShown) { ' <span class="pill">' + (ConvertTo-HtmlText $chrome.notShown) + '</span>' }
             else { '' }
             $null = $sb.AppendLine("    <summary><span class=`"mk`">$n</span><span><span class=`"name`">$(ConvertTo-HtmlText $ename)</span>$pill<span class=`"one`">$(Convert-Prose $prose.one)</span></span></summary>")

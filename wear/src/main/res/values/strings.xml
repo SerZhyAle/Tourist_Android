@@ -57,6 +57,8 @@
     <string name="wear_tourist_metric_uv_index">UV index</string>
     <string name="wear_tourist_detail_declination">Compass shows magnetic north; true north differs by %1$s°</string>
     <string name="wear_section_apps">Programs</string>
+    <string name="wear_navigate_back">Go back</string>
+    <string name="wear_close_app">Exit app</string>
     <string name="wear_tourist_metric_feels_like">Feels like</string>
     <string name="wear_stopwatch_start_all">Start all</string>
     <string name="wear_tourist_metric_sun">Sun</string>

@@ -14,6 +14,12 @@ object HelpResolver {
     private const val MAX_INHERIT_DEPTH = 8
 
     /**
+     * The help button's view entries, under the three names the surfaces use (CONTEXT-HELP 0.3 item K): each
+     * surface lists the button as an element whose entry explains it, and that entry is never the target of F1.
+     */
+    private val HELP_BUTTON_VIEWS = setOf("helpButton", "action_help", "helpDialogButton")
+
+    /**
      * Rule 3: the key and the button resolve through the same id and open the same form. [anchor] is
      * an element's anchor on the page; without one the surface's own `anchor` (an `inherit` dialog's
      * entry in its parent's page) applies, and without that the top of the page.
@@ -42,12 +48,15 @@ object HelpResolver {
      * The help a window asks for when F1 is pressed or its button is tapped. Null when the class is not a
      * surface of the map, when the map gives it no help, or when the window deliberately does not ask
      * (`ask: off`, the lock-bearing flashlights). [focusedViewEntry] is the resource entry name of the view
-     * holding the focus: an element with its own entry sends F1 to that entry's anchor (rule 3).
+     * holding the focus: an element with its own entry sends F1 to that entry's anchor (rule 3), except the help
+     * button, whose F1 opens what its tap opens - the top of the page (item K).
      */
     fun resolveHost(map: HelpMap, hostClassName: String, focusedViewEntry: String? = null): HelpTarget? {
         val surface = map.surfaceForHost(hostClassName) ?: return null
         if (!surface.asksOnWindow) return null
-        val anchor = focusedViewEntry?.let { entry -> surface.elements.firstOrNull { it.view == entry }?.anchor }
+        val anchor = focusedViewEntry
+            ?.takeUnless { it in HELP_BUTTON_VIEWS }
+            ?.let { entry -> surface.elements.firstOrNull { it.view == entry }?.anchor }
         return resolve(map, surface.id, anchor)
     }
 

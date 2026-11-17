@@ -4,12 +4,12 @@
     "en": {
       "summary": "A tally counter: add, subtract, set a starting number, keep a history.",
       "lead": "The counter tallies anything you count by hand on the way. Each count is one tap on **+1**; the number is kept when you leave the screen or close the app. Open it from the dashboard: tap the {ui:tourist_tile_counter} tile, then tap the big card.",
-      "alt": "The {ui:tourist_tile_counter} screen: the count in large figures with the starting number under it, the buttons **-1** and **+1**, the {ui:tourist_counter_extra_steps} switch, the buttons {ui:tourist_counter_set_start} and {ui:tourist_counter_reset}, and the {ui:tourist_counter_history} list; the Help button is in the top-right corner.",
+      "alt": "The {ui:tourist_tile_counter} screen: the count in large figures with the starting number under it, the buttons **-1** and **+1**, the {ui:tourist_counter_extra_steps} checkbox, the buttons {ui:tourist_counter_set_start} and {ui:tourist_counter_reset}, and the {ui:tourist_counter_history} list; the Help button is in the top-right corner.",
       "order": [
         "Read the count {e-value}: the large number is the current count, with the starting number under it.",
         "If the count should not begin at 0, press {ui:tourist_counter_set_start} {e-start} first: the number you enter becomes the count at once.",
         "Tap the **+1** button {e-plus-one} for each item you count, and the **-1** button {e-minus-one} to correct a miscount.",
-        "For larger steps switch on {ui:tourist_counter_extra_steps} {e-extra-steps} and use the extra buttons.",
+        "For larger steps turn on {ui:tourist_counter_extra_steps} {e-extra-steps} and use the extra buttons.",
         "When one count is finished, press {ui:tourist_counter_reset} {e-reset} and confirm: the result goes to the history and the count returns to the starting number.",
         "Look up earlier results in {ui:tourist_counter_history} {e-history}; the {ui:tourist_counter_clear_history} button there empties the list after you confirm.",
         "Press {e-help} to read this page again."
@@ -40,10 +40,10 @@
         },
         "e-extra-steps": {
           "one": "Shows buttons for larger steps.",
-          "what": "A switch that shows or hides six more buttons - **+3**, **+5**, **+10**, **+50**, **+100** and **+1000** - each adding that many at once. They only add; there are no larger subtract buttons.",
+          "what": "A checkbox that shows or hides six more buttons - **+3**, **+5**, **+10**, **+50**, **+100** and **+1000** - each adding that many at once. They only add; there are no larger subtract buttons.",
           "why": "Use them when you count in groups or the number is large.",
           "next": "The checkbox is remembered, so the buttons are still there the next time you open the counter.",
-          "undo": "Switching it off hides the buttons and changes no number."
+          "undo": "Turning it off hides the buttons and changes no number."
         },
         "e-start": {
           "one": "Sets the number the count begins from.",
@@ -75,6 +75,15 @@
           "why": "It explains the counter with a picture, without a network.",
           "undo": "Opening it changes nothing; Back closes it.",
           "shortcut": "[[F1]] on a connected keyboard does the same."
+        },
+        "e-watch": {
+          "name": "The watch",
+          "one": "The watch has its own counter, opened from the dashboard.",
+          "what": "On the watch the program {wear:wear_tourist_counter} opens from the tile {wear:wear_tourist_counter} of the watch dashboard. It shows the count in large type, a big {wear:wear_tourist_counter_add_one} button with a small {wear:wear_tourist_counter_subtract_one} button beside it, the checkbox {wear:wear_tourist_counter_extra_steps} for larger steps, the chips {wear:wear_tourist_counter_start} and {wear:wear_tourist_counter_reset}, and below them the {wear:wear_tourist_counter_history} of finished counts. The watch keeps its own count; it is not shared with the counter of the phone.",
+          "why": "Tally people, laps or anything else from the wrist, without taking the phone out.",
+          "next": "The count changes at once and is kept after the program closes. {wear:wear_tourist_counter_reset} and {wear:wear_tourist_counter_clear_history} ask for confirmation first. The arrow {wear:wear_navigate_back} at the left edge returns to the dashboard.",
+          "undo": "{wear:wear_tourist_counter_subtract_one} takes one off. A reset saves the current count to the {wear:wear_tourist_counter_history}; {wear:wear_tourist_counter_clear_history} deletes that list for good.",
+          "tip": "The counter is on the watch only in the edition installed outside the store, because the dashboard tile is what opens it."
         }
       },
       "related": [
@@ -121,7 +130,7 @@
         },
         "e-extra-steps": {
           "one": "Показывает кнопки для крупных шагов.",
-          "what": "Переключатель показывает или прячет ещё шесть кнопок - **+3**, **+5**, **+10**, **+50**, **+100** и **+1000**; каждая сразу прибавляет столько. Они только прибавляют: крупных кнопок вычитания нет.",
+          "what": "Флажок показывает или прячет ещё шесть кнопок - **+3**, **+5**, **+10**, **+50**, **+100** и **+1000**; каждая сразу прибавляет столько. Они только прибавляют: крупных кнопок вычитания нет.",
           "why": "Удобно, когда считаете группами или число большое.",
           "next": "Положение флажка запоминается, поэтому кнопки на месте и при следующем открытии счётчика.",
           "undo": "Выключение прячет кнопки и не меняет ни одно число."
@@ -156,6 +165,15 @@
           "why": "Она объясняет счётчик с картинкой и без сети.",
           "undo": "Открытие ничего не меняет; «Назад» закрывает справку.",
           "shortcut": "[[F1]] на подключённой клавиатуре делает то же самое."
+        },
+        "e-watch": {
+          "name": "Часы",
+          "one": "У часов свой счётчик, он открывается с дашборда.",
+          "what": "На часах программа {wear:wear_tourist_counter} открывается плиткой {wear:wear_tourist_counter} на дашборде часов. Она показывает счёт крупными цифрами, большую кнопку {wear:wear_tourist_counter_add_one} и рядом маленькую {wear:wear_tourist_counter_subtract_one}, флажок {wear:wear_tourist_counter_extra_steps} для крупных шагов, кнопки {wear:wear_tourist_counter_start} и {wear:wear_tourist_counter_reset}, а под ними - {wear:wear_tourist_counter_history} завершённых отсчётов. Счёт на часах свой, со счётчиком телефона он не связан.",
+          "why": "Считайте людей, круги или что угодно ещё прямо с запястья, не доставая телефон.",
+          "next": "Счёт меняется сразу и сохраняется после закрытия программы. Кнопки {wear:wear_tourist_counter_reset} и {wear:wear_tourist_counter_clear_history} сначала просят подтверждения. Стрелка {wear:wear_navigate_back} у левого края возвращает на дашборд.",
+          "undo": "{wear:wear_tourist_counter_subtract_one} убирает единицу. Сброс сохраняет текущий счёт в разделе {wear:wear_tourist_counter_history}; {wear:wear_tourist_counter_clear_history} удаляет этот список насовсем.",
+          "tip": "Счётчик есть на часах только в сборке, установленной не из магазина: его открывает плитка дашборда."
         }
       },
       "related": [
@@ -202,7 +220,7 @@
         },
         "e-extra-steps": {
           "one": "Показує кнопки для більших кроків.",
-          "what": "Перемикач показує або ховає ще шість кнопок - **+3**, **+5**, **+10**, **+50**, **+100** і **+1000**; кожна одразу додає стільки. Вони лише додають: великих кнопок віднімання немає.",
+          "what": "Прапорець показує або ховає ще шість кнопок - **+3**, **+5**, **+10**, **+50**, **+100** і **+1000**; кожна одразу додає стільки. Вони лише додають: великих кнопок віднімання немає.",
           "why": "Зручно, коли рахуєте групами або число велике.",
           "next": "Положення прапорця запам’ятовується, тож кнопки на місці й під час наступного відкриття лічильника.",
           "undo": "Вимкнення ховає кнопки й не змінює жодне число."
@@ -237,6 +255,15 @@
           "why": "Вона пояснює лічильник із малюнком і без мережі.",
           "undo": "Відкриття нічого не змінює; «Назад» закриває довідку.",
           "shortcut": "[[F1]] на підключеній клавіатурі робить те саме."
+        },
+        "e-watch": {
+          "name": "Годинник",
+          "one": "Годинник має власний лічильник, він відкривається з дашборда.",
+          "what": "На годиннику програма {wear:wear_tourist_counter} відкривається плиткою {wear:wear_tourist_counter} на дашборді годинника. Вона показує лік великими цифрами, велику кнопку {wear:wear_tourist_counter_add_one} і поруч малу {wear:wear_tourist_counter_subtract_one}, прапорець {wear:wear_tourist_counter_extra_steps} для більших кроків, кнопки {wear:wear_tourist_counter_start} і {wear:wear_tourist_counter_reset}, а під ними - {wear:wear_tourist_counter_history} завершених відліків. Лік на годиннику власний, із лічильником телефона він не пов’язаний.",
+          "why": "Рахуйте людей, кола чи будь-що інше просто із зап’ястка, не виймаючи телефон.",
+          "next": "Лік змінюється одразу й зберігається після закриття програми. Кнопки {wear:wear_tourist_counter_reset} і {wear:wear_tourist_counter_clear_history} спершу просять підтвердження. Стрілка {wear:wear_navigate_back} біля лівого краю повертає на дашборд.",
+          "undo": "{wear:wear_tourist_counter_subtract_one} забирає одиницю. Скидання зберігає поточний лік у розділі {wear:wear_tourist_counter_history}; {wear:wear_tourist_counter_clear_history} видаляє цей список назавжди.",
+          "tip": "Лічильник є на годиннику лише в збірці, встановленій не з магазину: його відкриває плитка дашборда."
         }
       },
       "related": [

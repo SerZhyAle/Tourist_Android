@@ -21,6 +21,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.button.MaterialButton
 import com.sza.tourist.R
 import com.sza.tourist.help.HelpButton
+import com.sza.tourist.ui.wear.helpers.WatchFaceInstallActionManager
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -72,7 +73,9 @@ class SettingsActivity : AppCompatActivity() {
             insets
         }
         content.addView(TextView(this).apply { setText(R.string.settings_loading); setPadding(dp(16), dp(16), dp(16), dp(16)) })
-        val pageFactory = SettingsPages(this, model)
+        // S0066: the "Get the watch face" action of the About page; created here so it collects from the first frame on.
+        val watchFaceInstall = WatchFaceInstallActionManager(this)
+        val pageFactory = SettingsPages(this, model) { watchFaceInstall.install() }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 model.settings.collect { settings ->

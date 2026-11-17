@@ -52,7 +52,7 @@
   <noscript><p class="lang-links"><a href="privacy.html" hreflang="en">English</a> &middot; <a href="privacy-ru.html" hreflang="ru">Русский</a> &middot; <a href="privacy-uk.html" hreflang="uk">Українська</a></p></noscript>
   <article class="policy-card">
 <h1 id="privacy-policy-for-tourist">Privacy Policy for Tourist</h1>
-<p><strong>Last updated: November 13, 2026</strong></p>
+<p><strong>Last updated: November 14, 2026</strong></p>
 <p>Tourist is a hike kit for an Android phone and a Wear OS watch: a dashboard with heading, speed, altitude, coordinates,
 satellites, sunrise and sunset, steps and trip distance; an SOS signal; a water flashlight that no wet touch can switch
 off; the screen and camera flashlights; and a multi-participant stopwatch. It is published by Serhii Zhyhunenko
@@ -74,8 +74,8 @@ paired watch or phone.</li>
 <li>They have no telemetry: no analytics, no crash reporting, no advertising, no advertising identifier and no third-party
 tracking library. The components they are built from are listed in section 8.</li>
 <li>They create no account and ask you to sign in nowhere.</li>
-<li>They read your location only while a Tourist screen is open on the phone, never in the background, and they declare
-no background location permission. The watch app and the watch face do not ask for your location.</li>
+<li>They read your location only while a Tourist screen is open on the phone or the Tourist dashboard is open on the watch,
+never in the background, and they declare no background location permission. The watch face does not ask for your location.</li>
 <li>The camera permission switches the camera's flash on and off as a flashlight. The apps take no pictures, record no
 video and record no sound.</li>
 <li>SOS sounds and blinks on the device and reaches your paired watch or phone. It sends no SMS, makes no call and contacts
@@ -84,6 +84,9 @@ no emergency service.</li>
 </ul>
 <h2 id="what-the-apps-read">2. What the apps read on your device</h2>
 <ul>
+<li><strong>Location (watch):</strong> while its Tourist dashboard is open, the watch app reads the position, speed,
+altitude and satellite status from the watch's own location service, for the dashboard tiles, the trip distance and the
+weather. The watch app reads no heart rate and no body temperature.</li>
 <li><strong>Location (phone):</strong> while the dashboard or another Tourist screen is open, the phone app reads
 the position, speed, altitude and satellite status from Android's own location service, for the dashboard tiles, the
 trip distance and the weather.</li>
@@ -114,7 +117,9 @@ to <code>geocoding-api.open-meteo.com</code>, which answers with matching places
 <p>The requests carry no account, name, device identifier or advertising identifier. Open-Meteo, like any internet
 service, sees the network address the request comes from. Open-Meteo is an independent service with its own terms and
 privacy statement (<a rel="noopener" href="https://open-meteo.com/en/terms">open-meteo.com/en/terms</a>); the developer receives
-nothing from it. With the location permission denied, the phone sends no position.</p>
+nothing from it. With the location permission denied, the phone sends no position. For the weather on the watch's dashboard, the watch hands
+its position to your paired phone over the link between your own devices (section 6), and the phone sends the same
+request for it; with the permission denied on the watch, the watch hands over no position.</p>
 <p>Everything else leaves a device only through an action you choose:</p>
 <ul>
 <li><strong>Map</strong> opens your maps app at your coordinates. <strong>Share</strong> hands the text "Coordinates:" with your latitude and longitude and a maps
@@ -140,10 +145,12 @@ uploads it.</li>
 <tr><td>Phone</td><td><code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code></td><td>Keep the SOS strobe and siren going in rhythm with the screen off or the app closed.</td></tr>
 <tr><td>Phone</td><td><code>READ_MEDIA_AUDIO</code>, <code>READ_EXTERNAL_STORAGE</code> (Android 12 and earlier)</td><td>List the audio files on the phone when you choose a track for the stopwatch.</td></tr>
 <tr><td>Watch</td><td><code>POST_NOTIFICATIONS</code></td><td>The notification of a running stopwatch, which the watch face and the recent-apps list show on Wear OS 4 and later.</td></tr>
+<tr><td>Watch</td><td><code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code></td><td>The watch dashboard's position, speed, altitude, satellites and trip distance, and the position for its weather, while the dashboard is open. The watch asks when you first open the dashboard and works without it.</td></tr>
+<tr><td>Watch</td><td><code>ACTIVITY_RECOGNITION</code></td><td>The steps and cadence tiles of the watch dashboard, from the watch's step sensor.</td></tr>
 </tbody>
 </table>
 </div>
-<p>There is nothing else. The watch app has no location, internet, body-sensor or activity permission, and the watch face
+<p>There is nothing else. The watch app has no internet and no body-sensor permission, and the watch face
 has no permission and no code of its own.</p>
 <h2 id="google">6. Google Play services and Google Play</h2>
 <p>The link between watch and phone uses the Wearable Data Layer of Google Play services, which Google runs on the devices

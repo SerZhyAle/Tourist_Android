@@ -23,6 +23,7 @@ import androidx.wear.compose.material.Text
 import com.sza.tourist.wear.R
 import com.sza.tourist.wear.domain.tourist.TouristMetricType
 import com.sza.tourist.wear.domain.tourist.WearTouristState
+import com.sza.tourist.wear.domain.tourist.isBodySensorReading
 import com.sza.tourist.wear.ui.theme.WearAppTheme
 import java.util.Locale
 
@@ -49,6 +50,7 @@ fun TouristAthleteCard(
     state: WearTouristState,
     isMetric: Boolean,
     isScreenLocked: Boolean,
+    offersBodySensorReadings: Boolean,
     onSelectMetric: (TouristMetricType) -> Unit,
     onLockScreen: () -> Unit,
     modifier: Modifier = Modifier,
@@ -88,6 +90,7 @@ fun TouristAthleteCard(
                 focusedMetric = state.focusedMetric,
                 hasTemperatureSensor = state.hasBodyTemperatureSensor,
                 isScreenLocked = isScreenLocked,
+                offersBodySensorReadings = offersBodySensorReadings,
                 onSelectMetric = onSelectMetric,
                 onLock = onLockScreen,
             )
@@ -143,15 +146,18 @@ private fun AthleteControls(
     focusedMetric: TouristMetricType,
     hasTemperatureSensor: Boolean,
     isScreenLocked: Boolean,
+    offersBodySensorReadings: Boolean,
     onSelectMetric: (TouristMetricType) -> Unit,
     onLock: () -> Unit,
 ) {
     // The temperature chip exists only where the watch can actually measure it.
-    val metrics = if (hasTemperatureSensor) {
+    val sensed = if (hasTemperatureSensor) {
         ATHLETE_METRICS + TouristMetricType.BODY_TEMPERATURE
     } else {
         ATHLETE_METRICS
     }
+    // S0064: a build that withholds the body sensors offers neither the heart-rate nor the temperature chip.
+    val metrics = if (offersBodySensorReadings) sensed else sensed.filterNot { it.isBodySensorReading() }
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp),

@@ -49,7 +49,7 @@
   <details class="el" id="e-hero">
     <summary><span class="mk">1</span><span><span class="name">The big card</span><span class="one">The tile you picked, in large type.</span></span></summary>
     <div class="full">
-      <p>Shows one tile large, <b>Speed</b> at first. On <b>Compass</b> the card draws a compass rose that turns as you turn the phone, with the heading in degrees, the cardinal direction and a line with the sensor&#39;s accuracy and <b>Magnetic north</b>; once the phone has a position, the line adds the true heading. The <b>Magnetic field</b> tile also shows live ambient pressure in millibars beside its sensor status when the phone provides a barometer reading.</p>
+      <p>Shows one tile large, <b>Speed</b> at first. On <b>Compass</b> the card draws a compass rose that turns as you turn the phone, with the heading in degrees, the cardinal direction and a line with the sensor&#39;s accuracy and <b>Magnetic north</b>; once the phone has a position, the line adds the true heading. The <b>Magnetic field</b> tile also shows live ambient pressure in millibars beside its sensor status when the phone provides a barometer reading. The <b>Gyroscope</b> tile draws a 3D phone that turns as you turn yours, with the turning speed in degrees per second; it reads the motion sensors only while it is on the big card.</p>
       <dl class="facts">
         <dt>Why</dt><dd>Put here the reading you check often, so one glance is enough.</dd>
         <dt>Next</dt><dd>Tapping the card copies the coordinates to the clipboard when it shows <b>Coordinates</b> and there is a position, and opens the counter when it shows <b>Counter</b>; on every other tile a tap does nothing.</dd>
@@ -147,6 +147,18 @@
         <dt>Undo</dt><dd>You can withdraw the access later in the system settings; the card then returns.</dd>
       </dl>
       <div class="note"><span class="tag">Tip</span><p>The dashboard needs precise location: if you allow only approximate location, the card stays. Location is read only while this screen is open, never in the background.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-watch">
+    <summary><span class="mk">10</span><span><span class="name">The watch</span> <span class="pill">On the watch</span><span class="one">The watch has its own dashboard, with a lock for the screen.</span></span></summary>
+    <div class="full">
+      <p>On the watch the program <b>Tourist</b> is the dashboard in small: a big card with the reading you picked, the chips <b>Reset Trip</b>, <b>Reset Steps</b>, <b>Athlete</b> and <b>SOS</b>, then tiles for the other readings, ending with the tiles <b>Stopwatch</b> and <b>Counter</b>, which open those programs. A tap on a tile puts it on the big card, and <b>Athlete</b> switches to a high-contrast card with large digits for reading on the move. The readings come from the watch&#39;s own sensors and GPS; the weather arrives through the paired phone. When the screen opens, the watch asks for location and activity access, and for heart-rate access in the edition installed outside the store, and until location is granted a <b>Grant access</b> chip stays at the top. Location is read only while the screen is open.</p>
+      <dl class="facts">
+        <dt>Why</dt><dd>Read speed, direction and the trip on the wrist, and keep the reading steady while the wrist is wet or moving.</dd>
+        <dt>Next</dt><dd><b>SOS</b> opens the watch&#39;s SOS screen, and the tiles <b>Stopwatch</b> and <b>Counter</b> open those programs; the SOS, stopwatch and counter pages describe them.</dd>
+        <dt>Undo</dt><dd>The arrow <b>Go back</b> at the left edge, or the Back swipe of the watch, returns to the program list. While the lock is on the arrow is not drawn, and any watch button lifts the lock. <b>Reset Trip</b> and <b>Reset Steps</b> ask for no confirmation, and a reset cannot be undone, as on the phone.</dd>
+      </dl>
+      <div class="note"><span class="tag">Tip</span><p>The control <b>Lock</b> on the big card locks the screen: every touch and every turn of the bezel or crown is ignored, so a wet or sweaty wrist changes nothing, the readings stay live, and a hint says to press a watch button to unlock. The heart-rate and body-temperature tiles are on the watch only in the edition installed outside the store; the edition from Google Play shows every other reading.</p></div>
     </div>
   </details>
 </div>

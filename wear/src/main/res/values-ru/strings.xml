@@ -57,6 +57,8 @@
     <string name="wear_tourist_metric_uv_index">УФ-индекс</string>
     <string name="wear_tourist_detail_declination">Компас показывает магнитный север; истинный отличается на %1$s°</string>
     <string name="wear_section_apps">Программы</string>
+    <string name="wear_navigate_back">Назад</string>
+    <string name="wear_close_app">Выйти</string>
     <string name="wear_tourist_metric_feels_like">Ощущается</string>
     <string name="wear_stopwatch_start_all">Запустить все</string>
     <string name="wear_tourist_metric_sun">Солнце</string>
