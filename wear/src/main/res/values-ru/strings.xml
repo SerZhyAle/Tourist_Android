@@ -71,7 +71,7 @@
     <string name="wear_tourist_metric_speed">Скорость</string>
     <string name="wear_tourist_metric_declination">Склонение</string>
     <string name="wear_tourist_metric_elevation_gain_loss">Набор высоты</string>
-    <string name="wear_tourist_press_button_to_unlock">Нажмите кнопку часов, чтобы разблокировать</string>
+    <string name="wear_tourist_lock_exit_hint">Заблокировано. Для разблокировки 3 раза быстро смахните назад</string>
     <string name="wear_stopwatch_participants">Участники</string>
     <string name="wear_tourist_counter_add_one">Прибавить один</string>
     <string name="wear_stopwatch_result">Результат</string>

@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | **Id** | `CONTEXT-HELP` |
-| **Version** | 0.4, draft; built in S0014 against 0.1 (2026-10-25), read through 0.4 on 2026-11-14 (S0047), the watch rows of 0.4 built the same day (S0061) |
+| **Version** | 0.5, draft; built in S0014 against 0.1 (2026-10-25), read through 0.4 on 2026-11-14 (S0047), the watch rows of 0.4 built the same day (S0061), 0.5 read 2026-11-17 |
 | **Home** | shared contracts catalog, `in-app-help/` |
 | **Owner** | shared |
 | **Role here** | consumer - F1 and a `?` button on the product's screens and dialogs, a help page for each, a help map and a gate |
@@ -50,6 +50,11 @@ What this repository owes:
   row fails it, and it fails a page entry that lacks the watch string of its row. The earlier line "not owed: the
   watch" followed the 0.1 wording and no longer holds. Item N (DeviceInfo joins the consumers) and item O (the id is
   `CONTEXT-HELP`; this pointer already cites it so) owe nothing.
+
+0.5 read 2026-11-17, from the map and the resolver, nothing run. Item P lets a surface whose help is organised per page
+(a `pages` row in the map) open the anchor of the page on screen from the button and from F1 alike. Nothing is owed:
+`phone/src/main/assets/help/help-map.json` holds no `pages` row, so every surface is unchanged by it, and the resolver
+keeps opening the top of the surface's help, which item P keeps within item K.
 
 Adoption state is recorded in the catalog registry (row `CONTEXT-HELP`, Tourist Android): the row read `partial 0.4`
 while S0061 and S0060 were open; both are closed in code, and the product's own sync ticket (S0078, 2026-11-15) moved

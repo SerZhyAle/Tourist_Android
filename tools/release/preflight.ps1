@@ -251,8 +251,12 @@ try {
     }
 
     # --- plan -----------------------------------------------------------------------------------
-    $planOut = & pwsh -NoProfile -File (Join-Path $src 'tools\harness.ps1') spec_catalog/release-queue -Validate 2>&1
+    # PLAN/ is the local ticket store, ignored by Git since 2026-11-16 (CLAUDE.md section 4 item 6), so the judged tree
+    # never holds it: the release plan is read from this working copy, through its own forwarder (the forwarder sets
+    # SZA_PROJECT_ROOT to the tree it lives in).
+    $planOut = & pwsh -NoProfile -File (Join-Path $script:RepoRoot 'tools\harness.ps1') spec_catalog/release-queue -Validate 2>&1
     $planExit = $LASTEXITCODE
+    $planOut | Set-Content (Join-Path $out 'plan.log') -Encoding utf8
     Add-Check 'plan' $(if ($planExit -eq 0) { 'PASS' } else { 'WARN' }) "release-queue -Validate exit $planExit$(if ($planExit) { ' (run -Reconcile)' })"
 
     # --- leaks ----------------------------------------------------------------------------------

@@ -191,7 +191,7 @@
     <string name="widget_front_flashlight_label">Front Flashlight</string>
     <string name="widget_front_flashlight_description">Turns the screen into a lamp in one tap</string>
     <string name="widget_water_flashlight_label">Water flashlight</string>
-    <string name="widget_water_flashlight_description">Lights the flash and the screen and locks the screen - only a button closes it</string>
+    <string name="widget_water_flashlight_description">Flash and screen with touch lock; hold or triple-press a volume button to exit</string>
     <string name="flashlight_shortcut_channel_name">Flashlight shortcut</string>
     <string name="flashlight_shortcut_state_off">Tap to switch the light on</string>
     <string name="flashlight_shortcut_state_on">The light is on. Tap to switch it off</string>

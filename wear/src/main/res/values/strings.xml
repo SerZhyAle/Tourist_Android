@@ -71,7 +71,7 @@
     <string name="wear_tourist_metric_speed">Speed</string>
     <string name="wear_tourist_metric_declination">Declination</string>
     <string name="wear_tourist_metric_elevation_gain_loss">Ascent</string>
-    <string name="wear_tourist_press_button_to_unlock">Press a watch button to unlock</string>
+    <string name="wear_tourist_lock_exit_hint">Locked. Swipe back 3 times fast to unlock</string>
     <string name="wear_stopwatch_participants">Participants</string>
     <string name="wear_tourist_counter_add_one">Add one</string>
     <string name="wear_stopwatch_result">Result</string>

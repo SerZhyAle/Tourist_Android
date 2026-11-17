@@ -89,10 +89,15 @@ try {
             New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
             Copy-Item -Recurse -LiteralPath (Join-Path $Root $d) -Destination $target
         }
-        $resTarget = Join-Path $scratch 'phone\src\main\res'
-        New-Item -ItemType Directory -Force -Path $resTarget | Out-Null
-        foreach ($values in Get-ChildItem -LiteralPath (Join-Path $Root 'phone\src\main\res') -Directory -Filter 'values*') {
-            Copy-Item -Recurse -LiteralPath $values.FullName -Destination (Join-Path $resTarget $values.Name)
+        # Both apps' string tables: since S0061 a page names watch screens by the watch's own strings ({wear:name}), and a
+        # copy without them rebuilt every page with an e-watch entry unresolved, so each looked stale.
+        foreach ($res in 'phone\src\main\res', 'wear\src\main\res') {
+            if (-not (Test-Path -LiteralPath (Join-Path $Root $res) -PathType Container)) { continue }
+            $resTarget = Join-Path $scratch $res
+            New-Item -ItemType Directory -Force -Path $resTarget | Out-Null
+            foreach ($values in Get-ChildItem -LiteralPath (Join-Path $Root $res) -Directory -Filter 'values*') {
+                Copy-Item -Recurse -LiteralPath $values.FullName -Destination (Join-Path $resTarget $values.Name)
+            }
         }
         New-Item -ItemType Directory -Force -Path (Join-Path $scratch 'docs') | Out-Null
         Copy-Item -LiteralPath $ledgerFile -Destination (Join-Path $scratch 'docs\port-ledger.jsonl')

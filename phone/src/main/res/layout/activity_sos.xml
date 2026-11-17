@@ -98,6 +98,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/sos_stop_button_height"
+                android:layout_gravity="end"
                 android:layout_marginTop="@dimen/margin_large"
                 android:text="@string/sos_stop_action"
                 android:textAppearance="?attr/textAppearanceHeadline6" />

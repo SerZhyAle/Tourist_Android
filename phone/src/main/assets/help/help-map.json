@@ -577,7 +577,7 @@
       "anchor": "e-watch",
       "ask": "off",
       "host": "com.sza.tourist.wear.ui.apps.tourist.TouristLockOverlay",
-      "reason": "While the lock is on, every touch and the bezel are consumed so that a wet or sweaty wrist changes nothing, and only a watch button lifts it; a help control would be one more touch to spend. The dashboard page explains the lock before it is turned on."
+      "reason": "While the lock is on, every touch and the bezel are consumed so that a wet or sweaty wrist changes nothing, and only three quick Back swipes or a held watch button lift it; a help control would be one more touch to spend. The dashboard page explains the lock before it is turned on."
     },
     {
       "id": "watch.counter",

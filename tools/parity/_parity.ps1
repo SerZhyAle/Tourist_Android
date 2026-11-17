@@ -94,10 +94,13 @@ function Test-InParityScope {
 function Get-JournalTicketIds {
     param([string] $Journal)
     $file = if ($Journal) { $Journal } else { $script:JournalFile }
+    # The set is returned with the unary comma: an empty set returned bare unrolls to $null, and a judged tree with no
+    # PLAN/ (the journal is local and untracked) then failed the release with "Cannot bind argument to parameter
+    # 'TicketIds' because it is null" instead of judging the rows.
     $ids = [System.Collections.Generic.HashSet[string]]::new()
-    if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { return $ids }
+    if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { return , $ids }
     foreach ($m in [regex]::Matches((Get-Content -LiteralPath $file -Raw -Encoding UTF8), '"id"\s*:\s*"(S\d{4})"')) { [void]$ids.Add($m.Groups[1].Value) }
-    return $ids
+    return , $ids
 }
 
 function Get-ParityRows {
@@ -119,7 +122,7 @@ function Get-ParityRows {
 
 function Test-ParityRow {
     # Problems of one row, as strings; an empty list means the row is valid.
-    param([Parameter(Mandatory)] $Row, [Parameter(Mandatory)] $Scope, [Parameter(Mandatory)][string] $DestinationRoot, [Parameter(Mandatory)] $TicketIds)
+    param([Parameter(Mandatory)] $Row, [Parameter(Mandatory)] $Scope, [Parameter(Mandatory)][string] $DestinationRoot, [Parameter(Mandatory)][AllowEmptyCollection()] $TicketIds)
     $p = [System.Collections.Generic.List[string]]::new()
     foreach ($f in 'id', 'name', 'area', 'state', 'form', 'reviewedOn') {
         $v = Get-Prop $Row $f

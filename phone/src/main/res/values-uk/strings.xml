@@ -190,7 +190,7 @@
     <string name="widget_front_flashlight_label">Екранний ліхтарик</string>
     <string name="widget_front_flashlight_description">Вмикає екранний ліхтарик в один дотик</string>
     <string name="widget_water_flashlight_label">Водний ліхтар</string>
-    <string name="widget_water_flashlight_description">Запалює спалах та екран і замикає екран - закриває лише кнопка</string>
+    <string name="widget_water_flashlight_description">Спалах і екран із блокуванням дотиків; для виходу утримуйте кнопку гучності або натисніть її тричі</string>
     <string name="flashlight_shortcut_channel_name">Ярлик ліхтаря</string>
     <string name="flashlight_shortcut_state_off">Натисніть, щоб увімкнути світло</string>
     <string name="flashlight_shortcut_state_on">Світло увімкнено. Натисніть, щоб вимкнути</string>

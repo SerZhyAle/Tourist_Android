@@ -190,7 +190,7 @@
     <string name="widget_front_flashlight_label">Экранный фонарик</string>
     <string name="widget_front_flashlight_description">Включает экранный фонарик в одно касание</string>
     <string name="widget_water_flashlight_label">Водный фонарь</string>
-    <string name="widget_water_flashlight_description">Зажигает вспышку и экран и запирает экран - закрывает только кнопка</string>
+    <string name="widget_water_flashlight_description">Вспышка и экран с блокировкой касаний; для выхода удерживайте кнопку громкости или нажмите её три раза</string>
     <string name="flashlight_shortcut_channel_name">Ярлык фонаря</string>
     <string name="flashlight_shortcut_state_off">Нажмите, чтобы включить свет</string>
     <string name="flashlight_shortcut_state_on">Свет включён. Нажмите, чтобы выключить</string>

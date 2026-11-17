@@ -1,5 +1,6 @@
 package com.sza.tourist.data.sensors
 
+import android.Manifest
 import android.content.Context
 import android.location.Location
 import android.location.LocationManager
@@ -25,6 +26,8 @@ import java.time.Duration
 
 /**
  * The position source was uncovered in FastMediaSorter; ported first, pinned here afterwards.
+ * Since the carry of 2026-11-16 the GPS provider is asked only under the fine grant, so every test that
+ * delivers a GPS fix grants it first, and the approximate-only case is pinned on its own.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -36,6 +39,8 @@ class MotionReadingSourceTest {
     private val shadow = shadowOf(manager)
 
     private fun newSource() = MotionReadingSource(context)
+
+    private fun grant(permission: String) = shadowOf(RuntimeEnvironment.getApplication()).grantPermissions(permission)
 
     private fun fix(
         latitude: Double = 50.0,
@@ -65,6 +70,7 @@ class MotionReadingSourceTest {
 
     @Test
     fun `the platform speed arrives in kilometres per hour`() = runTest {
+        grant(Manifest.permission.ACCESS_FINE_LOCATION)
         shadow.setProviderEnabled(LocationManager.GPS_PROVIDER, true)
         val received = mutableListOf<MotionReading>()
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { newSource().readings().collect { received += it } }
@@ -80,6 +86,7 @@ class MotionReadingSourceTest {
 
     @Test
     fun `a fix with no speed or altitude leaves them null rather than zero`() = runTest {
+        grant(Manifest.permission.ACCESS_FINE_LOCATION)
         shadow.setProviderEnabled(LocationManager.GPS_PROVIDER, true)
         val received = mutableListOf<MotionReading>()
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { newSource().readings().collect { received += it } }
@@ -95,6 +102,7 @@ class MotionReadingSourceTest {
 
     @Test
     fun `the first fix adds no distance and the next one adds the gap`() = runTest {
+        grant(Manifest.permission.ACCESS_FINE_LOCATION)
         shadow.setProviderEnabled(LocationManager.GPS_PROVIDER, true)
         val received = mutableListOf<MotionReading>()
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { newSource().readings().collect { received += it } }
@@ -112,6 +120,7 @@ class MotionReadingSourceTest {
 
     @Test
     fun `a fix too coarse to trust adds no distance`() = runTest {
+        grant(Manifest.permission.ACCESS_FINE_LOCATION)
         shadow.setProviderEnabled(LocationManager.GPS_PROVIDER, true)
         val received = mutableListOf<MotionReading>()
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { newSource().readings().collect { received += it } }
@@ -124,6 +133,7 @@ class MotionReadingSourceTest {
 
     @Test
     fun `updates are removed when the collector leaves`() = runTest {
+        grant(Manifest.permission.ACCESS_FINE_LOCATION)
         shadow.setProviderEnabled(LocationManager.GPS_PROVIDER, true)
         val job = backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { newSource().readings().collect { } }
         assertNotNull(shadow.getLocationUpdateListeners(LocationManager.GPS_PROVIDER).firstOrNull())
@@ -131,6 +141,17 @@ class MotionReadingSourceTest {
         job.cancel()
 
         assertTrue(shadow.getLocationUpdateListeners(LocationManager.GPS_PROVIDER).isEmpty())
+    }
+
+    @Test
+    fun `an approximate-only grant leaves the GPS provider unasked and the network provider carries the fix`() = runTest {
+        grant(Manifest.permission.ACCESS_COARSE_LOCATION)
+        shadow.setProviderEnabled(LocationManager.GPS_PROVIDER, true)
+        shadow.setProviderEnabled(LocationManager.NETWORK_PROVIDER, true)
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { newSource().readings().collect { } }
+
+        assertTrue(shadow.getLocationUpdateListeners(LocationManager.GPS_PROVIDER).isEmpty())
+        assertNotNull(shadow.getLocationUpdateListeners(LocationManager.NETWORK_PROVIDER).firstOrNull())
     }
 
     @Test

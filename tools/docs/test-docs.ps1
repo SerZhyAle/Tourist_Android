@@ -29,17 +29,19 @@ function New-Fixture([string]$name, [bool]$git = $true) {
     Write-Text $root 'README.md' "# Fixture`n`nSee [the guide](docs/guide.md#setup) and [the index](docs/README.md).`n"
     Write-Text $root 'docs/README.md' "# Docs`n`n- [Guide](guide.md)`n"
     Write-Text $root 'docs/guide.md' "# Guide`n`n## Setup`n`nRun it - then read ``a ... b`` in code.`n"
+    # The numbered screenshot bookmark lives in the tracked corpus: since the release candidate f3cd300 the local PLAN/
+    # tree and its registry are outside the configuration (tools/docs/docs.config.json), so a fixture that kept them
+    # there tested nothing.
+    Write-Text $root 'docs/demo.md' "# Demo`n`nShown on the emulator (screenshots ``01``-``02`` in the folder).`n"
+    Write-Text $root 'docs/demo/01_start.png' 'png'
+    Write-Text $root 'docs/demo/02_end.png' 'png'
     Write-Text $root 'docs/DOCUMENT_REGISTRY.jsonl' (@(
             '{"id":"readme","title":"Readme","category":"product","audience":"mixed","paths":["README.md"],"published":false,"indexable":false,"product_areas":["product"],"update_triggers":["release"],"generated":false}',
-            '{"id":"docs","title":"Docs","category":"process","audience":"contributor","paths":["docs/*.md","docs/DOCUMENT_REGISTRY.jsonl"],"published":false,"indexable":false,"product_areas":["documentation"],"update_triggers":["documentation"],"generated":false}'
+            '{"id":"docs","title":"Docs","category":"process","audience":"contributor","paths":["docs/*.md","docs/DOCUMENT_REGISTRY.jsonl","docs/demo/*.png"],"published":false,"indexable":false,"product_areas":["documentation"],"update_triggers":["documentation"],"generated":false}'
         ) -join "`n")
-    Write-Text $root 'PLAN/DOCUMENT_REGISTRY.jsonl' (@(
-            '{"id":"plan","title":"Plan","category":"specs","audience":"contributor","paths":["PLAN/DOCUMENT_REGISTRY.jsonl","PLAN/S[0-9][0-9][0-9][0-9]_*.md","PLAN/S[0-9][0-9][0-9][0-9]_*/**"],"published":false,"indexable":false,"product_areas":["specs"],"update_triggers":["ticket"],"generated":false}',
-            '{"id":"done","title":"Done","category":"history","audience":"contributor","paths":["PLAN/DONE/**"],"published":false,"indexable":false,"product_areas":["specs"],"update_triggers":["ticket-close"],"generated":false,"archive":true}'
-        ) -join "`n")
-    Write-Text $root 'PLAN/S0001_demo.md' "# S0001`n`nVerified on the emulator (screenshots ``01``-``02`` in the folder).`n"
+    # The ignored PLAN/ tree stays for the cases that a tracked document must not reach into.
+    Write-Text $root 'PLAN/S0001_demo.md' "# S0001`n`nA local ticket.`n"
     Write-Text $root 'PLAN/S0001_demo/01_start.png' 'png'
-    Write-Text $root 'PLAN/S0001_demo/02_end.png' 'png'
     Write-Text $root 'PLAN/DONE/S0000_old.md' "# Old`n`nA [moved record](gone.md) stays as written.`n"
     $root
 }
@@ -62,11 +64,11 @@ $cases = @(
     @{ Name = 'stale-baseline'; Check = 'style'; Exit = 1; Word = 'FAIL'; Change = { param($r) Write-Text $r 'tools/docs/baseline.txt' "docs-style docs/guide.md ellipsis paid off long ago`n" } }
     @{ Name = 'baselined-finding'; Check = 'style'; Exit = 0; Word = 'PASS'; Change = {
             param($r) Add-Content -LiteralPath (Join-Path $r 'docs/guide.md') 'And then...'; Write-Text $r 'tools/docs/baseline.txt' "docs-style docs/guide.md ellipsis And then...`n" } }
-    @{ Name = 'missing-screenshot'; Check = 'assets'; Exit = 1; Word = 'FAIL'; Change = { param($r) Remove-Item -LiteralPath (Join-Path $r 'PLAN/S0001_demo/02_end.png') } }
+    @{ Name = 'missing-screenshot'; Check = 'assets'; Exit = 1; Word = 'FAIL'; Change = { param($r) Remove-Item -LiteralPath (Join-Path $r 'docs/demo/02_end.png') } }
     @{ Name = 'broken-image-link'; Check = 'assets'; Exit = 1; Word = 'FAIL'; Change = { param($r) Add-Content -LiteralPath (Join-Path $r 'docs/guide.md') '![Shot](shots/none.png)' } }
     @{ Name = 'tracked-cites-ignored'; Check = 'assets'; Exit = 1; Word = 'FAIL'; Change = { param($r) Add-Content -LiteralPath (Join-Path $r 'docs/guide.md') '![Shot](../PLAN/S0001_demo/01_start.png)' } }
     @{ Name = 'aggregate-fail'; Check = 'all'; Exit = 1; Word = 'FAIL'; Change = { param($r) Add-Content -LiteralPath (Join-Path $r 'docs/README.md') '- [Gone](missing.md)' } }
-    @{ Name = 'invalid-registry'; Check = 'registry'; Exit = 2; Word = 'COULD NOT VERIFY'; Change = { param($r) Add-Content -LiteralPath (Join-Path $r 'PLAN/DOCUMENT_REGISTRY.jsonl') '{not json' } }
+    @{ Name = 'invalid-registry'; Check = 'registry'; Exit = 2; Word = 'COULD NOT VERIFY'; Change = { param($r) Add-Content -LiteralPath (Join-Path $r 'docs/DOCUMENT_REGISTRY.jsonl') "`n{not json" } }
     @{ Name = 'no-git'; Check = 'links'; Exit = 2; Word = 'COULD NOT VERIFY'; Git = $false; Change = {} }
 )
 

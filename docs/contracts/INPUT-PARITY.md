@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | **Id** | `INPUT-PARITY` |
-| **Version** | 0.7, draft; read through 0.7 on 2026-11-14 (0.4 in S0016, 2026-10-26; section 3.3 in S0046; 0.5 and 0.6 in S0047) |
+| **Version** | 0.8, draft; read through 0.8 on 2026-11-17 (0.4 in S0016, 2026-10-26; section 3.3 in S0046; 0.5 and 0.6 in S0047; 0.7 on 2026-11-14) |
 | **Home** | shared contracts catalog, `input-controls/` |
 | **Owner** | shared (column stewards) |
 | **Role here** | adopter - touch, hardware keys, gamepad and TV remote |
@@ -61,3 +61,10 @@ What this repository owes:
     single-release exit - as an exception, which carries no end date and no renewal (the catalog's no-deadlines
     rule, 2026-11-16; S0084). S0058 moved the phone to the gate, so nothing remains to except; the catalog's
     session closes the row's exception with this reading as its evidence.
+- 0.8, items M and N of the amendment of 2026-11-15, read 2026-11-17 from the code, nothing run. Nothing is owed:
+  - Item M reads `INPUT-CHORD` rule 6 for a window that hands its keys to a text control; `INPUT-CHORD` is not
+    adopted here, so it binds nothing.
+  - Item N (section 3.2 rule 6) binds an action only to a product that offers its function. This product offers no
+    search: no screen of the phone or the watch has a search field, and `WeatherRepository.search` has no caller in the
+    UI. So `search` is not applicable and owes no `Ctrl+F` and no counterpart on another device; the per-screen parity
+    result (section 6, rung 3), when the screens' own tickets write it into the registry row, names `search` that way.

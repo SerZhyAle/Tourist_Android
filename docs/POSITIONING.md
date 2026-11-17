@@ -6,8 +6,8 @@ the landing's head. No field is written from another field; where two disagree, 
 `tools/promotion/assert-promotion.ps1` holds the agreement that a script can read (section 3). The campaign that keeps it
 is S0012 (canon PROMOTION.md section 2).
 
-This file names no other product: the alternatives below are generic, and the sources behind them are in the internal
-research notes (`PLAN/S0012_free-promotion-campaign/research/`).
+This file names no other product: the alternatives below are generic, and the sources behind them are in the research
+notes of S0012, kept with the ticket in the local ticket store, outside the published tree.
 
 ## 1. What the product is
 

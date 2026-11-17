@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| **Ids** | `ICON-SET` 0.41, `ICON-RENDER` 0.25 (registry, read 2026-11-15, S0078) |
+| **Ids** | `ICON-SET` 0.41, `ICON-RENDER` 0.26 (registry; `ICON-SET` read 2026-11-15, S0078; `ICON-RENDER` 0.26 read 2026-11-17) |
 | **Home** | shared contracts catalog, `iconography/` |
 | **Owner** | FastMediaSorter Android |
 | **Role here** | consumer |
@@ -22,6 +22,12 @@ What this repository owes:
   covered components to `UI-SIZING`. The Android 48 dp target floor this product already holds is unchanged;
   the render rules this product renders by (vector geometry at actual size, no raster enlargement, theme
   roles) are unchanged. The button/glyph geometry work on this product's surfaces is migration S0015.
+- `ICON-RENDER` 0.26 read 2026-11-17, from the code, nothing run: section 28 reads two items into section 25 rule 2 -
+  a toolbar's text action that `BUTTONS` section 2 rule 1 lets be text-only, and a select or input in a toolbar, are
+  not counted with the toolbar's glyph commands (I), and a mark of an item's current state, such as a group header's
+  triangle, is not a member of a sibling set (J). Both narrow what rule 1 counts, so nothing new is owed; item J is the
+  reading this product already made of its group headers (`CollapsibleGroup` draws the triangle and the title only).
+  The section 25 walk itself is unchanged and stays owed to S0015 (M3), so the registry row stays `partial`.
 - `ICON-SET` 0.41 read 2026-11-15 (S0078): section 27 enters DeviceInfo Android's five System-information meanings as
   `proposed` records with two declared shares; none of the five is drawn by this product, so nothing is owed, and the
   vocabulary-and-exporter step is the reference product's owed work. The section 25 walk stays owed to S0015 (M3):

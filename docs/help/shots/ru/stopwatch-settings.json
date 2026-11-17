@@ -1,10 +1,10 @@
 {
   "help": "stopwatch-settings",
   "locale": "ru",
-  "version": "2.61.0271.444",
-  "capturedOn": "2026-10-27",
-  "layoutsSha256": "f0e3faa96239e2849fa6475607239c58e98db2723d04b3810452e0cfc85c5f29",
-  "stringsSha256": "21f6576615b21f46e98def51ee1059fcd72207d7471de4377a766c626bd4d4a4",
+  "version": "2.61.1171.551",
+  "capturedOn": "2026-11-17",
+  "layoutsSha256": "95723fe28d395472961a236fa488426615e9aae6647e26e3b4ab5525964c9439",
+  "stringsSha256": "ce0a72b934ce8575c6217921dfa847a3aacd4725de4b50db3f688132463fd693",
   "width": 1080,
   "height": 2400,
   "imageWidth": 540,
@@ -12,33 +12,33 @@
   "elements": {
     "e-participants": {
       "l": 123,
-      "t": 816,
+      "t": 806,
       "r": 957,
-      "b": 971
+      "b": 961
     },
     "e-music": {
       "l": 123,
-      "t": 982,
+      "t": 972,
       "r": 957,
-      "b": 1215
+      "b": 1205
     },
     "e-track": {
       "l": 123,
-      "t": 1226,
+      "t": 1216,
       "r": 957,
-      "b": 1352
+      "b": 1342
     },
     "e-volume-keys": {
       "l": 123,
-      "t": 1363,
+      "t": 1353,
       "r": 957,
-      "b": 1680
+      "b": 1670
     },
     "e-help": {
       "l": 852,
-      "t": 636,
+      "t": 626,
       "r": 978,
-      "b": 762
+      "b": 752
     }
   },
   "missing": []
