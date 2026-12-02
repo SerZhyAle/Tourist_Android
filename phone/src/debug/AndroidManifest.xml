@@ -3,5 +3,7 @@
     <application>
         <activity android:name=".ui.contracts.UiShowcaseActivity" android:exported="false" />
     </application>
-    <instrumentation android:name=".ui.contracts.UiContractInstrumentation" android:targetPackage="${applicationId}" android:functionalTest="true" />
+    <!-- Fully qualified: a relative name resolves against the package, com.sza.tourist.debug since TOURST-0113, not the
+         namespace, so the runner could not load the class (TOURST-0094). -->
+    <instrumentation android:name="com.sza.tourist.ui.contracts.UiContractInstrumentation" android:targetPackage="${applicationId}" android:functionalTest="true" />
 </manifest>
