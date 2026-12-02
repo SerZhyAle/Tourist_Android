@@ -8,7 +8,7 @@ each verdict with its claims and one carrier ticket per claim. Written by S0079 
 the release before, the declared foreground-service types, the target-API floors - is `tools/release/play-history.json`
 (rung 2, `tools/release/README.md`). Every console act here is the owner's; the console holds a copy, this file the record.
 
-State on 2026-11-17: both console apps exist as drafts; `com.sza.tourist` holds `2.61.1171.702` on its two internal
+State on 2026-12-02: `2.61.2021.513` is in review on production (phone `261202151`, Wear OS `261202156`) and on the face's Wear OS production (`261202151`), sent the same day (TOURST-0094). State on 2026-11-17: both console apps exist as drafts; `com.sza.tourist` holds `2.61.1171.702` on its two internal
 tracks (phone `261117170`, Wear OS `261117176`, both with the auto-generated license testers list), the watch face holds
 `261117170` (`2.61.1171.702`) on its Wear OS internal track, and nothing is
 sent for review or released to production; the
@@ -43,8 +43,8 @@ was uploaded, and the console fingerprints equal these two character for charact
 | Form factors (rule 12) | phone bundle to the phone tracks, watch bundle to the Wear OS tracks (`wear:internal`, `wear:production`); the Wear OS opt-in comes last: Wear OS screenshots in every listing language (uploaded 2026-11-13), a Wear OS bundle on a testing track, then "Opt-in to Wear OS and agree to the review policy" |
 | Watch review (rule 24) | proven on the store build at 192 dp and 227 dp round, mid-gesture, before the watch bundle is sent for review (S0064 owner test, S0027 P6) |
 | Internal-testing join link (rule 13) | phone: `https://play.google.com/apps/internaltest/4700706941240387025` (recorded 2026-11-17); Wear OS: `https://play.google.com/apps/internaltest/4699010072331038576` (recorded 2026-11-17). Testers: both tracks select "License testers (auto-generated)", 1 address, the owner's account, no address typed (saved and read back 2026-11-17 on the owner's "Сначала тестеры"); after the save the phone track reads "Active", the Wear OS track still "Inactive" |
-| Review batches (rule 16) | none sent |
-| Verdicts (rule 21) | none |
+| Review batches (rule 16) | 2026-12-02, 20 changes (see Review batches) |
+| Verdicts (rule 21) | pending |
 
 ## `com.sza.tourist.watchface` - watch face (app `4973503680609248842`, "Tourist Watch Face")
 
@@ -56,8 +56,8 @@ was uploaded, and the console fingerprints equal these two character for charact
 | Form factor | Wear OS only; its bundle goes to the Wear OS tracks |
 | Icons (rule 25) | met (S0080, 2026-11-15): one capture of the real face - the store build, round `Wear_OS_XL_Round` emulator at 480 x 480, interactive mode, clock at the face's `PREVIEW_TIME`, battery unplugged, no user notifications - is the source of every icon: the store icon `docs/play/watchface/icon-512.png`, `docs/play/watchface/feature-graphic-1024x500.png`, the launcher icon `watchface/src/main/res/mipmap-*/ic_watch_face_launcher.png` and the picker preview `watchface/src/main/res/drawable/preview.png` (the capture itself); all four are re-captured and re-rendered together whenever the face changes (`tools/store/render-store-assets.ps1`) |
 | Internal-testing join link (rule 13) | Wear OS: `https://play.google.com/apps/internaltest/4698332067225062940` (recorded 2026-11-17). Testers: "License testers (auto-generated)", 1 address, the owner's account, no address typed; after the publish the track reads "Inactive", like the Wear OS track of `com.sza.tourist` |
-| Review batches (rule 16) | none sent; the face is its own batch by construction (rule 1) |
-| Verdicts (rule 21) | none |
+| Review batches (rule 16) | 2026-12-02, 20 changes, its own batch (rule 1; see Review batches) |
+| Verdicts (rule 21) | pending |
 
 ## Review batches
 
@@ -67,6 +67,8 @@ commit sends for review.
 
 | Date | App | Changes | Carried |
 | --- | --- | --- | --- |
+| 2026-12-02 | `com.sza.tourist` | 20 | production `261202151` and `wear:production` `261202156` (`2.61.2021.513`), full rollout, all 178 countries and regions (rest of world); release notes en-US, ru-RU, uk; 10 new listing languages (ar, bn-BD, de-DE, es-419, fr-FR, hi-IN, it-IT, pt-BR, ur, zh-CN) and refreshed en-US/ru-RU/uk descriptions; the identity icon and feature graphic of TOURST-0097 replacing the compass stand-in; Wear OS opt-in and review policy (TOURST-0094, owner go 2026-12-02) |
+| 2026-12-02 | `com.sza.tourist.watchface` | 20 | `wear:production` `261202151` (`2.61.2021.513`), full rollout, all 178 countries and regions; release notes en-US, ru-RU, uk; 10 new listing languages; icon, feature graphic and two Wear OS screenshots re-captured from the face (rule 25); Wear OS opt-in (TOURST-0094) |
 
 ## Verdicts
 
@@ -91,3 +93,6 @@ with `tools/release/read-play-public.ps1` and the served artifact. The Console r
 | 2026-11-17 | `com.sza.tourist` | `internal` (phone) | `261117170` (`2.61.1171.702`) | `console, saved by the owner (Not reviewed)` | - |
 | 2026-11-17 | `com.sza.tourist` | `wear:internal` | `261117176` (`2.61.1171.702`) | `console, saved and published on the owner's go "Да, Wear OS internal" (Not reviewed)`; "significantly higher" cleared with Proceed anyway (rule 7); warnings read: no testers, native code without debug symbols | - |
 | 2026-11-17 | `com.sza.tourist.watchface` | `wear:internal` | `261117170` (`2.61.1171.702`) | `console, saved and published on the owner's go "Да, все три" (Not reviewed)`; "significantly higher" cleared with Proceed anyway (rule 7), confirmed after the owner's "Нажал Proceed"; no release notes; App content read after the publish: "You're all caught up" | - |
+| 2026-12-02 | `com.sza.tourist` | `production` (phone) | `261202151` (`2.61.2021.513`) | `console, saved and sent for review (In review)`; "significantly higher" cleared with Proceed anyway (rule 7); the release dashboard flags a BOOT_COMPLETED receiver path to a restricted foreground-service type (needs attention, not blocking) | - |
+| 2026-12-02 | `com.sza.tourist` | `wear:production` | `261202156` (`2.61.2021.513`) | `console, saved and sent for review (In review)`; Proceed anyway (rule 7); warning: native code without debug symbols | - |
+| 2026-12-02 | `com.sza.tourist.watchface` | `wear:production` | `261202151` (`2.61.2021.513`) | `console, saved and sent for review (In review)`; Proceed anyway (rule 7) | - |

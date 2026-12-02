@@ -10,24 +10,43 @@
   },
   "apps": {
     "com.sza.tourist": {
-      "packages": ["phone-store", "wear-store"],
-      "usedVersionCodes": [261117170, 261117176],
-      "declaredFgsTypes": ["mediaPlayback"],
+      "packages": [
+        "phone-store",
+        "wear-store"
+      ],
+      "usedVersionCodes": [
+        261117170,
+        261117176,
+        261202151,
+        261202156
+      ],
+      "declaredFgsTypes": [
+        "mediaPlayback"
+      ],
       "declaredFgsReadOn": "2026-11-17",
       "lastRelease": {
-        "version": "2.61.1171.702",
-        "readFrom": "temp/release/2.61.1171.702/play-facts.json (universal APKs of the uploaded bundles); phone internal 261117170 and wear:internal 261117176 on 2026-11-17",
+        "version": "2.61.2021.513",
+        "readFrom": "temp/release/2.61.2021.513/play-facts.json (universal APKs of the uploaded bundles); production 261202151 and wear:production 261202156 saved and sent for review on 2026-12-02",
         "packages": {
           "phone-store": {
             "minSdk": 26,
             "nativeCode": [],
             "requiredFeatures": [],
-            "fgsPermissions": ["android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"],
-            "fgsTypes": ["mediaPlayback"]
+            "fgsPermissions": [
+              "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+            ],
+            "fgsTypes": [
+              "mediaPlayback"
+            ]
           },
           "wear-store": {
             "minSdk": 28,
-            "nativeCode": ["arm64-v8a", "armeabi-v7a", "x86", "x86_64"],
+            "nativeCode": [
+              "arm64-v8a",
+              "armeabi-v7a",
+              "x86",
+              "x86_64"
+            ],
             "requiredFeatures": [],
             "fgsPermissions": [],
             "fgsTypes": []
@@ -36,13 +55,18 @@
       }
     },
     "com.sza.tourist.watchface": {
-      "packages": ["watchface"],
-      "usedVersionCodes": [261117170],
+      "packages": [
+        "watchface"
+      ],
+      "usedVersionCodes": [
+        261117170,
+        261202151
+      ],
       "declaredFgsTypes": [],
       "declaredFgsReadOn": "2026-11-17",
       "lastRelease": {
-        "version": "2.61.1171.702",
-        "readFrom": "temp/release/2.61.1171.702/play-facts.json (universal APK of the uploaded bundle); wear:internal 261117170 on 2026-11-17",
+        "version": "2.61.2021.513",
+        "readFrom": "temp/release/2.61.2021.513/play-facts.json (universal APK of the uploaded bundle); wear:production 261202151 saved and sent for review on 2026-12-02",
         "packages": {
           "watchface": {
             "minSdk": 36,
