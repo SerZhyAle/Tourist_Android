@@ -153,7 +153,8 @@
 </tbody>
 </table>
 </div>
-<p>Não há nada além disso. O app do relógio não tem permissão de internet nem sensores corporais, e o mostrador não tem permissões nem código próprio.</p>
+<p>Não há nada além disso. O app do relógio do Google Play não tem permissão de internet nem sensores corporais, e o mostrador não tem permissões nem código próprio.</p>
+<p>O app do relógio baixado do GitHub Releases (a versão de instalação manual, não a do Google Play) acrescenta uma leitura: a frequência cardíaca e, em um relógio com esse sensor, a temperatura corporal no painel do relógio, com <code>BODY_SENSORS</code> (até o Android 15) e <code>health.READ_HEART_RATE</code>. O relógio pede essas permissões ao abrir o painel e só faz a leitura enquanto ele está aberto; o valor aparece no relógio e no seu telefone pareado pelo Wearable Data Layer e nunca é enviado ao desenvolvedor nem a qualquer servidor.</p>
 <h2 id="google">6. Google Play Services e Google Play</h2>
 <p>O enlace entre relógio e celular usa Wearable Data Layer do Google Play Services, operado pelo Google sob seus termos. O celular lê localização pelo próprio Android, não pelo Google Play Services. A loja Google Play pode fornecer estatísticas agregadas (instalações, falhas) de usuários que compartilham dados com o Google. O desenvolvedor não recebe dados individuais dos apps.</p>
 <h2 id="children">7. Crianças</h2>

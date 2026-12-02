@@ -1,10 +1,10 @@
 {
   "help": "stopwatch",
   "locale": "fr",
-  "version": "2.61.2020.336-DEBUG",
+  "version": "2.61.2021.154-DEBUG",
   "capturedOn": "2026-12-02",
-  "layoutsSha256": "65b3f27d9415dd85f95fb6041e1bfca4fded4b5218fadf19c07e3119e37a5744",
-  "stringsSha256": "7e363b72a3626991d2b43834262440a79429529859e52d9653d5f04e99cb8480",
+  "layoutsSha256": "a702d9eec2c0c6bf9965f4d03e1de0522c54856dc1b215cc8a3ce78e59fac172",
+  "stringsSha256": "51e579f3316b0b161414d55950cd0bdd8ebdb04d8346b3379b2b3fc153a4341b",
   "width": 1080,
   "height": 2400,
   "imageWidth": 540,

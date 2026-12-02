@@ -188,8 +188,9 @@ uploads it.</li>
 </tbody>
 </table>
 </div>
-<p>There is nothing else. The watch app has no internet and no body-sensor permission, and the watch face
+<p>There is nothing else. The watch app from Google Play has no internet and no body-sensor permission, and the watch face
 has no permission and no code of its own.</p>
+<p>The watch app downloaded from GitHub Releases (the sideload build, not the Google Play one) adds one reading: heart rate, and body temperature on a watch with that sensor, on the watch dashboard, with <code>BODY_SENSORS</code> (up to Android 15) and <code>health.READ_HEART_RATE</code>. The watch asks for them when the dashboard opens and reads them only while it is open; the reading is shown on the watch and on your paired phone over the Wearable Data Layer, and is never sent to the developer or to any server.</p>
 <h2 id="google">6. Google Play services and Google Play</h2>
 <p>The link between watch and phone uses the Wearable Data Layer of Google Play services, which Google runs on the devices
 under its own terms. The phone reads your location through Android itself, not through Google Play services. Google Play,

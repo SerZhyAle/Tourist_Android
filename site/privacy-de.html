@@ -153,7 +153,8 @@
 </tbody>
 </table>
 </div>
-<p>Es gibt nichts darüber hinaus. Die Uhr-App hat weder Internet- noch Körpersensor-Berechtigung, und das Zifferblatt hat keine Berechtigung und keinen eigenen Code.</p>
+<p>Es gibt nichts darüber hinaus. Die Uhr-App aus Google Play hat weder Internet- noch Körpersensor-Berechtigung, und das Zifferblatt hat keine Berechtigung und keinen eigenen Code.</p>
+<p>Die über GitHub Releases geladene Uhren-App (der Build zur manuellen Installation, nicht der aus Google Play) fügt einen Messwert hinzu: die Herzfrequenz und, auf einer Uhr mit diesem Sensor, die Körpertemperatur auf dem Dashboard der Uhr, mit <code>BODY_SENSORS</code> (bis Android 15) und <code>health.READ_HEART_RATE</code>. Die Uhr fragt beim Öffnen des Dashboards danach und liest die Werte nur, solange es geöffnet ist; der Wert erscheint auf der Uhr und auf Ihrem gekoppelten Telefon über den Wearable Data Layer und wird nie an den Entwickler oder an einen Server gesendet.</p>
 <h2 id="google">6. Google Play-Dienste und Google Play</h2>
 <p>Die Verbindung zwischen Uhr und Telefon nutzt den Wearable Data Layer der Google Play-Dienste, den Google zu eigenen Bedingungen auf den Geräten betreibt. Das Telefon liest deinen Standort über Android selbst, nicht über Google Play-Dienste. Google Play als Store kann dem Entwickler aggregierte Statistiken wie Installationen und Absturzraten von Geräten liefern, deren Besitzer diese mit Google teilen. Der Entwickler erhält keine gerätebezogenen Daten aus den Apps.</p>
 <h2 id="children">7. Kinder</h2>

@@ -183,7 +183,9 @@ try {
     # copied from this working copy into the judged scratch tree only where the judged source lacks them. None is part of any
     # package; the check row names how many were carried.
     $localOnlyInputs = @('CLAUDE.md', 'AGENTS.md', '.sza-canon.json', '.sza-profile.json', 'docs\contracts',
-        'docs\DOCUMENT_REGISTRY.jsonl', 'docs\releases', 'dev', '.claude\rules', 'tools\harness.ps1')
+        'docs\DOCUMENT_REGISTRY.jsonl', 'docs\releases', 'dev', '.claude\rules', 'tools\harness.ps1',
+        # The ticket journal: the parity gate checks that a gap row's ticket exists in it (PLAN/ is local since 2026-11-16).
+        'PLAN\spec-catalog.jsonl')
     $carriedLocal = 0
     foreach ($relative in $localOnlyInputs) {
         $from = Join-Path $script:RepoRoot $relative

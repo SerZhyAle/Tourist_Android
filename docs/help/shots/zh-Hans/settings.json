@@ -1,10 +1,10 @@
 {
   "help": "settings",
   "locale": "zh-Hans",
-  "version": "2.61.2020.336-DEBUG",
+  "version": "2.61.2021.154-DEBUG",
   "capturedOn": "2026-12-02",
-  "layoutsSha256": "65b3f27d9415dd85f95fb6041e1bfca4fded4b5218fadf19c07e3119e37a5744",
-  "stringsSha256": "9468b392d15ea5d27f452c67e568efd010c3352e5f8076a8ca8d3bed092277c9",
+  "layoutsSha256": "a702d9eec2c0c6bf9965f4d03e1de0522c54856dc1b215cc8a3ce78e59fac172",
+  "stringsSha256": "539054049eb18f611b8c95c85d0962e58c53d5e2ee45293a82a8e133b95e5b6d",
   "width": 1080,
   "height": 1888,
   "imageWidth": 540,

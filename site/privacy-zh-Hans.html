@@ -153,7 +153,8 @@
 </tbody>
 </table>
 </div>
-<p>除此之外别无他项。手表应用没有联网权限或身体传感器权限，表盘本身没有任何权限或自有代码。</p>
+<p>除此之外别无他项。来自 Google Play 的手表应用没有联网权限或身体传感器权限，表盘本身没有任何权限或自有代码。</p>
+<p>从 GitHub Releases 下载的手表应用（手动安装版本，而非 Google Play 版本）多一项读数：心率，以及在有相应传感器的手表上的体温，显示在手表仪表板上，使用 <code>BODY_SENSORS</code>（至 Android 15）和 <code>health.READ_HEART_RATE</code> 权限。手表在打开仪表板时请求这些权限，并且只在仪表板打开期间读取；读数显示在手表上，并通过 Wearable Data Layer 显示在与之配对的手机上，从不发送给开发者或任何服务器。</p>
 <h2 id="google">6. Google Play 服务与 Google Play</h2>
 <p>手表与手机之间的连接采用 Google Play 服务的 Wearable Data Layer，由 Google 按其自身条款在设备上运行。手机通过 Android 系统本身读取位置，而不是通过 Google Play 服务。Google Play 商店可能会向开发者提供来自同意共享数据设备的聚合统计信息（如安装量、崩溃率），开发者不会从应用获得任何设备级个人数据。</p>
 <h2 id="children">7. 儿童</h2>

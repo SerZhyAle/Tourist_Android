@@ -153,7 +153,8 @@
 </tbody>
 </table>
 </div>
-<p>Non c'è altro. L'app orologio non ha permessi internet né sensori corporei, e il quadrante non ha permessi né codice proprio.</p>
+<p>Non c'è altro. L'app orologio di Google Play non ha permessi internet né sensori corporei, e il quadrante non ha permessi né codice proprio.</p>
+<p>L'app per orologio scaricata da GitHub Releases (la build da installare manualmente, non quella di Google Play) aggiunge una lettura: la frequenza cardiaca e, su un orologio con quel sensore, la temperatura corporea nella dashboard dell'orologio, con <code>BODY_SENSORS</code> (fino ad Android 15) e <code>health.READ_HEART_RATE</code>. L'orologio li chiede all'apertura della dashboard e li legge solo finché è aperta; la lettura compare sull'orologio e sul telefono abbinato tramite Wearable Data Layer e non viene mai inviata allo sviluppatore né ad alcun server.</p>
 <h2 id="google">6. Google Play Services e Google Play</h2>
 <p>Il collegamento tra orologio e telefono usa Wearable Data Layer di Google Play Services, gestito da Google secondo i propri termini. Il telefono legge la posizione tramite Android direttamente, non tramite Google Play Services. Google Play store può fornire statistiche aggregate come installazioni e tasso di arresti anomali da utenti che le condividono con Google. Lo sviluppatore non riceve dati individuali dalle app.</p>
 <h2 id="children">7. Minori</h2>

@@ -1,10 +1,10 @@
 {
   "help": "sos",
   "locale": "it",
-  "version": "2.61.2020.336-DEBUG",
+  "version": "2.61.2021.154-DEBUG",
   "capturedOn": "2026-12-02",
-  "layoutsSha256": "65b3f27d9415dd85f95fb6041e1bfca4fded4b5218fadf19c07e3119e37a5744",
-  "stringsSha256": "e3279a88e149bd3148cab7f89a3a13a696f9a2e1be33cec714fa21426d4c7782",
+  "layoutsSha256": "a702d9eec2c0c6bf9965f4d03e1de0522c54856dc1b215cc8a3ce78e59fac172",
+  "stringsSha256": "e8a24c3cbba799447d3d75a2dd9160cb6d7ba1baa7bf1d26ea9d65f7e077e83a",
   "width": 1080,
   "height": 2400,
   "imageWidth": 540,

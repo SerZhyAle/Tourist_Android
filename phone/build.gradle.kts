@@ -40,6 +40,15 @@ android {
         }
     }
 
+    packaging {
+        jniLibs {
+            // DataStore 1.1 bundles a native counter that only MultiProcessDataStore loads; the phone uses the
+            // single-process preferencesDataStore, so the library is left out and the APK stays ABI-universal (the
+            // reach baseline of 2.61.1171.702 has no native code on the phone; canon invariant 2, TOURST-0094).
+            excludes += "**/libdatastore_shared_counter.so"
+        }
+    }
+
     testOptions {
         unitTests {
             isIncludeAndroidResources = true

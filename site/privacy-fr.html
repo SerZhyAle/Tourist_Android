@@ -153,7 +153,8 @@
 </tbody>
 </table>
 </div>
-<p>Il n'y a rien d'autre. L'app montre n'a ni permission internet ni capteurs corporels, et le cadran n'a aucune permission ni code propre.</p>
+<p>Il n'y a rien d'autre. L'app montre de Google Play n'a ni permission internet ni capteurs corporels, et le cadran n'a aucune permission ni code propre.</p>
+<p>L'application de montre téléchargée depuis GitHub Releases (la version à installer manuellement, pas celle de Google Play) ajoute une mesure : la fréquence cardiaque et, sur une montre dotée de ce capteur, la température corporelle sur le tableau de bord de la montre, avec <code>BODY_SENSORS</code> (jusqu'à Android 15) et <code>health.READ_HEART_RATE</code>. La montre les demande à l'ouverture du tableau de bord et ne les lit que tant qu'il est ouvert ; la mesure s'affiche sur la montre et sur votre téléphone associé via Wearable Data Layer, et n'est jamais envoyée au développeur ni à aucun serveur.</p>
 <h2 id="google">6. Services Google Play et Google Play</h2>
 <p>La liaison montre-téléphone utilise Wearable Data Layer des services Google Play exploité par Google selon ses propres conditions. Le téléphone lit la position via Android directement, non via les services Google Play. Google Play peut fournir au développeur des statistiques agrégées (installations, taux de plantage) d'utilisateurs qui partagent ces données avec Google. Le développeur ne reçoit aucune donnée individuelle des apps.</p>
 <h2 id="children">7. Enfants</h2>

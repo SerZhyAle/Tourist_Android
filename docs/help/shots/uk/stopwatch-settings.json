@@ -1,10 +1,10 @@
 {
   "help": "stopwatch-settings",
   "locale": "uk",
-  "version": "2.61.2020.336-DEBUG",
+  "version": "2.61.2021.154-DEBUG",
   "capturedOn": "2026-12-02",
-  "layoutsSha256": "65b3f27d9415dd85f95fb6041e1bfca4fded4b5218fadf19c07e3119e37a5744",
-  "stringsSha256": "e70470f82d6fb7b31f4c5825e762402efedb2cd448a52103fcc7ab9f9dd5978b",
+  "layoutsSha256": "a702d9eec2c0c6bf9965f4d03e1de0522c54856dc1b215cc8a3ce78e59fac172",
+  "stringsSha256": "fb826165b977374d24a28cd495c75b2155bbd94b00b0e506c0e1ca53f7f11e0d",
   "width": 1080,
   "height": 2400,
   "imageWidth": 540,

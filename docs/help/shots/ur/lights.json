@@ -1,10 +1,10 @@
 {
   "help": "lights",
   "locale": "ur",
-  "version": "2.61.2020.336-DEBUG",
+  "version": "2.61.2021.154-DEBUG",
   "capturedOn": "2026-12-02",
-  "layoutsSha256": "65b3f27d9415dd85f95fb6041e1bfca4fded4b5218fadf19c07e3119e37a5744",
-  "stringsSha256": "8001acbf7a48ab05bd5773b37e2ef1afb577c18d43c2d4417e701c26f3126b62",
+  "layoutsSha256": "a702d9eec2c0c6bf9965f4d03e1de0522c54856dc1b215cc8a3ce78e59fac172",
+  "stringsSha256": "25e6ae9443e10f5cbee267763a4df32b71347306fe8eb35804539371971ebb6b",
   "width": 1080,
   "height": 1104,
   "imageWidth": 540,
