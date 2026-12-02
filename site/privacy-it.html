@@ -69,7 +69,7 @@
     <button type="button" data-lang="en" aria-pressed="false">EN</button>
     <button type="button" data-lang="ua" aria-pressed="false">UA</button>
   </div>
-  <button type="button" class="theme-btn" id="themeBtn" aria-label="Passa al tema chiaro"><span class="gi gi-theme" aria-hidden="true"></span><span>Tema</span></button>
+  <button type="button" class="theme-btn" id="themeBtn" aria-label="Passa al tema chiaro" title="Passa al tema chiaro"><span class="gi gi-theme" aria-hidden="true"></span></button>
 </header>
 <nav class="lang-row" aria-label="Lingua">
   <a href="privacy-ru.html" hreflang="ru" lang="ru" title="Русский" data-sza-lang="ru">RU</a>
@@ -188,7 +188,7 @@
 (function(){
   var h=document.documentElement,urls={ru:'privacy-ru.html',en:'privacy.html',ua:'privacy-uk.html'};
   var tb=document.getElementById('themeBtn'),labels={"light":"Passa al tema scuro","dark":"Passa al tema chiaro"};
-  function sync(){tb.setAttribute('aria-label',labels[h.getAttribute('data-theme')==='light'?'light':'dark'])}
+  function sync(){var lbl=labels[h.getAttribute('data-theme')==='light'?'light':'dark'];tb.setAttribute('aria-label',lbl);tb.setAttribute('title',lbl)}
   sync();
   tb.addEventListener('click',function(){
     var n=h.getAttribute('data-theme')==='light'?'dark':'light';

@@ -73,7 +73,7 @@
     <button type="button" data-lang="en" aria-pressed="false">EN</button>
     <button type="button" data-lang="ua" aria-pressed="true">UA</button>
   </div>
-  <button type="button" class="theme-btn" id="themeBtn" aria-label="Увімкнути світлу тему"><span class="gi gi-theme" aria-hidden="true"></span><span>Тема</span></button>
+  <button type="button" class="theme-btn" id="themeBtn" aria-label="Увімкнути світлу тему" title="Увімкнути світлу тему"><span class="gi gi-theme" aria-hidden="true"></span></button>
 </header>
 <nav class="lang-row" aria-label="Мова">
   <a href="../ru/guide.html" hreflang="ru" lang="ru" title="Русский" data-sza-lang="ru">RU</a>
@@ -179,9 +179,9 @@
 <button type="button" class="to-top" id="toTop" aria-label="Нагору"><span class="gi gi-top" aria-hidden="true"></span></button>
 <script>
 (function(){
-  var h=document.documentElement,urls={"ru":"../ru/guide.html","en":"../guide.html","ua":"guide.html"},labels={"light":"Увімкнути світлу тему","dark":"Увімкнути темну тему"};
+  var h=document.documentElement,urls={"ru":"../ru/guide.html","en":"../guide.html","ua":"guide.html"},labels={"light":"Увімкнути темну тему","dark":"Увімкнути світлу тему"};
   var tb=document.getElementById('themeBtn'),meta=document.querySelector('meta[name="theme-color"]');
-  function sync(){var l=h.getAttribute('data-theme')==='light';tb.setAttribute('aria-label',labels[l?'light':'dark']);if(meta)meta.setAttribute('content',l?'#eef3ea':'#0a0f0a')}
+  function sync(){var l=h.getAttribute('data-theme')==='light',lbl=labels[l?'light':'dark'];tb.setAttribute('aria-label',lbl);tb.setAttribute('title',lbl);if(meta)meta.setAttribute('content',l?'#eef3ea':'#0a0f0a')}
   sync();
   tb.addEventListener('click',function(){
     var n=h.getAttribute('data-theme')==='light'?'dark':'light';

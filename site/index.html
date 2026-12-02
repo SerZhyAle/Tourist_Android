@@ -81,7 +81,7 @@
     <button type="button" data-lang="en" aria-pressed="true">EN</button>
     <button type="button" data-lang="ua" aria-pressed="false">UA</button>
   </div>
-  <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to light theme"><span class="gi gi-theme" aria-hidden="true"></span><span>Theme</span></button>
+  <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to light theme" title="Switch to light theme"><span class="gi gi-theme" aria-hidden="true"></span></button>
   <a class="btn btn-primary" href="#get">Get it</a>
 </header>
 <nav class="lang-row" aria-label="Language">
@@ -213,9 +213,9 @@
 <button type="button" class="to-top" id="toTop" aria-label="Back to top"><span class="gi gi-top" aria-hidden="true"></span></button>
 <script>
 (function(){
-  var h=document.documentElement,urls={"ru":"ru/","en":"./","ua":"uk/"},labels={"light":"Switch to light theme","dark":"Switch to dark theme"};
+  var h=document.documentElement,urls={"ru":"ru/","en":"./","ua":"uk/"},labels={"light":"Switch to dark theme","dark":"Switch to light theme"};
   var tb=document.getElementById('themeBtn'),meta=document.querySelector('meta[name="theme-color"]');
-  function sync(){var l=h.getAttribute('data-theme')==='light';tb.setAttribute('aria-label',labels[l?'light':'dark']);if(meta)meta.setAttribute('content',l?'#eef3ea':'#0a0f0a')}
+  function sync(){var l=h.getAttribute('data-theme')==='light',lbl=labels[l?'light':'dark'];tb.setAttribute('aria-label',lbl);tb.setAttribute('title',lbl);if(meta)meta.setAttribute('content',l?'#eef3ea':'#0a0f0a')}
   sync();
   tb.addEventListener('click',function(){
     var n=h.getAttribute('data-theme')==='light'?'dark':'light';

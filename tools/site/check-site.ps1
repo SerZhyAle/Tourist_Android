@@ -21,7 +21,8 @@
       - every help page under help/<locale>/ (the in-app help, CONTEXT-HELP items F and G) carries noindex and its
         folder's language, resolves its links and keeps the text rules; each locale has its index, none is in sitemap.xml,
         and robots.txt does not block them;
-      - tools/site/build-site.ps1 -Check finds no render target stale.
+      - tools/site/build-site.ps1 -Check finds no render target stale;
+      - every deck and privacy page renders #themeBtn as icon-only (.gi-theme with no visible caption, localized aria-label and title, PAGE-STYLE 4.3 / 3.14).
     Runs on the Windows runner of .github/workflows/pages.yml and locally between releases.
 .NOTES
     Exit codes: 0 PASS, 1 FAIL, 2 could not verify. The verdict line is the last line written.
@@ -154,6 +155,20 @@ foreach ($rel in ($onDisk.Keys | Sort-Object)) {
             if (-not $html.Contains("<a href=`"$($f.url)`" rel=`"noopener`"><b>")) { $findings.Add("${rel}: footer grid lacks $($f.url)") }
         }
         if (([regex]::Matches($html, '<div class="tools-grid">[\s\S]*?</div>')).Count -ne 1) { $findings.Add("${rel}: not exactly one footer grid") }
+    }
+
+    $tbMatches = [regex]::Matches($html, '<button\b([^>]*\bid="themeBtn"[^>]*)>([\s\S]*?)</button>')
+    if ($tbMatches.Count -ne 1) {
+        $findings.Add("${rel}: expected 1 #themeBtn, found $($tbMatches.Count)")
+    }
+    else {
+        $tbAttrs = $tbMatches[0].Groups[1].Value
+        $tbInner = $tbMatches[0].Groups[2].Value
+        if ($tbAttrs -notmatch '\baria-label="[^"]+"') { $findings.Add("${rel}: #themeBtn lacks non-empty aria-label") }
+        if ($tbAttrs -notmatch '\btitle="[^"]+"') { $findings.Add("${rel}: #themeBtn lacks non-empty title") }
+        if ($tbInner -notmatch '<span class="gi gi-theme" aria-hidden="true"></span>') { $findings.Add("${rel}: #themeBtn lacks .gi-theme glyph") }
+        $tbText = ([regex]::Replace($tbInner, '<[^>]+>', '')).Trim()
+        if ($tbText.Length -gt 0) { $findings.Add("${rel}: #themeBtn carries visible text '$tbText' (PAGE-STYLE 4.3 / 3.14 requires icon-only)") }
     }
 }
 

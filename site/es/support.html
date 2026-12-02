@@ -73,7 +73,7 @@
     <button type="button" data-lang="en" aria-pressed="false">EN</button>
     <button type="button" data-lang="ua" aria-pressed="false">UA</button>
   </div>
-  <button type="button" class="theme-btn" id="themeBtn" aria-label="Cambiar a tema claro"><span class="gi gi-theme" aria-hidden="true"></span><span>Tema</span></button>
+  <button type="button" class="theme-btn" id="themeBtn" aria-label="Cambiar a tema claro" title="Cambiar a tema claro"><span class="gi gi-theme" aria-hidden="true"></span></button>
 </header>
 <nav class="lang-row" aria-label="Idioma">
   <a href="../ru/support.html" hreflang="ru" lang="ru" title="Русский" data-sza-lang="ru">RU</a>
@@ -136,9 +136,9 @@
 <button type="button" class="to-top" id="toTop" aria-label="Volver arriba"><span class="gi gi-top" aria-hidden="true"></span></button>
 <script>
 (function(){
-  var h=document.documentElement,urls={"ru":"../ru/support.html","en":"../support.html","ua":"../uk/support.html"},labels={"light":"Cambiar a tema claro","dark":"Cambiar a tema oscuro"};
+  var h=document.documentElement,urls={"ru":"../ru/support.html","en":"../support.html","ua":"../uk/support.html"},labels={"light":"Cambiar a tema oscuro","dark":"Cambiar a tema claro"};
   var tb=document.getElementById('themeBtn'),meta=document.querySelector('meta[name="theme-color"]');
-  function sync(){var l=h.getAttribute('data-theme')==='light';tb.setAttribute('aria-label',labels[l?'light':'dark']);if(meta)meta.setAttribute('content',l?'#eef3ea':'#0a0f0a')}
+  function sync(){var l=h.getAttribute('data-theme')==='light',lbl=labels[l?'light':'dark'];tb.setAttribute('aria-label',lbl);tb.setAttribute('title',lbl);if(meta)meta.setAttribute('content',l?'#eef3ea':'#0a0f0a')}
   sync();
   tb.addEventListener('click',function(){
     var n=h.getAttribute('data-theme')==='light'?'dark':'light';

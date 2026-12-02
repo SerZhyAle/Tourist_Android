@@ -178,7 +178,7 @@ $shellTpl = @'
 (function(){
   var h=document.documentElement,urls=@@URLS@@,labels=@@LABELS@@;
   var tb=document.getElementById('themeBtn'),meta=document.querySelector('meta[name="theme-color"]');
-  function sync(){var l=h.getAttribute('data-theme')==='light';tb.setAttribute('aria-label',labels[l?'light':'dark']);if(meta)meta.setAttribute('content',l?'#eef3ea':'#0a0f0a')}
+  function sync(){var l=h.getAttribute('data-theme')==='light',lbl=labels[l?'light':'dark'];tb.setAttribute('aria-label',lbl);tb.setAttribute('title',lbl);if(meta)meta.setAttribute('content',l?'#eef3ea':'#0a0f0a')}
   sync();
   tb.addEventListener('click',function(){
     var n=h.getAttribute('data-theme')==='light'?'dark':'light';
@@ -283,7 +283,7 @@ function New-Header([string]$From, [string]$Loc, [string]$Group) {
   <div class="seg" role="group" aria-label="$(Enc $ui.language)">
 $($seg -join "`n")
   </div>
-  <button type="button" class="theme-btn" id="themeBtn" aria-label="$(Enc $ui.toLight)"><span class="gi gi-theme" aria-hidden="true"></span><span>$(Enc $ui.theme)</span></button>$get
+  <button type="button" class="theme-btn" id="themeBtn" aria-label="$(Enc $ui.toLight)" title="$(Enc $ui.toLight)"><span class="gi gi-theme" aria-hidden="true"></span></button>$get
 </header>
 $(New-LangRow $From $Loc $Group)
 "@
@@ -337,7 +337,7 @@ function New-Page {
         HEADER = (New-Header $path $Loc $Group); MAIN = $Main; FOOTER = (New-Footer $path $Loc $Grid)
         TOTOP = (Enc $ui.toTop)
         URLS = ($urls | ConvertTo-Json -Compress)
-        LABELS = ([ordered]@{ light = $ui.toLight; dark = $ui.toDark } | ConvertTo-Json -Compress)
+        LABELS = ([ordered]@{ light = $ui.toDark; dark = $ui.toLight } | ConvertTo-Json -Compress)
     }
     $html = $shellTpl
     foreach ($k in $map.Keys) { $html = $html.Replace("@@$k@@", [string]$map[$k]) }
