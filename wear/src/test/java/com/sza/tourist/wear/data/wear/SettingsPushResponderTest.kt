@@ -39,10 +39,16 @@ class SettingsPushResponderTest {
 
     @Test
     fun `a push is decoded and applied with the keys it carried`() {
-        responder.respond(push("""{"unitSystem":"IMPERIAL"}"""))
+        responder.respond(push("""{"unitSystem":"IMPERIAL","powerSavingTrigger":"BELOW_15"}"""))
 
         coVerify(timeout = WAIT_MILLIS) {
-            apply(WearSettingsPayload(unitSystem = UnitSystem.IMPERIAL.name), setOf("unitSystem"))
+            apply(
+                WearSettingsPayload(
+                    unitSystem = UnitSystem.IMPERIAL.name,
+                    powerSavingTrigger = "BELOW_15"
+                ),
+                setOf("unitSystem", "powerSavingTrigger")
+            )
         }
     }
 

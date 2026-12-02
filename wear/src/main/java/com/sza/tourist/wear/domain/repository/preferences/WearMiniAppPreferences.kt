@@ -1,10 +1,12 @@
 package com.sza.tourist.wear.domain.repository.preferences
 
+import com.sza.tourist.wear.domain.model.WearAppId
 import kotlinx.coroutines.flow.Flow
 
 /**
  * State owned by the watch's programs, kept on the watch and never reconciled with the phone.
- * Trimmed to the stopwatch and the Tourist trip; the calculator and game state are not part of this product.
+ * Trimmed to the stopwatch, the Tourist trip and the last opened program; the calculator and game
+ * state are not part of this product.
  */
 interface WearMiniAppPreferences {
 
@@ -33,4 +35,8 @@ interface WearMiniAppPreferences {
     /** S4146: the Tourist trip and its pressure samples, opaque here - WearTripSnapshotCodec owns the format. */
     val touristTrip: Flow<String?>
     suspend fun setTouristTrip(value: String?)
+
+    /** S3116: the kit program opened most recently on this watch, or null before any has been opened. */
+    val lastUsedApp: Flow<WearAppId?>
+    suspend fun setLastUsedApp(id: WearAppId)
 }

@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Layout for SettingsSelectionRow compound view.
-  Canonical pattern: optional leading icon + text group (title, value, subtitle below) +
+  Canonical pattern: optional leading icon + text group (title + inline helper, value, subtitle below) +
   trailing slot + chevron.
-  The help icon of the source stays behind with the in-app help (S0014).
+  Value sits inline next to the title (S0618, R3); the text group keeps weight so the chevron stays
+  pinned at the row's right edge when the row does not collapse to hug its content.
+  Title and helper share the ssr_titleCluster wrapper so value-end mode can stretch the label column
+  without ever detaching the helper icon from the title it explains.
+  See docs/ARCHITECTURE.md § "UI Patterns - Trigger Row".
 -->
 <merge xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
@@ -26,6 +30,8 @@
         android:layout_weight="1"
         android:orientation="vertical">
 
+        <!-- Title line: title cluster + value, all hugging the left. Value sits next to the
+             title (S0618 R3); the trailing weighted spacer fills the rest so they never drift apart. -->
         <LinearLayout
             android:id="@+id/ssr_titleLine"
             android:layout_width="match_parent"
@@ -33,7 +39,7 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <LinearLayout
+            <com.sza.tourist.ui.common.widget.SettingsTitleLine
                 android:id="@+id/ssr_titleCluster"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -46,7 +52,20 @@
                     android:layout_height="wrap_content"
                     android:textSize="@dimen/toggler_title_text_size" />
 
-            </LinearLayout>
+                <ImageButton
+                    android:id="@+id/ssr_iconHelp"
+                    android:layout_width="@dimen/settings_help_icon_size"
+                    android:layout_height="@dimen/settings_help_icon_size"
+                    android:layout_marginStart="@dimen/settings_help_icon_margin"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription=""
+                    android:focusable="true"
+                    android:src="@drawable/ic_help_outline"
+                    app:tint="@color/text_color_secondary"
+                    android:visibility="gone" />
+
+            </com.sza.tourist.ui.common.widget.SettingsTitleLine>
 
             <TextView
                 android:id="@+id/ssr_value"

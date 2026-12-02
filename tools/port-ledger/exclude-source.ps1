@@ -59,7 +59,7 @@ trap { Write-Host "exclude-source: $($_.Exception.Message)" -ForegroundColor Red
 
 if ($Date -notmatch '^\d{4}-\d{2}-\d{2}$') { throw "-Date '$Date' is not yyyy-MM-dd." }
 if ([string]::IsNullOrWhiteSpace($Reason) -or $Reason.Trim().Length -lt 12) { throw 'A reason is required and must say why (at least a short sentence).' }
-if ($Ticket -and $Ticket -notmatch '^S\d{4}$') { throw "-Ticket '$Ticket' is not Snnnn." }
+if ($Ticket -and $Ticket -notmatch '^(?:TOURST-|S)\d{4}$') { throw "-Ticket '$Ticket' is not TOURST-nnnn or Snnnn." }
 
 $glob = ConvertTo-RelativeLedgerPath $Source 'Source'
 Assert-ScopeGlob $glob '-Source'

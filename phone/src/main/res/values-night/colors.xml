@@ -1,12 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="tourist_green">#FF81C784</color>
-    <color name="tourist_primary_ink">#FF0A2E0A</color>
+    <!-- Night half of the app theme's palette: FastMediaSorter's values (TOURST-0121). -->
+    <color name="blue_500">#FF64B5F6</color>    <!-- Material Blue 300 - lighter for dark -->
+    <color name="blue_700">#FF42A5F5</color>    <!-- Material Blue 400 -->
+    <color name="teal_700">#FF4DB6AC</color>
+    <color name="m3_surface_variant">#FF49454F</color>
+    <color name="m3_tertiary">#FFEFB8C8</color>
+    <color name="m3_error">#FFF2B8B5</color>
+    <color name="text_color_secondary">#99FFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
     <!-- Night half of the stopwatch and dialog tokens (FastMediaSorter values, S0007). -->
     <color name="item_selected">#FF1565C0</color>
-    <color name="item_normal">#00000000</color>
+    <color name="item_normal">#FF121212</color>    <!-- Dark background -->
     <color name="item_focused">#FF1E3A5F</color>
     <color name="item_hovered">#FF2A2A2A</color>
     <color name="item_pressed">#FF0D47A1</color>
     <color name="focus_indicator">#FF64B5F6</color>
+
+    <!-- Night half of the sub-program accent palette (FastMediaSorter values, TOURST-0134). -->
+    <color name="color_program_accent_red">#FFEF9A9A</color>
+    <color name="color_program_accent_orange">#FFFFCC80</color>
+    <color name="color_program_accent_amber">#FFFFE082</color>
+    <color name="color_program_accent_green">#FFA5D6A7</color>
+
+    <!-- Night half of the semantic status colors for permission rows (FastMediaSorter values, TOURST-0135). -->
+    <color name="success_color">#FF81C784</color>
+    <color name="warning_color">#FFFFB74D</color>
+    <color name="error_color">#FFEF5350</color>
+
+    <!-- Night half of dialog action colours (FastMediaSorter S0611/S0684, restored by TOURST-0123). -->
+    <color name="delete_button">#FFEF5350</color>
+    <color name="confirm_button_bg">#FF81C784</color>
+    <color name="confirm_button_on">#FF0A2E0A</color>
+    <color name="cancel_button_bg">#FF5C3A43</color>
+    <color name="cancel_button_on">#FFFFDCE4</color>
+
+    <!-- API-31 splash screen (TOURST-0099, by analogy with FastMediaSorter S1706). -->
+    <color name="splash_background">@color/item_normal</color>
+    <color name="splash_content">#FFECEFF1</color>
+    <color name="splash_slogan">#FF64B5F6</color>
 </resources>

@@ -107,7 +107,7 @@ class ObserveTouristDashboardUseCase @Inject constructor(
     operator fun invoke(
         initialFocus: TouristTileType = TouristTileType.SPEED,
     ): Flow<TouristDashboardState> = channelFlow {
-        Timber.d("S0085: phone location granted=%s fine=%s", hasLocationPermission(), hasFineLocationPermission())
+        Timber.d("TOURST-0085: phone location granted=%s fine=%s", hasLocationPermission(), hasFineLocationPermission())
         tripTracker.ensureLoaded()
         val capabilities = SensorCapability.entries.filter { sensorAvailabilityRepository.isAvailable(it) }.toSet()
         val isStepsAvail = SensorCapability.STEP_COUNTER in capabilities

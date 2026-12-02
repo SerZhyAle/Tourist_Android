@@ -1,146 +1,201 @@
 package com.sza.tourist.ui.settings
 
+import android.content.res.ColorStateList
 import android.os.Bundle
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.doOnLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.drawerlayout.widget.DrawerLayout
+import androidx.core.view.doOnLayout
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.google.android.material.button.MaterialButton
+import com.google.android.material.color.MaterialColors
+import com.google.android.material.tabs.TabLayout
 import com.sza.tourist.R
+import com.sza.tourist.core.AppShortcutsManager
+import com.sza.tourist.core.power.PowerStateObserver
+import com.sza.tourist.core.theme.ColorThemePrefs
 import com.sza.tourist.help.HelpButton
 import com.sza.tourist.ui.wear.helpers.WatchFaceInstallActionManager
+import com.sza.tourist.widget.registry.HomeWidgetCatalog
+import com.sza.tourist.widget.registry.HomeWidgetPinner
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
+/**
+ * The settings surface in FastMediaSorter's anatomy (TOURST-0127): a title row on the primary colour (back, the
+ * settings glyph and title, help) above a tab row of pages - General and Management (`settings_tab_operations`) -
+ * each page a column of cards with a collapsible header.
+ */
 @AndroidEntryPoint
 class SettingsActivity : AppCompatActivity() {
+    @Inject
+    lateinit var homeWidgetCatalog: HomeWidgetCatalog
+
+    @Inject
+    lateinit var homeWidgetPinner: HomeWidgetPinner
+
+    @Inject
+    lateinit var appShortcutsManager: AppShortcutsManager
+
+    @Inject
+    lateinit var powerStateObserver: PowerStateObserver
+
     private val model: SettingsViewModel by viewModels()
     private val pages = linkedMapOf<String, ScrollView>()
-    private val destinations = linkedMapOf<String, TextView>()
     private lateinit var content: FrameLayout
-    private var drawer: DrawerLayout? = null
-    private var selected = "main"
+    private lateinit var tabs: TabLayout
+    private var selected = PAGE_GENERAL
     private val navigationPrefs by lazy { getSharedPreferences("settings_navigation", MODE_PRIVATE) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        selected = savedInstanceState?.getString("page") ?: navigationPrefs.getString("page", "main") ?: "main"
-        if (selected !in listOf("main", "about")) selected = "main"
-        val wide = resources.configuration.screenWidthDp >= 840
+        ColorThemePrefs.applyThemeOverlay(this)
+        selected = savedInstanceState?.getString("page") ?: navigationPrefs.getString("page", PAGE_GENERAL) ?: PAGE_GENERAL
+        if (selected !in PAGE_KEYS) selected = PAGE_GENERAL
         val shell = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        val bar = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
-        bar.addView(command(R.string.settings_back, R.drawable.ic_arrow_back) { finish() })
-        if (!wide) bar.addView(command(R.string.settings_pages, R.drawable.ic_settings) {
-            drawer?.openDrawer(Gravity.START)
-        }.apply { id = R.id.settings_menu })
-        bar.addView(TextView(this).apply {
-            setText(R.string.settings_title)
-            setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleLarge)
-        }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-        bar.addView(HelpButton(this).apply { id = R.id.helpButton }, LinearLayout.LayoutParams(dp(48), dp(48)))
-        shell.addView(bar)
+        shell.addView(toolbarContainer())
         content = FrameLayout(this).apply { id = R.id.settings_content }
-        val menu = navigation()
-        if (wide) {
-            val panes = LinearLayout(this)
-            panes.addView(menu, LinearLayout.LayoutParams(dp(220), -1))
-            panes.addView(content, LinearLayout.LayoutParams(0, -1, 1f))
-            shell.addView(panes, LinearLayout.LayoutParams(-1, 0, 1f))
-        } else {
-            drawer = DrawerLayout(this).apply {
-                addView(content, DrawerLayout.LayoutParams(-1, -1))
-                addView(menu, DrawerLayout.LayoutParams(dp(280), -1, Gravity.START))
-            }
-            shell.addView(drawer, LinearLayout.LayoutParams(-1, 0, 1f))
-        }
+        shell.addView(content, LinearLayout.LayoutParams(-1, 0, 1f))
         setContentView(shell)
+        tabs.getTabAt(PAGE_KEYS.indexOf(selected))?.select()
         ViewCompat.setOnApplyWindowInsetsListener(shell) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
         }
         content.addView(TextView(this).apply { setText(R.string.settings_loading); setPadding(dp(16), dp(16), dp(16), dp(16)) })
-        // S0066: the "Get the watch face" action of the About page; created here so it collects from the first frame on.
+        // S0066: the "Get the watch face" action of the About card; created here so it collects from the first frame on.
         val watchFaceInstall = WatchFaceInstallActionManager(this)
-        val pageFactory = SettingsPages(this, model) { watchFaceInstall.install() }
+        val pageFactory = SettingsPages(
+            host = this,
+            model = model,
+            homeWidgetCatalog = homeWidgetCatalog,
+            homeWidgetPinner = homeWidgetPinner,
+            batteryLevelUnavailable = powerStateObserver.batteryLevelUnavailable,
+            powerDecision = powerStateObserver.decision,
+            onLocaleChanged = { appShortcutsManager.requestRefresh() },
+            onGetWatchFace = { watchFaceInstall.install() },
+        )
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                model.settings.collect { settings ->
-                    if (settings == null) return@collect
-                    if (pages.isEmpty()) {
-                        pages["main"] = pageFactory.mainPage(settings)
-                        pages["about"] = pageFactory.aboutPage()
-                        content.removeAllViews()
-                        pages.forEach { (key, page) ->
-                            page.visibility = if (key == selected) View.VISIBLE else View.GONE
-                            content.addView(page, FrameLayout.LayoutParams(-1, -1))
-                            restoreViewport(key, page)
+                launch {
+                    model.settings.collect { settings ->
+                        if (settings == null) return@collect
+                        if (pages.isEmpty()) {
+                            pages[PAGE_GENERAL] = pageFactory.generalPage(settings)
+                            pages[PAGE_OPERATIONS] = pageFactory.operationsPage(settings)
+                            content.removeAllViews()
+                            pages.forEach { (key, page) ->
+                                page.visibility = if (key == selected) View.VISIBLE else View.GONE
+                                content.addView(page, FrameLayout.LayoutParams(-1, -1))
+                                restoreViewport(key, page)
+                            }
+                            showPage(selected)
                         }
-                        showPage(selected)
+                        pageFactory.bind(settings)
                     }
-                    pageFactory.bind(settings)
+                }
+                launch {
+                    powerStateObserver.batteryLevelUnavailable.collect {
+                        model.settings.value?.let { pageFactory.bindPowerSavingState(it) }
+                    }
+                }
+                launch {
+                    powerStateObserver.decision.collect {
+                        model.settings.value?.let { pageFactory.bindPowerSavingState(it) }
+                    }
                 }
             }
         }
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (drawer?.isDrawerOpen(Gravity.START) == true) drawer?.closeDrawer(Gravity.START) else finish()
+                if (supportFragmentManager.backStackEntryCount > 0) supportFragmentManager.popBackStack() else finish()
             }
         })
     }
 
-    private fun navigation(): ScrollView = ScrollView(this).apply {
-        setBackgroundColor(com.google.android.material.color.MaterialColors.getColor(this, com.google.android.material.R.attr.colorSurface))
-        addView(LinearLayout(this@SettingsActivity).apply {
+    /** FastMediaSorter `activity_settings.xml` toolbarContainer: the title row, then the tab row. */
+    private fun toolbarContainer(): LinearLayout {
+        val primary = MaterialColors.getColor(this, com.google.android.material.R.attr.colorPrimary, 0)
+        val onPrimary = MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnPrimary, 0)
+        val onPrimaryTint = ColorStateList.valueOf(onPrimary)
+        val container = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            listOf(Triple("main", R.string.settings_main, R.drawable.ic_settings),
-                Triple("about", R.string.settings_about, R.drawable.ic_info)).forEach { (key, label, glyph) ->
-                val row = androidx.appcompat.widget.AppCompatTextView(this@SettingsActivity).apply {
-                    id = if (key == "main") R.id.settings_nav_main else R.id.settings_nav_about
-                    setText(label)
-                    setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge)
-                    minimumHeight = dp(48)
-                    gravity = Gravity.CENTER_VERTICAL
-                    setPadding(dp(12), dp(8), dp(12), dp(8))
-                    compoundDrawablePadding = dp(8)
-                    setCompoundDrawablesRelativeWithIntrinsicBounds(glyph, 0, 0, 0)
-                    compoundDrawableTintList = android.content.res.ColorStateList.valueOf(
-                        com.google.android.material.color.MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant))
-                    isFocusable = true
-                    setBackgroundResource(R.drawable.settings_navigation_background)
-                    setOnClickListener { showPage(key); drawer?.closeDrawer(Gravity.START) }
-                }
-                destinations[key] = row
-                addView(row, LinearLayout.LayoutParams(-1, -2))
-            }
-        })
+            setBackgroundColor(primary)
+        }
+        val titleRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        titleRow.addView(ImageButton(this).apply {
+            id = R.id.settings_back
+            setImageResource(R.drawable.ic_arrow_back)
+            imageTintList = onPrimaryTint
+            setBackgroundResource(borderlessBackground())
+            contentDescription = getString(R.string.settings_back)
+            setOnClickListener { finish() }
+        }, LinearLayout.LayoutParams(dimen(R.dimen.touch_target_min_height), -1))
+        titleRow.addView(TextView(this).apply {
+            id = R.id.settings_title
+            setText(R.string.settings_title)
+            setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_settings, 0, 0, 0)
+            compoundDrawableTintList = onPrimaryTint
+            compoundDrawablePadding = dimen(R.dimen.toolbar_title_icon_gap)
+            setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleLarge)
+            setTextColor(onPrimary)
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+            ViewCompat.setAccessibilityHeading(this, true)
+        }, LinearLayout.LayoutParams(-2, -2))
+        titleRow.addView(View(this), LinearLayout.LayoutParams(0, 0, 1f))
+        titleRow.addView(HelpButton(this).apply {
+            id = R.id.helpButton
+            imageTintList = onPrimaryTint
+        }, LinearLayout.LayoutParams(dimen(R.dimen.touch_target_min_height), dimen(R.dimen.touch_target_min_height)))
+        container.addView(titleRow, LinearLayout.LayoutParams(-1, dimen(R.dimen.touch_target_min_height)))
+        tabs = TabLayout(this).apply {
+            setBackgroundColor(android.graphics.Color.TRANSPARENT)
+            tabMode = TabLayout.MODE_FIXED
+            tabGravity = TabLayout.GRAVITY_FILL
+            setTabTextColors(androidx.core.graphics.ColorUtils.setAlphaComponent(onPrimary, 0xB3), onPrimary)
+            setSelectedTabIndicatorColor(onPrimary)
+            PAGE_KEYS.forEach { key -> addTab(newTab().setText(pageTitle(key)).setTag(key), false) }
+            addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+                override fun onTabSelected(tab: TabLayout.Tab) { (tab.tag as? String)?.let(::showPage) }
+                override fun onTabUnselected(tab: TabLayout.Tab) = Unit
+                override fun onTabReselected(tab: TabLayout.Tab) = Unit
+            })
+        }
+        for (index in 0 until tabs.tabCount) {
+            tabs.getTabAt(index)?.view?.id = if (PAGE_KEYS[index] == PAGE_GENERAL) R.id.settings_nav_main else R.id.settings_nav_operations
+        }
+        container.addView(tabs, LinearLayout.LayoutParams(-1, ViewGroup.LayoutParams.WRAP_CONTENT))
+        return container
     }
 
     private fun showPage(key: String) {
-        if (pages.isEmpty()) return
         selected = key
+        val index = PAGE_KEYS.indexOf(key)
+        if (::tabs.isInitialized && tabs.selectedTabPosition != index) tabs.getTabAt(index)?.select()
+        if (pages.isEmpty()) return
         pages.forEach { (id, page) -> page.visibility = if (id == key) View.VISIBLE else View.GONE }
-        destinations.forEach { (id, row) ->
-            row.isSelected = id == key
-            row.setTypeface(null, if (id == key) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
-            ViewCompat.setStateDescription(row, if (id == key) getString(R.string.settings_selected) else null)
-        }
         navigationPrefs.edit().putString("page", key).apply()
-        ViewCompat.setAccessibilityPaneTitle(content, getString(if (key == "main") R.string.settings_main else R.string.settings_about))
+        ViewCompat.setAccessibilityPaneTitle(content, getString(pageTitle(key)))
     }
+
+    private fun pageTitle(key: String) = if (key == PAGE_GENERAL) R.string.settings_tab_general else R.string.settings_tab_operations
 
     private fun restoreViewport(key: String, page: ScrollView) {
         page.doOnLayout {
@@ -168,23 +223,18 @@ class SettingsActivity : AppCompatActivity() {
         super.onSaveInstanceState(outState)
     }
 
-    private fun command(label: Int, glyph: Int, action: () -> Unit) = MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
-        contentDescription = getString(label)
-        tooltipText = getString(label)
-        text = ""
-        iconPadding = 0
-        iconGravity = MaterialButton.ICON_GRAVITY_TEXT_START
-        setIconResource(glyph)
-        cornerRadius = dp(4)
-        minHeight = dp(48)
-        minWidth = dp(48)
-        minimumWidth = dp(48)
-        insetTop = 0
-        insetBottom = 0
-        setPadding(dp(12), 0, dp(12), 0)
-        layoutParams = LinearLayout.LayoutParams(dp(48), dp(48))
-        setOnClickListener { action() }
+    private fun borderlessBackground(): Int {
+        val value = TypedValue()
+        theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, value, true)
+        return value.resourceId
     }
 
+    private fun dimen(id: Int) = resources.getDimensionPixelSize(id)
     private fun dp(value: Int) = (value * resources.displayMetrics.density + .5f).toInt()
+
+    private companion object {
+        const val PAGE_GENERAL = "general"
+        const val PAGE_OPERATIONS = "operations"
+        val PAGE_KEYS = listOf(PAGE_GENERAL, PAGE_OPERATIONS)
+    }
 }

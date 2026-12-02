@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Ayuda - Panel de turista</title>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sza-kit.css">
+<link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
+</head>
+<body class="help">
+<main class="container">
+<nav class="help-crumbs" aria-label="&#205;ndice de ayuda">
+  <a href="index.html">&#205;ndice de ayuda</a><span class="sep" aria-hidden="true">/</span><span>Panel de turista</span>
+</nav>
+<header class="hero">
+  <p class="kicker">Ayuda de pantalla</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="Turista">Panel de turista</h1>
+  <p class="lead">Tourist se abre en el panel con acceso r&#225;pido a <b>Linternas</b>, <b>Se&#241;al SOS</b>, <b>Cron&#243;metro</b> y <b>Ajustes</b>. Una lectura destaca en grande en la tarjeta principal y las dem&#225;s quedan como mosaicos debajo. Son lecturas de los sensores de tu tel&#233;fono, no un instrumento de precisi&#243;n. Atr&#225;s desde cualquier programa devuelve aqu&#237;.</p>
+</header>
+<figure class="shot">
+  <div class="frame">
+    <img class="on-dark" src="../en/img/dashboard-dark.jpg" width="540" height="1200" alt="La pantalla Panel de turista: la fila de accesos directos con Linternas, Cron&#243;metro y Ajustes, la tarjeta grande con Velocidad y su bot&#243;n de reinicio, la cuadr&#237;cula de mosaicos menores debajo, los botones Mapa, Compartir, Reiniciar recorrido y Se&#241;al SOS abajo, y el bot&#243;n de ayuda arriba a la derecha.">
+    <img class="on-light" src="../en/img/dashboard-light.jpg" width="540" height="1200" alt="">
+      <a class="pin" style="--x:91.06%;--y:22.12%" href="#e-hero" aria-label="4, La tarjeta grande">4</a>
+      <a class="pin" style="--x:91.2%;--y:15.88%" href="#e-hero-reset" aria-label="5, Restablecer">5</a>
+      <a class="pin" style="--x:93%;--y:37.29%" href="#e-tiles" aria-label="6, La cuadr&#237;cula de mosaicos">6</a>
+      <a class="pin" style="--x:10.79%;--y:94.08%" href="#e-map" aria-label="7, Mapa">7</a>
+      <a class="pin" style="--x:31.3%;--y:94.08%" href="#e-share" aria-label="8, Compartir">8</a>
+      <a class="pin" style="--x:55.6%;--y:94.08%" href="#e-reset-trip" aria-label="9, Reiniciar recorrido">9</a>
+      <a class="pin" style="--x:83.19%;--y:94.08%" href="#e-sos" aria-label="10, Se&#241;al SOS">10</a>
+      <a class="pin" style="--x:94.12%;--y:8.79%" href="#e-help" aria-label="11, Ayuda (F1)">11</a>
+  </div>
+  <figcaption>Contenido de demostraci&#243;n. Selecciona un n&#250;mero para leer sobre esa parte de la pantalla.</figcaption>
+</figure>
+<h2>En este orden</h2>
+<ol class="order">
+  <li>Si aparece la tarjeta <a class="ref" href="#e-permission">12</a> arriba, pulsa <b>Permitir</b> (o <b>Abrir ajustes</b>) en ella: sin ese acceso el panel no puede leer tu posici&#243;n ni los pasos.</li>
+  <li>Lee la tarjeta grande <a class="ref" href="#e-hero">4</a>: muestra una lectura en grande, primero <b>Velocidad</b>; t&#243;cala en <b>Coordenadas</b> para copiar la posici&#243;n o en <b>Contador</b> para abrir el contador.</li>
+  <li>Recorre la cuadr&#237;cula <a class="ref" href="#e-tiles">6</a> y toca el mosaico que quieras leer en grande: pasar&#225; a ocupar la tarjeta grande.</li>
+  <li>Usa <a class="ref" href="#e-lights">1</a>, <a class="ref" href="#e-stopwatch">2</a> y <a class="ref" href="#e-settings">3</a> sobre la tarjeta grande para abrir <b>Linternas</b>, <b>Cron&#243;metro</b> o <b>Ajustes</b>; Atr&#225;s vuelve aqu&#237;.</li>
+  <li>El bot&#243;n <b>Mapa</b> <a class="ref" href="#e-map">7</a> te muestra en una aplicaci&#243;n de mapas y <b>Compartir</b> <a class="ref" href="#e-share">8</a> pasa la posici&#243;n como texto; ambos salen de la app.</li>
+  <li>Al iniciar un nuevo tramo pulsa <b>Reiniciar recorrido</b> <a class="ref" href="#e-reset-trip">9</a>, o el bot&#243;n de reinicio <a class="ref" href="#e-hero-reset">5</a> de la tarjeta grande, para que el recorrido cuente desde cero.</li>
+  <li>Pulsa <b>Se&#241;al SOS</b> <a class="ref" href="#e-sos">10</a> cuando necesites llamar la atenci&#243;n; pulsa <a class="ref" href="#e-help">11</a> para volver a leer esta p&#225;gina.</li>
+</ol>
+<h2>Los elementos</h2>
+<div class="elements">
+  <details class="el" id="e-lights">
+    <summary><span class="mk">1</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7,2v11h3v9l7,-12h-4l4,-8z" fill="currentColor"/></svg><span class="name">Linternas</span><span class="one">Linternas de agua, frontal y de c&#225;mara.</span></span></summary>
+    <div class="full">
+      <p>Abre las luces: la linterna de agua que no apagan los toques mojados, la frontal que convierte la pantalla en l&#225;mpara y la linterna de la c&#225;mara.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>Elige la luz adecuada al momento: la de agua para lluvia y r&#237;os, la frontal para leer un mapa y la de c&#225;mara para el haz m&#225;s potente.</dd>
+        <dt>Siguiente</dt><dd>Cada luz se abre en su propia pantalla; la p&#225;gina <b>Linternas</b> explica c&#243;mo salir de cada una.</dd>
+        <dt>Deshacer</dt><dd>Abrir la lista no enciende ninguna luz; Atr&#225;s vuelve aqu&#237;.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-stopwatch">
+    <summary><span class="mk">2</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15,1H9v2h6V1zM11,14h2V8h-2V14zM19.03,7.39l1.42,-1.42c-0.43,-0.51 -0.9,-0.99 -1.41,-1.41l-1.42,1.42C16.07,4.74 14.12,4 12,4c-4.97,0 -9,4.03 -9,9s4.02,9 9,9 9,-4.03 9,-9c0,-2.12 -0.74,-4.07 -1.97,-5.61zM12,20c-3.87,0 -7,-3.13 -7,-7s3.13,-7 7,-7 7,3.13 7,7 -3.13,7 -7,7z" fill="currentColor"/></svg><span class="name">Cron&#243;metro</span><span class="one">Un cron&#243;metro para varias personas a la vez.</span></span></summary>
+    <div class="full">
+      <p>Abre el cron&#243;metro, que mide a varios participantes en paralelo, con vueltas, resultados y m&#250;sica opcional.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>Sirve para carreras, relevos o cualquier ocasi&#243;n en que varias personas necesiten tiempo.</dd>
+        <dt>Siguiente</dt><dd>La cuenta empieza para todos al abrir la pantalla; cada participante tiene sus botones de vuelta y parada, y el grupo puede pararse o reiniciarse junto.</dd>
+        <dt>Deshacer</dt><dd>Salir de la pantalla con Atr&#225;s vuelve aqu&#237; y borra los tiempos; <b>Reiniciar todo</b> reinicia al instante.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-settings">
+    <summary><span class="mk">3</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94c0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35C8.66,5.59 8.12,5.92 7.63,6.29L5.24,5.33c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6s3.6,1.62 3.6,3.6S13.98,15.6 12,15.6z" fill="currentColor"/></svg><span class="name">Ajustes</span><span class="one">Ajustes de la aplicaci&#243;n.</span></span></summary>
+    <div class="full">
+      <p>Abre tema de color, idioma, unidades, opci&#243;n de pantalla activa y Acerca de. Idioma, unidades y pantalla activa se aplican al instante; cambiar el tema pide reiniciar la app.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>Ajusta el aspecto, el idioma y las unidades de medida o consulta Acerca de y exporta el diagn&#243;stico.</dd>
+        <dt>Deshacer</dt><dd>Atr&#225;s vuelve al panel.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-hero">
+    <summary><span class="mk">4</span><span><span class="name">La tarjeta grande</span><span class="one">El mosaico elegido, en letra grande.</span></span></summary>
+    <div class="full">
+      <p>Muestra un mosaico en grande, primero <b>Velocidad</b>. En <b>Br&#250;jula</b> dibuja una rosa de los vientos que gira al girar el tel&#233;fono, con rumbo en grados, punto cardinal y una l&#237;nea con la precisi&#243;n del sensor y <b>Norte magn&#233;tico</b>; en cuanto hay posici&#243;n, a&#241;ade el rumbo verdadero. El mosaico <b>Campo magn&#233;tico</b> muestra adem&#225;s la presi&#243;n atmosf&#233;rica en milibares junto al estado del sensor cuando el tel&#233;fono tiene bar&#243;metro. El mosaico <b>Giroscopio</b> dibuja un tel&#233;fono 3D que gira con el tuyo y la velocidad de giro en grados por segundo; solo lee sensores de movimiento mientras est&#225; en la tarjeta grande.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>Pon aqu&#237; la lectura que revisas a menudo para leerla de un vistazo.</dd>
+        <dt>Siguiente</dt><dd>Tocar la tarjeta copia las coordenadas al portapapeles cuando muestra <b>Coordenadas</b> y hay posici&#243;n, y abre el contador cuando muestra <b>Contador</b>; en cualquier otro mosaico no hace nada.</dd>
+        <dt>Deshacer</dt><dd>Un toque no modifica ning&#250;n dato. La selecci&#243;n no se guarda: el panel abre siempre con <b>Velocidad</b>.</dd>
+      </dl>
+      <div class="note"><span class="tag">Consejo</span><p>En <b>Cron&#243;metro</b> la tarjeta tiene botones propios: <b>Iniciar</b> (pasa a <b>Detener</b> mientras corre el tiempo), <b>Reiniciar</b> y <b>Abrir cron&#243;metro</b>. Los dos primeros miden a una persona; el &#250;ltimo abre el cron&#243;metro completo para varias.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-hero-reset">
+    <summary><span class="mk">5</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(12 12) translate(-10.55 -12)"><path d="M14,12c0,-1.1 -0.9,-2 -2,-2s-2,0.9 -2,2 0.9,2 2,2 2,-0.9 2,-2zM12,3c-4.97,0 -9,4.03 -9,9L0,12l4,4 4,-4L5,12c0,-3.87 3.13,-7 7,-7s7,3.13 7,7 -3.13,7 -7,7c-1.51,0 -2.91,-0.49 -4.06,-1.3l-1.42,1.44C8.04,20.3 9.94,21 12,21c4.97,0 9,-4.03 9,-9s-4.03,-9 -9,-9z" fill="currentColor"/></g></svg><span class="name">Restablecer</span><span class="one">Reinicia el recorrido o la cuenta de pasos.</span></span></summary>
+    <div class="full">
+      <p>Solo aparece cuando la tarjeta grande muestra un mosaico del recorrido: <b>Velocidad</b>, <b>Distancia del recorrido</b>, <b>Tiempo de recorrido</b>, <b>Tiempo en movimiento</b>, <b>Ascenso</b>, <b>Velocidad media</b> o <b>Pasos</b>. En <b>Pasos</b> solo reinicia los pasos; en los dem&#225;s reinicia todo el recorrido: distancia, tiempo total y en movimiento, ascenso y descenso, velocidad media y m&#225;xima.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>&#218;salo al empezar un tramo nuevo para que las cifras describan solo ese tramo.</dd>
+        <dt>Siguiente</dt><dd>Los datos del recorrido vuelven a cero y cuentan de nuevo desde la siguiente lectura; los pasos parten de cero cuando el tel&#233;fono registre otro paso.</dd>
+        <dt>Deshacer</dt><dd>No. No pide confirmaci&#243;n y el reinicio no se puede deshacer.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-tiles">
+    <summary><span class="mk">6</span><span><span class="name">La cuadr&#237;cula de mosaicos</span><span class="one">Todas las dem&#225;s lecturas, un mosaico por cada una.</span></span></summary>
+    <div class="full">
+      <p>Una cuadr&#237;cula de mosaicos menores, dos por fila, uno por cada lectura que no est&#225; en la tarjeta grande: altitud, br&#250;jula, coordenadas, sat&#233;lites, pasos, cifras del recorrido, horas solares y clima. Tocar un mosaico lo pasa a la tarjeta grande.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>Todo lo que lee el panel est&#225; en una p&#225;gina desplazable, sin men&#250;s para buscar lecturas.</dd>
+        <dt>Siguiente</dt><dd>El mosaico tocado ocupa la tarjeta grande y el anterior vuelve a la cuadr&#237;cula.</dd>
+        <dt>Deshacer</dt><dd>Nada cambia ni se pierde; toca el mosaico anterior para devolverlo.</dd>
+      </dl>
+      <div class="note"><span class="tag">Consejo</span><p>Los mosaicos cuyo sensor no tenga el tel&#233;fono se omiten. Los de clima - como <b>Tiempo</b>, <b>Viento</b> y <b>Humedad</b> - necesitan internet y posici&#243;n: la app env&#237;a tus coordenadas al servicio Open-Meteo para obtenerlos.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-map">
+    <summary><span class="mk">7</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5,3l-0.16,0.03L15,5.1 9,3 3.36,4.9c-0.21,0.07 -0.36,0.25 -0.36,0.48V20.5c0,0.28 0.22,0.5 0.5,0.5l0.16,-0.03L9,18.9l6,2.1 5.64,-1.9c0.21,-0.07 0.36,-0.25 0.36,-0.48V3.5c0,-0.28 -0.22,-0.5 -0.5,-0.5zM15,19l-6,-2.11V5l6,2.11V19z" fill="currentColor"/></svg><span class="name">Mapa</span><span class="one">Te muestra en un mapa.</span></span></summary>
+    <div class="full">
+      <p>Pasa tu posici&#243;n a una app de mapas en el tel&#233;fono; si ninguna puede abrirla, abre un enlace web de mapas en el navegador. Ambos salen de esta app y, hasta tener posici&#243;n, el mapa se abre sin tu punto.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>&#218;salo para ver d&#243;nde est&#225;s en un mapa.</dd>
+        <dt>Siguiente</dt><dd>La app de mapas (o el navegador) se abre delante de esta app, que sigue abierta detr&#225;s.</dd>
+        <dt>Deshacer</dt><dd>Abrir un mapa no cambia nada en esta app.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-share">
+    <summary><span class="mk">8</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18,16.08c-0.76,0 -1.44,0.3 -1.96,0.77L8.91,12.7c0.05,-0.23 0.09,-0.46 0.09,-0.7s-0.04,-0.47 -0.09,-0.7l7.05,-4.11c0.54,0.5 1.25,0.81 2.04,0.81 1.66,0 3,-1.34 3,-3s-1.34,-3 -3,-3 -3,1.34 -3,3c0,0.24 0.04,0.47 0.09,0.7L8.04,9.81C7.5,9.31 6.79,9 6,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3c0.79,0 1.5,-0.31 2.04,-0.81l7.12,4.16c-0.05,0.21 -0.08,0.43 -0.08,0.65 0,1.61 1.31,2.92 2.92,2.92 1.61,0 2.92,-1.31 2.92,-2.92s-1.31,-2.92 -2.92,-2.92z" fill="currentColor"/></svg><span class="name">Compartir</span><span class="one">Pasa tu posici&#243;n como texto.</span></span></summary>
+    <div class="full">
+      <p>Coloca tus coordenadas y un enlace web de mapas en la hoja de compartir del sistema, donde eliges el destino. Hasta obtener posici&#243;n el bot&#243;n solo muestra un aviso breve y no comparte nada.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>&#218;salo para indicar a alguien d&#243;nde est&#225;s.</dd>
+        <dt>Siguiente</dt><dd>Elige un destinatario en la hoja de compartir: la app por s&#237; misma no env&#237;a nada.</dd>
+        <dt>Deshacer</dt><dd>Atr&#225;s cierra la hoja y nada sale; lo ya enviado desde otra app no puede retirarse desde aqu&#237;.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-reset-trip">
+    <summary><span class="mk">9</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(12 12) translate(-10.55 -12)"><path d="M14,12c0,-1.1 -0.9,-2 -2,-2s-2,0.9 -2,2 0.9,2 2,2 2,-0.9 2,-2zM12,3c-4.97,0 -9,4.03 -9,9L0,12l4,4 4,-4L5,12c0,-3.87 3.13,-7 7,-7s7,3.13 7,7 -3.13,7 -7,7c-1.51,0 -2.91,-0.49 -4.06,-1.3l-1.42,1.44C8.04,20.3 9.94,21 12,21c4.97,0 9,-4.03 9,-9s-4.03,-9 -9,-9z" fill="currentColor"/></g></svg><span class="name">Reiniciar recorrido</span><span class="one">Inicia el recorrido desde cero.</span></span></summary>
+    <div class="full">
+      <p>Reinicia todo el recorrido, no solo la distancia - tiempo total y en movimiento, ascenso y descenso, velocidad media y m&#225;xima - sea cual sea la tarjeta grande. La &#250;nica excepci&#243;n es <b>Pasos</b>: cuando aparece en la tarjeta grande, este bot&#243;n solo reinicia los pasos.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>P&#250;lsalo al iniciar un tramo nuevo para que las cifras cuenten solo ese tramo.</dd>
+        <dt>Siguiente</dt><dd>Los datos del recorrido vuelven a cero y cuentan desde la siguiente lectura; la cuenta de pasos empieza en cero cuando el tel&#233;fono registre un nuevo paso.</dd>
+        <dt>Deshacer</dt><dd>No. No pide confirmaci&#243;n y el reinicio no se puede deshacer.</dd>
+      </dl>
+      <div class="note"><span class="tag">Consejo</span><p>El recorrido se conserva entre visitas y tras reiniciar la app, y solo crece mientras el panel est&#225; abierto. Este bot&#243;n y el reinicio en la tarjeta grande sirven para volver a empezar.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-sos">
+    <summary><span class="mk">10</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4,5h16c1.1,0 2,0.9 2,2v10c0,1.1 -0.9,2 -2,2H4c-1.1,0 -2,-0.9 -2,-2V7c0,-1.1 0.9,-2 2,-2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8,9.6c-0.3,-0.6 -0.9,-1 -1.7,-1 -1,0 -1.7,0.6 -1.7,1.4 0,1.9 3.5,1.2 3.5,3.2 0,0.9 -0.8,1.5 -1.8,1.5 -0.8,0 -1.5,-0.4 -1.8,-1.1M12,8.6c1.1,0 1.8,1.2 1.8,2.9s-0.7,2.9 -1.8,2.9 -1.8,-1.2 -1.8,-2.9 0.7,-2.9 1.8,-2.9zM19.4,9.6c-0.3,-0.6 -0.9,-1 -1.7,-1 -1,0 -1.7,0.6 -1.7,1.4 0,1.9 3.5,1.2 3.5,3.2 0,0.9 -0.8,1.5 -1.8,1.5 -0.8,0 -1.5,-0.4 -1.8,-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="name">Se&#241;al SOS</span><span class="one">Abre la pantalla SOS.</span></span></summary>
+    <div class="full">
+      <p>Abre la pantalla SOS. La se&#241;al <b>empieza en cuanto se abre esa pantalla</b>: una sirena y un estrobo repiten el patr&#243;n Morse SOS, y un reloj emparejado tambi&#233;n se&#241;ala si est&#225; dentro del alcance. Suena y parpadea; no llama a nadie ni env&#237;a mensajes.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>&#218;salo cuando necesites hacerte notar. El bot&#243;n sigue fijo al pie de la pantalla inicial para que la se&#241;al est&#233; siempre a un toque.</dd>
+        <dt>Siguiente</dt><dd>La se&#241;al sigue hasta que pulses <b>Detener la se&#241;al</b> o salgas con Atr&#225;s; la p&#225;gina <b>Se&#241;al de emergencia SOS</b> lo explica.</dd>
+        <dt>Deshacer</dt><dd><b>Detener la se&#241;al</b> detiene la se&#241;al al instante.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-help">
+    <summary><span class="mk">11</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">Ayuda (F1)</span><span class="one">Abre esta p&#225;gina.</span></span></summary>
+    <div class="full">
+      <p>El bot&#243;n de ayuda en la esquina superior derecha abre esta p&#225;gina sin salir de la aplicaci&#243;n.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>Explica el panel con una imagen, sin red.</dd>
+        <dt>Deshacer</dt><dd>Abrirla no cambia nada; Atr&#225;s la cierra.</dd>
+        <dt>Atajo</dt><dd><kbd>F1</kbd> en un teclado conectado hace lo mismo.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-permission">
+    <summary><span class="mk">12</span><span><span class="name">Permiso requerido</span> <span class="pill">Se muestra solo cuando hace falta</span><span class="one">Solicita el acceso que le falta al panel.</span></span></summary>
+    <div class="full">
+      <p>Una tarjeta arriba que solo aparece cuando falta un acceso: primero ubicaci&#243;n y luego actividad f&#237;sica para contar pasos (solo en tel&#233;fonos con pod&#243;metro). Indica qu&#233; queda sin mostrar y ofrece <b>Permitir</b>; si el sistema deja de mostrar la petici&#243;n, el bot&#243;n cambia a <b>Abrir ajustes</b>.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>Sin ubicaci&#243;n el panel no muestra velocidad, altitud, coordenadas ni horas solares, y sin actividad f&#237;sica no cuenta pasos; la tarjeta indica cu&#225;l falta.</dd>
+        <dt>Siguiente</dt><dd><b>Permitir</b> abre el di&#225;logo de permiso del sistema; <b>Abrir ajustes</b> abre la ficha de la app en ajustes del sistema fuera de esta app. Al concederlo y volver al panel, la tarjeta desaparece.</dd>
+        <dt>Deshacer</dt><dd>Puedes revocar el acceso luego en los ajustes del sistema y la tarjeta volver&#225;.</dd>
+      </dl>
+      <div class="note"><span class="tag">Consejo</span><p>El panel funciona con ubicaci&#243;n aproximada: las lecturas son menos precisas y sat&#233;lites y horas solares solo aparecen con ubicaci&#243;n precisa. La ubicaci&#243;n se lee &#250;nicamente mientras esta pantalla est&#225; abierta, nunca en segundo plano.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-watch">
+    <summary><span class="mk">13</span><span><span class="name">El reloj</span> <span class="pill">En el reloj</span><span class="one">El reloj abre en su lista de programas e incluye panel propio, ajustes, recorrido inicial, mosaico de Programas, complicaciones de acceso r&#225;pido en la esfera y bloqueo de pantalla.</span></span></summary>
+    <div class="full">
+      <p>Al arrancar en fr&#237;o el reloj muestra brevemente el marco de marca y en la primera apertura tras instalar ejecuta el recorrido <b>Bienvenido</b>, explicando y pidiendo paso a paso ubicaci&#243;n, sensores corporales (en ediciones fuera de Google Play), actividad f&#237;sica y notificaciones, con <b>Omitir todo</b> y Atr&#225;s para retroceder una p&#225;gina; los inicios posteriores lo saltan. Luego la app del reloj abre una lista titulada <b>Apps</b> con una fila por cada programa - <b>Turista</b>, <b>Linterna de agua</b>, <b>SOS</b> y <b>Cron&#243;metro</b> - seguida del bot&#243;n <b>Ajustes</b> para Pantalla, Otros, Permisos y <b>Acerca de</b>. El &#250;ltimo programa que abriste sube al primer lugar de la lista para reabrirlo en un toque. En el carrusel de mosaicos del reloj, <b>Programas</b> muestra cada programa disponible en una placa con su color de acento y a&#241;ade una barra para reabrir el cron&#243;metro si est&#225; en marcha. En cualquier esfera que admita complicaciones (incluidas las ranuras de Tourist Watch Face), aparecen cuatro fuentes de acceso - <b>Turista</b>, <b>Linterna de agua</b>, <b>SOS</b> y <b>Cron&#243;metro</b> - en el selector del sistema para abrir cada programa en un toque. La app del reloj funciona sin el tel&#233;fono. La primera vez que la app del tel&#233;fono arranca desde el lanzador con un reloj conectado, un di&#225;logo ofrece instalar Tourist en el reloj y obtener la esfera Tourist (abriendo la p&#225;gina de la tienda en el reloj o en el tel&#233;fono si no responde el reloj o la tienda); el di&#225;logo sale una vez y <b>Obtener la esfera</b> en <b>Acerca de</b> de Ajustes vuelve a abrir la ficha de la esfera. En el reloj, <b>Turista</b> es el panel en peque&#241;o: una tarjeta grande con la lectura elegida, los chips <b>Restablecer trayecto</b>, <b>Restablecer pasos</b>, <b>Atleta</b> y <b>SOS</b>, y luego mosaicos con el resto de lecturas hasta <b>Cron&#243;metro</b> y <b>Contador</b>. Tocar un mosaico lo sube a la tarjeta grande y <b>Atleta</b> cambia a una tarjeta de alto contraste y cifras grandes para leer en movimiento. Las lecturas vienen de los sensores y GPS del reloj; el clima llega por el tel&#233;fono emparejado. Al abrir la pantalla el reloj pide acceso a ubicaci&#243;n y actividad, y a frecuencia card&#237;aca fuera de la tienda; hasta conceder ubicaci&#243;n queda arriba el chip <b>Conceder acceso</b>. La ubicaci&#243;n solo se lee con la pantalla abierta.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>Iniciar un programa o consultar velocidad, rumbo y recorrido en la mu&#241;eca, con el tel&#233;fono guardado o fuera de alcance, manteniendo la lectura estable aunque la mu&#241;eca est&#233; mojada o en movimiento.</dd>
+        <dt>Siguiente</dt><dd><b>SOS</b> abre el SOS del reloj y los mosaicos <b>Cron&#243;metro</b> y <b>Contador</b> abren esos programas; sus p&#225;ginas los describen.</dd>
+        <dt>Deshacer</dt><dd>La flecha <b>Volver</b> en el borde izquierdo del panel, contador y <b>Acerca de</b>, o el gesto Atr&#225;s del reloj, vuelve a <b>Apps</b>; la luna <b>Pantalla apagada</b> a la derecha apaga la pantalla para ahorrar bater&#237;a (un toque en la pantalla oscura muestra brevemente hora, fecha y un anillo de br&#250;jula a pleno brillo; <b>Toca dos veces, mant&#233;n pulsado o usa el bot&#243;n del reloj para activar la pantalla</b>). En <b>Apps</b>, <b>Salir de la app</b> a la izquierda cierra la app del reloj - o pasa a <b>Minimizar al segundo plano</b> con el cron&#243;metro activo - y la luna a la derecha la env&#237;a a segundo plano. Con el bloqueo activo no se dibujan los controles laterales, y el bloqueo solo se levanta manteniendo un bot&#243;n del reloj, puls&#225;ndolo tres veces r&#225;pidas o saliendo con un bot&#243;n f&#237;sico; un gesto Atr&#225;s o una pulsaci&#243;n corta no cambian nada. <b>Restablecer trayecto</b> y <b>Restablecer pasos</b> no piden confirmaci&#243;n ni pueden deshacerse, igual que en el tel&#233;fono.</dd>
+      </dl>
+      <div class="note"><span class="tag">Consejo</span><p>El control <b>Bloquear</b> en la tarjeta grande bloquea la pantalla: se ignoran toques y giros del bisel o corona para que una mu&#241;eca mojada o sudada no cambie nada mientras las lecturas siguen activas, y la pista <b>Bloqueado. Desliza hacia atr&#225;s 3 veces r&#225;pido para desbloquear</b> explica c&#243;mo salir. Los mosaicos de pulso y temperatura corporal solo est&#225;n en la edici&#243;n instalada fuera de la tienda; la de Google Play muestra todas las dem&#225;s lecturas.</p></div>
+    </div>
+  </details>
+</div>
+<h2>Relacionado</h2>
+<ul class="related">
+  <li><a href="lights.html"><b>Linternas</b><span class="pill">Pantalla</span><small>Las tres luces y c&#243;mo salir de cada una.</small></a></li>
+  <li><a href="sos.html"><b>Se&#241;al de emergencia SOS</b><span class="pill">Pantalla</span><small>Qu&#233; hace la se&#241;al y c&#243;mo detenerla.</small></a></li>
+  <li><a href="stopwatch.html"><b>Cron&#243;metro</b><span class="pill">Pantalla</span><small>El cron&#243;metro para varias personas, abierto desde el acceso directo o el mosaico <b>Cron&#243;metro</b>.</small></a></li>
+  <li><a href="counter.html"><b>Contador</b><span class="pill">Pantalla</span><small>El contador que abre el mosaico <b>Contador</b>.</small></a></li>
+  <li><a href="settings.html"><b>Ajustes</b><span class="pill">Pantalla</span><small>Tema, idioma, unidades, pantalla activa y Acerca de.</small></a></li>
+  <li><a href="index.html"><b>&#205;ndice de ayuda</b><small>Atr&#225;s vuelve a la pantalla de la que vienes.</small></a></li>
+</ul>
+<footer class="help-foot">
+  <span>Capturado con Turista 2.61.1171.551, 2026-11-17.</span>
+  <a href="index.html">&#205;ndice de ayuda</a>
+</footer>
+</main>
+</body>
+</html>

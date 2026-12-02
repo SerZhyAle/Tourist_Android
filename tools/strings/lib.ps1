@@ -34,7 +34,7 @@ $script:StrictUtf8 = [Text.UTF8Encoding]::new($false, $true)
 # The code pages a Windows writer of this machine can read UTF-8 through: ANSI (Cyrillic and Western),
 # Central European, the OEM console page and ISO-8859-1.
 $script:ReaderPages = [ordered]@{ cp1251 = 1251; cp1252 = 1252; cp1250 = 1250; cp866 = 866; latin1 = 28591 }
-# The Gradle modules of CLAUDE.md section 3; every source set of each is judged.
+# The Gradle modules of CLAUDE.md section 5; every source set of each is judged.
 $script:TableModules = @('phone', 'wear', 'watchface')
 $script:Signatures = $null
 

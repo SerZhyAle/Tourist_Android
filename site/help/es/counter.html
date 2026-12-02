@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Ayuda - Contador</title>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sza-kit.css">
+<link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
+</head>
+<body class="help">
+<main class="container">
+<nav class="help-crumbs" aria-label="&#205;ndice de ayuda">
+  <a href="index.html">&#205;ndice de ayuda</a><span class="sep" aria-hidden="true">/</span><span>Contador</span>
+</nav>
+<header class="hero">
+  <p class="kicker">Ayuda de pantalla</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="Turista">Contador</h1>
+  <p class="lead">El contador registra todo lo que cuentas a mano en el camino. Cada cuenta es un toque en <b>+1</b>; el n&#250;mero se conserva al salir de la pantalla o cerrar la aplicaci&#243;n. &#193;brelo desde el panel: toca el mosaico <b>Contador</b> y luego toca la tarjeta grande.</p>
+</header>
+<figure class="shot">
+  <div class="frame">
+    <img class="on-dark" src="../en/img/counter-dark.jpg" width="540" height="768" alt="La pantalla Contador: la cuenta en cifras grandes con el n&#250;mero inicial debajo, los botones -1 y +1, el interruptor M&#225;s botones: de +3 a +1000, los botones N&#250;mero inicial y Restablecer y la lista Historial; el bot&#243;n de ayuda est&#225; en la esquina superior derecha.">
+    <img class="on-light" src="../en/img/counter-light.jpg" width="540" height="768" alt="">
+      <a class="pin" style="--x:90.04%;--y:27.86%" href="#e-value" aria-label="1, La cuenta">1</a>
+      <a class="pin" style="--x:36.99%;--y:49.22%" href="#e-plus-one" aria-label="2, Sumar uno">2</a>
+      <a class="pin" style="--x:13.66%;--y:49.22%" href="#e-minus-one" aria-label="3, Restar uno">3</a>
+      <a class="pin" style="--x:90.04%;--y:60.03%" href="#e-extra-steps" aria-label="4, M&#225;s botones: de +3 a +1000">4</a>
+      <a class="pin" style="--x:19.26%;--y:69.6%" href="#e-start" aria-label="5, N&#250;mero inicial">5</a>
+      <a class="pin" style="--x:45.74%;--y:69.6%" href="#e-reset" aria-label="6, Restablecer">6</a>
+      <a class="pin" style="--x:90.04%;--y:82.55%" href="#e-history" aria-label="7, Historial">7</a>
+      <a class="pin" style="--x:94.12%;--y:13.74%" href="#e-help" aria-label="8, Ayuda (F1)">8</a>
+  </div>
+  <figcaption>Contenido de demostraci&#243;n. Selecciona un n&#250;mero para leer sobre esa parte de la pantalla.</figcaption>
+</figure>
+<h2>En este orden</h2>
+<ol class="order">
+  <li>Lee la cuenta <a class="ref" href="#e-value">1</a>: el n&#250;mero grande es la cuenta actual, con el n&#250;mero inicial debajo.</li>
+  <li>Si la cuenta no debe empezar en 0, pulsa primero <b>N&#250;mero inicial</b> <a class="ref" href="#e-start">5</a>: el n&#250;mero que introduzcas pasa a ser la cuenta al instante.</li>
+  <li>Toca el bot&#243;n <b>+1</b> <a class="ref" href="#e-plus-one">2</a> por cada elemento contado y el bot&#243;n <b>-1</b> <a class="ref" href="#e-minus-one">3</a> para corregir un error.</li>
+  <li>Para pasos mayores activa <b>M&#225;s botones: de +3 a +1000</b> <a class="ref" href="#e-extra-steps">4</a> y usa los botones adicionales.</li>
+  <li>Al terminar una cuenta pulsa <b>Restablecer</b> <a class="ref" href="#e-reset">6</a> y confirma: el resultado pasa al historial y la cuenta vuelve al n&#250;mero inicial.</li>
+  <li>Consulta resultados anteriores en <b>Historial</b> <a class="ref" href="#e-history">7</a>; el bot&#243;n <b>Borrar</b> vac&#237;a la lista tras confirmar.</li>
+  <li>Pulsa <a class="ref" href="#e-help">8</a> para volver a leer esta p&#225;gina.</li>
+</ol>
+<h2>Los elementos</h2>
+<div class="elements">
+  <details class="el" id="e-value">
+    <summary><span class="mk">1</span><span><span class="name">La cuenta</span><span class="one">La cuenta actual en cifras grandes.</span></span></summary>
+    <div class="full">
+      <p>Muestra el n&#250;mero contado, con el n&#250;mero inicial debajo y, si ya contaste desde el &#250;ltimo reinicio, la hora en que empez&#243; esta cuenta.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>Es el n&#250;mero principal a consultar: el mosaico <b>Contador</b> del panel muestra la misma cuenta.</dd>
+        <dt>Siguiente</dt><dd>Cambia al instante con cada bot&#243;n y cada cambio queda guardado.</dd>
+        <dt>Deshacer</dt><dd>Nunca baja de 0 y se detiene en 999999999; <b>-1</b> resta uno y <b>Restablecer</b> lo devuelve al n&#250;mero inicial.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-plus-one">
+    <summary><span class="mk">2</span><span><span class="name">Sumar uno</span><span class="one">Suma uno a la cuenta.</span></span></summary>
+    <div class="full">
+      <p>El bot&#243;n grande de la derecha. Cada toque suma 1 a la cuenta al instante.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>&#218;salo para cada elemento que cuentes.</dd>
+        <dt>Siguiente</dt><dd>El n&#250;mero se actualiza y se guarda; el primer toque tras reiniciar registra tambi&#233;n cu&#225;ndo empez&#243; esta cuenta.</dd>
+        <dt>Deshacer</dt><dd>Toca <b>-1</b> para restar uno.</dd>
+      </dl>
+      <div class="note"><span class="tag">Consejo</span><p>Con teclado o cruceta la pantalla abre con el foco en este bot&#243;n, as&#237; que <kbd>Enter</kbd> suma uno.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-minus-one">
+    <summary><span class="mk">3</span><span><span class="name">Restar uno</span><span class="one">Resta uno a la cuenta.</span></span></summary>
+    <div class="full">
+      <p>El bot&#243;n m&#225;s peque&#241;o de la izquierda. Cada toque resta 1; en 0 aparece atenuado y no hace nada porque la cuenta nunca baja de cero.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>&#218;salo para corregir un error o deshacer un toque de m&#225;s.</dd>
+        <dt>Siguiente</dt><dd>El n&#250;mero se actualiza y se guarda al instante.</dd>
+        <dt>Deshacer</dt><dd>Toca <b>+1</b> para volver a sumarlo.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-extra-steps">
+    <summary><span class="mk">4</span><span><span class="name">M&#225;s botones: de +3 a +1000</span><span class="one">Muestra botones para pasos m&#225;s grandes.</span></span></summary>
+    <div class="full">
+      <p>Un interruptor que muestra u oculta seis botones extra - <b>+3</b>, <b>+5</b>, <b>+10</b>, <b>+50</b>, <b>+100</b> y <b>+1000</b> - sumando esa cantidad de golpe. Solo suman; no hay botones grandes para restar.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>&#218;salos cuando cuentes por grupos o el n&#250;mero sea alto.</dd>
+        <dt>Siguiente</dt><dd>El interruptor se recuerda, as&#237; que los botones seguir&#225;n all&#237; la pr&#243;xima vez que abras el contador.</dd>
+        <dt>Deshacer</dt><dd>Desactivarla oculta los botones y no cambia ning&#250;n n&#250;mero.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-start">
+    <summary><span class="mk">5</span><span><span class="name">N&#250;mero inicial</span><span class="one">Fija el n&#250;mero desde el que empieza la cuenta.</span></span></summary>
+    <div class="full">
+      <p>Abre una peque&#241;a ventana con un campo para un n&#250;mero entero desde 0, de nueve cifras como m&#225;ximo; <b>OK</b> lo acepta y <b>Cancelar</b> cierra sin cambios. El n&#250;mero pasa a ser el n&#250;mero inicial <b>y la cuenta actual al instante</b>, y la cuenta sustituida no se guarda en el historial.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>&#218;salo cuando la cuenta no deba empezar en 0, por ejemplo para seguir desde un n&#250;mero anotado antes.</dd>
+        <dt>Siguiente</dt><dd>El n&#250;mero grande salta a &#233;l, y <b>Restablecer</b> volver&#225; a ese valor despu&#233;s. Un campo vac&#237;o mantiene la ventana abierta con el mensaje <b>Introduce un n&#250;mero entero a partir de 0</b>.</dd>
+        <dt>Deshacer</dt><dd>No se puede deshacer, y la cuenta sustituida no entra al historial.</dd>
+      </dl>
+      <div class="note"><span class="tag">Consejo</span><p>La ventana tiene su propio bot&#243;n de ayuda, y <kbd>F1</kbd> en ella tambi&#233;n abre esta entrada.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-reset">
+    <summary><span class="mk">6</span><span><span class="name">Restablecer</span><span class="one">Termina esta cuenta y empieza la siguiente.</span></span></summary>
+    <div class="full">
+      <p>Pide confirmaci&#243;n indicando el n&#250;mero inicial; al pulsar <b>Restablecer</b> guarda la cuenta actual en el historial con su hora de inicio y fin y devuelve el n&#250;mero al valor inicial. <b>Cancelar</b> deja todo igual.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>&#218;salo cuando acaba una cuenta y empieza otra y quieres guardar el resultado.</dd>
+        <dt>Siguiente</dt><dd>El n&#250;mero grande vuelve a mostrar el valor inicial y la cuenta terminada queda arriba en el historial.</dd>
+        <dt>Deshacer</dt><dd>El reinicio no se puede deshacer, pero la cuenta terminada permanece en el historial.</dd>
+      </dl>
+      <div class="note"><span class="tag">Consejo</span><p>Reiniciar cuando no se ha contado nada desde el &#250;ltimo reinicio o desde que se fij&#243; el valor inicial no a&#241;ade nada al historial.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-history">
+    <summary><span class="mk">7</span><span><span class="name">Historial</span><span class="one">Cuentas terminadas, las m&#225;s recientes primero.</span></span></summary>
+    <div class="full">
+      <p>Lista cada cuenta que cerraste con <b>Restablecer</b>: el n&#250;mero alcanzado y el intervalo; mientras no haya ninguna, la lista muestra <b>A&#250;n no hay recuentos terminados</b>.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>&#218;sala para consultar c&#243;mo terminaron cuentas anteriores.</dd>
+        <dt>Siguiente</dt><dd><b>Borrar</b> pregunta <b>&#191;Borrar el historial del contador?</b> y, al confirmar, borra todas las filas; aparece atenuado mientras la lista est&#225; vac&#237;a.</dd>
+        <dt>Deshacer</dt><dd>Vaciarlo no se puede deshacer y no cambia la cuenta actual.</dd>
+      </dl>
+      <div class="note"><span class="tag">Consejo</span><p>El historial conserva las &#250;ltimas 100 cuentas; las m&#225;s antiguas salen por el final de la lista.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-help">
+    <summary><span class="mk">8</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">Ayuda (F1)</span><span class="one">Abre esta p&#225;gina.</span></span></summary>
+    <div class="full">
+      <p>El bot&#243;n de ayuda en la esquina superior derecha abre esta p&#225;gina sin salir de la aplicaci&#243;n.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>Explica el contador con una imagen, sin necesidad de red.</dd>
+        <dt>Deshacer</dt><dd>Abrirla no cambia nada; Atr&#225;s la cierra.</dd>
+        <dt>Atajo</dt><dd><kbd>F1</kbd> en un teclado conectado hace lo mismo.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-watch">
+    <summary><span class="mk">9</span><span><span class="name">El reloj</span> <span class="pill">En el reloj</span><span class="one">El reloj tiene su propio contador, abierto desde el panel.</span></span></summary>
+    <div class="full">
+      <p>En el reloj, el programa <b>Contador</b> se abre desde el mosaico <b>Contador</b> del panel del reloj. Muestra la cuenta en grande, un bot&#243;n grande <b>Sumar uno</b> con uno peque&#241;o <b>Restar uno</b> al lado, el interruptor <b>M&#225;s incrementos</b> para pasos grandes, los chips <b>N&#250;mero inicial</b> y <b>Restablecer</b>, y debajo <b>Historial</b> con las cuentas terminadas. El reloj lleva su propia cuenta y no se comparte con la del tel&#233;fono.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>Contar personas, vueltas o cualquier cosa desde la mu&#241;eca sin sacar el tel&#233;fono.</dd>
+        <dt>Siguiente</dt><dd>La cuenta cambia al instante y se conserva al cerrar el programa. <b>Restablecer</b> y <b>Borrar historial</b> piden confirmaci&#243;n primero. La flecha <b>Volver</b> en el borde izquierdo vuelve al panel y el bot&#243;n de luna <b>Pantalla apagada</b> en el derecho apaga la pantalla hasta despertarla con doble toque, pulsaci&#243;n larga o bot&#243;n del reloj.</dd>
+        <dt>Deshacer</dt><dd><b>Restar uno</b> resta uno. Reiniciar guarda la cuenta actual en <b>Historial</b>; <b>Borrar historial</b> borra esa lista para siempre.</dd>
+      </dl>
+      <div class="note"><span class="tag">Consejo</span><p>El contador solo est&#225; en el reloj en la edici&#243;n instalada fuera de la tienda, porque se abre desde el mosaico del panel.</p></div>
+    </div>
+  </details>
+</div>
+<h2>Relacionado</h2>
+<ul class="related">
+  <li><a href="dashboard.html"><b>Panel de turista</b><span class="pill">Pantalla</span><small>La pantalla inicial; su mosaico <b>Contador</b> muestra la misma cuenta y lleva aqu&#237;.</small></a></li>
+  <li><a href="index.html"><b>&#205;ndice de ayuda</b><small>Atr&#225;s vuelve a la pantalla de la que vienes.</small></a></li>
+</ul>
+<footer class="help-foot">
+  <span>Capturado con Turista 2.61.1171.551, 2026-11-17.</span>
+  <a href="index.html">&#205;ndice de ayuda</a>
+</footer>
+</main>
+</body>
+</html>

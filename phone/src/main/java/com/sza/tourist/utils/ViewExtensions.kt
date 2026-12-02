@@ -1,12 +1,23 @@
 package com.sza.tourist.utils
 
+import android.app.Activity
 import android.content.res.Resources
+import android.graphics.Color
 import android.graphics.Rect
+import android.text.TextPaint
+import android.util.TypedValue
 import android.view.View
+import android.widget.TextView
+import androidx.annotation.DimenRes
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.doOnPreDraw
 import androidx.core.view.updatePadding
+import com.google.android.material.color.MaterialColors
 import com.sza.tourist.R
+import java.text.BreakIterator
+import kotlin.math.ceil
 
 /**
  * Returns the status bar height in pixels.
@@ -89,6 +100,101 @@ fun View.applySystemBarInsetPadding(
         insets
     }
     ViewCompat.getRootWindowInsets(this)?.let(::apply) ?: ViewCompat.requestApplyInsets(this)
+}
+
+/**
+ * Sets the status and navigation bar icon shade for a screen that does NOT draw behind the bars (S4703).
+ *
+ * Without edge-to-edge the bars' transparent theme color shows the window background through them, and
+ * the platform default icon shade is light - invisible on the white day-theme background. The shade
+ * follows `android:colorBackground`: the themes set it to the same value as the window background, which
+ * itself may be a drawable with no single luminance. Edge-to-edge screens must not call this: their bars
+ * sit over app content and `enableEdgeToEdge()` already picks the shade.
+ */
+fun Activity.matchSystemBarIconsToBackground() {
+    val background = MaterialColors.getColor(this, android.R.attr.colorBackground, Color.WHITE)
+    val darkIcons = MaterialColors.isColorLight(background)
+    WindowCompat.getInsetsController(window, window.decorView).apply {
+        isAppearanceLightStatusBars = darkIcons
+        isAppearanceLightNavigationBars = darkIcons
+    }
+}
+
+/**
+ * Shrinks the text until its widest unbreakable run fits on one line, never below [minTextSizePx].
+ */
+fun TextView.keepLongestWordOnOneLine(minTextSizePx: Float) {
+    val fitter = LongestWordFitter(minTextSizePx)
+    removeOnLayoutChangeListener(fitter)
+    addOnLayoutChangeListener(fitter)
+}
+
+private data class LongestWordFitter(val minTextSizePx: Float) : View.OnLayoutChangeListener {
+    override fun onLayoutChange(
+        view: View,
+        left: Int,
+        top: Int,
+        right: Int,
+        bottom: Int,
+        oldLeft: Int,
+        oldTop: Int,
+        oldRight: Int,
+        oldBottom: Int,
+    ) {
+        view.doOnPreDraw { (view as? TextView)?.shrinkLongestWordToWidth(minTextSizePx) }
+    }
+}
+
+private fun TextView.shrinkLongestWordToWidth(minTextSizePx: Float) {
+    val available = width - totalPaddingLeft - totalPaddingRight
+    if (available <= 0 || textSize <= minTextSizePx) return
+    val probe = TextPaint(paint)
+    var size = textSize
+    while (size > minTextSizePx && probe.widestUnbreakableRun(text) > available) {
+        size = (size - 1f).coerceAtLeast(minTextSizePx)
+        probe.textSize = size
+    }
+    if (size < textSize) setTextSize(TypedValue.COMPLEX_UNIT_PX, size)
+}
+
+private fun TextPaint.widestUnbreakableRun(text: CharSequence): Float {
+    val source = text.toString()
+    val breaker = BreakIterator.getLineInstance().apply { setText(source) }
+    var widest = 0f
+    var start = breaker.first()
+    var end = breaker.next()
+    while (end != BreakIterator.DONE) {
+        widest = maxOf(widest, measureText(source.substring(start, end).trimEnd()))
+        start = end
+        end = breaker.next()
+    }
+    return widest
+}
+
+/**
+ * The narrowest width the text can wrap into without a word being split, padding included (S4788).
+ *
+ * Read off the paint and the current text, never by measuring the view, so a width cap a layout already
+ * put on the view does not feed back into a decision that is derived from this value.
+ */
+fun TextView.widestUnbreakableRunPx(): Int =
+    ceil(paint.widestUnbreakableRun(text)).toInt() + compoundPaddingLeft + compoundPaddingRight
+
+/**
+ * A size floor that must not grow with the system font scale (S4788).
+ *
+ * `getDimension` of an `sp` dimen is multiplied by the font scale, so at 2.0 a "tiny" floor is twice as
+ * large and a fixed-width control would stop shrinking above the width its word needs. An `sp` value is
+ * read as the same number of `dp`; any other unit has no font scale to ignore and is returned as it is.
+ */
+fun Resources.dimenIgnoringFontScale(@DimenRes id: Int): Float {
+    val value = TypedValue()
+    getValue(id, value, true)
+    if (value.type != TypedValue.TYPE_DIMENSION || value.complexUnit != TypedValue.COMPLEX_UNIT_SP) {
+        return getDimension(id)
+    }
+    val number = TypedValue.complexToFloat(value.data)
+    return TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, number, displayMetrics)
 }
 
 /**

@@ -3,7 +3,7 @@
 .SYNOPSIS
     Writes one dated metrics checkpoint of the free-promotion campaign (S0012 P11, acceptance 8, canon PROMOTION.md section 7):
     every counter a stranger or the owner's own token can read, read now, as a file under
-    PLAN/S0012_free-promotion-campaign/metrics/.
+    PLAN/TOURST-0012_free-promotion-campaign/metrics/.
 .DESCRIPTION
     Read-only toward every service: GitHub API reads through gh (repository, releases and asset download counts without checksum
     files, the traffic views and clones, the social-preview flag), HTTP HEAD reads of the published pages and of the Play listing
@@ -19,7 +19,7 @@
 .PARAMETER Repo
     GitHub repository (default Tourist_Android).
 .PARAMETER OutDir
-    Output folder (default PLAN/S0012_free-promotion-campaign/metrics).
+    Output folder (default PLAN/TOURST-0012_free-promotion-campaign/metrics).
 .NOTES
     Exit codes: 0 the file was written (unreadable counters are recorded in it, not failed); 2 the file could not be written.
     Last line: write-checkpoint: wrote <path> (<n> unreadable).
@@ -35,7 +35,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 . (Join-Path $PSScriptRoot '_promotion.ps1')
-if (-not $OutDir) { $OutDir = Join-Path $root 'PLAN/S0012_free-promotion-campaign/metrics' }
+if (-not $OutDir) { $OutDir = Join-Path $root 'PLAN/TOURST-0012_free-promotion-campaign/metrics' }
 $unreadable = 0
 
 function Invoke-Gh([string[]]$GhArgs) {

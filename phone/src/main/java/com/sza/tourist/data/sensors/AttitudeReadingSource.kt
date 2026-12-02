@@ -64,7 +64,7 @@ class AttitudeReadingSource @Inject constructor(
         manager.registerListener(listener, rotation, SensorManager.SENSOR_DELAY_GAME)
         if (gyroscope != null) manager.registerListener(listener, gyroscope, SensorManager.SENSOR_DELAY_GAME)
         Timber.d("Attitude sensors registered gyroscope=${gyroscope != null} rotation=${rotation.type}")
-        Timber.d("S0037: attitude flow registered gyroscope=${gyroscope != null} rotation=${rotation.type}")
+        Timber.d("TOURST-0037: attitude flow registered gyroscope=${gyroscope != null} rotation=${rotation.type}")
         awaitClose {
             Timber.d("Attitude sensors unregistered")
             manager.unregisterListener(listener)

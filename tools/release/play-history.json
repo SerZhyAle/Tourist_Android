@@ -1,5 +1,5 @@
 {
-  "$comment": "GOOGLE-PLAY 0.1 section 4 rung 2 (S0079): what tools/release/check-play-upload.ps1 judges a candidate against. usedVersionCodes lists every versionCode that reached any track of the console app, phone and watch bundles together (rule 6), including a release later cancelled. lastRelease is the required-feature, minSdk, ABI and foreground-service set of the release before, per package key, read from the universal APK of that release's bundle (rules 9, 22); null until the first bundle reaches a track. declaredFgsTypes is what App content > Foreground service permissions holds, as the owner last read it in the console (rule 22). targetApiFloors is Play's target-API page read on readOn (rule 8). The release that uploads a bundle adds its codes and its lastRelease here in the same change that records it in docs/play/PLAY_RELEASE_RECORD.md.",
+  "$comment": "GOOGLE-PLAY 0.4 sections 4 and 8C: input for tools/release/check-play-upload.ps1. usedVersionCodes lists every versionCode that reached any track of the Play app, phone and watch bundles together (rule 6), including a release later cancelled. lastRelease holds the latest required features, minSdk, ABIs, foreground-service types and permissions per package key from that bundle's universal APK (rules 9, 22). Preserve facts for packages outside the release. declaredFgsTypes and declaredFgsReadOn record the saved App content declarations confirmed in Play Console before API upload. targetApiFloors records Play's floors and when they were read (rule 8). Record a track's accepted bundle here alongside docs/play/PLAY_RELEASE_RECORD.md.",
   "targetApiFloors": {
     "readOn": "2026-11-15",
     "source": "https://developer.android.com/google/play/requirements/target-sdk",
@@ -11,17 +11,48 @@
   "apps": {
     "com.sza.tourist": {
       "packages": ["phone-store", "wear-store"],
-      "usedVersionCodes": [],
-      "declaredFgsTypes": [],
+      "usedVersionCodes": [261117170, 261117176],
+      "declaredFgsTypes": ["mediaPlayback"],
       "declaredFgsReadOn": "2026-11-17",
-      "lastRelease": null
+      "lastRelease": {
+        "version": "2.61.1171.702",
+        "readFrom": "temp/release/2.61.1171.702/play-facts.json (universal APKs of the uploaded bundles); phone internal 261117170 and wear:internal 261117176 on 2026-11-17",
+        "packages": {
+          "phone-store": {
+            "minSdk": 26,
+            "nativeCode": [],
+            "requiredFeatures": [],
+            "fgsPermissions": ["android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"],
+            "fgsTypes": ["mediaPlayback"]
+          },
+          "wear-store": {
+            "minSdk": 28,
+            "nativeCode": ["arm64-v8a", "armeabi-v7a", "x86", "x86_64"],
+            "requiredFeatures": [],
+            "fgsPermissions": [],
+            "fgsTypes": []
+          }
+        }
+      }
     },
     "com.sza.tourist.watchface": {
       "packages": ["watchface"],
-      "usedVersionCodes": [],
+      "usedVersionCodes": [261117170],
       "declaredFgsTypes": [],
-      "declaredFgsReadOn": "2026-11-13",
-      "lastRelease": null
+      "declaredFgsReadOn": "2026-11-17",
+      "lastRelease": {
+        "version": "2.61.1171.702",
+        "readFrom": "temp/release/2.61.1171.702/play-facts.json (universal APK of the uploaded bundle); wear:internal 261117170 on 2026-11-17",
+        "packages": {
+          "watchface": {
+            "minSdk": 36,
+            "nativeCode": [],
+            "requiredFeatures": [],
+            "fgsPermissions": [],
+            "fgsTypes": []
+          }
+        }
+      }
     }
   }
 }

@@ -4,7 +4,10 @@
   decisions, extraction source map, section 6a (staying in step with FastMediaSorter). Written by the
   FastMediaSorter session of its ticket S4070 before this repository's first commit; not edited from this
   repository's sessions. Its open items now live as tickets in `PLAN/`.
-- [contracts/](contracts/README.md) - one pointer per shared contract this product produces, consumes or adopts.
+- `contracts/` - one pointer per shared contract this product produces, consumes or adopts. Local only
+  (`REPO-LAYOUT` 0.12 rule 8, TOURST-0111): a fresh clone carries no copy; the contracts live in the shared
+  catalog, cited by id and section.
+- `releases/` - the release ledger (`RELEASE-LEDGER` 0.1, S0091): `channels.json` (packages and channels), `builds.json` (last builds per package, flavor and kind), `history.jsonl` (publication events) and rendered `RELEASES.md`, maintained by `tools/harness.ps1 releases/release-ledger`. Local only (`REPO-LAYOUT` 0.12 rule 8, TOURST-0111).
 
 - [kit-parity.jsonl](kit-parity.jsonl) - the kit parity map (S0051): one row per FastMediaSorter feature record inside the
   kit scope - present, absent-by-design or gap - with [kit-parity-scope.json](kit-parity-scope.json) saying which
@@ -20,16 +23,22 @@
 - [play/](play/PLAY_LISTING.md) - Google Play: the listing texts ([en](play/PLAY_LISTING.md),
   [ru](play/PLAY_LISTING-ru.md), [uk](play/PLAY_LISTING-uk.md)), the App content, Data safety and IARC answers with the
   console record ([PLAY_DATA_SAFETY.md](play/PLAY_DATA_SAFETY.md)), and the graphics `play/icon-512.png` and
-  `play/feature-graphic-1024x500.png`, render targets of `tools/store/render-store-assets.ps1`. The watch face's
+  `play/feature-graphic-1024x500.png`, render targets of `tools/store/render-store-assets.ps1`, which
+  `tools/identity/build-identity.ps1` runs: the one generator of the product's mark (`PRODUCT-IDENTITY`, TOURST-0097),
+  which writes the master and every rendition and lists them in `../assets/identity/identity-manifest.json`
+  (`../assets/identity/README.md`). The watch face's
   [listing source](play/PLAY_LISTING_WATCHFACE.md) has its own graphics `play/watchface/icon-512.png` and
   `play/watchface/feature-graphic-1024x500.png`, rendered by the same script's watch-face half from one capture of the
   face `watchface/src/main/res/drawable/preview.png` (`GOOGLE-PLAY` rule 25, S0080).
-- `play/screenshots/` - the Play screenshots: `phone/<locale>/` (1080x1920) and `wear/<locale>/` (454x454) for en, ru
-  and uk, and `watchface/` (454x454, locale-free). Emulator captures of the store variant of 2026-11-13 with a London
-  geo fix and no account; not render targets, so a changed screen is captured again.
+- `play/screenshots/` - the Play screenshots: `phone/<locale>/` (1080x1920) and `wear/<locale>/` (454x454) currently captured for `en`, `ru`
+  and `uk` (plus `watchface/`, 454x454, locale-free), while the 13 Play listing texts (`PLAY_LISTING*.md`, `PLAY_LISTING_WATCHFACE*.md`) cover all 13 portfolio locales and the site falls back to `en` shots until localized release capture. Taken from the release build of the store variant on emulators by
+  `tools/store/capture-play-screenshots.ps1` (what it takes: `tools/store/play-shots.json`; synthetic geo fix, no
+  account, dark theme) and never edited by hand; a changed screen is captured again at the release. The set of
+  2026-11-13 was captured by hand, so the identity manifest keeps its `other.*-screenshot` rows until the script's first
+  run replaces it (TOURST-0104).
 - `github/social-preview-1280x640.png` - the repository's social preview, a render target of the same script, uploaded
   in the repository settings by the owner.
-- The hosted privacy pages are hand-written HTML in `site/` (`privacy.html`, `privacy-ru.html`, `privacy-uk.html`),
+- The hosted privacy pages are hand-written HTML in `site/` (`privacy.html` and `privacy-{ar,bn,de,es,fr,hi,it,pt,ru,uk,ur,zh-Hans}.html`),
   checked by `tools/site/check-site.ps1` and published by `.github/workflows/pages.yml`.
 
 Tickets and the release package plan live in `PLAN/` (overlay B spec home), not under `docs/`.

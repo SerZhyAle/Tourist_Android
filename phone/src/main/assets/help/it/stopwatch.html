@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="it" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Guida - Cronometro</title>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sza-kit.css">
+<link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
+</head>
+<body class="help">
+<main class="container">
+<nav class="help-crumbs" aria-label="Indice della guida">
+  <a href="index.html">Indice della guida</a><span class="sep" aria-hidden="true">/</span><span>Cronometro</span>
+</nav>
+<header class="hero">
+  <p class="kicker">Guida alla schermata</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="Turista">Cronometro</h1>
+  <p class="lead">Il cronometro misura una, due o quattro persone affiancate, ciascuna con il proprio tempo e i propri giri. Inizia a contare per tutti appena la schermata si apre e continua a telefono bloccato o con un&#39;altra app in primo piano, ma i tempi vanno persi uscendo con Indietro. &#200; pensato per il cronometraggio quotidiano, non come strumento ufficiale.</p>
+</header>
+<figure class="shot">
+  <div class="frame">
+    <img class="on-dark" src="../en/img/stopwatch-dark.jpg" width="540" height="1200" alt="La schermata Cronometro: un&#39;area per ciascun partecipante con tempo grande, giri e due pulsanti; sotto il cursore Volume della musica e una fila di pulsanti - avvia o ferma tutti, Azzera tutto, Risultato e l&#39;ingranaggio delle impostazioni. Il pulsante di guida &#232; in alto a destra.">
+    <img class="on-light" src="../en/img/stopwatch-light.jpg" width="540" height="1200" alt="">
+      <a class="pin" style="--x:93%;--y:16.83%" href="#e-participants" aria-label="1, Partecipanti">1</a>
+      <a class="pin" style="--x:91.98%;--y:88.58%" href="#e-volume" aria-label="2, Volume della musica">2</a>
+      <a class="pin" style="--x:10.79%;--y:94.29%" href="#e-start-all" aria-label="3, Avvia tutti">3</a>
+      <a class="pin" style="--x:32.92%;--y:94.29%" href="#e-reset-all" aria-label="4, Azzera tutto">4</a>
+      <a class="pin" style="--x:53.98%;--y:94.29%" href="#e-result" aria-label="5, Risultato">5</a>
+      <a class="pin" style="--x:70.97%;--y:94.29%" href="#e-settings" aria-label="6, Impostazioni del cronometro">6</a>
+      <a class="pin" style="--x:94.12%;--y:8.79%" href="#e-help" aria-label="7, Guida (F1)">7</a>
+  </div>
+  <figcaption>Contenuto dimostrativo. Seleziona un numero per leggere la descrizione di quella parte della schermata.</figcaption>
+</figure>
+<h2>In questo ordine</h2>
+<ol class="order">
+  <li>Se cronometri pi&#249; di una persona, apri prima le impostazioni <a class="ref" href="#e-settings">6</a> e scegli due o quattro partecipanti cos&#236; ognuno ha la sua area prima della partenza.</li>
+  <li>Il conteggio parte da solo all&#39;apertura della schermata. Per partire da zero premi <a class="ref" href="#e-reset-all">4</a>, poi avvia ciascun partecipante nella propria area <a class="ref" href="#e-participants">1</a>, oppure tutti insieme con <a class="ref" href="#e-start-all">3</a> quando ce n&#39;&#232; pi&#249; di uno.</li>
+  <li>Premi il primo pulsante nell&#39;area di un partecipante <a class="ref" href="#e-participants">1</a> per segnare un giro senza fermare il conteggio.</li>
+  <li>Premi il secondo pulsante quando un partecipante finisce; per fermare tutti insieme premi <a class="ref" href="#e-start-all">3</a>, che ora riporta <b>Ferma tutti</b>.</li>
+  <li>Premi <a class="ref" href="#e-result">5</a> per trasformare i tempi in testo da salvare o condividere.</li>
+  <li>Premi <a class="ref" href="#e-reset-all">4</a> quando la prova &#232; finita e salvata. I tempi non vengono conservati: uscire con Indietro li cancella.</li>
+</ol>
+<h2>Gli elementi</h2>
+<div class="elements">
+  <details class="el" id="e-participants">
+    <summary><span class="mk">1</span><span><span class="name">Partecipanti</span><span class="one">Un&#39;area separata per ogni persona che cronometri.</span></span></summary>
+    <div class="full">
+      <p>Ogni partecipante ha un&#39;area con tempo grande (minuti, secondi e centesimi, con le ore dopo la prima ora) e un elenco dei giri, i pi&#249; recenti in cima. Il primo pulsante riporta <b>Avvia</b> da fermo e <b>Giro</b> durante il conteggio; il secondo riporta <b>Ferma</b> durante il conteggio e <b>Azzera</b> da fermo.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Ogni partecipante conta da solo: avviare, segnare un giro o fermarne uno non tocca mai gli altri.</dd>
+        <dt>Avanti</dt><dd><b>Giro</b> aggiunge una riga con il tempo di quel momento e il conteggio prosegue; <b>Avvia</b> dopo uno stop riprende dal tempo fermato.</dd>
+        <dt>Annulla</dt><dd>Dopo <b>Ferma</b> puoi premere di nuovo <b>Avvia</b>, ma <b>Azzera</b> cancella per sempre tempo e giri di quel partecipante, senza conferma.</dd>
+        <dt>Scorciatoia</dt><dd>Su tastiera collegata: <kbd>1</kbd>-<kbd>4</kbd> selezionano un partecipante, <kbd>Space</kbd> o <kbd>Enter</kbd> avvia o segna giro, <kbd>S</kbd> ferma, <kbd>R</kbd> azzera il tempo (anche mentre conta). Con un partecipante i tasti agiscono subito su di esso; con pi&#249; partecipanti scegli prima quello voluto.</dd>
+      </dl>
+      <div class="note"><span class="tag">Suggerimento</span><p>Toccare il tempo grande funziona come il primo pulsante. Con <b>I tasti del volume avviano e fermano</b> attivo nelle impostazioni, volume su avvia o segna giro e volume gi&#249; ferma - per il primo partecipante o quello scelto da tastiera.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-volume">
+    <summary><span class="mk">2</span><span><span class="name">Volume della musica</span><span class="one">Imposta il volume di riproduzione della musica.</span></span></summary>
+    <div class="full">
+      <p>Il cursore sopra i pulsanti imposta il volume multimediale del telefono a cui suona la musica. &#200; visibile indipendentemente dal fatto che la musica sia attiva.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Finch&#233; <b>I tasti del volume avviano e fermano</b> &#232; attivo, i tasti volume comandano il cronometro anzich&#233; l&#39;audio, quindi questo cursore serve per regolare il volume.</dd>
+        <dt>Avanti</dt><dd>Il nuovo livello si applica subito.</dd>
+        <dt>Annulla</dt><dd>S&#236;, sposta indietro il cursore.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-start-all">
+    <summary><span class="mk">3</span><span><span class="name">Avvia tutti</span><span class="one">Avvia o ferma tutti i partecipanti insieme.</span></span></summary>
+    <div class="full">
+      <p>Quando tutti sono fermi mostra <b>Avvia tutti</b> e li avvia insieme; quando almeno uno sta contando mostra <b>Ferma tutti</b> e li ferma insieme. Compare con due o quattro partecipanti.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Usalo per una partenza comune o un arrivo comune: tutti iniziano o si fermano nello stesso istante.</dd>
+        <dt>Avanti</dt><dd>I partecipanti fermi conservano tempi e giri, e riavviare riprende da l&#236;.</dd>
+        <dt>Annulla</dt><dd>Non cancella nulla: <b>Ferma tutti</b> mantiene ogni tempo e il prossimo avvio riparte da l&#236;.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-reset-all">
+    <summary><span class="mk">4</span><span><span class="name">Azzera tutto</span><span class="one">Ferma tutti e cancella tutti i tempi e i giri.</span></span></summary>
+    <div class="full">
+      <p>Ferma ogni partecipante e azzera tempo e elenco giri di ciascuno, compresi quelli nascosti da un numero inferiore di partecipanti.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Usalo per preparare una nuova prova o dopo aver salvato o condiviso il risultato.</dd>
+        <dt>Avanti</dt><dd>Ogni area mostra zero e attende <b>Avvia</b>.</dd>
+        <dt>Annulla</dt><dd>No. Tempi e giri vanno persi definitivamente senza conferma, quindi salva o condividi prima il risultato.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-result">
+    <summary><span class="mk">5</span><span><span class="name">Risultato</span><span class="one">Trasforma i tempi in testo da salvare o condividere.</span></span></summary>
+    <div class="full">
+      <p>Apre la finestra <b>Risultato del cronometro</b> con tempi e giri dei partecipanti sullo schermo. Se non &#232; stato misurato nulla, compare invece il breve messaggio <b>Non &#232; ancora stato misurato nulla</b>.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Usalo per tenere traccia di una sessione o inoltrare i tempi.</dd>
+        <dt>Avanti</dt><dd>La finestra mostra i tempi al momento della pressione; dietro, il cronometro continua a contare se stava contando.</dd>
+        <dt>Annulla</dt><dd>Aprirla non cambia nulla; <b>Annulla</b> riporta al cronometro.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-settings">
+    <summary><span class="mk">6</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94c0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35C8.66,5.59 8.12,5.92 7.63,6.29L5.24,5.33c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6s3.6,1.62 3.6,3.6S13.98,15.6 12,15.6z" fill="currentColor"/></svg><span class="name">Impostazioni del cronometro</span><span class="one">Partecipanti, musica e tasti volume.</span></span></summary>
+    <div class="full">
+      <p>Il pulsante a ingranaggio apre la finestra <b>Impostazioni del cronometro</b>, dove scegli quante persone cronometrare, se riprodurre musica e cosa fanno i tasti volume.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Usalo prima di iniziare per preparare la schermata per il gruppo o aggiungere musica.</dd>
+        <dt>Avanti</dt><dd>Le scelte entrano in vigore premendo <b>Applica</b>; il cronometro continua a contare e nessun tempo viene perso.</dd>
+        <dt>Annulla</dt><dd>Aprirla non cambia nulla; <b>Annulla</b> chiude la finestra senza salvare.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-help">
+    <summary><span class="mk">7</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">Guida (F1)</span><span class="one">Apre questa pagina.</span></span></summary>
+    <div class="full">
+      <p>Un punto interrogativo nell&#39;angolo superiore destro apre questa pagina.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Spiega la schermata con un&#39;immagine, senza uscire dall&#39;app e senza rete.</dd>
+        <dt>Avanti</dt><dd>Il cronometro continua a contare mentre la guida &#232; aperta; Indietro riporta l&#236;.</dd>
+        <dt>Scorciatoia</dt><dd><kbd>F1</kbd> su una tastiera collegata fa lo stesso.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-watch">
+    <summary><span class="mk">8</span><span><span class="name">L&#39;orologio</span> <span class="pill">Sull&#39;orologio</span><span class="one">L&#39;orologio ha il proprio cronometro, con menu e pagina risultato.</span></span></summary>
+    <div class="full">
+      <p>Sull&#39;orologio il programma <b>Cronometro</b> cronometra una, due o quattro persone affiancate. Ciascuna ha un&#39;area con tempo e due pulsanti: <b>Avvia</b> (diventa <b>Giro</b> durante il conteggio) e <b>Ferma</b> (diventa <b>Azzera</b> da fermo). Sotto alle aree, il controllo <b>Menu</b> apre una scheda con <b>Avvia tutti</b>, <b>Ferma tutti</b>, <b>Azzera tutti</b>, il numero di <b>Partecipanti</b> (1, 2 o 4), <b>Risultato</b> e <b>Indietro</b>. <b>Risultato</b> mostra la misurazione finita come testo sull&#39;orologio stesso, perch&#233; l&#39;orologio non ha file n&#233; condivisione. Lo schermo resta acceso durante la misurazione.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Cronometrare pi&#249; persone o tratte dal polso; le azioni sull&#39;intera misurazione stanno dietro un menu cos&#236; un tocco accidentale non ferma tutti insieme.</dd>
+        <dt>Avanti</dt><dd>Un tocco su <b>Menu</b> apre la scheda; un tocco fuori dai pulsanti o <b>Indietro</b> la chiude. Tenere premuto <b>Menu</b> chiude il cronometro.</dd>
+        <dt>Annulla</dt><dd><b>Azzera</b> e <b>Azzera tutti</b> cancellano tempo e giri per sempre senza chiedere conferma.</dd>
+      </dl>
+    </div>
+  </details>
+</div>
+<h2>Correlati</h2>
+<ul class="related">
+  <li><a href="dashboard.html"><b>Pannello Turista</b><span class="pill">Schermata</span><small>La schermata iniziale; apri questa schermata dal suo pulsante <b>Cronometro</b> o da <b>Apri cronometro</b> sul riquadro <b>Cronometro</b>, e Indietro riporta l&#236;.</small></a></li>
+  <li><a href="stopwatch-settings.html"><b>Impostazioni del cronometro</b><span class="pill">Finestra</span><small>Partecipanti, musica e tasti volume.</small></a></li>
+  <li><a href="stopwatch-result.html"><b>Risultato del cronometro</b><span class="pill">Finestra</span><small>Salva o condividi i tempi come testo.</small></a></li>
+  <li><a href="index.html"><b>Indice della guida</b><small>Indietro riporta alla schermata precedente.</small></a></li>
+</ul>
+<footer class="help-foot">
+  <span>Acquisito con Turista 2.61.1171.551, 2026-11-17.</span>
+  <a href="index.html">Indice della guida</a>
+</footer>
+</main>
+</body>
+</html>

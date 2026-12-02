@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tourist: kit de trilha para Android e Wear OS</title>
+  <meta name="description" content="Painel com b&#250;ssola, sinal SOS, lanterna protegida contra toques molhados e cron&#244;metro em grupo para Android e Wear OS.">
+  <meta name="theme-color" content="#0a0f0a">
+  <link rel="canonical" href="https://serzhyale.github.io/Tourist_Android/pt/">
+  <link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/">
+  <link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/">
+  <link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/">
+  <link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/">
+  <link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/">
+  <link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/">
+  <link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/">
+  <link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/">
+  <link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/">
+  <link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/">
+  <link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/">
+  <link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/">
+  <link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tourist">
+  <meta property="og:title" content="Tourist: kit de trilha para Android e Wear OS">
+  <meta property="og:description" content="Painel com b&#250;ssola, sinal SOS, lanterna protegida contra toques molhados e cron&#244;metro em grupo para Android e Wear OS.">
+  <meta property="og:url" content="https://serzhyale.github.io/Tourist_Android/pt/">
+  <meta property="og:image" content="https://serzhyale.github.io/Tourist_Android/assets/social-1280x640.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Tourist - Kit de trilha para Android e Wear OS">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="bn_BD">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="ur_PK">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://serzhyale.github.io/Tourist_Android/assets/social-1280x640.png">
+  <meta name="twitter:title" content="Tourist: kit de trilha para Android e Wear OS">
+  <meta name="twitter:description" content="Painel com b&#250;ssola, sinal SOS, lanterna protegida contra toques molhados e cron&#244;metro em grupo para Android e Wear OS.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Tourist","alternateName":"Tourist: Hiking Kit","description":"Painel com bússola, sinal SOS, lanterna protegida contra toques molhados e cronômetro em grupo para Android e Wear OS.","url":"https://serzhyale.github.io/Tourist_Android/pt/","applicationCategory":"TravelApplication","operatingSystem":"Android, Wear OS","inLanguage":["en","ar","bn","de","es","fr","hi","it","pt","ru","uk","ur","zh-Hans"],"image":"https://serzhyale.github.io/Tourist_Android/assets/icon-512.png","author":{"@type":"Person","name":"Serhii Zhyhunenko","url":"https://sza.od.ua"},"license":"https://github.com/SerZhyAle/Tourist_Android/blob/main/LICENSE"}</script>
+  <!-- PAGE-STYLE section 7: theme and the touch profile are resolved before the first stylesheet, so nothing flashes.
+       sza-theme holds exactly dark or light and is shared with every page of this origin. -->
+  <script>
+(function(){try{
+  var h=document.documentElement,t=localStorage.getItem('sza-theme');
+  if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  h.setAttribute('data-theme',t);
+  h.setAttribute('data-ui-profile',matchMedia('(pointer: coarse)').matches?'touch':'pointer');
+}catch(e){}})();
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/sza-kit.css">
+  <link rel="stylesheet" href="../assets/policy.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conte&#250;do</a>
+<div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+<header class="site-header">
+  <a class="brand" href="./" aria-current="page">Tourist<span class="dot">.</span></a>
+  <nav class="site-nav" aria-label="Site"><a href="guide.html">Guia</a><a href="support.html">Suporte</a><a href="../privacy-pt.html">Privacidade</a></nav>
+  <div class="seg" role="group" aria-label="Idioma">
+    <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-lang="ua" aria-pressed="false">UA</button>
+  </div>
+  <button type="button" class="theme-btn" id="themeBtn" aria-label="Mudar para tema claro"><span class="gi gi-theme" aria-hidden="true"></span><span>Tema</span></button>
+  <a class="btn btn-primary" href="#get">Obter</a>
+</header>
+<nav class="lang-row" aria-label="Idioma">
+  <a href="../ru/" hreflang="ru" lang="ru" title="Русский" data-sza-lang="ru">RU</a>
+  <a href="../" hreflang="en" lang="en" title="English" data-sza-lang="en">EN</a>
+  <a href="../uk/" hreflang="uk" lang="uk" title="Українська" data-sza-lang="ua">UA</a>
+  <a href="../ar/" hreflang="ar" lang="ar" title="العربية">العربية</a>
+  <a href="../bn/" hreflang="bn" lang="bn" title="বাংলা">বাংলা</a>
+  <a href="../de/" hreflang="de" lang="de" title="Deutsch">DE</a>
+  <a href="../es/" hreflang="es" lang="es" title="Espa&#241;ol">ES</a>
+  <a href="../fr/" hreflang="fr" lang="fr" title="Fran&#231;ais">FR</a>
+  <a href="../hi/" hreflang="hi" lang="hi" title="हिन्दी">हिन्दी</a>
+  <a href="../it/" hreflang="it" lang="it" title="Italiano">IT</a>
+  <a href="./" hreflang="pt" lang="pt" title="Portugu&#234;s" aria-current="page">PT</a>
+  <a href="../ur/" hreflang="ur" lang="ur" title="اردو">اردو</a>
+  <a href="../zh-Hans/" hreflang="zh-Hans" lang="zh-Hans" title="简体中文">中文</a>
+</nav>
+<main class="container" id="main">
+  <noscript><p class="lang-links"><a href="../ru/" hreflang="ru">Русский</a> &middot; <a href="../" hreflang="en">English</a> &middot; <a href="../uk/" hreflang="uk">Українська</a> &middot; <a href="../ar/" hreflang="ar">العربية</a> &middot; <a href="../bn/" hreflang="bn">বাংলা</a> &middot; <a href="../de/" hreflang="de">Deutsch</a> &middot; <a href="../es/" hreflang="es">Espa&#241;ol</a> &middot; <a href="../fr/" hreflang="fr">Fran&#231;ais</a> &middot; <a href="../hi/" hreflang="hi">हिन्दी</a> &middot; <a href="../it/" hreflang="it">Italiano</a> &middot; <a href="./" hreflang="pt">Portugu&#234;s</a> &middot; <a href="../ur/" hreflang="ur">اردو</a> &middot; <a href="../zh-Hans/" hreflang="zh-Hans">简体中文</a></p></noscript>
+  <section class="hero" aria-labelledby="top">
+    <div class="identity">
+      <img class="product-icon" src="../assets/icon-512.png" width="104" height="104" alt="">
+      <div>
+        <p class="product-name">Tourist</p>
+        <p class="kicker">Kit de trilha para Android e Wear OS</p>
+      </div>
+    </div>
+    <h1 id="top">B&#250;ssola, SOS, luz e cron&#244;metro para a sua trilha.</h1>
+    <p class="lead">Um app no celular e rel&#243;gio: painel com sensores, sirene e estrobo que alcan&#231;am o rel&#243;gio pareado, e lanterna resistente a toques molhados.</p>
+  </section>
+  <section class="section" aria-label="Kit de trilha para Android e Wear OS">
+    <p class="whatfor">Tourist &#233; um kit de trilha para celular Android e rel&#243;gio Wear OS. Serve para caminhar sozinho ou em grupo com rumo, luz e SOS em um s&#243; lugar.</p>
+  </section>
+  <section class="section" aria-labelledby="proof">
+    <h2 id="proof">O que voc&#234; pode fazer na trilha</h2>
+    <div class="grid">
+      <article class="card"><h3>Verifique seu rumo</h3><p>Abra o painel: bloco de bússola com sua direção, além de velocidade, altitude, coordenadas, satélites, nascer e pôr do sol, passos, distância e clima local.</p></article>
+      <article class="card"><h3>Fa&#231;a-se notar</h3><p>Um botão aciona sirene e estrobo Morse SOS no celular e no relógio pareado. Não envia SMS nem faz ligações.</p></article>
+      <article class="card"><h3>Mantenha a luz na chuva</h3><p>A lanterna de água é uma luz de tela cheia que toques molhados não apagam. Segure um botão de volume por dois segundos ou pressione três vezes rápido para desligar. Trava de toque, não vedação contra água.</p></article>
+      <article class="card"><h3>Cronometre todo o grupo</h3><p>Cronômetro para um, dois ou quatro participantes, cada um com voltas próprias e resultado compartilhável.</p></article>
+    </div>
+    <ul class="shots" aria-label="Capturas do celular e do rel&#243;gio">
+      <li><img src="../assets/shots/en/dashboard.png" width="1080" height="1920" alt="Painel Tourist no celular: Velocidade no cart&#227;o grande e blocos de altitude, b&#250;ssola, coordenadas, sat&#233;lites, dist&#226;ncia, nascer do sol, clima e ponto de orvalho." loading="lazy"></li>
+      <li><img src="../assets/shots/en/sos.png" width="1080" height="1920" alt="Tela SOS no celular: tr&#234;s modos de sinal e o bot&#227;o Parar o sinal." loading="lazy"></li>
+      <li><img src="../assets/shots/en/stopwatch.png" width="1080" height="1920" alt="Cron&#244;metro no celular marcando quatro participantes com suas voltas." loading="lazy"></li>
+      <li><img src="../assets/shots/en/watch.png" width="454" height="454" alt="Lista de programas Tourist no rel&#243;gio: Lanterna de &#225;gua, SOS e Cron&#244;metro." loading="lazy"></li>
+    </ul>
+  </section>
+  <section class="get" id="get" aria-labelledby="get-h">
+    <h2 id="get-h">Obter</h2>
+    <p class="whatfor">Tourist &#233; c&#243;digo aberto sob licen&#231;a MIT. O c&#243;digo-fonte do app de celular, do app Wear OS e do mostrador &#233; p&#250;blico.</p>
+    <div class="btn-row channels">
+      <a class="btn btn-primary" rel="noopener" href="https://github.com/SerZhyAle/Tourist_Android">C&#243;digo-fonte</a>
+      <a class="btn btn-ghost" href="guide.html">Guias</a>
+    </div>
+    <h3>Seu primeiro minuto</h3>
+    <ol class="quickstart">
+      <li>Abra o Tourist. Ele abre no painel com acesso rápido a <strong>Lanternas</strong>, <strong>Sinal SOS</strong>, <strong>Cronômetro</strong> e <strong>Configurações</strong>.</li>
+      <li>Toque em <strong>Permitir</strong> quando o painel pedir localização. Ela só é lida enquanto uma tela do Tourist estiver aberta.</li>
+      <li>Leia o cartão grande e toque em um bloco para ampliar. Pressione <strong>Reiniciar Viagem</strong> no início de cada trecho.</li>
+    </ol>
+  </section>
+  <section class="section" aria-labelledby="features">
+    <h2 id="features">O que vem no kit</h2>
+    <div class="btn-row">
+      <button type="button" class="btn btn-ghost" data-expand="all">Expandir tudo</button>
+      <button type="button" class="btn btn-ghost" data-expand="none">Recolher tudo</button>
+    </div>
+    <details class="sec" id="dashboard"><summary><span class="secnum">01</span> Um painel para a trilha</summary>
+<p>Tourist abre no painel com atalhos para <strong>Lanternas</strong>, <strong>Cronômetro</strong> e <strong>Configurações</strong> acima do cartão principal. Bloco principal da bússola com rumo, depois velocidade, altitude, coordenadas, satélites, nascer e pôr do sol, passos e cadência, distância com ganho e perda de elevação e clima local. Com barômetro o campo magnético mostra pressão em milibares e o giroscópio desenha um celular 3D que gira com o seu.</p><p>Os botões abaixo abrem o mapa, compartilham sua posição em texto, reiniciam a viagem e abrem o SOS.</p>
+    </details>
+    <details class="sec" id="sos"><summary><span class="secnum">02</span> Um sinal SOS f&#225;cil de localizar</summary>
+<p>Um botão inicia sirene alta e estrobo Morse brilhante. Iniciado no celular, o sinal também começa no relógio pareado e vice-versa, para que pessoas próximas encontrem você. Escolha som e luz, apenas som ou apenas luz.</p><p>SOS soa, pisca e alcança o aparelho pareado. Não envia SMS nem faz ligações.</p>
+    </details>
+    <details class="sec" id="water"><summary><span class="secnum">03</span> Uma lanterna que fica acesa na chuva</summary>
+<p>A lanterna de água é luz em tela cheia que toques molhados não apagam: chuva, neve ou luva úmida mantêm a luz acesa. Você desliga com uma pressão intencional de tecla.</p><p>É trava de toque, não resistência à água. O Android pede para fixar o app antes de ligar.</p>
+    </details>
+    <details class="sec" id="lights"><summary><span class="secnum">04</span> Luzes de tela e c&#226;mera</summary>
+<p>Luz de tela em qualquer cor, flash da câmera como lanterna, widgets na tela inicial e atalho nas notificações.</p>
+    </details>
+    <details class="sec" id="stopwatch"><summary><span class="secnum">05</span> Cron&#244;metro para o grupo</summary>
+<p>Cronômetro para um, dois ou quatro participantes com voltas e resultados, música à escolha enquanto roda e widget. No relógio continua como atividade em andamento.</p>
+    </details>
+    <details class="sec" id="watch"><summary><span class="secnum">06</span> Celular e rel&#243;gio juntos</summary>
+<p>O app Wear OS leva ao pulso o painel Tourist com bússola, velocidade, percurso, passos e clima do celular, SOS, lanterna de água e cronômetro, com ou sem o celular perto. O mostrador Tourist é um pacote separado.</p>
+    </details>
+  </section>
+  <section class="section" aria-labelledby="guides">
+    <h2 id="guides">Guias</h2>
+<p>O <a href="guide.html">guia</a> mostra as ferramentas tarefa por tarefa. O <a href="support.html">suporte</a> diz onde perguntar e o que incluir. A <a href="../privacy-pt.html">política de privacidade</a> lista o que os apps leem, guardam e enviam. A ajuda também está offline em cada tela e as mesmas <a href="../help/pt/">páginas de ajuda</a> ficam neste site.</p>
+  </section>
+  <section class="section" aria-labelledby="details">
+    <h2 id="details">Detalhes e avisos honestos</h2>
+    <details class="sec" id="compat"><summary><span class="secnum">07</span> Compatibilidade</summary>
+<ul><li>App de celular: Android 8.0 (nível de API 26) ou superior.</li><li>App Wear OS: relógio com Android 9 (nível de API 28) ou superior.</li><li>Mostrador: relógio com Android 16 (nível de API 36) ou superior.</li><li>Idiomas da interface: alemão, árabe, bengali, chinês (simplificado), espanhol, francês, hindi, inglês, italiano, português, russo, ucraniano e urdu.</li></ul>
+    </details>
+    <details class="sec" id="permissions"><summary><span class="secnum">08</span> O que o Tourist pede ao celular</summary>
+<ul><li>Localização, apenas com uma tela Tourist aberta, para o painel. Nunca lida em segundo plano.</li><li>Câmera, apenas para ligar e desligar o flash. Tourist não tira fotos.</li><li>Notificações, apenas para atalhos ativados e o botão de parar o sinal.</li></ul><p>O desenvolvedor não recebe nenhum dado seu. A <a href="../privacy-pt.html">política de privacidade</a> lista cada permissão e o único pedido enviado: o clima para Open-Meteo.</p>
+    </details>
+    <details class="sec" id="caveats"><summary><span class="secnum">09</span> Avisos</summary>
+<ul><li>Velocidade, altitude, rumo e coordenadas vêm dos sensores e satélites. Não são um instrumento certificado.</li><li>SOS soa, pisca e alcança o aparelho pareado. Não envia SMS, não liga e não substitui serviços de emergência.</li><li>A lanterna de água impede que toques molhados apaguem a luz. Não torna o celular à prova d'água.</li><li>O cronômetro é para uso diário, não medição oficial.</li></ul>
+    </details>
+    <details class="sec" id="source"><summary><span class="secnum">10</span> C&#243;digo e licen&#231;a</summary>
+<p>Tourist é código aberto sob licença MIT. Leia o código, acompanhe mudanças ou abra um chamado no <a rel="noopener" href="https://github.com/SerZhyAle/Tourist_Android">repositório</a>.</p>
+    </details>
+  </section>
+</main>
+<footer class="site-footer"><div class="container">
+  <h2 class="footer-h">Mais ferramentas SZA</h2>
+  <div class="tools-grid">
+    <a href="https://serzhyale.github.io/FastMediaSorter_mob_v2/" rel="noopener"><b>Fast Media Sorter &amp; Organizer</b><span>Organizador de m&#237;dia para Android</span></a>
+    <a href="https://serzhyale.github.io/FastMediaSorter_Lite/" rel="noopener"><b>Fast Media Sorter &amp; Sharing for Windows</b><span>Gerenciador de m&#237;dia e arquivos para Windows</span></a>
+    <a href="https://serzhyale.github.io/FastMediaSorter_WEB/" rel="noopener"><b>FastMediaSorter for Web</b><span>Organizador de m&#237;dia no navegador</span></a>
+    <a href="https://serzhyale.github.io/CyrFlip/" rel="noopener"><b>CyrFlip</b><span>Corretor de layout para Windows</span></a>
+    <a href="https://serzhyale.github.io/doc-html-translate/" rel="noopener"><b>doc-html-translate</b><span>Conversor de e-books para Windows</span></a>
+    <a href="https://serzhyale.github.io/FileDO/" rel="noopener"><b>FileDO</b><span>CLI de armazenamento para Windows</span></a>
+    <a href="https://serzhyale.github.io/StreamsPlayer/" rel="noopener"><b>STREAMS Player</b><span>Reprodutor de streams para Windows</span></a>
+    <a href="https://serzhyale.github.io/OneClickRunner/" rel="noopener"><b>OneClickRunner</b><span>Iniciador na bandeja do Windows</span></a>
+    <a href="https://serzhyale.github.io/universal-agent-kit/" rel="noopener"><b>Universal Agent Kit</b><span>Metodologia de dev com IA</span></a>
+    <a href="https://serzhyale.github.io/DeviceInfo_Android/" rel="noopener"><b>DeviceInfo</b><span>Informa&#231;&#245;es do dispositivo Android e Wear OS</span></a>
+    <a href="https://sza.od.ua" rel="noopener"><b>SZA (hub)</b><span>Portf&#243;lio</span></a>
+  </div>
+  <nav class="footer-nav" aria-label="Site"><a href="./">In&#237;cio</a> &middot; <a href="guide.html">Guia</a> &middot; <a href="support.html">Suporte</a> &middot; <a href="../privacy-pt.html">Privacidade</a></nav>
+  <div class="footer-bottom">
+    <span>&copy; 2026 <a href="https://sza.od.ua" rel="noopener">Serhii Zhyhunenko</a></span>
+    <span><a href="https://sza.od.ua" rel="noopener">sza.od.ua</a> &middot; <a href="https://github.com/SerZhyAle" rel="noopener">GitHub</a> &middot; <a href="mailto:sza@ukr.net">sza@ukr.net</a></span>
+  </div>
+</div></footer>
+<button type="button" class="to-top" id="toTop" aria-label="Voltar ao topo"><span class="gi gi-top" aria-hidden="true"></span></button>
+<script>
+(function(){
+  var h=document.documentElement,urls={"ru":"../ru/","en":"../","ua":"../uk/"},labels={"light":"Mudar para tema claro","dark":"Mudar para tema escuro"};
+  var tb=document.getElementById('themeBtn'),meta=document.querySelector('meta[name="theme-color"]');
+  function sync(){var l=h.getAttribute('data-theme')==='light';tb.setAttribute('aria-label',labels[l?'light':'dark']);if(meta)meta.setAttribute('content',l?'#eef3ea':'#0a0f0a')}
+  sync();
+  tb.addEventListener('click',function(){
+    var n=h.getAttribute('data-theme')==='light'?'dark':'light';
+    h.setAttribute('data-theme',n);
+    try{localStorage.setItem('sza-theme',n)}catch(e){}
+    sync();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.seg button[data-lang]'),function(b){
+    b.addEventListener('click',function(){
+      var k=b.getAttribute('data-lang');
+      try{localStorage.setItem('sza-lang',k)}catch(e){}
+      location.href=urls[k];
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.lang-row a[data-sza-lang]'),function(a){
+    a.addEventListener('click',function(){
+      try{localStorage.setItem('sza-lang',a.getAttribute('data-sza-lang'))}catch(e){}
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-expand]'),function(b){
+    b.addEventListener('click',function(){
+      var open=b.getAttribute('data-expand')==='all';
+      Array.prototype.forEach.call(document.querySelectorAll('details.sec'),function(d){d.open=open});
+    });
+  });
+  function openFromHash(){
+    var id=location.hash.slice(1);if(!id)return;
+    var el=document.getElementById(id);
+    if(el&&el.tagName==='DETAILS'){el.open=true;el.scrollIntoView()}
+  }
+  openFromHash();addEventListener('hashchange',openFromHash);
+  var top=document.getElementById('toTop');
+  addEventListener('scroll',function(){top.classList.toggle('show',scrollY>600)},{passive:true});
+  top.addEventListener('click',function(){scrollTo({top:0})});
+})();
+</script>
+</body>
+</html>

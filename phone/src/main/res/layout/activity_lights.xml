@@ -149,7 +149,7 @@
             </com.sza.tourist.ui.common.widget.FocusMaterialCardView>
 
             <!-- Hidden by the activity where the device has no flash unit. -->
-            <com.sza.tourist.ui.common.widget.SettingsCheckboxRow
+            <com.sza.tourist.ui.common.widget.SettingsToggleRow
                 android:id="@+id/row_shade_shortcut"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -157,9 +157,9 @@
                 android:layout_marginEnd="@dimen/margin_normal"
                 android:layout_marginTop="@dimen/margin_normal"
                 android:focusable="true"
-                app:scr_icon="@drawable/ic_camera_flash_off"
-                app:scr_subtitle="@string/flashlight_shortcut_settings_toggle_subtitle"
-                app:scr_title="@string/flashlight_shortcut_settings_toggle_title" />
+                app:str_icon="@drawable/ic_camera_flash_off"
+                app:str_subtitle="@string/flashlight_shortcut_settings_toggle_subtitle"
+                app:str_title="@string/flashlight_shortcut_settings_toggle_title" />
 
         </LinearLayout>
     </ScrollView>

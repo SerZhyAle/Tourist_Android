@@ -50,9 +50,14 @@
         }
       },
       "related": [
-        { "help": "dashboard", "note": "The dashboard has an {ui:tourist_action_sos} button that opens this screen." },
-        { "help": "home", "note": "The start screen, where this program is one row." },
-        { "help": "lights", "note": "The lights are separate from the signal." }
+        {
+          "help": "dashboard",
+          "note": "The start screen; its {ui:tourist_action_sos} button opens this screen and Back returns there."
+        },
+        {
+          "help": "lights",
+          "note": "The lights are separate from the signal."
+        }
       ]
     },
     "ru": {
@@ -104,9 +109,14 @@
         }
       },
       "related": [
-        { "help": "dashboard", "note": "На панели есть кнопка {ui:tourist_action_sos}, которая открывает этот экран." },
-        { "help": "home", "note": "Стартовый экран, где эта программа - одна строка." },
-        { "help": "lights", "note": "Фонари существуют отдельно от сигнала." }
+        {
+          "help": "dashboard",
+          "note": "Стартовый экран; его кнопка {ui:tourist_action_sos} открывает этот экран, а «Назад» возвращает туда."
+        },
+        {
+          "help": "lights",
+          "note": "Фонари существуют отдельно от сигнала."
+        }
       ]
     },
     "uk": {
@@ -158,9 +168,604 @@
         }
       },
       "related": [
-        { "help": "dashboard", "note": "На панелі є кнопка {ui:tourist_action_sos}, яка відкриває цей екран." },
-        { "help": "home", "note": "Стартовий екран, де ця програма - один рядок." },
-        { "help": "lights", "note": "Ліхтарики існують окремо від сигналу." }
+        {
+          "help": "dashboard",
+          "note": "Стартовий екран; його кнопка {ui:tourist_action_sos} відкриває цей екран, а «Назад» повертає туди."
+        },
+        {
+          "help": "lights",
+          "note": "Ліхтарики існують окремо від сигналу."
+        }
+      ]
+    },
+    "ar": {
+      "summary": "إشارة الطوارئ: تبدأ فور فتح الشاشة وتتوقف بزر الإيقاف.",
+      "lead": "تبدأ الإشارة **فور فتح هذه الشاشة**: تكرر صفارة إنذار وضوء وامض نمط SOS بمورس. لإيقافها اضغط {ui:sos_stop_action} أو اخرج بزر الرجوع. تصدر صوتاً وتومض، وتطلق الساعة المقترنة الإشارة أيضاً؛ ولا ترسل رسائل SMS ولا تجري مكالمات ولا تتصل بأحد.",
+      "alt": "شاشة {ui:sos_title}: رمز SOS، والأوضاع {ui:sos_mode_all} و{ui:sos_mode_sound_only} و{ui:sos_mode_light_only}، والزر الكبير {ui:sos_stop_action} وزر المساعدة في الزاوية العليا.",
+      "order": [
+        "افتح الشاشة فقط عندما تريد الإشارة. تبدأ فوراً بالوضع الأخير الذي استخدمته ({ui:sos_mode_all} في المرة الأولى)، ويُطلب من الساعة المقترنة إرسال الإشارة أيضاً.",
+        "اختر وضعاً آخر من {e-modes} إذا احتجت إليه: تتغير الإشارة الجارية فوراً ويُحفظ الاختيار للمرة القادمة.",
+        "يمكنك مغادرة الشاشة أو قفل الهاتف: تستمر الإشارة في الخلفية. وإذا كانت الإشعارات مسموحة للتطبيق، فسيحمل الإشعار زر {ui:sos_stop_action} خاصاً به.",
+        "لإنهاء الإشارة اضغط {e-stop} أو اخرج بزر الرجوع: يتوقف الهاتف، ويُطلب من الساعة المقترنة التوقف أيضاً، وتُغلق الشاشة.",
+        "إذا لم توقفها، ينهي الهاتف إشارته تلقائياً بعد 30 دقيقة لحفظ البطارية والفلاش؛ يبدأ العد من جديد عند كل تشغيل للإشارة أو تغيير وضعها. افتح الشاشة مجدداً لإعادة الإرسال.",
+        "اضغط {e-help} لقراءة هذه الصفحة: تستمر الإشارة أثناء القراءة."
+      ],
+      "elements": {
+        "e-modes": {
+          "name": "وضع الإشارة",
+          "one": "ما تستخدمه الإشارة: صوت أم ضوء أم كلاهما.",
+          "what": "ثلاثة أزرار يُختار واحد منها كل مرة: {ui:sos_mode_all} يشغل الصفارة والضوء معاً، و{ui:sos_mode_sound_only} الصفارة فقط، و{ui:sos_mode_light_only} الضوء فقط - فلاش الكاميرا والشاشة الوامضة.",
+          "why": "اختر {ui:sos_mode_light_only} حيث قد تجذب الصفارة انتباهاً غير مرغوب فيه، و{ui:sos_mode_sound_only} لإبقاء الفلاش والشاشة الوامضة مطفأين.",
+          "next": "تتغير الإشارة الجارية فوراً، ويُحفظ الاختيار للمرة القادمة، ويُطلب من الساعة المقترنة اتباع الوضع نفسه.",
+          "undo": "اضغط زراً آخر للعودة إلى الوضع السابق.",
+          "tip": "تستخدم الصفارة مستوى صوت المنبه، فيرفعه الهاتف إلى الحد الأقصى أثناء الإشارة ويعيده كما كان عند إيقافها. وفي الهاتف دون فلاش تقوم الشاشة الوامضة بدور الضوء."
+        },
+        "e-stop": {
+          "one": "يوقف الإشارة على الهاتف والساعة.",
+          "what": "زر كبير يوقف الصفارة والضوء، ويطلب من الساعة المقترنة التوقف أيضاً، ويغلق الشاشة.",
+          "why": "صُمم بحجم أكبر من الأزرار الأخرى لتجده اليد الباردة أو المبللة بسهولة.",
+          "next": "تعود إلى الشاشة السابقة ويعود صوت المنبه إلى مستواه الأصلي.",
+          "undo": "لا تُستأنف الإشارة بعد إيقافها؛ افتح الشاشة مجدداً لبدء إشارة جديدة.",
+          "shortcut": "على لوحة المفاتيح أو لوحة الاتجاهات يأخذ هذا الزر التركيز عند فتح الشاشة؛ ويضغطه [[Enter]].",
+          "tip": "زر الرجوع يؤدي الوظيفة نفسها. أما الذهاب إلى الشاشة الرئيسية أو قفل الهاتف فلا يوقفانها: تستمر الإشارة، وإذا كانت الإشعارات مسموحة فسيحمل الإشعار زر {ui:sos_stop_action} نفسه. إيقاف الإشارة من الساعة يوقفها على الهاتف أيضاً. الإشارة التي تبدأ من الساعة تطلب من الهاتف البدء أيضاً؛ وإذا منع Android تشغيلها في الخلفية فسيظهر إشعار {ui:sos_watch_start_title} لتشغيلها بلمسة."
+        },
+        "e-help": {
+          "one": "يفتح هذه الصفحة.",
+          "what": "علامة الاستفهام في الزاوية العليا تفتح صفحة المساعدة هذه فوق الإشارة الجارية.",
+          "why": "تشرح الشاشة مع صورة، دون مغادرة التطبيق ودون الحاجة إلى شبكة.",
+          "next": "تستمر الإشارة أثناء القراءة؛ وزر الرجوع يغلق الصفحة ويعيدك إلى الشاشة.",
+          "shortcut": "[[F1]] على لوحة مفاتيح متصلة يؤدي المهمة نفسها."
+        },
+        "e-watch": {
+          "name": "الساعة",
+          "one": "للساعة شاشة SOS خاصة بها.",
+          "what": "على الساعة يسأل برنامج {wear:wear_app_sos} أولاً عمّا تستخدمه الإشارة: {wear:wear_sos_mode_all} أو {wear:wear_sos_mode_sound_only} أو {wear:wear_sos_mode_light_only}. الاختيار يشغل الإشارة فوراً. تكرر نمط SOS بمورس: الصفارة بأعلى صوت منبه في الأوضاع الصوتية، والشاشة الوامضة في الأوضاع الضوئية. تصدر صوتاً وتومض؛ ولا ترسل رسائل ولا تتصل بأحد.",
+          "why": "لتلفت الانتباه عندما يكون الهاتف بعيداً عن متناول اليد: الساعة تطلق الإشارة وحدها.",
+          "next": "تستمر الإشارة حتى تضغط زر الساعة. وعند تشغيل SOS من الهاتف يُطلب من الساعة التشغيل أيضاً، وإيقاف أي منهما يوقف الجهازين معاً.",
+          "undo": "زر الساعة يوقف الإشارة ويغلق الشاشة. أما اللمس وتدوير الإطار أو التاج فلا يوقفها عمداً كي لا يقطعها معصم مبلل.",
+          "tip": "تظهر تلميح {wear:wear_sos_arming_hint} قبل اختيار الوضع، و{wear:wear_sos_locked_hint} أثناء عمل الإشارة."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "شاشة البداية؛ يفتح زر {ui:tourist_action_sos} فيها هذه الشاشة، وزر الرجوع يعيدك إليها."
+        },
+        {
+          "help": "lights",
+          "note": "الأضواء مستقلة عن الإشارة."
+        }
+      ]
+    },
+    "bn": {
+      "summary": "জরুরি সংকেত: স্ক্রিন খোলার সাথে সাথে শুরু হয় এবং থামানোর বোতামে বন্ধ হয়।",
+      "lead": "এই স্ক্রিন খোলার **সাথে সাথেই সংকেত শুরু হয়**: একটি সাইরেন ও ঝলকানো আলো মর্স কোডে SOS সংকেত পুনরাবৃত্তি করে। বন্ধ করতে {ui:sos_stop_action} চাপুন বা ব্যাক দিয়ে স্ক্রিন ছাড়ুন। এটি শব্দ করে ও জ্বলে-নেভে, আর যুক্ত ঘড়িটিও সংকেত দেয়; এটি কোনো SMS পাঠায় না, কল করে না বা কারও সাথে যোগাযোগ করে না।",
+      "alt": "{ui:sos_title} স্ক্রিন: SOS চিহ্ন, {ui:sos_mode_all}, {ui:sos_mode_sound_only} এবং {ui:sos_mode_light_only} মোড, বড় {ui:sos_stop_action} বোতাম এবং উপরের ডান কোণে সহায়তা বোতাম।",
+      "order": [
+        "केवल संকেতের প্রয়োজন হলেই স্ক্রিন খুলুন। শেষ ব্যবহৃত মোডে (প্রথমবার {ui:sos_mode_all}) এটি সাথে সাথে শুরু হয় এবং যুক্ত ঘড়িকেও সংকেত দিতে বলা হয়।",
+        "প্রয়োজন হলে {e-modes} থেকে অন্য মোড বেছে নিন: চলমান সংকেত তাৎক্ষণিক বদলে যায় এবং পরের বারের জন্য পছন্দ সংরক্ষিত থাকে।",
+        "আপনি স্ক্রিন ছাড়তে বা ফোন লক করতে পারেন: পটভূমিতে সংকেত চলতে থাকে। অ্যাপের নোটিফিকেশন অনুমোদিত থাকলে এর নোটিফিকেশনে নিজস্ব {ui:sos_stop_action} বোতাম থাকে।",
+        "সংকেত বন্ধ করতে {e-stop} চাপুন বা ব্যাক দিয়ে বের হন: ফোন থামে, যুক্ত ঘড়িকেও থামতে বলা হয় এবং স্ক্রিন বন্ধ হয়।",
+        "আপনি না থামালে ব্যাটারি ও ফ্ল্যাশ বাঁচাতে ৩০ মিনিট পর ফোন নিজেই সংকেত বন্ধ করে; সংকেত শুরু করলে বা মোড বদলালে গণনা আবার শুরু হয়। আবার সংকেত দিতে স্ক্রিনটি পুনরায় খুলুন।",
+        "এই পাতা পড়তে {e-help} চাপুন: পড়ার সময় সংকেত চলতে থাকে।"
+      ],
+      "elements": {
+        "e-modes": {
+          "name": "সংকেত মোড",
+          "one": "সংকেতে কী ব্যবহৃত হবে: শব্দ, আলো বা উভয়ই।",
+          "what": "তিনটি বোতাম, এক সময়ে একটি নির্বাচিত: {ui:sos_mode_all} একসাথে সাইরেন ও আলো চালায়, {ui:sos_mode_sound_only} কেবল সাইরেন, এবং {ui:sos_mode_light_only} কেবল আলো - ক্যামেরা ফ্ল্যাশ ও ঝলকানো স্ক্রিন।",
+          "why": "যেখানে সাইরেন অনাকাঙ্ক্ষিত মনোযোগ টানবে সেখানে {ui:sos_mode_light_only} বেছে নিন, আর ফ্ল্যাশ ও ঝলকানো স্ক্রিন বন্ধ রাখতে {ui:sos_mode_sound_only} বেছে নিন।",
+          "next": "চলমান সংকেত সাথে সাথে বদলে যায়, পছন্দ পরের বারের জন্য থাকে এবং যুক্ত ঘড়িকেও একই মোড অনুসরণ করতে বলা হয়।",
+          "undo": "আগের মোডে ফিরতে অন্য একটি বোতামে ট্যাপ করুন।",
+          "tip": "সাইরেন অ্যালার্মের ভলিউম ব্যবহার করে, যা সংকেত চলাকালে ফোন সর্বোচ্চ করে এবং থামার পর আগের অবস্থায় ফেরায়। ফ্ল্যাশবিহীন ফোনে ঝলকানো স্ক্রিনই আলোর কাজ করে।"
+        },
+        "e-stop": {
+          "one": "ফোন ও ঘড়িতে সংকেত বন্ধ করে।",
+          "what": "একটি বড় বোতাম যা সাইরেন ও আলো থামায়, যুক্ত ঘড়িকেও থামতে বলে এবং স্ক্রিন বন্ধ করে।",
+          "why": "অন্যান্য বোতামের চেয়ে এটি বড়, যাতে ঠান্ডা বা ভেজা হাতেও সহজে খুঁজে পাওয়া যায়।",
+          "next": "আপনি পূর্বের স্ক্রিনে ফিরে যাবেন এবং অ্যালার্ম ভলিউম আগের স্তরে ফিরে আসবে।",
+          "undo": "থামানো সংকেত পুনরায় চালু হয় না; নতুন করে শুরু করতে স্ক্রিনটি আবার খুলুন।",
+          "shortcut": "কিবোর্ড বা ডি-প্যাডে স্ক্রিন খোলার সময় এই বোতামটি ফোকাস পায়; [[Enter]] চাপলে এটি কাজ করে।",
+          "tip": "ব্যাক বোতামও একই কাজ করে। হোম স্ক্রিনে গেলে বা ফোন লক করলে এটি বন্ধ হয় না: সংকেত চলতে থাকে এবং নোটিফিকেশন অনুমোদিত থাকলে নোটিফিকেশনে একই {ui:sos_stop_action} বোতাম থাকে। ঘড়িতে থামালে ফোনের সংকেতও থামে। ঘড়ি থেকে শুরু করা সংকেত ফোনকেও সংকেত দিতে বলে; Android পটভূমিতে চালু করতে না দিলে {ui:sos_watch_start_title} নোটিফিকেশন তা করার প্রস্তাব দেয় - সেটিতে ট্যাপ করুন।"
+        },
+        "e-help": {
+          "one": "এই পাতাটি খোলে।",
+          "what": "উপরের ডান কোণের প্রশ্নবোধক চিহ্ন চলমান সংকেতের উপরেই এই স্ক্রিনের পাতা খোলে।",
+          "why": "অ্যাপ না ছেড়ে এবং নেটওয়ার্ক ছাড়াই ছবিসহ স্ক্রিনটি ব্যাখ্যা করে।",
+          "next": "পড়ার সময় সংকেত চলতে থাকে; ব্যাক পাতাটি বন্ধ করে স্ক্রিনে ফিরিয়ে আনে।",
+          "shortcut": "সংযুক্ত কিবোর্ডে [[F1]] চাপলেও একই কাজ হয়।"
+        },
+        "e-watch": {
+          "name": "ঘড়ি",
+          "one": "ঘড়ির নিজস্ব SOS স্ক্রিন রয়েছে।",
+          "what": "ঘড়িতে {wear:wear_app_sos} প্রোগ্রাম প্রথমে জিজ্ঞাসা করে কী দিয়ে সংকেত দেওয়া হবে: {wear:wear_sos_mode_all}, {wear:wear_sos_mode_sound_only} বা {wear:wear_sos_mode_light_only}। বেছে নিলেই সাথে সাথে সংকেত শুরু হয়। এটি মর্স SOS প্যাটার্ন পুনরাবৃত্তি করে: শব্দযুক্ত মোডে সর্বোচ্চ অ্যালার্ম ভলিউমে সাইরেন, আর আলোর মোডে ঝলকানো ডিসপ্লে। এটি শব্দ করে ও ঝলকায়; কোনো বার্তা পাঠায় না বা কাউকে কল করে না।",
+          "why": "ফোন হাতের নাগালের বাইরে থাকলে নজর কাড়ার জন্য: ঘড়ি নিজেই সংকেত দেয়।",
+          "next": "ঘড়ির কোনো বোতাম না চাপা পর্যন্ত সংকেত চলতে থাকে। ফোনে SOS চালু হলে ঘড়িকেও সংকেত দিতে বলা হয়, এবং যেকোনো একটি ডিভাইসে থামালে দুটিই থেমে যায়।",
+          "undo": "ঘড়ির একটি বোতাম সংকেত থামায় এবং স্ক্রিন বন্ধ করে। স্পর্শ এবং বেজেল বা ক্রাউন ঘোরানো ইচ্ছাকৃতভাবে কাজ করে না: ভেজা কব্জিতে যেন সংকেত বন্ধ না হয়।",
+          "tip": "মোড বেছে নেওয়ার আগে {wear:wear_sos_arming_hint} নির্দেশিকা এবং সংকেত চলাকালে {wear:wear_sos_locked_hint} দেখায়।"
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "শুরুর স্ক্রিন; এর {ui:tourist_action_sos} বোতাম এই স্ক্রিন খোলে এবং ব্যাক সেখানে ফিরিয়ে নিয়ে যায়।"
+        },
+        {
+          "help": "lights",
+          "note": "লাইটগুলো সংকেত থেকে আলাদা।"
+        }
+      ]
+    },
+    "de": {
+      "summary": "Das Notsignal: Es startet beim Öffnen des Bildschirms und endet über die Stopp-Taste.",
+      "lead": "Das Signal **startet sofort beim Öffnen dieses Bildschirms**: Eine Sirene und ein blinkendes Licht wiederholen das Morsezeichen SOS. Zum Beenden tippen Sie auf {ui:sos_stop_action} oder verlassen den Bildschirm mit Zurück. Es tönt und blinkt, und eine gekoppelte Uhr signalisiert ebenfalls; es sendet keine SMS, ruft niemanden an und kontaktiert keinen Dienst.",
+      "alt": "Der Bildschirm {ui:sos_title}: das SOS-Symbol, die Modi {ui:sos_mode_all}, {ui:sos_mode_sound_only} und {ui:sos_mode_light_only}, die große Schaltfläche {ui:sos_stop_action} und die Hilfe-Schaltfläche oben rechts.",
+      "order": [
+        "Öffnen Sie den Bildschirm nur, wenn Sie das Signal benötigen. Es startet sofort im zuletzt genutzten Modus (beim ersten Mal {ui:sos_mode_all}), und eine gekoppelte Uhr wird ebenfalls zum Signalisieren aufgefordert.",
+        "Wählen Sie bei Bedarf unter {e-modes} einen anderen Modus: Das laufende Signal wechselt sofort, und die Auswahl wird gespeichert.",
+        "Sie können den Bildschirm verlassen oder das Telefon sperren: Das Signal läuft im Hintergrund weiter. Sind Benachrichtigungen erlaubt, enthält die Benachrichtigung eine eigene Schaltfläche {ui:sos_stop_action}.",
+        "Zum Beenden tippen Sie auf {e-stop} oder gehen mit Zurück hinaus: Das Telefon stoppt, die gekoppelte Uhr wird zum Stoppen aufgefordert und der Bildschirm schließt.",
+        "Wenn Sie es nicht stoppen, beendet das Telefon das Signal nach 30 Minuten selbst, um Akku und Blitzlicht zu schonen; die Zeit beginnt bei jedem Start oder Moduswechsel neu. Öffnen Sie den Bildschirm erneut, um wieder zu signalisieren.",
+        "Tippen Sie auf {e-help}, um diese Seite zu lesen: Das Signal läuft währenddessen weiter."
+      ],
+      "elements": {
+        "e-modes": {
+          "name": "Signalmodus",
+          "one": "Was das Signal nutzt: Ton, Licht oder beides.",
+          "what": "Drei Schaltflächen, jeweils eine aktiv: {ui:sos_mode_all} nutzt Sirene und Licht zusammen, {ui:sos_mode_sound_only} nur die Sirene, {ui:sos_mode_light_only} nur das Licht - Kamerablitz und blinkenden Bildschirm.",
+          "why": "Wählen Sie {ui:sos_mode_light_only}, wenn eine Sirene unerwünschte Aufmerksamkeit erregen würde, und {ui:sos_mode_sound_only}, um Blitzlicht und blinkenden Bildschirm ausgeschaltet zu lassen.",
+          "next": "Das laufende Signal wechselt sofort, die Wahl bleibt gespeichert, und eine gekoppelte Uhr wird aufgefordert zu folgen.",
+          "undo": "Tippen Sie auf eine andere Schaltfläche, um zurückzuwechseln.",
+          "tip": "Die Sirene nutzt die Weckerlautstärke, die das Telefon während des Signals auf Maximum stellt und beim Stoppen wieder zurücksetzt. Ohne Blitz blinkt nur der Bildschirm."
+        },
+        "e-stop": {
+          "one": "Beendet das Signal auf Telefon und Uhr.",
+          "what": "Eine große Schaltfläche, die Sirene und Licht stoppt, eine gekoppelte Uhr zum Stoppen auffordert und den Bildschirm schließt.",
+          "why": "Sie ist größer als die übrigen Schaltflächen, damit auch kalte oder nasse Hände sie sicher treffen.",
+          "next": "Sie kehren zum vorherigen Bildschirm zurück, und die Weckerlautstärke wird auf den vorherigen Wert zurückgesetzt.",
+          "undo": "Ein gestopptes Signal läuft nicht von selbst weiter; öffnen Sie den Bildschirm erneut für ein neues Signal.",
+          "shortcut": "Mit Tastatur oder Steuerkreuz liegt der Fokus beim Öffnen auf dieser Schaltfläche; [[Enter]] löst sie aus.",
+          "tip": "Zurück bewirkt dasselbe. Der Wechsel auf den Startbildschirm oder das Sperren des Telefons hingegen nicht: Das Signal läuft weiter, und bei erlaubten Benachrichtigungen enthält die Benachrichtigung dieselbe Schaltfläche {ui:sos_stop_action}. Ein Stopp auf der Uhr stoppt auch das Telefon. Ein auf der Uhr gestartetes Signal fordert auch das Telefon auf; blockiert Android den Hintergrundstart, bietet die Benachrichtigung {ui:sos_watch_start_title} ihn an - tippen Sie darauf."
+        },
+        "e-help": {
+          "one": "Öffnet diese Seite.",
+          "what": "Das Fragezeichen oben rechts öffnet diese Hilfeseite über dem laufenden Signal.",
+          "why": "Sie erklärt den Bildschirm mit einer Abbildung, innerhalb der App und ohne Netzwerk.",
+          "next": "Das Signal läuft beim Lesen weiter; Zurück schließt die Seite und kehrt zum Bildschirm zurück.",
+          "shortcut": "[[F1]] auf einer angeschlossenen Tastatur bewirkt dasselbe."
+        },
+        "e-watch": {
+          "name": "Die Uhr",
+          "one": "Die Uhr hat einen eigenen SOS-Bildschirm.",
+          "what": "Auf der Uhr fragt das Programm {wear:wear_app_sos} zuerst nach der Signalart: {wear:wear_sos_mode_all}, {wear:wear_sos_mode_sound_only} oder {wear:wear_sos_mode_light_only}. Die Wahl startet das Signal sofort. Es wiederholt das Morsezeichen SOS: in Tonmodi die Sirene mit maximaler Weckerlautstärke, in Lichtmodi das blinkende Display. Es tönt und blinkt; es sendet keine Nachricht und ruft niemanden an.",
+          "why": "Um bemerkt zu werden, wenn das Telefon außer Reichweite ist: Die Uhr signalisiert eigenständig.",
+          "next": "Das Signal läuft, bis eine Taste der Uhr gedrückt wird. Startet SOS auf dem Telefon, wird die Uhr ebenfalls aufgefordert, und das Stoppen auf einem Gerät beendet beide.",
+          "undo": "Eine Taste der Uhr stoppt das Signal und schließt den Bildschirm. Berührungen und Drehungen von Lünette oder Krone tun dies absichtlich nicht, damit ein nasses Handgelenk das Signal nicht abbricht.",
+          "tip": "Vor der Moduswahl steht der Hinweis {wear:wear_sos_arming_hint}, während des Signals {wear:wear_sos_locked_hint}."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "Der Startbildschirm; seine Schaltfläche {ui:tourist_action_sos} öffnet diesen Bildschirm, Zurück führt dorthin zurück."
+        },
+        {
+          "help": "lights",
+          "note": "Die Leuchten sind vom Signal getrennt."
+        }
+      ]
+    },
+    "es": {
+      "summary": "La señal de emergencia: empieza al abrir la pantalla y termina con el botón de parada.",
+      "lead": "La señal **empieza en cuanto se abre esta pantalla**: una sirena y una luz intermitente repiten el patrón Morse SOS. Para detenerla, pulsa {ui:sos_stop_action} o sal de la pantalla con Atrás. Suena y parpadea, y un reloj emparejado también emite la señal; no envía SMS, no realiza llamadas ni contacta con nadie.",
+      "alt": "La pantalla {ui:sos_title}: el símbolo SOS, los modos {ui:sos_mode_all}, {ui:sos_mode_sound_only} y {ui:sos_mode_light_only}, el botón grande {ui:sos_stop_action} y el botón de ayuda en la esquina superior derecha.",
+      "order": [
+        "Abre la pantalla solo cuando quieras emitir la señal. Empieza de inmediato en el último modo que usaste ({ui:sos_mode_all} la primera vez), y también se pide al reloj emparejado que emita la señal.",
+        "Elige otro modo en {e-modes} si lo necesitas: la señal en curso cambia al instante y la elección se guarda para la próxima vez.",
+        "Puedes salir de la pantalla o bloquear el teléfono: la señal sigue en segundo plano. Si las notificaciones están permitidas para la app, su notificación incluye su propio botón {ui:sos_stop_action}.",
+        "Para terminar la señal pulsa {e-stop} o sal con Atrás: el teléfono se detiene, se pide al reloj emparejado que se detenga y la pantalla se cierra.",
+        "Si no la detienes, el teléfono apaga su propia señal a los 30 minutos para ahorrar batería y flash; la cuenta vuelve a empezar cada vez que se inicia la señal o cambia su modo. Abre la pantalla de nuevo para volver a emitirla.",
+        "Pulsa {e-help} para leer esta página: la señal sigue activa mientras lees."
+      ],
+      "elements": {
+        "e-modes": {
+          "name": "Modo de señal",
+          "one": "Qué usa la señal: sonido, luz o ambos.",
+          "what": "Tres botones, uno elegido cada vez: {ui:sos_mode_all} activa sirena y luz juntas, {ui:sos_mode_sound_only} solo la sirena y {ui:sos_mode_light_only} solo la luz - el flash de la cámara y la pantalla parpadeante.",
+          "why": "Elige {ui:sos_mode_light_only} cuando una sirena llamaría atención no deseada, y {ui:sos_mode_sound_only} para mantener apagados el flash y la pantalla parpadeante.",
+          "next": "La señal en curso cambia al instante, la elección queda guardada y se pide al reloj emparejado que la siga.",
+          "undo": "Pulsa otro botón para volver al modo anterior.",
+          "tip": "La sirena usa el volumen de alarma, que el teléfono sube al máximo mientras dura la señal y restaura al detenerla. En un teléfono sin flash, la pantalla parpadeante hace de luz."
+        },
+        "e-stop": {
+          "one": "Detiene la señal en el teléfono y en el reloj.",
+          "what": "Un botón grande que detiene la sirena y la luz, pide al reloj emparejado que también pare y cierra la pantalla.",
+          "why": "Es más grande que los demás botones para poder encontrarlo con las manos frías o mojadas.",
+          "next": "Vuelves a la pantalla anterior y el volumen de alarma recupera su nivel previo.",
+          "undo": "Una señal detenida no se reanuda; abre la pantalla otra vez para iniciar una nueva.",
+          "shortcut": "Con teclado o cruceta, este botón tiene el foco al abrir la pantalla; [[Enter]] lo pulsa.",
+          "tip": "Atrás hace lo mismo que este botón. Ir a la pantalla de inicio o bloquear el teléfono no la detiene: la señal sigue y, si las notificaciones están permitidas, su notificación tiene el mismo botón {ui:sos_stop_action}. Detenerla en el reloj también la detiene en el teléfono. Una señal iniciada en el reloj pide al teléfono que emita también; si Android impide iniciarla en segundo plano, la notificación {ui:sos_watch_start_title} lo ofrece: tócala."
+        },
+        "e-help": {
+          "one": "Abre esta página.",
+          "what": "El signo de interrogación en la esquina superior derecha abre la página de esta pantalla sobre la señal en curso.",
+          "why": "Explica la pantalla con una imagen, sin salir de la app y sin red.",
+          "next": "La señal sigue activa mientras lees; Atrás cierra la página y vuelve a la pantalla.",
+          "shortcut": "[[F1]] en un teclado conectado hace lo mismo."
+        },
+        "e-watch": {
+          "name": "El reloj",
+          "one": "El reloj tiene su propia pantalla SOS.",
+          "what": "En el reloj, el programa {wear:wear_app_sos} pregunta primero qué usar para señalar: {wear:wear_sos_mode_all}, {wear:wear_sos_mode_sound_only} o {wear:wear_sos_mode_light_only}. Al elegir, la señal empieza al instante. Repite el patrón Morse SOS: la sirena con el volumen de alarma al máximo en los modos con sonido, y la pantalla parpadeante en los modos con luz. Suena y parpadea; no envía mensajes ni llama a nadie.",
+          "why": "Para hacerte notar cuando el teléfono está fuera de alcance: el reloj emite la señal por sí solo.",
+          "next": "La señal continúa hasta pulsar un botón del reloj. Cuando el teléfono inicia SOS, también pide al reloj que señale, y detener cualquiera de los dos detiene ambos.",
+          "undo": "Un botón del reloj detiene la señal y cierra la pantalla. Los toques y los giros del bisel o la corona no lo hacen a propósito: una muñeca mojada no debe cortarla.",
+          "tip": "La indicación {wear:wear_sos_arming_hint} aparece antes de elegir modo, y {wear:wear_sos_locked_hint} mientras la señal está activa."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "La pantalla inicial; su botón {ui:tourist_action_sos} abre esta pantalla y Atrás vuelve allí."
+        },
+        {
+          "help": "lights",
+          "note": "Las luces son independientes de la señal."
+        }
+      ]
+    },
+    "fr": {
+      "summary": "Le signal d'urgence : il démarre à l'ouverture de l'écran et s'arrête avec le bouton d'arrêt.",
+      "lead": "Le signal **démarre dès l'ouverture de cet écran** : une sirène et un flash répètent le code Morse SOS. Pour l'arrêter, appuyez sur {ui:sos_stop_action} ou quittez l'écran avec Retour. Il émet du son et de la lumière, et une montre associée signale aussi ; il n'envoie aucun SMS, ne passe aucun appel et ne contacte personne.",
+      "alt": "L'écran {ui:sos_title} : le symbole SOS, les modes {ui:sos_mode_all}, {ui:sos_mode_sound_only} et {ui:sos_mode_light_only}, le grand bouton {ui:sos_stop_action} et le bouton d'aide dans le coin supérieur droit.",
+      "order": [
+        "N'ouvrez cet écran que lorsque vous voulez déclencher le signal. Il démarre aussitôt dans le dernier mode utilisé ({ui:sos_mode_all} la première fois), et la montre associée est aussi invitée à signaler.",
+        "Choisissez un autre mode avec {e-modes} si besoin : le signal actif change aussitôt et le choix est conservé pour la suite.",
+        "Vous pouvez quitter l'écran ou verrouiller le téléphone : le signal continue en arrière-plan. Si les notifications sont autorisées pour l'application, sa notification dispose de son propre bouton {ui:sos_stop_action}.",
+        "Pour arrêter le signal, appuyez sur {e-stop} ou quittez avec Retour : le téléphone s'arrête, la montre associée est invitée à s'arrêter et l'écran se ferme.",
+        "Si vous ne l'arrêtez pas, le téléphone coupe son propre signal après 30 minutes pour préserver la batterie et le flash ; le délai repart à zéro à chaque démarrage ou changement de mode. Ouvrez de nouveau l'écran pour relancer.",
+        "Appuyez sur {e-help} pour lire cette page : le signal continue pendant la lecture."
+      ],
+      "elements": {
+        "e-modes": {
+          "name": "Mode de signal",
+          "one": "Ce que le signal utilise : son, lumière ou les deux.",
+          "what": "Trois boutons, un seul actif à la fois : {ui:sos_mode_all} lance sirène et lumière ensemble, {ui:sos_mode_sound_only} la sirène seule, {ui:sos_mode_light_only} la lumière seule - le flash de l'appareil photo et l'écran clignotant.",
+          "why": "Choisissez {ui:sos_mode_light_only} là où une sirène attirerait une attention indésirable, et {ui:sos_mode_sound_only} pour garder le flash et l'écran clignotant éteints.",
+          "next": "Le signal actif change aussitôt, le choix est gardé pour la prochaine fois et la montre associée est invitée à suivre.",
+          "undo": "Touchez un autre bouton pour revenir au mode précédent.",
+          "tip": "La sirène utilise le volume d'alarme, que le téléphone monte au maximum pendant le signal et rétablit ensuite. Sans flash, l'écran clignotant assure la lumière."
+        },
+        "e-stop": {
+          "one": "Arrête le signal sur le téléphone et sur la montre.",
+          "what": "Un grand bouton qui arrête la sirène et la lumière, demande à la montre associée d'arrêter aussi et ferme l'écran.",
+          "why": "Il est plus grand que les autres boutons pour être trouvé facilement avec les mains froides ou mouillées.",
+          "next": "Vous revenez à l'écran précédent et le volume d'alarme retrouve son niveau initial.",
+          "undo": "Un signal arrêté ne reprend pas tout seul ; ouvrez à nouveau l'écran pour en lancer un autre.",
+          "shortcut": "Avec un clavier ou une croix directionnelle, ce bouton a le focus à l'ouverture ; [[Enter]] l'active.",
+          "tip": "Retour produit le même effet. Revenir à l'accueil ou verrouiller le téléphone ne l'arrête pas : le signal continue et, si les notifications sont autorisées, la notification propose le même bouton {ui:sos_stop_action}. L'arrêt sur la montre arrête aussi le téléphone. Un signal lancé depuis la montre demande au téléphone de signaler aussi ; si Android bloque le démarrage en arrière-plan, la notification {ui:sos_watch_start_title} le propose : touchez-la."
+        },
+        "e-help": {
+          "one": "Ouvre cette page.",
+          "what": "Le point d'interrogation en haut à droite ouvre l'aide de cet écran par-dessus le signal en cours.",
+          "why": "Elle explique l'écran avec une image, sans quitter l'application et sans réseau.",
+          "next": "Le signal continue pendant votre lecture ; Retour ferme la page et revient à l'écran.",
+          "shortcut": "[[F1]] sur un clavier connecté fait de même."
+        },
+        "e-watch": {
+          "name": "La montre",
+          "one": "La montre possède son propre écran SOS.",
+          "what": "Sur la montre, le programme {wear:wear_app_sos} demande d'abord comment signaler : {wear:wear_sos_mode_all}, {wear:wear_sos_mode_sound_only} ou {wear:wear_sos_mode_light_only}. Le choix lance aussitôt le signal. Il répète le motif Morse SOS : la sirène au volume d'alarme maximal pour les modes sonores, et l'écran clignotant pour les modes lumineux. Il sonne et clignote ; il n'envoie aucun message et n'appelle personne.",
+          "why": "Se faire remarquer quand le téléphone est hors de portée : la montre signale de façon autonome.",
+          "next": "Le signal dure jusqu'à l'appui sur un bouton physique de la montre. Lorsque le téléphone lance SOS, la montre est invitée à signaler aussi, et l'arrêt sur l'un arrête les deux.",
+          "undo": "Un bouton de la montre arrête le signal et ferme l'écran. Les appuis tactiles et les rotations de la lunette ou de la couronne sont ignorés volontairement pour qu'un poignet mouillé ne coupe pas le signal.",
+          "tip": "L'indication {wear:wear_sos_arming_hint} s'affiche avant le choix du mode, et {wear:wear_sos_locked_hint} pendant que le signal tourne."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "L'écran d'accueil ; son bouton {ui:tourist_action_sos} ouvre cet écran et Retour y ramène."
+        },
+        {
+          "help": "lights",
+          "note": "Les lampes sont distinctes du signal."
+        }
+      ]
+    },
+    "hi": {
+      "summary": "आपातकालीन संकेत: स्क्रीन खुलते ही शुरू होता है और रोकने के बटन से बंद होता है।",
+      "lead": "यह स्क्रीन खुलते ही **संकेत तुरंत शुरू हो जाता है**: एक सायरन और चमकती रोशनी मॉर्स SOS पैटर्न दोहराते हैं। इसे रोकने के लिए {ui:sos_stop_action} दबाएं या बैक से स्क्रीन छोड़ें। यह आवाज़ करता और चमकता है, और पेयर की गई घड़ी भी संकेत देती है; यह कोई SMS नहीं भेजता, कोई कॉल नहीं करता और किसी से संपर्क नहीं करता।",
+      "alt": "{ui:sos_title} स्क्रीन: SOS चिह्न, {ui:sos_mode_all}, {ui:sos_mode_sound_only} और {ui:sos_mode_light_only} मोड, बड़ा {ui:sos_stop_action} बटन और ऊपरी-दाएं कोने में सहायता बटन।",
+      "order": [
+        "स्क्रीन तभी खोलें जब आपको संकेत की आवश्यकता हो। यह पिछले उपयोग किए गए मोड ({ui:sos_mode_all} पहली बार) में तुरंत शुरू होता है, और पेयर की गई घड़ी को भी संकेत देने को कहा जाता है।",
+        "ज़रूरत हो तो {e-modes} से दूसरा मोड चुनें: चल रहा संकेत तुरंत बदल जाता है और अगली बार के लिए चुनाव सहेजा जाता है।",
+        "आप स्क्रीन छोड़ सकते हैं या फ़ोन लॉक कर सकते हैं: संकेत बैकग्राउंड में चलता रहता है। यदि ऐप के लिए नोटिफिकेशन अनुमति है, तो उसके नोटिफिकेशन में अलग {ui:sos_stop_action} बटन होता है।",
+        "संकेत रोकने के लिए {e-stop} दबाएं या बैक से बाहर आएं: फ़ोन रुकता है, पेयर की गई घड़ी को भी रुकने को कहा जाता है और स्क्रीन बंद हो जाती है।",
+        "यदि आप इसे नहीं रोकते, तो बैटरी और फ्लैश बचाने के लिए फ़ोन 30 मिनट बाद संकेत बंद कर देता है; संकेत शुरू होने या मोड बदलने पर गिनती फिर से शुरू होती है। दोबारा संकेत देने के लिए स्क्रीन फिर खोलें।",
+        "यह पृष्ठ पढ़ने के लिए {e-help} दबाएं: पढ़ते समय संकेत चलता रहता है।"
+      ],
+      "elements": {
+        "e-modes": {
+          "name": "संकेत मोड",
+          "one": "संकेत क्या उपयोग करता है: ध्वनि, प्रकाश या दोनों।",
+          "what": "तीन बटन, एक बार में एक चुना जाता है: {ui:sos_mode_all} सायरन और रोशनी साथ चलाता है, {ui:sos_mode_sound_only} केवल सायरन, और {ui:sos_mode_light_only} केवल रोशनी - कैमरा फ्लैश और चमकती स्क्रीन।",
+          "why": "जहां सायरन अवांछित ध्यान खींचे वहां {ui:sos_mode_light_only} चुनें, और फ्लैश व चमकती स्क्रीन बंद रखने के लिए {ui:sos_mode_sound_only} चुनें।",
+          "next": "चल रहा संकेत तुरंत बदलता है, चुनाव अगली बार के लिए सुरक्षित रहता है और पेयर की गई घड़ी को भी वही करने को कहा जाता है।",
+          "undo": "पिछले मोड पर लौटने के लिए दूसरे बटन पर टैप करें।",
+          "tip": "सायरन अलार्म वॉल्यूम का उपयोग करता है, जिसे फ़ोन संकेत के दौरान अधिकतम कर देता है और रुकने पर वापस पहले जैसा कर देता है। बिना फ्लैश वाले फ़ोन में चमकती स्क्रीन रोशनी का काम करती है।"
+        },
+        "e-stop": {
+          "one": "फ़ोन और घड़ी दोनों पर संकेत बंद करता है।",
+          "what": "एक बड़ा बटन जो सायरन और रोशनी रोकता है, पेयर की गई घड़ी को भी रुकने को कहता है और स्क्रीन बंद कर देता है।",
+          "why": "यह बाकी बटनों से बड़ा है ताकि ठंडे या भीगे हाथ से भी आसानी से मिल सके।",
+          "next": "आप पिछली स्क्रीन पर लौट आते हैं और अलार्म वॉल्यूम पहले के स्तर पर आ जाता है।",
+          "undo": "रोका गया संकेत अपने आप फिर शुरू नहीं होता; नया शुरू करने के लिए स्क्रीन दोबारा खोलें।",
+          "shortcut": "कीबोर्ड या डी-पैड पर स्क्रीन खुलते समय इस बटन पर फ़ोकस रहता है; [[Enter]] इसे दबाता है।",
+          "tip": "बैक बटन भी यही काम करता है। होम स्क्रीन पर जाने या फ़ोन लॉक करने से यह नहीं रुकता: संकेत चलता रहता है, और नोटिफिकेशन अनुमति होने पर नोटिफिकेशन में भी यही {ui:sos_stop_action} बटन होता है। घड़ी पर रोकने से फ़ोन का संकेत भी रुकता है। घड़ी से शुरू किया गया संकेत फ़ोन को भी संकेत देने को कहता है; यदि Android इसे बैकग्राउंड में शुरू नहीं करने देता, तो {ui:sos_watch_start_title} नोटिफिकेशन इसकी पेशकश करता है - उस पर टैप करें।"
+        },
+        "e-help": {
+          "one": "यह पृष्ठ खोलता है।",
+          "what": "ऊपरी-दाएं कोने का प्रश्नचिह्न चल रहे संकेत के ऊपर इस स्क्रीन का सहायता पृष्ठ खोलता है।",
+          "why": "यह ऐप छोड़े बिना और बिना नेटवर्क के चित्र के साथ स्क्रीन समझाता है।",
+          "next": "पढ़ते समय संकेत चलता रहता है; बैक पृष्ठ बंद कर स्क्रीन पर लौट आता है।",
+          "shortcut": "जुड़े हुए कीबोर्ड पर [[F1]] भी यही काम करता है।"
+        },
+        "e-watch": {
+          "name": "घड़ी",
+          "one": "घड़ी की अपनी SOS स्क्रीन है।",
+          "what": "घड़ी पर {wear:wear_app_sos} प्रोग्राम पहले पूछता है कि किससे संकेत देना है: {wear:wear_sos_mode_all}, {wear:wear_sos_mode_sound_only} या {wear:wear_sos_mode_light_only}। चुनते ही संकेत तुरंत शुरू होता है। यह मॉर्स SOS पैटर्न दोहराता है: ध्वनि वाले मोड में अधिकतम अलार्म वॉल्यूम के साथ सायरन और रोशनी वाले मोड में चमकती स्क्रीन। यह आवाज़ करता और चमकता है; न कोई संदेश भेजता है और न किसी को कॉल करता है।",
+          "why": "जब फ़ोन पहुंच से दूर हो तब ध्यान आकर्षित करने के लिए: घड़ी अपने आप संकेत देती है।",
+          "next": "जब तक घड़ी का बटन न दबाया जाए, संकेत चलता रहता है। फ़ोन पर SOS शुरू होने पर घड़ी को भी संकेत देने को कहा जाता है, और किसी एक पर रोकने से दोनों रुक जाते हैं।",
+          "undo": "घड़ी का बटन संकेत रोकता है और स्क्रीन बंद करता है। स्पर्श और बेज़ेल या क्राउन घुमाने से जानबूझकर कुछ नहीं होता ताकि गीली कलाई इसे बंद न कर दे।",
+          "tip": "मोड चुनने से पहले {wear:wear_sos_arming_hint} संकेत और संकेत चलते समय {wear:wear_sos_locked_hint} दिखाई देता है।"
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "प्रारंभ स्क्रीन; इसका {ui:tourist_action_sos} बटन यह स्क्रीन खोलता है और बैक वहीं वापस ले जाता है।"
+        },
+        {
+          "help": "lights",
+          "note": "लाइटें संकेत से अलग हैं।"
+        }
+      ]
+    },
+    "it": {
+      "summary": "Il segnale di emergenza: si avvia all'apertura della schermata e termina con il pulsante di arresto.",
+      "lead": "Il segnale **si avvia appena si apre questa schermata**: una sirena e una luce lampeggiante ripetono il segnale Morse SOS. Per fermarlo premi {ui:sos_stop_action} o esci con Indietro. Emette suono e luce, e anche un orologio associato segnala; non invia SMS, non effettua chiamate e non contatta nessuno.",
+      "alt": "La schermata {ui:sos_title}: il simbolo SOS, le modalità {ui:sos_mode_all}, {ui:sos_mode_sound_only} e {ui:sos_mode_light_only}, il grande pulsante {ui:sos_stop_action} e il pulsante di guida in alto a destra.",
+      "order": [
+        "Apri la schermata solo quando vuoi il segnale. Parte subito nell'ultima modalità usata ({ui:sos_mode_all} la prima volta), e anche l'orologio associato viene invitato a segnalare.",
+        "Scegli un'altra modalità in {e-modes} se serve: il segnale in corso cambia subito e la scelta resta salvata per la volta successiva.",
+        "Puoi lasciare la schermata o bloccare il telefono: il segnale prosegue in background. Se le notifiche dell'app sono consentite, la sua notifica ha il proprio pulsante {ui:sos_stop_action}.",
+        "Per terminare il segnale premi {e-stop} o esci con Indietro: il telefono si ferma, l'orologio associato viene invitato a fermarsi e la schermata si chiude.",
+        "Se non lo fermi, il telefono interrompe il proprio segnale dopo 30 minuti per risparmiare batteria e flash; il conteggio riparte a ogni avvio del segnale o cambio di modalità. Riapri la schermata per segnalare di nuovo.",
+        "Premi {e-help} per leggere questa pagina: il segnale continua mentre leggi."
+      ],
+      "elements": {
+        "e-modes": {
+          "name": "Modalità segnale",
+          "one": "Cosa usa il segnale: suono, luce o entrambi.",
+          "what": "Tre pulsanti, uno attivo per volta: {ui:sos_mode_all} attiva sirena e luce insieme, {ui:sos_mode_sound_only} solo la sirena, {ui:sos_mode_light_only} solo la luce - il flash della fotocamera e lo schermo lampeggiante.",
+          "why": "Scegli {ui:sos_mode_light_only} dove una sirena attirerebbe attenzione indesiderata, e {ui:sos_mode_sound_only} per tenere spenti flash e schermo lampeggiante.",
+          "next": "Il segnale attivo cambia subito, la scelta resta salvata e l'orologio associato viene invitato a seguirla.",
+          "undo": "Tocca un altro pulsante per tornare indietro.",
+          "tip": "La sirena usa il volume della sveglia, che il telefono alza al massimo durante il segnale e ripristina allo stop. Su un telefono senza flash la luce è data dallo schermo lampeggiante."
+        },
+        "e-stop": {
+          "one": "Ferma il segnale su telefono e orologio.",
+          "what": "Un grande pulsante che ferma sirena e luce, chiede all'orologio associato di fermarsi e chiude la schermata.",
+          "why": "È più grande degli altri pulsanti per poterlo trovare anche con le mani fredde o bagnate.",
+          "next": "Torni alla schermata precedente e il volume della sveglia torna al livello precedente.",
+          "undo": "Un segnale fermato non riparte da solo; riapri la schermata per avviarne uno nuovo.",
+          "shortcut": "Con tastiera o D-pad il pulsante ha il focus all'apertura; [[Enter]] lo preme.",
+          "tip": "Indietro fa lo stesso di questo pulsante. Tornare alla home o bloccare il telefono non lo ferma: il segnale prosegue e, con le notifiche consentite, la notifica ha lo stesso pulsante {ui:sos_stop_action}. Fermarlo sull'orologio ferma anche il telefono. Un segnale avviato sull'orologio invita anche il telefono; se Android impedisce l'avvio in background, lo propone la notifica {ui:sos_watch_start_title} - toccala."
+        },
+        "e-help": {
+          "one": "Apre questa pagina.",
+          "what": "Il punto interrogativo in alto a destra apre la guida di questa schermata sopra il segnale attivo.",
+          "why": "Spiega la schermata con un'immagine, senza uscire dall'app e senza rete.",
+          "next": "Il segnale continua mentre leggi; Indietro chiude la pagina e riporta alla schermata.",
+          "shortcut": "[[F1]] su una tastiera collegata fa lo stesso."
+        },
+        "e-watch": {
+          "name": "L'orologio",
+          "one": "L'orologio ha la propria schermata SOS.",
+          "what": "Sull'orologio il programma {wear:wear_app_sos} chiede prima come segnalare: {wear:wear_sos_mode_all}, {wear:wear_sos_mode_sound_only} o {wear:wear_sos_mode_light_only}. La scelta avvia subito il segnale. Ripete il segnale Morse SOS: la sirena con il volume sveglia al massimo nelle modalità con suono, e lo schermo lampeggiante nelle modalità con luce. Suona e lampeggia; non invia messaggi e non chiama nessuno.",
+          "why": "Per farsi notare quando il telefono non è a portata di mano: l'orologio segnala da solo.",
+          "next": "Il segnale continua finché non si preme un tasto dell'orologio. Quando il telefono avvia SOS, invita anche l'orologio a segnalare, e fermando uno dei due si fermano entrambi.",
+          "undo": "Un tasto dell'orologio ferma il segnale e chiude la schermata. I tocchi e le rotazioni di ghiera o corona sono ignorati di proposito: un polso bagnato non deve interromperlo.",
+          "tip": "Prima della scelta compare il suggerimento {wear:wear_sos_arming_hint}, mentre durante il segnale compare {wear:wear_sos_locked_hint}."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "La schermata iniziale; il suo pulsante {ui:tourist_action_sos} apre questa schermata e Indietro riporta lì."
+        },
+        {
+          "help": "lights",
+          "note": "Le luci sono separate dal segnale."
+        }
+      ]
+    },
+    "pt": {
+      "summary": "O sinal de emergência: inicia ao abrir a tela e termina com o botão de parar.",
+      "lead": "O sinal **começa assim que esta tela abre**: uma sirene e uma luz piscante repetem o padrão Morse SOS. Para encerrar, toque em {ui:sos_stop_action} ou saia da tela com Voltar. Ele emite som e luz, e um relógio pareado também sinaliza; não envia SMS, não faz chamadas e não contata ninguém.",
+      "alt": "A tela {ui:sos_title}: o símbolo SOS, os modos {ui:sos_mode_all}, {ui:sos_mode_sound_only} e {ui:sos_mode_light_only}, o botão grande {ui:sos_stop_action} e o botão de ajuda no canto superior direito.",
+      "order": [
+        "Abra a tela apenas quando quiser emitir o sinal. Ele começa imediatamente no último modo usado ({ui:sos_mode_all} na primeira vez) e o relógio pareado também recebe o pedido para sinalizar.",
+        "Escolha outro modo em {e-modes} se precisar: o sinal ativo muda na hora e a escolha fica salva para a próxima vez.",
+        "Você pode sair da tela ou bloquear o telefone: o sinal continua em segundo plano. Se as notificações estiverem permitidas para o app, a notificação traz o próprio botão {ui:sos_stop_action}.",
+        "Para encerrar o sinal toque em {e-stop} ou saia com Voltar: o telefone para, o relógio pareado recebe o pedido para parar e a tela fecha.",
+        "Se você não parar, o telefone encerra o próprio sinal após 30 minutos para poupar bateria e flash; a contagem reinicia sempre que o sinal começa ou muda de modo. Abra a tela de novo para sinalizar novamente.",
+        "Toque em {e-help} para ler esta página: o sinal continua enquanto você lê."
+      ],
+      "elements": {
+        "e-modes": {
+          "name": "Modo do sinal",
+          "one": "O que o sinal usa: som, luz ou ambos.",
+          "what": "Três botões, um selecionado por vez: {ui:sos_mode_all} aciona sirene e luz juntos, {ui:sos_mode_sound_only} apenas a sirene e {ui:sos_mode_light_only} apenas a luz - o flash da câmera e a tela piscando.",
+          "why": "Escolha {ui:sos_mode_light_only} onde uma sirene chamaria atenção indesejada, e {ui:sos_mode_sound_only} para manter o flash e a tela piscando desligados.",
+          "next": "O sinal ativo muda na hora, a escolha fica salva para a próxima vez e o relógio pareado é orientado a seguir.",
+          "undo": "Toque em outro botão para voltar atrás.",
+          "tip": "A sirene usa o volume do alarme, que o telefone eleva ao máximo durante o sinal e restaura ao parar. Em um telefone sem flash, a tela piscando faz o papel da luz."
+        },
+        "e-stop": {
+          "one": "Encerra o sinal no telefone e no relógio.",
+          "what": "Um botão grande que para a sirene e a luz, pede ao relógio pareado para parar também e fecha a tela.",
+          "why": "Ele é maior que os outros botões para que uma mão fria ou molhada o encontre facilmente.",
+          "next": "Você volta para a tela anterior e o volume do alarme retorna ao nível anterior.",
+          "undo": "Um sinal parado não recomeça sozinho; abra a tela novamente para iniciar outro.",
+          "shortcut": "Em um teclado ou controle direcional, o botão recebe o foco ao abrir a tela; [[Enter]] o pressiona.",
+          "tip": "Voltar faz o mesmo que este botão. Ir para a tela inicial ou bloquear o telefone não para o sinal: ele continua e, com notificações permitidas, a notificação traz o mesmo botão {ui:sos_stop_action}. Parar no relógio também para o telefone. Um sinal iniciado no relógio pede ao telefone para sinalizar também; se o Android impedir o início em segundo plano, a notificação {ui:sos_watch_start_title} oferece a opção - toque nela."
+        },
+        "e-help": {
+          "one": "Abre esta página.",
+          "what": "O ponto de interrogação no canto superior direito abre a página desta tela sobre o sinal em andamento.",
+          "why": "Explica a tela com uma imagem, sem sair do aplicativo e sem rede.",
+          "next": "O sinal continua enquanto você lê; Voltar fecha a página e retorna à tela.",
+          "shortcut": "[[F1]] em um teclado conectado faz o mesmo."
+        },
+        "e-watch": {
+          "name": "O relógio",
+          "one": "O relógio tem a própria tela de SOS.",
+          "what": "No relógio, o programa {wear:wear_app_sos} pergunta primeiro com o que sinalizar: {wear:wear_sos_mode_all}, {wear:wear_sos_mode_sound_only} ou {wear:wear_sos_mode_light_only}. A escolha inicia o sinal na hora. Ele repete o padrão Morse SOS: a sirene no volume máximo de alarme nos modos com som e a tela piscando nos modos com luz. Emite som e pisca; não envia mensagens nem liga para ninguém.",
+          "why": "Para ser notado quando o telefone estiver fora de alcance: o relógio sinaliza por conta própria.",
+          "next": "O sinal segue até um botão do relógio ser pressionado. Quando o telefone inicia o SOS, o relógio também é convidado a sinalizar, e parar em qualquer dos dois encerra ambos.",
+          "undo": "Um botão do relógio para o sinal e fecha a tela. Toques e giros da coroa ou bisel não o param de propósito: um pulso molhado não deve interrompê-lo.",
+          "tip": "A dica {wear:wear_sos_arming_hint} aparece antes da escolha do modo, e {wear:wear_sos_locked_hint} enquanto o sinal está ativo."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "A tela inicial; o botão {ui:tourist_action_sos} abre esta tela e Voltar retorna para lá."
+        },
+        {
+          "help": "lights",
+          "note": "As luzes são separadas do sinal."
+        }
+      ]
+    },
+    "ur": {
+      "summary": "ہنگامی سگنل: اسکرین کھلتے ہی شروع ہوتا ہے اور روکنے کے بٹن سے بند ہوتا ہے۔",
+      "lead": "اسکرین کھلتے ہی **سگنل فوراً شروع ہو جاتا ہے**: ایک سائرن اور جھلملاتی روشنی مورس SOS پیٹرن دہراتی ہیں۔ اسے روکنے کے لیے {ui:sos_stop_action} دبائیں یا بیک بٹن سے باہر آئیں۔ یہ آواز اور روشنی دیتا ہے اور جوڑی گئی گھڑی بھی سگنل دیتی ہے؛ یہ کوئی SMS نہیں بھیجتا، کوئی کال نہیں کرتا اور کسی سے رابطہ نہیں کرتا۔",
+      "alt": "{ui:sos_title} اسکرین: SOS علامت، {ui:sos_mode_all}، {ui:sos_mode_sound_only} اور {ui:sos_mode_light_only} موڈز، بڑا {ui:sos_stop_action} بٹن اور اوپری دائیں کونے میں مدد کا بٹن۔",
+      "order": [
+        "اسکرین صرف تب کھولیں جب آپ کو سگنل چاہیے ہو۔ یہ فوراً پچھلے استعمال شدہ موڈ ({ui:sos_mode_all} پہلی بار) میں شروع ہوتا ہے اور جوڑی گئی گھڑی کو بھی سگنل دینے کو کہا جاتا ہے۔",
+        "ضرورت ہو تو {e-modes} سے دوسرا موڈ منتخب کریں: چلتا ہوا سگنل فوراً بدل جاتا ہے اور اگلی بار کے لیے انتخاب محفوظ رہتا ہے۔",
+        "آپ اسکرین چھوڑ سکتے ہیں یا فون لاک کر سکتے ہیں: سگنل پس منظر میں جاری رہتا ہے۔ اگر ایپ کے لیے اطلاعات کی اجازت ہو تو اس کے نوٹیفکیشن میں اپنا {ui:sos_stop_action} بٹن ہوتا ہے۔",
+        "سگنل ختم کرنے کے لیے {e-stop} دبائیں یا بیک سے اسکرین چھوڑیں: فون رک جاتا ہے، جوڑی گئی گھڑی کو بھی رکنے کو کہا جاتا ہے اور اسکرین بند ہو جاتی ہے۔",
+        "اگر آپ اسے نہ روکیں تو بیٹری اور فلیش بچانے کے لیے فون 30 منٹ بعد خود اپنا سگنل بند کر دیتا ہے؛ سگنل شروع کرنے یا موڈ بدلنے پر گنتی دوبارہ شروع ہوتی ہے۔ دوبارہ سگنل دینے کے لیے اسکرین پھر کھولیں۔",
+        "یہ صفحہ پڑھنے کے لیے {e-help} دبائیں: پڑھنے کے دوران سگنل چلتا رہتا ہے۔"
+      ],
+      "elements": {
+        "e-modes": {
+          "name": "سگنل کا موڈ",
+          "one": "سگنل کیا استعمال کرتا ہے: آواز، روشنی یا دونوں۔",
+          "what": "تین بٹن، ایک وقت میں ایک منتخب: {ui:sos_mode_all} سائرن اور روشنی ایک ساتھ چلاتا ہے، {ui:sos_mode_sound_only} صرف سائرن اور {ui:sos_mode_light_only} صرف روشنی - کیمرہ فلیش اور جھلملاتی اسکرین۔",
+          "why": "جہاں سائرن غیر ضروری توجہ کھینچے وہاں {ui:sos_mode_light_only} چنیں، اور فلیش و جھلملاتی اسکرین بند رکھنے کے لیے {ui:sos_mode_sound_only} چنیں۔",
+          "next": "چلتا ہوا سگنل فوراً بدل جاتا ہے، انتخاب اگلی بار کے لیے محفوظ رہتا ہے اور جوڑی گئی گھڑی کو بھی اس کی پیروی کرنے کو کہا جاتا ہے۔",
+          "undo": "واپس بدلنے کے لیے کسی دوسرے بٹن پر ٹیپ کریں۔",
+          "tip": "سائرن الارم والیوم استعمال کرتا ہے، جسے فون سگنل کے دوران زیادہ سے زیادہ کر دیتا ہے اور رکنے پر واپس پہلی سطح پر لے آتا ہے۔ فلیش کے بغیر فون میں جھلملاتی اسکرین روشنی کا کام دیتی ہے۔"
+        },
+        "e-stop": {
+          "one": "فون اور گھڑی پر سگنل ختم کرتا ہے۔",
+          "what": "ایک بڑا بٹن جو سائرن اور روشنی روکتا ہے، جوڑی گئی گھڑی کو بھی رکنے کو کہتا ہے اور اسکرین بند کر دیتا ہے۔",
+          "why": "یہ دوسرے بٹنوں سے بڑا ہے تاکہ ٹھنڈے یا گیلے ہاتھ سے بھی آسانی سے مل سکے۔",
+          "next": "آپ پچھلی اسکرین پر واپس آ جاتے ہیں اور الارم والیوم اپنی سابقہ سطح پر لوٹ آتا ہے۔",
+          "undo": "رکا ہوا سگنل دوبارہ خود شروع نہیں ہوتا؛ نیا سگنل شروع کرنے کے لیے اسکرین دوبارہ کھولیں۔",
+          "shortcut": "کی بورڈ یا ڈی پیڈ پر اسکرین کھلتے وقت اس بٹن پر فوکس ہوتا ہے؛ [[Enter]] اسے دباتا ہے۔",
+          "tip": "بیک بٹن بھی یہی کام کرتا ہے۔ ہوم اسکرین پر جانے یا فون لاک کرنے سے یہ نہیں رکتا: سگنل جاری رہتا ہے اور اطلاعات کی اجازت ہونے پر نوٹیفکیشن میں یہی {ui:sos_stop_action} بٹن ہوتا ہے۔ گھڑی پر روکنے سے فون کا سگنل بھی رک جاتا ہے۔ گھڑی سے شروع کیا گیا سگنل فون کو بھی سگنل دینے کو کہتا ہے؛ اگر Android اسے پس منظر میں شروع نہ ہونے دے تو {ui:sos_watch_start_title} نوٹیفکیشن یہ پیشکش کرتا ہے - اس پر ٹیپ کریں۔"
+        },
+        "e-help": {
+          "one": "یہ صفحہ کھولتا ہے۔",
+          "what": "اوپری دائیں کونے میں سوالیہ نشان چلتے ہوئے سگنل کے اوپر اس اسکرین کا صفحہ کھولتا ہے۔",
+          "why": "یہ ایپ چھوڑے بغیر اور نیٹ ورک کے بغیر تصویر کے ساتھ اسکرین کی وضاحت کرتا ہے۔",
+          "next": "آپ کے پڑھنے کے دوران سگنل جاری رہتا ہے؛ بیک صفحہ بند کر کے اسکرین پر لوٹتا ہے۔",
+          "shortcut": "منسلک کی بورڈ پر [[F1]] بھی یہی کام کرتا ہے۔"
+        },
+        "e-watch": {
+          "name": "گھڑی",
+          "one": "گھڑی کی اپنی SOS اسکرین ہے۔",
+          "what": "گھڑی پر {wear:wear_app_sos} پروگرام پہلے پوچھتا ہے کہ کس چیز سے سگنل دینا ہے: {wear:wear_sos_mode_all}، {wear:wear_sos_mode_sound_only} یا {wear:wear_sos_mode_light_only}۔ انتخاب فوراً سگنل شروع کر دیتا ہے۔ یہ مورس SOS پیٹرن دہراتا ہے: آواز والے موڈز میں زیادہ سے زیادہ الارم والیوم کے ساتھ سائرن اور روشنی والے موڈز میں جھلملاتی اسکرین۔ یہ آواز دیتا اور جھلملاتا ہے؛ کوئی پیغام نہیں بھیجتا اور کسی کو کال نہیں کرتا۔",
+          "why": "جب فون پہنچ سے دور ہو تو توجہ حاصل کرنے کے لیے: گھڑی خود سگنل دیتی ہے۔",
+          "next": "سگنل اس وقت تک چلتا ہے جب تک گھڑی کا بٹن نہ دبایا جائے۔ جب فون SOS شروع کرتا ہے تو گھڑی کو بھی سگنل دینے کو کہا جاتا ہے، اور کسی ایک آلے پر روکنے سے دونوں رک جاتے ہیں۔",
+          "undo": "گھڑی کا بٹن سگنل روکتا ہے اور اسکرین بند کرتا ہے۔ چھونے اور بیزل یا کراؤن گھمانے سے جان بوجھ کر کچھ نہیں ہوتا: گیلی کلائی اسے بند نہیں کر سکتی۔",
+          "tip": "موڈ منتخب کرنے سے پہلے {wear:wear_sos_arming_hint} اشارہ اور سگنل چلتے وقت {wear:wear_sos_locked_hint} دکھائی دیتا ہے۔"
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "ابتدائی اسکرین؛ اس کا {ui:tourist_action_sos} بٹن یہ اسکرین کھولتا ہے اور بیک وہیں واپس لے جاتا ہے۔"
+        },
+        {
+          "help": "lights",
+          "note": "لائٹس سگنل سے الگ ہیں۔"
+        }
+      ]
+    },
+    "zh-Hans": {
+      "summary": "紧急信号：打开屏幕即开始，按停止按钮结束。",
+      "lead": "打开此屏幕后信号**立即启动**：警报声与闪烁灯光重复摩尔斯电码 SOS。要结束信号，请按 {ui:sos_stop_action} 或按返回键退出屏幕。它会发出声音和闪烁灯光，已配对的手表也会同步发出信号；它不会发送短信、不会拨打电话，也不会联系任何人。",
+      "alt": "{ui:sos_title} 屏幕：SOS 标志、{ui:sos_mode_all}、{ui:sos_mode_sound_only} 与 {ui:sos_mode_light_only} 模式、大型 {ui:sos_stop_action} 按钮以及右上角的帮助按钮。",
+      "order": [
+        "仅在需要发送信号时打开此屏幕。它会立即以上次使用的模式启动（首次为 {ui:sos_mode_all}），同时请求已配对的手表一并发送信号。",
+        "如需切换模式，请使用 {e-modes} 选择：运行中的信号会立即切换，并记住该选择供下次使用。",
+        "您可以离开此屏幕或锁定手机：信号会在后台继续运行。若已允许应用发送通知，通知栏中会自带 {ui:sos_stop_action} 按钮。",
+        "要结束信号，请按 {e-stop} 或按返回键退出：手机停止信号，已配对的手表也会收到停止请求，随后关闭屏幕。",
+        "如果您未手动停止，手机会在 30 分钟后自动结束自身信号以节省电量与保护闪光灯；每次启动信号或切换模式时都会重新计时。再次打开屏幕即可重新发送。",
+        "按 {e-help} 阅读本页：阅读期间信号会继续运行。"
+      ],
+      "elements": {
+        "e-modes": {
+          "name": "信号模式",
+          "one": "信号使用声音、灯光还是两者并用。",
+          "what": "三个单选按钮：{ui:sos_mode_all} 同时开启警报声与灯光，{ui:sos_mode_sound_only} 仅用警报声，{ui:sos_mode_light_only} 仅用灯光（相机闪光灯与闪烁屏幕）。",
+          "why": "在警报声会引起不必要注意的地方选择 {ui:sos_mode_light_only}，需要关闭闪光灯和闪烁屏幕时选择 {ui:sos_mode_sound_only}。",
+          "next": "运行中的信号立即切换，选择会保存供下次使用，并请求已配对的手表同步切换。",
+          "undo": "点击另一个按钮即可切换回去。",
+          "tip": "警报声使用闹钟音量，信号运行期间手机会将其调至最大，停止后恢复原状。在无闪光灯的手机上，由闪烁屏幕提供照明。"
+        },
+        "e-stop": {
+          "one": "停止手机和手表上的信号。",
+          "what": "一个大型按钮，可停止警报声与灯光、请求已配对的手表一并停止并关闭此屏幕。",
+          "why": "它比其他按钮更大，便于双手冰冷或潮湿时准确按到。",
+          "next": "您将返回之前的页面，闹钟音量恢复为原先的设置。",
+          "undo": "已停止的信号不会自动恢复；如需重新发送，请再次打开此屏幕。",
+          "shortcut": "连接键盘或方向键时，打开屏幕后焦点默认在此按钮上；按 [[Enter]] 即可触发。",
+          "tip": "按返回键与按此按钮效果相同。回到主屏幕或锁屏不会停止信号：信号会继续运行，且在允许通知时，通知栏会有相同的 {ui:sos_stop_action} 按钮。在手表上停止也会停止手机信号。从手表启动的信号也会请求手机同步发出；如果 Android 阻止在后台启动，{ui:sos_watch_start_title} 通知会提供启动入口，点击即可。"
+        },
+        "e-help": {
+          "one": "打开本页。",
+          "what": "右上角的问号按钮会在运行中的信号上方打开本屏幕的帮助页面。",
+          "why": "无需离开应用或连接网络，即可配图说明此屏幕的用法。",
+          "next": "阅读期间信号继续运行；按返回键关闭帮助并返回原屏幕。",
+          "shortcut": "在外接键盘上按 [[F1]] 效果相同。"
+        },
+        "e-watch": {
+          "name": "手表端",
+          "one": "手表有独立的 SOS 屏幕。",
+          "what": "在手表上，{wear:wear_app_sos} 程序会先询问信号方式：{wear:wear_sos_mode_all}、{wear:wear_sos_mode_sound_only} 或 {wear:wear_sos_mode_light_only}。选择后信号立即开始，重复摩尔斯 SOS 模式：含声音的模式以最大闹钟音量播放警报声，含灯光的模式让屏幕闪烁。它会发声和闪烁；不会发送信息，也不会拨打任何电话。",
+          "why": "当手机不在手边时引起注意：手表可独立发出信号。",
+          "next": "信号会持续运行，直到按下手表的物理按键。手机启动 SOS 时也会请求手表发出信号，任一设备停止都会让双方一起停止。",
+          "undo": "按下手表按键可停止信号并关闭屏幕。触摸屏幕及旋转表圈或表冠故意无效，以免手腕沾水误触中断信号。",
+          "tip": "选择模式前会显示提示 {wear:wear_sos_arming_hint}，信号运行期间会显示 {wear:wear_sos_locked_hint}。"
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "起始屏幕；其中的 {ui:tourist_action_sos} 按钮打开此屏幕，返回键可回到那里。"
+        },
+        {
+          "help": "lights",
+          "note": "灯光功能与 SOS 信号彼此独立。"
+        }
       ]
     }
   }

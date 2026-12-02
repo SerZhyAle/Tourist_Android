@@ -39,7 +39,8 @@ class WatchWearListenerService : WearableListenerService() {
 
     // S3216: the signal itself belongs to the SOS screen, so this service only relays the phone's two
     // commands to it - the bus is the only thing a service and a composable can both reach.
-    @Inject lateinit var sosSyncBus: SosSyncBus
+    @Inject lateinit var lazySosSyncBus: dagger.Lazy<SosSyncBus>
+    private val sosSyncBus: SosSyncBus get() = lazySosSyncBus.get()
 
     // S4029: the listener is declared in both editions now, so a command whose screen an edition
     // withholds is refused here as well - a hidden route does not stop a Data Layer message.
@@ -78,7 +79,7 @@ class WatchWearListenerService : WearableListenerService() {
 
     override fun onMessageReceived(event: MessageEvent) {
         // Probe of S0008: the device pass reads this line to tell that the message reached the watch.
-        Timber.d("S0008: watch received a Data Layer message at ${event.path}")
+        Timber.d("TOURST-0008: watch received a Data Layer message at ${event.path}")
         when (event.path) {
             WearDataLayerPaths.SOS_START_FROM_PHONE -> startSosFromPhone(event.data)
 

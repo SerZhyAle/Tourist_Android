@@ -24,7 +24,7 @@ class PushWearSettingsUseCaseTest {
     private val gson = Gson()
     private lateinit var useCase: PushWearSettingsUseCase
 
-    private val payload = WearSettingsPayload(unitSystem = "IMPERIAL")
+    private val payload = WearSettingsPayload(unitSystem = "IMPERIAL", powerSavingTrigger = "BELOW_15")
 
     @Before
     fun setup() {
@@ -61,13 +61,16 @@ class PushWearSettingsUseCaseTest {
     }
 
     @Test
-    fun `the wire form carries the unit system under its pinned key and nothing else`() = runTest {
+    fun `the wire form carries unitSystem and powerSavingTrigger under their pinned keys`() = runTest {
         coEvery { repository.getConnectedNodes() } returns listOf(WearNode("node-1", "Watch"))
         val envelopeSlot = slot<WearEventEnvelope>()
         coEvery { repository.putEnvelopeDataItem(any(), capture(envelopeSlot)) } just Runs
 
         useCase(payload)
 
-        assertEquals("""{"unitSystem":"IMPERIAL"}""", String(envelopeSlot.captured.data, Charsets.UTF_8))
+        assertEquals(
+            """{"unitSystem":"IMPERIAL","powerSavingTrigger":"BELOW_15"}""",
+            String(envelopeSlot.captured.data, Charsets.UTF_8),
+        )
     }
 }

@@ -11,7 +11,7 @@
 param([Parameter(Mandatory)][string]$Serial, [string[]]$Scenario, [string]$OutputRoot = 'temp/S0015/ui')
 $ErrorActionPreference = 'Stop'
 $adb = Join-Path $env:LOCALAPPDATA 'Android/Sdk/platform-tools/adb.exe'
-$package = 'com.sza.tourist'
+$package = 'com.sza.tourist.debug'
 $validated = $false
 function Adb {
     $result = & $adb -s $Serial @args 2>&1 | Out-String
@@ -42,7 +42,7 @@ try {
         Adb shell settings put system font_scale $item.fontScale | Out-Null
         Adb shell cmd uimode night $item.night | Out-Null
         Adb shell cmd locale set-app-locales $package --locales $item.locale | Out-Null
-        $result = Adb shell am instrument -w -e scenario $item.id -e timings $item.timings "$package/.ui.contracts.UiContractInstrumentation"
+        $result = Adb shell am instrument -w -e scenario $item.id -e timings $item.timings "$package/com.sza.tourist.ui.contracts.UiContractInstrumentation"
         $result | Set-Content -LiteralPath (Join-Path $OutputRoot "$($item.id).log")
         try { Adb pull "/sdcard/Android/data/$package/files/ui-contracts/$($item.id)" $OutputRoot | Out-Null }
         catch { if ($result -match 'ui-contracts: PASS') { throw } else { Write-Host 'The failed process left no result files.' } }

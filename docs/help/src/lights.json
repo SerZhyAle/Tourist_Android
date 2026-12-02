@@ -4,7 +4,7 @@
     "en": {
       "summary": "Water, front and camera flashlights, and how to leave each.",
       "lead": "Pick the light that fits the moment. Two of the lights fill the whole screen and have no help button of their own, so this page tells you how to leave each one before you open it.",
-      "alt": "The {ui:program_lights} screen: three rows - {ui:water_flashlight_title}, {ui:front_flashlight_title} and {ui:physical_flashlight_title} - the checkbox {ui:flashlight_shortcut_settings_toggle_title} below them, and the Help button in the top bar.",
+      "alt": "The {ui:program_lights} screen: three rows - {ui:water_flashlight_title}, {ui:front_flashlight_title} and {ui:physical_flashlight_title} - the switch {ui:flashlight_shortcut_settings_toggle_title} below them, and the Help button in the top bar.",
       "order": [
         "Choose the light: {e-water} for rain, a river or wet hands, {e-front} to read a map or look for something in a bag, {e-torch} for the plain beam of the camera flash.",
         "Before you open {e-water}, remember its exit: the screen ignores every touch, and only a volume key held for two seconds, or pressed three times fast, leaves it.",
@@ -40,9 +40,9 @@
         },
         "e-shade": {
           "one": "The camera flash from the notification shade.",
-          "what": "A checkbox, shown only on a phone with a camera flash. When it is on, a permanent entry {ui:physical_flashlight_title} waits in the notification shade, and a tap on it lights or puts out the flash without opening the app.",
+          "what": "A switch, shown only on a phone with a camera flash. When it is on, a permanent entry {ui:physical_flashlight_title} waits in the notification shade, and a tap on it lights or puts out the flash without opening the app.",
           "why": "Use it to reach the torch from any screen.",
-          "next": "On Android 13 and later the app first asks for permission to show notifications, and the checkbox stays off until you allow it.",
+          "next": "On Android 13 and later the app first asks for permission to show notifications, and the switch stays off until you allow it.",
           "undo": "Switch it off and the entry leaves the shade.",
           "tip": "If notifications are blocked for the app in the phone settings, the entry does not appear. After the phone restarts the entry comes back by itself."
         },
@@ -57,20 +57,26 @@
           "one": "The watch has its own water flashlight.",
           "what": "On the watch the program {wear:wear_water_flashlight_app} turns the display into a white light. The watch has no flash unit, so the lit display is the whole light. While it is on, every touch is ignored and the screen stays lit, so a wet wrist cannot switch the light off. It is a touch lock, not protection from water.",
           "why": "Use the watch as a light when the screen is wet and ordinary touches would put it out.",
-          "next": "To leave, swipe back three times in quick succession, or hold a watch button on a watch whose button reaches the app. The screen shows the hint {wear:wear_water_flashlight_exit_hint}.",
+          "next": "To leave, hold a watch button, press it three times in quick succession, or leave the screen with a watch button; a Back swipe does not close the light. The screen shows the hint {wear:wear_water_flashlight_exit_hint}.",
           "undo": "Leaving turns the light off; the list of programs turns it on again.",
           "tip": "It does not replace the watch's own water-lock mode, which no app can switch on."
         }
       },
       "related": [
-        { "help": "home", "note": "The start screen, where the lights are one row." },
-        { "help": "sos", "note": "The emergency signal is a program of its own, separate from the lights." }
+        {
+          "help": "dashboard",
+          "note": "The start screen, where {ui:program_lights} is a shortcut above the big card; Back returns there."
+        },
+        {
+          "help": "sos",
+          "note": "The emergency signal is a program of its own, separate from the lights."
+        }
       ]
     },
     "ru": {
       "summary": "Три фонаря - водный, фронтальный и фонарик камеры - и выход из каждого.",
       "lead": "Выберите фонарь по случаю. Два из них занимают весь экран и не имеют собственной кнопки справки, поэтому эта страница заранее объясняет, как выйти из каждого.",
-      "alt": "Экран {ui:program_lights}: три строки - {ui:water_flashlight_title}, {ui:front_flashlight_title} и {ui:physical_flashlight_title} - под ними флажок {ui:flashlight_shortcut_settings_toggle_title} и кнопка справки в верхней панели.",
+      "alt": "Экран {ui:program_lights}: три строки - {ui:water_flashlight_title}, {ui:front_flashlight_title} и {ui:physical_flashlight_title} - под ними переключатель {ui:flashlight_shortcut_settings_toggle_title} и кнопка справки в верхней панели.",
       "order": [
         "Выберите фонарь: {e-water} - для дождя, переправы и мокрых рук, {e-front} - чтобы прочитать карту или найти что-то в рюкзаке, {e-torch} - для обычного луча вспышки камеры.",
         "Прежде чем открыть {e-water}, запомните выход: экран не реагирует ни на какие касания, а выйти из него можно только клавишей громкости, удержанной две секунды или нажатой три раза подряд.",
@@ -106,10 +112,10 @@
         },
         "e-shade": {
           "one": "Вспышка камеры из шторки уведомлений.",
-          "what": "Флажок; он виден только на телефоне со вспышкой. Когда он включён, в шторке уведомлений постоянно висит запись {ui:physical_flashlight_title}, и касание записи включает или гасит вспышку, не открывая приложение.",
+          "what": "Переключатель; он виден только на телефоне со вспышкой. Когда он включён, в шторке уведомлений постоянно висит запись {ui:physical_flashlight_title}, и касание записи включает или гасит вспышку, не открывая приложение.",
           "why": "Нужен, чтобы добраться до фонарика с любого экрана.",
-          "next": "На Android 13 и новее приложение сначала просит разрешение показывать уведомления, и пока вы его не дадите, флажок остаётся выключенным.",
-          "undo": "Выключите флажок - запись исчезнет из шторки.",
+          "next": "На Android 13 и новее приложение сначала просит разрешение показывать уведомления, и пока вы его не дадите, переключатель остаётся выключенным.",
+          "undo": "Выключите переключатель - запись исчезнет из шторки.",
           "tip": "Если в настройках телефона уведомления для приложения запрещены, запись не появится. После перезапуска телефона запись возвращается сама."
         },
         "e-help": {
@@ -123,20 +129,26 @@
           "one": "У часов свой водный фонарь.",
           "what": "На часах программа {wear:wear_water_flashlight_app} превращает экран в белый свет. Вспышки у часов нет, поэтому светящийся экран и есть весь фонарь. Пока он включён, все касания игнорируются, а экран не гаснет, так что мокрое запястье не выключит свет. Это блокировка касаний, а не защита от воды.",
           "why": "Используйте часы как фонарь, когда экран мокрый и обычные касания его бы погасили.",
-          "next": "Чтобы выйти, трижды быстро смахните назад или удерживайте кнопку часов - на часах, у которых кнопка доходит до приложения. На экране стоит подсказка: {wear:wear_water_flashlight_exit_hint}.",
+          "next": "Чтобы выйти, удерживайте кнопку часов, быстро нажмите её три раза или выйдите с экрана системной кнопкой часов; жест «назад» фонарь не закрывает. На экране стоит подсказка: {wear:wear_water_flashlight_exit_hint}.",
           "undo": "Выход гасит свет; список программ включает его снова.",
           "tip": "Программа не заменяет собственный режим блокировки от воды в часах: включить его из приложения нельзя."
         }
       },
       "related": [
-        { "help": "home", "note": "Стартовый экран, где фонари - одна строка." },
-        { "help": "sos", "note": "Аварийный сигнал - отдельная программа, не связанная с фонарями." }
+        {
+          "help": "dashboard",
+          "note": "Стартовый экран, где кнопка {ui:program_lights} стоит над крупной плиткой; «Назад» возвращает туда."
+        },
+        {
+          "help": "sos",
+          "note": "Аварийный сигнал - отдельная программа, не связанная с фонарями."
+        }
       ]
     },
     "uk": {
       "summary": "Три ліхтарі - водний, фронтальний і ліхтарик камери - та вихід із кожного.",
       "lead": "Оберіть ліхтар за нагодою. Два з них займають увесь екран і не мають власної кнопки довідки, тому ця сторінка заздалегідь пояснює, як вийти з кожного.",
-      "alt": "Екран {ui:program_lights}: три рядки - {ui:water_flashlight_title}, {ui:front_flashlight_title} і {ui:physical_flashlight_title} - під ними прапорець {ui:flashlight_shortcut_settings_toggle_title} та кнопка довідки у верхній панелі.",
+      "alt": "Екран {ui:program_lights}: три рядки - {ui:water_flashlight_title}, {ui:front_flashlight_title} і {ui:physical_flashlight_title} - під ними перемикач {ui:flashlight_shortcut_settings_toggle_title} та кнопка довідки у верхній панелі.",
       "order": [
         "Оберіть ліхтар: {e-water} - для дощу, переправи й мокрих рук, {e-front} - щоб прочитати мапу або знайти щось у рюкзаку, {e-torch} - для звичайного променя спалаху камери.",
         "Перш ніж відкрити {e-water}, запам’ятайте вихід: екран не реагує на жодні дотики, а вийти з нього можна лише клавішею гучності, утримуваною дві секунди або натиснутою тричі поспіль.",
@@ -172,10 +184,10 @@
         },
         "e-shade": {
           "one": "Спалах камери зі шторки сповіщень.",
-          "what": "Прапорець; він видимий лише на телефоні зі спалахом. Коли він увімкнений, у шторці сповіщень постійно висить запис {ui:physical_flashlight_title}, і дотик до нього вмикає або гасить спалах, не відкриваючи застосунок.",
+          "what": "Перемикач; він видимий лише на телефоні зі спалахом. Коли він увімкнений, у шторці сповіщень постійно висить запис {ui:physical_flashlight_title}, і дотик до нього вмикає або гасить спалах, не відкриваючи застосунок.",
           "why": "Потрібен, щоб дістатися до ліхтарика з будь-якого екрана.",
-          "next": "На Android 13 і новіших версіях застосунок спершу просить дозвіл показувати сповіщення, і доки ви його не дасте, прапорець лишається вимкненим.",
-          "undo": "Вимкніть прапорець - запис зникне зі шторки.",
+          "next": "На Android 13 і новіших версіях застосунок спершу просить дозвіл показувати сповіщення, і доки ви його не дасте, перемикач лишається вимкненим.",
+          "undo": "Вимкніть перемикач - запис зникне зі шторки.",
           "tip": "Якщо в налаштуваннях телефона сповіщення для застосунку заборонені, запис не з’явиться. Після перезапуску телефона запис повертається сам."
         },
         "e-help": {
@@ -189,14 +201,740 @@
           "one": "Годинник має власний водний ліхтар.",
           "what": "На годиннику програма {wear:wear_water_flashlight_app} перетворює екран на біле світло. Спалаху в годинника немає, тому світний екран і є весь ліхтар. Поки він увімкнений, усі дотики ігноруються, а екран не гасне, тож мокре зап’ястя не вимкне світло. Це блокування дотиків, а не захист від води.",
           "why": "Користуйтеся годинником як ліхтарем, коли екран мокрий і звичайні дотики його б погасили.",
-          "next": "Щоб вийти, тричі швидко змахніть назад або утримуйте кнопку годинника - на годиннику, у якого кнопка доходить до застосунку. На екрані стоїть підказка: {wear:wear_water_flashlight_exit_hint}.",
+          "next": "Щоб вийти, утримуйте кнопку годинника, швидко натисніть її тричі або вийдіть з екрана системною кнопкою годинника; жест «назад» ліхтар не закриває. На екрані стоїть підказка: {wear:wear_water_flashlight_exit_hint}.",
           "undo": "Вихід гасить світло; список програм вмикає його знову.",
           "tip": "Програма не замінює власний режим блокування від води в годиннику: увімкнути його із застосунку не можна."
         }
       },
       "related": [
-        { "help": "home", "note": "Стартовий екран, де ліхтарі - один рядок." },
-        { "help": "sos", "note": "Аварійний сигнал - окрема програма, не пов’язана з ліхтарями." }
+        {
+          "help": "dashboard",
+          "note": "Стартовий екран, де кнопка {ui:program_lights} стоїть над великою плиткою; «Назад» повертає туди."
+        },
+        {
+          "help": "sos",
+          "note": "Аварійний сигнал - окрема програма, не пов’язана з ліхтарями."
+        }
+      ]
+    },
+    "ar": {
+      "summary": "مصابيح الماء والشاشة والكاميرا، وكيفية الخروج من كل منها.",
+      "lead": "اختر المصباح المناسب للحظة. اثنان من المصابيح يملآن الشاشة كلها ولا يحملان زر مساعدة خاصاً بهما، لذا تشرح هذه الصفحة كيفية الخروج من كل منهما قبل فتحه.",
+      "alt": "شاشة {ui:program_lights}: ثلاثة صفوف - {ui:water_flashlight_title} و{ui:front_flashlight_title} و{ui:physical_flashlight_title} - ومفتاح التبديل {ui:flashlight_shortcut_settings_toggle_title} تحتها، وزر المساعدة في الشريط العلوي.",
+      "order": [
+        "اختر المصباح: {e-water} للمطر أو النهر أو الأيدي المبللة، و{e-front} لقراءة خريطة أو البحث عن شيء في الحقيبة، و{e-torch} لشعاع فلاش الكاميرا العادي.",
+        "قبل فتح {e-water} تذكر طريقة الخروج: الشاشة تتجاهل كل لمسة، ولا يخرج منه إلا الضغط مع الاستمرار على مفتاح الصوت لثانيتين أو ضغطه ثلاث مرات بسرعة.",
+        "قبل فتح {e-front} تذكر أن لمس الشاشة خارج أزراره يغلقه؛ اسحب لأعلى أو لأسفل لتغيير السطوع.",
+        "اضغط {e-torch} لتشغيل فلاش الكاميرا واضغطه مرة أخرى لإطفائه؛ ولا تفتح شاشة مستقلة.",
+        "فعّل {e-shade} لإبقاء فلاش الكاميرا على بُعد لمسة واحدة في لوحة الإشعارات."
+      ],
+      "elements": {
+        "e-water": {
+          "one": "مصباح أبيض تتجاهل شاشته كل لمسة.",
+          "what": "يطلب Android أولاً تثبيت التطبيق. أكد التثبيت قبل استخدام المصباح بأيدٍ مبللة؛ وإذا رفضت الطلب اختر {ui:water_flashlight_start} للمحاولة مجدداً أو {ui:cancel} للعودة. بعد التثبيت يضيء فلاش الكاميرا والشاشة البيضاء معاً، ويظهر الوقت وتلميح {ui:water_flashlight_locked_hint}. اللمسات وزر الرجوع لا تغلق المصباح.",
+          "why": "استخدمه تحت المطر أو عند النهر أو بأيدٍ مبللة حيث تضغط القطرات على الزجاج؛ وتفتحه أداة الشاشة الرئيسية {ui:widget_water_flashlight_label} بلمسة واحدة.",
+          "next": "يبقى الضوء مضيئاً والشاشة مستيقظة حتى تخرج منه.",
+          "undo": "اضغط مفتاح الصوت مع الاستمرار لثانيتين، أو اضغطه ثلاث مرات بسرعة: ينطفئ الضوء وتعود من حيث أتيت. ضغطة واحدة تبقي الضوء مشتعلاً.",
+          "shortcut": "[[Volume up]] أو [[Volume down]] أو مفتاح كتم الصوت أو الكاميرا أو السماعة أو التشغيل/الإيقاف إذا توفر على الهاتف.",
+          "tip": "هذا قفل للمس وليس حماية من الماء: فهو لا يحمي الهاتف من البلل. يمنع التثبيت سحبات الرئيسية والرجوع المتكررة من الحافة. ويحتفظ Android بمخرج طوارئ لفك التثبيت: في التنقل بالإيماءات اسحب للأعلى مع الاستمرار، وفي الأزرار اتبع تعليمات التثبيت بالنظام. إذا خرجت عبر النظام فسينطفئ الفلاش. زر التشغيل يطفئ الشاشة والفلاش؛ ومفتاح الصوت المطول أو الثلاثي يفك التثبيت ويغلق المصباح. لا يوجد زر مساعدة ولا يعمل [[F1]] هنا."
+        },
+        "e-front": {
+          "one": "الشاشة كمصباح بلون تختاره.",
+          "what": "لمس الشاشة خارج أزرارها يغلقه. وحتى ذلك الحين تضيء الشاشة كلها وتعرض الوقت: اسحب لأعلى أو لأسفل أو المس إحدى درجات السطوع الخمس لتغييره، ويغير زر {ui:front_flashlight_color_button} اللون.",
+          "why": "استخدمه لقراءة خريطة أو البحث في حقيبة؛ وتفتحه أداة الشاشة الرئيسية {ui:widget_front_flashlight_label} بلمسة واحدة.",
+          "next": "تبقى الشاشة مستيقظة أثناء الإضاءة؛ يبدأ الضوء بأقصى سطوع كل مرة ويتذكر اللون.",
+          "undo": "المس الشاشة خارج الأزرار أو اضغط زر الرجوع: ينغلق الضوء وتعود من حيث أتيت.",
+          "shortcut": "[[Enter]] على لوحة المفاتيح أو الزر الأوسط في لوحة الاتجاهات عندما لا يكون التركيز على أي عنصر.",
+          "tip": "لا يحمل هذا المصباح زر مساعدة ولا يفعل [[F1]] شيئاً هنا لأن وجود عنصر مساعدة سيكون طريقة إضافية لإطفائه. يتغير سطوع النافذة فقط دون إعداد سطوع الهاتف نفسه."
+        },
+        "e-torch": {
+          "one": "فلاش الكاميرا كمصباح عادي.",
+          "what": "يشغل فلاش الكاميرا أو يطفئه فوراً ولا يفتح شاشة خاصة به. وإذا تعذر تبديل الفلاش تظهر رسالة قصيرة بذلك.",
+          "why": "استخدمه عندما يكفي شعاع عادي وتريد مواصلة استخدام الهاتف.",
+          "next": "يبقى الفلاش مضيئاً حتى تطفئه؛ ولا يعرض الصف حالته الخاصة.",
+          "undo": "اضغط الصف مجدداً لإطفاء الفلاش."
+        },
+        "e-shade": {
+          "one": "فلاش الكاميرا من لوحة الإشعارات.",
+          "what": "مفتاح تبديل يظهر فقط على الهاتف المزود بفلاش كاميرا. عند تفعيله يظهر عنصر دائم باسم {ui:physical_flashlight_title} في لوحة الإشعارات، ولمسه يشغل الفلاش أو يطفئه دون فتح التطبيق.",
+          "why": "استخدمه للوصول إلى المصباح من أي شاشة.",
+          "next": "في Android 13 والأحدث يطلب التطبيق أولاً إذن عرض الإشعارات، ويبقى المفتاح مطفأً حتى تسمح به.",
+          "undo": "أطفئه ليختفي العنصر من لوحة الإشعارات.",
+          "tip": "إذا كانت الإشعارات محظورة للتطبيق في إعدادات الهاتف فلن يظهر العنصر. وبعد إعادة تشغيل الهاتف يعود العنصر تلقائياً."
+        },
+        "e-help": {
+          "one": "يفتح هذه الصفحة.",
+          "what": "علامة الاستفهام في الشريط العلوي تفتح صفحة قائمة المصابيح. المصباحان اللذان يملآن الشاشة لا يحملان هذا الزر.",
+          "why": "تشرح الشاشة التي تنظر إليها مع صورة، دون مغادرة التطبيق ودون شبكة.",
+          "shortcut": "[[F1]] على لوحة مفاتيح متصلة يؤدي المهمة نفسها."
+        },
+        "e-watch": {
+          "name": "الساعة",
+          "one": "للساعة مصباح مائي خاص بها.",
+          "what": "على الساعة يحول برنامج {wear:wear_water_flashlight_app} الشاشة إلى ضوء أبيض. لا تحتوي الساعة على فلاش، لذا فالشاشة المضيئة هي المصباح كله. وأثناء تشغيله يُتجاهل كل لمس وتبقى الشاشة مضيئة، فلا يطفئه معصم مبلل. إنه قفل للمس وليس حماية من الماء.",
+          "why": "استخدم الساعة كمصباح عندما تكون الشاشة مبللة وقد تطفئه اللمسات العادية.",
+          "next": "للخروج اضغط زر الساعة مع الاستمرار أو اضغطه ثلاث مرات متتالية بسرعة أو غادر الشاشة بزر الساعة؛ سحب الرجوع لا يغلق المصباح. وتعرض الشاشة تلميح {wear:wear_water_flashlight_exit_hint}.",
+          "undo": "الخروج يطفئ الضوء؛ وقائمة البرامج تشغله مجدداً.",
+          "tip": "لا يغني عن وضع قفل الماء الخاص بالساعة، الذي لا يمكن لأي تطبيق تشغيله."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "شاشة البداية حيث يوجد اختصار {ui:program_lights} فوق البطاقة الكبيرة؛ وزر الرجوع يعيدك إليها."
+        },
+        {
+          "help": "sos",
+          "note": "إشارة الطوارئ برنامج مستقل عن المصابيح."
+        }
+      ]
+    },
+    "bn": {
+      "summary": "ওয়াটার, ফ্রন্ট এবং ক্যামেরা ফ্ল্যাশলাইট এবং প্রতিটি থেকে বেরোনোর উপায়।",
+      "lead": "মুহূর্ত অনুযায়ী উপযুক্ত আলো বেছে নিন। দুটি আলো পুরো স্ক্রিন জুড়ে থাকে এবং এদের নিজস্ব সহায়তা বোতাম নেই, তাই খোলার আগেই প্রতিটি থেকে কীভাবে বের হবেন তা এই পাতায় বলা হয়েছে।",
+      "alt": "{ui:program_lights} স্ক্রিন: তিনটি সারি - {ui:water_flashlight_title}, {ui:front_flashlight_title} এবং {ui:physical_flashlight_title} - নিচে {ui:flashlight_shortcut_settings_toggle_title} সুইচ এবং উপরের বারে সহায়তা বোতাম।",
+      "order": [
+        "আলো বেছে নিন: বৃষ্টি, নদী বা ভেজা হাতের জন্য {e-water}, মানচিত্র পড়তে বা ব্যাগে কিছু খুঁজতে {e-front}, ক্যামেরা ফ্ল্যাশের সাধারণ আলোর জন্য {e-torch}।",
+        "{e-water} খোলার আগে বেরোনোর উপায় মনে রাখুন: স্ক্রিন কোনো স্পর্শ নেয় না, কেবল দুই সেকেন্ড ভলিউম বোতাম চেপে ধরে রাখলে বা দ্রুত তিনবার চাপলে বের হওয়া যায়।",
+        "{e-front} খোলার আগে মনে রাখুন এর নিয়ন্ত্রণের বাইরে স্ক্রিনে ট্যাপ করলে এটি বন্ধ হয়ে যায়; উজ্জ্বলতা বদলাতে উপরে বা নিচে টানুন।",
+        "ক্যামেরা ফ্ল্যাশ চালু করতে {e-torch} ট্যাপ করুন এবং বন্ধ করতে আবার ট্যাপ করুন; আলাদা স্ক্রিন খোলে না।",
+        "নোটিফিকেশন শেডে এক ট্যাপে ক্যামেরা ফ্ল্যাশ পেতে {e-shade} চালু করুন।"
+      ],
+      "elements": {
+        "e-water": {
+          "one": "একটি সাদা বাতি যার স্ক্রিন কোনো স্পর্শ মানে না।",
+          "what": "Android প্রথমে অ্যাপটি পিন করতে বলে। ভেজা হাতে আলো ব্যবহারের আগে নিশ্চিত করুন; সিস্টেমের অনুরোধ বাতিল করলে আবার চেষ্টা করতে {ui:water_flashlight_start} বা ফিরতে {ui:cancel} বেছে নিন। পিন হলে ক্যামেরা ফ্ল্যাশ ও সাদা স্ক্রিন একসাথে জ্বলে ওঠে এবং সময় ও {ui:water_flashlight_locked_hint} ইঙ্গিত দেখায়। স্পর্শ ও ব্যাক বোতামে বাতি বন্ধ হয় না।",
+          "why": "বৃষ্টি, নদীতে বা ভেজা হাতে ব্যবহার করুন যেখানে কাঁচের ফোঁটা বোতাম টিপে দিত; হোম-স্ক্রিন উইজেট {ui:widget_water_flashlight_label} এক ট্যাপে এটি খোলে।",
+          "next": "আপনি বের না হওয়া পর্যন্ত আলো জ্বলতে থাকে এবং স্ক্রিন জাগ্রত থাকে।",
+          "undo": "একটি ভলিউম বোতাম দুই সেকেন্ড ধরে রাখুন বা দ্রুত তিনবার চাপুন: আলো নিভে যাবে এবং আপনি আগের জায়গায় ফিরবেন। একবার চাপলে আলো জ্বলেই থাকে।",
+          "shortcut": "[[Volume up]], [[Volume down]], অথবা ফোনে থাকলে মিউট, ক্যামেরা, হেডসেট বা প্লে/পজ বোতাম।",
+          "tip": "এটি স্পর্শ-লক, জলরোধক ব্যবস্থা নয়: এটি ফোনকে পানি থেকে রক্ষা করে না। পিনিং বারবার হোম ও প্রান্ত-ব্যাক সোয়াইপ আটকায়। Android নিজস্ব জরুরি আনপিন পথ রাখে: জেসচার নেভিগেশনে উপরে টেনে ধরে রাখুন; বোতামে Android-এর পিনিং নির্দেশ অনুসরণ করুন। সিস্টেম দিয়ে বের হলে ফ্ল্যাশ নিভে যায়। পাওয়ার বোতাম স্ক্রিন ও ফ্ল্যাশ বন্ধ করে; ধরে রাখা বা তিনবার চাপা ভলিউম বোতাম আনপিন করে বাতি বন্ধ করে। এখানে কোনো সহায়তা বোতাম বা [[F1]] কাজ করে না।"
+        },
+        "e-front": {
+          "one": "আপনার পছন্দের রঙে বাতি হিসেবে স্ক্রিন।",
+          "what": "নিয়ন্ত্রণের বাইরে স্ক্রিনে ট্যাপ করলে এটি বন্ধ হয়। ততক্ষণ পুরো স্ক্রিন জ্বলে থাকে ও সময় দেখায়: উজ্জ্বলতা বদলাতে উপরে-নিচে টানুন বা পাঁচটি ধাপের একটিতে ট্যাপ করুন, আর {ui:front_flashlight_color_button} বোতাম রঙ বদলায়।",
+          "why": "মানচিত্র পড়তে বা ব্যাগে কিছু খুঁজতে ব্যবহার করুন; হোম-স্ক্রিন উইজেট {ui:widget_front_flashlight_label} এক ট্যাপে এটি খোলে।",
+          "next": "জ্বলার সময় স্ক্রিন জাগ্রত থাকে; আলো প্রতিবার পূর্ণ উজ্জ্বলতায় শুরু হয় এবং রঙ মনে রাখে।",
+          "undo": "নিয়ন্ত্রণের বাইরে স্ক্রিনে ট্যাপ করুন বা ব্যাক চাপুন: আলো বন্ধ হয়ে আগের জায়গায় ফিরে যাবেন।",
+          "shortcut": "কোনো নিয়ন্ত্রণে ফোকাস না থাকলে কিবোর্ডে [[Enter]] বা ডি-প্যাডের মাঝের বোতাম।",
+          "tip": "এই স্ক্রিনে কোনো সহায়তা বোতাম নেই এবং [[F1]] এখানে কিছু করে না: সহায়তা বোতাম আলো বন্ধ করার আরেকটি পথ হয়ে দাঁড়াত। ফোনের নিজস্ব উজ্জ্বলতা নয়, শুধু এই উইন্ডোর উজ্জ্বলতা বদলায়।"
+        },
+        "e-torch": {
+          "one": "সাধারণ টর্চ হিসেবে ক্যামেরা ফ্ল্যাশ।",
+          "what": "তাৎক্ষণিকভাবে ক্যামেরা ফ্ল্যাশ চালু বা বন্ধ করে এবং আলাদা স্ক্রিন খোলে না। ফ্ল্যাশ চালানো না গেলে ছোট একটি বার্তা জানায়।",
+          "why": "সাধারণ আলো যথেষ্ট হলে এবং ফোন ব্যবহার চালিয়ে যেতে চাইলে এটি ব্যবহার করুন।",
+          "next": "আপনি বন্ধ না করা পর্যন্ত ফ্ল্যাশ জ্বলে থাকে; সারিটি নিজে কোনো অবস্থা দেখায় না।",
+          "undo": "ফ্ল্যাশ বন্ধ করতে সারিতে আবার ট্যাপ করুন।"
+        },
+        "e-shade": {
+          "one": "নোটিফিকেশন শেড থেকে ক্যামেরা ফ্ল্যাশ।",
+          "what": "একটি সুইচ, কেবল ক্যামেরা ফ্ল্যাশযুক্ত ফোনে দেখা যায়। চালু থাকলে নোটিফিকেশন শেডে {ui:physical_flashlight_title} নামে একটি স্থায়ী এন্ট্রি থাকে এবং তাতে ট্যাপ করলে অ্যাপ না খুলেই ফ্ল্যাশ জ্বলে বা নেভে।",
+          "why": "যেকোনো স্ক্রিন থেকে টর্চ নাগালে রাখতে ব্যবহার করুন।",
+          "next": "Android 13 ও তার পরবর্তী সংস্করণে অ্যাপ প্রথমে নোটিফিকেশন দেখানোর অনুমতি চায় এবং আপনি অনুমতি না দেওয়া পর্যন্ত সুইচ বন্ধ থাকে।",
+          "undo": "বন্ধ করলে এন্ট্রিটি শেড থেকে সরে যায়।",
+          "tip": "ফোন সেটিংসে অ্যাপের নোটিফিকেশন বন্ধ থাকলে এন্ট্রিটি দেখা যাবে না। ফোন রিস্টার্ট করলে এন্ট্রিটি নিজেই ফিরে আসে।"
+        },
+        "e-help": {
+          "one": "এই পাতাটি খোলে।",
+          "what": "উপরের বারে থাকা প্রশ্নবোধক চিহ্ন লাইট তালিকার পাতা খোলে। দুটি পূর্ণ-স্ক্রিন আলোতে এই বোতাম থাকে না।",
+          "why": "অ্যাপ না ছেড়ে এবং নেটওয়ার্ক ছাড়াই ছবিসহ আপনার দেখা স্ক্রিনটি ব্যাখ্যা করে।",
+          "shortcut": "সংযুক্ত কিবোর্ডে [[F1]] চাপলেও একই কাজ হয়।"
+        },
+        "e-watch": {
+          "name": "ঘড়ি",
+          "one": "ঘড়ির নিজস্ব ওয়াটার ফ্ল্যাশলাইট রয়েছে।",
+          "what": "ঘড়িতে {wear:wear_water_flashlight_app} প্রোগ্রাম ডিসপ্লেকে সাদা আলোয় পরিণত করে। ঘড়িতে ফ্ল্যাশ ইউনিট নেই, তাই আলোকিত ডিসপ্লেই পুরো আলো। চালু থাকা অবস্থায় সব স্পর্শ উপেক্ষিত হয় এবং স্ক্রিন জ্বলে থাকে, ফলে ভেজা কব্জিতে আলো বন্ধ হয় না। এটি স্পর্শ-লক, পানি থেকে সুরক্ষা নয়।",
+          "why": "স্ক্রিন ভেজা থাকলে এবং সাধারণ স্পর্শে আলো নিভে যাওয়ার ঝুঁকি থাকলে ঘড়িকে বাতি হিসেবে ব্যবহার করুন।",
+          "next": "বের হতে ঘড়ির একটি বোতাম ধরে রাখুন, দ্রুত তিনবার চাপুন অথবা ঘড়ির বোতাম দিয়ে স্ক্রিন ছাড়ুন; ব্যাক সোয়াইপে আলো বন্ধ হয় না। স্ক্রিনে {wear:wear_water_flashlight_exit_hint} ইঙ্গিত দেখায়।",
+          "undo": "বের হলে আলো নিভে যায়; প্রোগ্রাম তালিকা থেকে আবার চালু করা যায়।",
+          "tip": "এটি ঘড়ির নিজস্ব ওয়াটার-লক মোডের বিকল্প নয়, যা কোনো অ্যাপ চালু করতে পারে না।"
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "শুরুর স্ক্রিন, যেখানে বড় কার্ডের উপরে {ui:program_lights} শর্টকাট থাকে; ব্যাক সেখানে ফিরিয়ে নিয়ে যায়।"
+        },
+        {
+          "help": "sos",
+          "note": "জরুরি সংকেত লাইটগুলো থেকে আলাদা একটি প্রোগ্রাম।"
+        }
+      ]
+    },
+    "de": {
+      "summary": "Wasser-, Bildschirm- und Kamerataschenlampe sowie wie man jede beendet.",
+      "lead": "Wählen Sie das passende Licht für den Moment. Zwei der Lichter füllen den gesamten Bildschirm und besitzen keine eigene Hilfe-Schaltfläche; diese Seite erklärt daher vor dem Öffnen, wie Sie jedes wieder verlassen.",
+      "alt": "Der Bildschirm {ui:program_lights}: drei Zeilen - {ui:water_flashlight_title}, {ui:front_flashlight_title} und {ui:physical_flashlight_title} - der Schalter {ui:flashlight_shortcut_settings_toggle_title} darunter und die Hilfe-Schaltfläche in der oberen Leiste.",
+      "order": [
+        "Wählen Sie das Licht: {e-water} für Regen, Fluss oder nasse Hände, {e-front} zum Kartenlesen oder Suchen im Rucksack, {e-torch} für den normalen Strahl des Kamerablitzes.",
+        "Merken Sie sich vor dem Öffnen von {e-water} den Ausstieg: Der Bildschirm ignoriert jede Berührung; nur zwei Sekunden langes Halten oder dreimaliges schnelles Drücken einer Lautstärketaste beendet ihn.",
+        "Denken Sie vor dem Öffnen von {e-front} daran, dass ein Tippen außerhalb der Steuerelemente ihn schließt; ziehen Sie nach oben oder unten für die Helligkeit.",
+        "Tippen Sie auf {e-torch}, um den Kamerablitz ein- und wieder auszuschalten; ein eigener Bildschirm öffnet sich nicht.",
+        "Aktivieren Sie {e-shade}, um den Kamerablitz jederzeit mit einem Tipp in der Benachrichtigungsleiste bereitzuhalten."
+      ],
+      "elements": {
+        "e-water": {
+          "one": "Eine weiße Lampe, deren Bildschirm jede Berührung ignoriert.",
+          "what": "Android bittet zunächst darum, die App anzuheften. Bestätigen Sie dies vor dem Einsatz mit nassen Händen; lehnen Sie die Systemabfrage ab, wählen Sie {ui:water_flashlight_start} für einen neuen Versuch oder {ui:cancel} zum Zurückkehren. Einmal angeheftet leuchten Kamerablitz und weißer Bildschirm gemeinsam, mit Uhrzeit und Hinweis {ui:water_flashlight_locked_hint}. Berührungen und Zurück schließen die Lampe nicht.",
+          "why": "Für Regen, am Fluss oder nasse Hände, wo Tropfen sonst Schaltflächen auslösen würden; das Startbildschirm-Widget {ui:widget_water_flashlight_label} öffnet sie mit einem Tipp.",
+          "next": "Das Licht bleibt an und der Bildschirm wach, bis Sie ihn verlassen.",
+          "undo": "Halten Sie eine Lautstärketaste zwei Sekunden lang gedrückt oder drücken Sie sie dreimal schnell: Das Licht geht aus und Sie kehren zurück. Einmaliges Drücken lässt das Licht an.",
+          "shortcut": "[[Volume up]], [[Volume down]] oder eine vorhandene Stumm-, Kamera-, Headset- oder Wiedergabe-/Pause-Taste.",
+          "tip": "Dies ist eine Berührungssperre, keine Wasserdichtigkeit: Sie schützt das Telefon nicht vor Wasser. Anheften blockiert wiederholte Home- und Zurück-Wischgesten. Android behält seinen eigenen Notausstieg zum Lösen: bei Gestensteuerung nach oben wischen und halten, bei Tasten den Systemhinweisen folgen. Beim Verlassen über das System erlischt der Blitz. Die Ein-/Aus-Taste schaltet Bildschirm und Blitz aus; eine gehaltene oder dreifach gedrückte Lautstärketaste löst die Sperre und schließt die Lampe. Weder Hilfe-Schaltfläche noch [[F1]] unterbrechen diesen Bildschirm."
+        },
+        "e-front": {
+          "one": "Der Bildschirm als Lampe in wählbarer Farbe.",
+          "what": "Ein Tippen außerhalb der Steuerelemente schließt ihn. Bis dahin leuchtet der gesamte Bildschirm und zeigt die Uhrzeit: Zum Ändern der Helligkeit nach oben oder unten ziehen oder eine der fünf Helligkeitsstufen antippen; {ui:front_flashlight_color_button} ändert die Farbe.",
+          "why": "Zum Kartenlesen oder Suchen im Rucksack; das Startbildschirm-Widget {ui:widget_front_flashlight_label} öffnet sie mit einem Tipp.",
+          "next": "Der Bildschirm bleibt während des Leuchtens wach; das Licht startet jedes Mal mit voller Helligkeit und merkt sich die Farbe.",
+          "undo": "Tippen Sie außerhalb der Steuerelemente auf den Bildschirm oder drücken Sie Zurück: Das Licht schließt und Sie kehren zurück.",
+          "shortcut": "[[Enter]] auf einer Tastatur oder die Mitteltaste eines Steuerkreuzes, wenn kein Element fokussiert ist.",
+          "tip": "Dieser Bildschirm hat keine Hilfe-Schaltfläche und [[F1]] bewirkt hier nichts: Eine Hilfe wäre nur eine weitere Art, das Licht auszuschalten. Geändert wird nur die Fensterhelligkeit, nie die Systemhelligkeit des Telefons."
+        },
+        "e-torch": {
+          "one": "Der Kamerablitz als einfache Taschenlampe.",
+          "what": "Schaltet den Kamerablitz sofort ein oder aus und öffnet keinen eigenen Bildschirm. Lässt sich der Blitz nicht umschalten, erscheint ein kurzer Hinweis.",
+          "why": "Wenn ein normaler Lichtstrahl genügt und Sie das Telefon weiter bedienen möchten.",
+          "next": "Der Blitz leuchtet, bis Sie ihn ausschalten; die Zeile zeigt keinen eigenen Zustand an.",
+          "undo": "Tippen Sie die Zeile erneut an, um den Blitz auszuschalten."
+        },
+        "e-shade": {
+          "one": "Der Kamerablitz aus der Benachrichtigungsleiste.",
+          "what": "Ein Schalter, nur auf Telefonen mit Kamerablitz sichtbar. Ist er aktiv, bleibt der Eintrag {ui:physical_flashlight_title} in der Benachrichtigungsleiste und schaltet den Blitz ohne Öffnen der App um.",
+          "why": "Damit die Taschenlampe von jedem Bildschirm erreichbar bleibt.",
+          "next": "Ab Android 13 fragt die App zuerst nach der Benachrichtigungsberechtigung; bis zur Erlaubnis bleibt der Schalter aus.",
+          "undo": "Deaktivieren Sie es, und der Eintrag verschwindet aus der Leiste.",
+          "tip": "Sind Benachrichtigungen für die App in den Telefoneinstellungen gesperrt, erscheint der Eintrag nicht. Nach einem Neustart kehrt er von selbst zurück."
+        },
+        "e-help": {
+          "one": "Öffnet diese Seite.",
+          "what": "Das Fragezeichen in der oberen Leiste öffnet die Hilfeseite für die Lichterliste. Die beiden Vollbild-Lichter haben diese Schaltfläche nicht.",
+          "why": "Sie erklärt den aktuellen Bildschirm mit Abbildung, innerhalb der App und ohne Netzwerk.",
+          "shortcut": "[[F1]] auf einer angeschlossenen Tastatur bewirkt dasselbe."
+        },
+        "e-watch": {
+          "name": "Die Uhr",
+          "one": "Die Uhr besitzt eine eigene Wassertaschenlampe.",
+          "what": "Auf der Uhr macht das Programm {wear:wear_water_flashlight_app} das Display zu einem weißen Licht. Die Uhr hat keinen Blitz, daher ist das leuchtende Display das gesamte Licht. Solange es an ist, werden alle Berührungen ignoriert und der Bildschirm bleibt wach, sodass ein nasses Handgelenk es nicht ausschaltet. Das ist eine Berührungssperre, kein Schutz vor Wasser.",
+          "why": "Nutzen Sie die Uhr als Licht, wenn der Bildschirm nass ist und normale Berührungen ihn sonst ausschalten würden.",
+          "next": "Zum Beenden halten Sie eine Taste der Uhr gedrückt, drücken sie dreimal kurz hintereinander oder verlassen den Bildschirm mit einer Uhrtaste; eine Zurück-Wischgeste schließt das Licht nicht. Der Bildschirm zeigt den Hinweis {wear:wear_water_flashlight_exit_hint}.",
+          "undo": "Das Beenden schaltet das Licht aus; die Programmliste schaltet es wieder ein.",
+          "tip": "Es ersetzt nicht den eigenen Wasserschutz-Sperrmodus der Uhr, den keine App einschalten kann."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "Der Startbildschirm, auf dem {ui:program_lights} über der großen Karte liegt; Zurück führt dorthin zurück."
+        },
+        {
+          "help": "sos",
+          "note": "Das Notsignal ist ein eigenes Programm, getrennt von den Lichtern."
+        }
+      ]
+    },
+    "es": {
+      "summary": "Linterna de agua, frontal y de cámara, y cómo salir de cada una.",
+      "lead": "Elige la luz adecuada para el momento. Dos de ellas ocupan toda la pantalla y no tienen botón de ayuda propio, así que esta página explica cómo salir de cada una antes de abrirla.",
+      "alt": "La pantalla {ui:program_lights}: tres filas - {ui:water_flashlight_title}, {ui:front_flashlight_title} y {ui:physical_flashlight_title} - el interruptor {ui:flashlight_shortcut_settings_toggle_title} debajo y el botón de ayuda en la barra superior.",
+      "order": [
+        "Elige la luz: {e-water} para lluvia, río o manos mojadas, {e-front} para leer un mapa o buscar algo en la mochila, {e-torch} para el haz normal del flash de la cámara.",
+        "Antes de abrir {e-water}, recuerda su salida: la pantalla ignora todo toque y solo se sale manteniendo una tecla de volumen dos segundos o pulsándola tres veces rápido.",
+        "Antes de abrir {e-front}, recuerda que tocar la pantalla fuera de sus controles la cierra; desliza arriba o abajo para cambiar el brillo.",
+        "Toca {e-torch} para encender el flash de la cámara y vuelve a tocarlo para apagarlo; no se abre ninguna pantalla.",
+        "Activa {e-shade} para tener el flash de la cámara a un toque en el panel de notificaciones."
+      ],
+      "elements": {
+        "e-water": {
+          "one": "Una lámpara blanca cuya pantalla ignora todo toque.",
+          "what": "Android pide primero fijar la aplicación. Confirma antes de usarla con las manos mojadas; si rechazas la petición del sistema, elige {ui:water_flashlight_start} para reintentar o {ui:cancel} para volver. Al quedar fijada, el flash de la cámara y la pantalla blanca se encienden juntos y aparecen la hora y el aviso {ui:water_flashlight_locked_hint}. Ni los toques ni Atrás cierran la luz.",
+          "why": "Úsala bajo la lluvia, junto al río o con manos mojadas donde las gotas pulsarían botones; el widget {ui:widget_water_flashlight_label} la abre en un toque.",
+          "next": "La luz sigue encendida y la pantalla despierta hasta que salgas.",
+          "undo": "Mantén una tecla de volumen dos segundos o púlsala tres veces rápido: la luz se apaga y vuelves de donde viniste. Una sola pulsación deja la luz encendida.",
+          "shortcut": "[[Volume up]], [[Volume down]], o la tecla de silencio, cámara, auriculares o reproducción/pausa si el teléfono la tiene.",
+          "tip": "Es un bloqueo táctil, no impermeabilidad: no protege el teléfono del agua. Fijar la pantalla bloquea gestos repetidos de Inicio y Atrás. Android conserva su salida de emergencia para desfijar: con gestos desliza hacia arriba y mantén; con botones sigue las instrucciones del sistema. Si sales mediante el sistema, el flash se apaga. El botón de encendido apaga pantalla y flash; mantener o pulsar tres veces una tecla de volumen desfija y cierra la luz. Ningún botón de ayuda ni [[F1]] interrumpe esta pantalla."
+        },
+        "e-front": {
+          "one": "La pantalla como lámpara, en el color que elijas.",
+          "what": "Un toque en la pantalla fuera de sus controles la cierra. Hasta entonces toda la pantalla brilla y muestra la hora: desliza arriba o abajo, o toca uno de los cinco niveles, para ajustar el brillo, y {ui:front_flashlight_color_button} cambia el color.",
+          "why": "Úsala para leer un mapa o buscar en la mochila; el widget {ui:widget_front_flashlight_label} la abre en un toque.",
+          "next": "La pantalla permanece activa mientras ilumina; empieza al brillo máximo cada vez y recuerda el color.",
+          "undo": "Toca la pantalla fuera de los controles o pulsa Atrás: la luz se cierra y vuelves atrás.",
+          "shortcut": "[[Enter]] en un teclado, o el botón central de una cruceta, cuando ningún control tiene el foco.",
+          "tip": "Esta pantalla no tiene botón de ayuda y [[F1]] no hace nada aquí: un botón de ayuda sería otra forma de apagar la luz. Solo cambia el brillo de la ventana, nunca el ajuste del teléfono."
+        },
+        "e-torch": {
+          "one": "El flash de la cámara como linterna simple.",
+          "what": "Enciende o apaga el flash de la cámara al instante sin abrir pantalla propia. Si no puede conmutarse, un aviso breve lo indica.",
+          "why": "Úsalo cuando basta un haz sencillo y quieres seguir usando el teléfono.",
+          "next": "El flash queda encendido hasta que lo apagues; la fila no muestra estado propio.",
+          "undo": "Toca de nuevo la fila para apagar el flash."
+        },
+        "e-shade": {
+          "one": "El flash de la cámara desde el panel de notificaciones.",
+          "what": "Un interruptor que solo aparece en teléfonos con flash. Cuando está activado, permanece una entrada {ui:physical_flashlight_title} en el panel de notificaciones que enciende o apaga el flash sin abrir la app.",
+          "why": "Úsala para alcanzar la linterna desde cualquier pantalla.",
+          "next": "En Android 13 y posteriores la app pide primero permiso para mostrar notificaciones, y el interruptor queda desactivado hasta permitirlo.",
+          "undo": "Desactívala y la entrada saldrá del panel.",
+          "tip": "Si las notificaciones están bloqueadas en los ajustes del teléfono, la entrada no aparece. Tras reiniciar el teléfono vuelve sola."
+        },
+        "e-help": {
+          "one": "Abre esta página.",
+          "what": "El signo de interrogación en la barra superior abre la página de la lista de luces. Las dos luces a pantalla completa no tienen este botón.",
+          "why": "Explica la pantalla que ves, con imagen, sin salir de la app y sin red.",
+          "shortcut": "[[F1]] en un teclado conectado hace lo mismo."
+        },
+        "e-watch": {
+          "name": "El reloj",
+          "one": "El reloj tiene su propia linterna de agua.",
+          "what": "En el reloj, el programa {wear:wear_water_flashlight_app} convierte la pantalla en una luz blanca. El reloj no tiene flash, así que la pantalla iluminada es toda la luz. Mientras está encendida ignora todo toque y mantiene la pantalla activa, de modo que una muñeca mojada no la apague. Es un bloqueo táctil, no protección contra el agua.",
+          "why": "Usa el reloj como luz cuando la pantalla esté mojada y los toques normales la apagarían.",
+          "next": "Para salir mantén un botón del reloj, púlsalo tres veces seguidas rápido o sal con un botón del reloj; un gesto Atrás no cierra la luz. La pantalla muestra el aviso {wear:wear_water_flashlight_exit_hint}.",
+          "undo": "Al salir la luz se apaga; la lista de programas la vuelve a encender.",
+          "tip": "No sustituye al modo de bloqueo por agua propio del reloj, que ninguna app puede activar."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "La pantalla inicial, donde {ui:program_lights} es un acceso directo sobre la tarjeta grande; Atrás vuelve allí."
+        },
+        {
+          "help": "sos",
+          "note": "La señal de emergencia es un programa propio, aparte de las luces."
+        }
+      ]
+    },
+    "fr": {
+      "summary": "Lampes étanche tactile, frontale et torche de l'appareil photo, et comment quitter chacune.",
+      "lead": "Choisissez la lampe adaptée au moment. Deux d'entre elles occupent tout l'écran et n'ont pas de bouton d'aide propre : cette page explique comment quitter chacune avant de l'ouvrir.",
+      "alt": "L'écran {ui:program_lights} : trois lignes - {ui:water_flashlight_title}, {ui:front_flashlight_title} et {ui:physical_flashlight_title} - l'interrupteur {ui:flashlight_shortcut_settings_toggle_title} en dessous et le bouton d'aide dans la barre supérieure.",
+      "order": [
+        "Choisissez la lampe : {e-water} sous la pluie, près d'une rivière ou les mains mouillées, {e-front} pour lire une carte ou chercher dans un sac, {e-torch} pour le faisceau simple du flash.",
+        "Avant d'ouvrir {e-water}, retenez sa sortie : l'écran ignore tout toucher, et seule une touche de volume maintenue deux secondes ou pressée trois fois vite permet de quitter.",
+        "Avant d'ouvrir {e-front}, retenez qu'un appui hors de ses commandes le ferme ; glissez vers le haut ou le bas pour régler la luminosité.",
+        "Touchez {e-torch} pour allumer le flash et touchez-le encore pour l'éteindre ; aucun écran ne s'ouvre.",
+        "Activez {e-shade} pour garder le flash accessible en un appui dans le volet des notifications."
+      ],
+      "elements": {
+        "e-water": {
+          "one": "Une lampe blanche dont l'écran ignore tout appui.",
+          "what": "Android demande d'abord d'épingler l'application. Confirmez avant d'utiliser la lampe avec les mains mouillées ; si vous refusez la demande système, choisissez {ui:water_flashlight_start} pour réessayer ou {ui:cancel} pour revenir. Une fois épinglée, le flash et l'écran blanc s'allument ensemble avec l'heure et l'indication {ui:water_flashlight_locked_hint}. Les appuis et Retour ne ferment pas la lampe.",
+          "why": "À utiliser sous la pluie, en rivière ou mains mouillées, là où les gouttes appuieraient sur l'écran ; le widget {ui:widget_water_flashlight_label} l'ouvre en un geste.",
+          "next": "La lumière reste allumée et l'écran actif jusqu'à votre sortie.",
+          "undo": "Maintenez une touche de volume deux secondes ou pressez-la trois fois rapidement : la lampe s'éteint et vous revenez à l'écran précédent. Un appui simple laisse la lampe allumée.",
+          "shortcut": "[[Volume up]], [[Volume down]], ou une touche muet, appareil photo, casque ou lecture/pause si le téléphone en possède.",
+          "tip": "Il s'agit d'un verrouillage tactile, pas d'une étanchéité à l'eau : cela ne protège pas le téléphone de l'eau. L'épinglage bloque les gestes répétés d'accueil et de retour. Android conserve sa sortie d'urgence de désépinglage : par gestes, glissez vers le haut et maintenez ; par boutons, suivez l'instruction d'épinglage Android. Quitter via le système éteint le flash. Le bouton d'alimentation éteint écran et flash ; une touche de volume maintenue ou triple-pressée désépingle et ferme la lampe. Aucun bouton d'aide ni [[F1]] n'interrompt cet écran."
+        },
+        "e-front": {
+          "one": "L'écran sert de lampe, dans la couleur de votre choix.",
+          "what": "Un appui sur l'écran hors de ses commandes le ferme. D'ici là, tout l'écran éclaire et affiche l'heure : glissez haut/bas ou touchez l'un des cinq paliers pour changer la luminosité, et {ui:front_flashlight_color_button} change la couleur.",
+          "why": "Sert à lire une carte ou fouiller un sac ; le widget {ui:widget_front_flashlight_label} l'ouvre en un appui.",
+          "next": "L'écran reste allumé tant qu'il éclaire ; la lampe démarre à pleine luminosité à chaque fois et retient la couleur.",
+          "undo": "Touchez l'écran hors des commandes ou appuyez sur Retour : la lampe se ferme et vous revenez en arrière.",
+          "shortcut": "[[Enter]] sur un clavier, ou le bouton central d'une croix directionnelle, lorsqu'aucun contrôle n'a le focus.",
+          "tip": "Cet écran n'a pas de bouton d'aide et [[F1]] n'y fait rien : un bouton d'aide serait une façon de plus de fermer la lampe. Seule la luminosité de la fenêtre change, jamais le réglage système du téléphone."
+        },
+        "e-torch": {
+          "one": "Le flash comme simple lampe torche.",
+          "what": "Allume ou éteint immédiatement le flash sans ouvrir d'écran dédié. Si le flash ne peut pas basculer, un bref message l'indique.",
+          "why": "Utile quand un faisceau simple suffit et que vous voulez continuer d'utiliser le téléphone.",
+          "next": "Le flash reste allumé jusqu'à ce que vous l'éteigniez ; la ligne n'affiche pas d'état propre.",
+          "undo": "Touchez de nouveau la ligne pour éteindre le flash."
+        },
+        "e-shade": {
+          "one": "Le flash depuis le volet des notifications.",
+          "what": "Un interrupteur visible uniquement sur un téléphone doté d'un flash. Activé, il garde une entrée {ui:physical_flashlight_title} dans le volet des notifications pour allumer ou éteindre le flash sans ouvrir l'application.",
+          "why": "Permet d'atteindre la torche depuis n'importe quel écran.",
+          "next": "Sur Android 13 et versions suivantes, l'app demande d'abord l'autorisation de notifications ; l'interrupteur reste désactivé tant que vous n'autorisez pas.",
+          "undo": "Décochez-la pour retirer l'entrée du volet.",
+          "tip": "Si les notifications de l'app sont bloquées dans les réglages du téléphone, l'entrée n'apparaît pas. Après un redémarrage du téléphone, l'entrée revient d'elle-même."
+        },
+        "e-help": {
+          "one": "Ouvre cette page.",
+          "what": "Le point d'interrogation dans la barre supérieure ouvre la page de la liste des lampes. Les deux lampes plein écran ne possèdent pas ce bouton.",
+          "why": "Elle explique l'écran affiché, avec image, sans quitter l'application et sans réseau.",
+          "shortcut": "[[F1]] sur un clavier connecté fait de même."
+        },
+        "e-watch": {
+          "name": "La montre",
+          "one": "La montre dispose de sa propre lampe de pluie.",
+          "what": "Sur la montre, le programme {wear:wear_water_flashlight_app} transforme l'écran en lampe blanche. La montre n'a pas de flash : l'écran allumé constitue toute la lumière. Pendant qu'elle éclaire, tout toucher est ignoré et l'écran reste allumé pour qu'un poignet mouillé ne l'éteigne pas. C'est un verrouillage tactile, pas une protection contre l'eau.",
+          "why": "Utilisez la montre comme lampe quand l'écran est mouillé et que des appuis ordinaires l'éteindraient.",
+          "next": "Pour quitter, maintenez un bouton de la montre, pressez-le trois fois vite de suite ou quittez l'écran par un bouton ; un glissement Retour ne ferme pas la lampe. L'écran affiche l'indication {wear:wear_water_flashlight_exit_hint}.",
+          "undo": "Quitter éteint la lumière ; la liste des programmes la rallume.",
+          "tip": "Elle ne remplace pas le mode verrouillage d'eau propre à la montre, qu'aucune application ne peut activer."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "L'écran d'accueil, où {ui:program_lights} figure en raccourci au-dessus de la grande carte ; Retour y ramène."
+        },
+        {
+          "help": "sos",
+          "note": "Le signal d'urgence est un programme distinct des lampes."
+        }
+      ]
+    },
+    "hi": {
+      "summary": "वॉटर, फ्रंट और कैमरा फ्लैशलाइट तथा हर एक से बाहर निकलने का तरीका।",
+      "lead": "मौके के हिसाब से सही रोशनी चुनें। इनमें से दो रोशनियां पूरी स्क्रीन भर देती हैं और उनका अपना सहायता बटन नहीं है, इसलिए यह पृष्ठ खोलने से पहले ही बताता है कि हर एक से बाहर कैसे निकलना है।",
+      "alt": "{ui:program_lights} स्क्रीन: तीन पंक्तियां - {ui:water_flashlight_title}, {ui:front_flashlight_title} और {ui:physical_flashlight_title} - उनके नीचे {ui:flashlight_shortcut_settings_toggle_title} स्विच और ऊपरी बार में सहायता बटन।",
+      "order": [
+        "रोशनी चुनें: बारिश, नदी या भीगे हाथों के लिए {e-water}, नक्शा पढ़ने या बैग में कुछ खोजने के लिए {e-front}, कैमरा फ्लैश की सीधी किरण के लिए {e-torch}।",
+        "{e-water} खोलने से पहले बाहर निकलने का तरीका याद रखें: स्क्रीन हर स्पर्श को अनदेखा करती है, केवल वॉल्यूम कुंजी को दो सेकंड दबाए रखने या तीन बार जल्दी दबाने से ही बाहर निकला जा सकता है।",
+        "{e-front} खोलने से पहले याद रखें कि नियंत्रणों से बाहर स्क्रीन पर टैप करने से यह बंद हो जाती है; चमक बदलने के लिए ऊपर या नीचे खींचें।",
+        "कैमरा फ्लैश चालू करने के लिए {e-torch} टैप करें और बंद करने के लिए दोबारा टैप करें; कोई अलग स्क्रीन नहीं खुलती।",
+        "नोटिफिकेशन शेड में एक टैप पर कैमरा फ्लैश रखने के लिए {e-shade} चालू करें।"
+      ],
+      "elements": {
+        "e-water": {
+          "one": "एक सफ़ेद लैंप जिसकी स्क्रीन हर स्पर्श को अनदेखा करती है।",
+          "what": "Android पहले ऐप को पिन करने को कहता है। भीगे हाथों से उपयोग करने से पहले पुष्टि करें; सिस्टम अनुरोध हटाने पर दोबारा प्रयास के लिए {ui:water_flashlight_start} या लौटने के लिए {ui:cancel} चुनें। पिन होने पर कैमरा फ्लैश और सफ़ेद स्क्रीन एक साथ जलते हैं, और समय व {ui:water_flashlight_locked_hint} संकेत दिखाई देता है। छूने या बैक दबाने से लैंप बंद नहीं होता।",
+          "why": "बारिश, नदी किनारे या भीगे हाथों के साथ उपयोग करें जहां बूंदें कांच पर बटन दबा सकती हैं; होम-स्क्रीन विजेट {ui:widget_water_flashlight_label} इसे एक टैप में खोलता है।",
+          "next": "जब तक आप बाहर न निकलें, रोशनी जलती रहती है और स्क्रीन जागती रहती है।",
+          "undo": "वॉल्यूम कुंजी को दो सेकंड दबाए रखें या तीन बार तेज़ी से दबाएं: रोशनी बुझ जाती है और आप पिछली जगह लौट आते हैं। एक बार दबाने से रोशनी जलती रहती है।",
+          "shortcut": "[[Volume up]], [[Volume down]], या फ़ोन में उपलब्ध म्यूट, कैमरा, हेडसेट या प्ले/पॉज़ कुंजी।",
+          "tip": "यह टच लॉक है, जलरोधकता नहीं: यह फ़ोन को पानी से नहीं बचाता। पिनिंग बार-बार होम और एज-बैक स्वाइप को रोकती है। Android अपना आपातकालीन अनपिन रास्ता रखता है: जेस्चर नेविगेशन में ऊपर स्वाइप कर दबाए रखें; बटन में Android के पिनिंग निर्देश अपनाएं। सिस्टम से बाहर निकलने पर फ्लैश बंद हो जाता है। पावर बटन स्क्रीन और फ्लैश बंद कर देता है; दबाए रखी या तीन बार दबाई गई वॉल्यूम कुंजी अनपिन कर लैंप बंद कर देती है। कोई सहायता बटन या [[F1]] इस स्क्रीन को नहीं रोकता।"
+        },
+        "e-front": {
+          "one": "आपकी पसंद के रंग में लैंप के रूप में स्क्रीन।",
+          "what": "इसके नियंत्रणों के बाहर स्क्रीन पर टैप करने से यह बंद हो जाता है। तब तक पूरी स्क्रीन चमकती है और समय दिखाती है: चमक बदलने के लिए ऊपर या नीचे खींचें या पांच स्तरों में से एक पर टैप करें, और {ui:front_flashlight_color_button} बटन रंग बदलता है।",
+          "why": "नक्शा पढ़ने या बैग में कुछ खोजने के लिए उपयोग करें; होम-स्क्रीन विजेट {ui:widget_front_flashlight_label} इसे एक टैप में खोलता है।",
+          "next": "चमकते समय स्क्रीन जागती रहती है; रोशनी हर बार पूरी चमक से शुरू होती है और रंग याद रखती है।",
+          "undo": "नियंत्रणों से बाहर स्क्रीन पर टैप करें या बैक दबाएं: रोशनी बंद होती है और आप वापस लौट आते हैं।",
+          "shortcut": "जब किसी नियंत्रण पर फ़ोकस न हो, तो कीबोर्ड पर [[Enter]] या डी-पैड का बीच वाला बटन।",
+          "tip": "इस स्क्रीन पर कोई सहायता बटन नहीं है और [[F1]] यहां कुछ नहीं करता: सहायता बटन रोशनी बंद करने का एक और तरीका बन जाता। केवल विंडो की चमक बदलती है, फ़ोन की मुख्य चमक सेटिंग नहीं।"
+        },
+        "e-torch": {
+          "one": "साधारण टॉर्च के रूप में कैमरा फ्लैश।",
+          "what": "कैमरा फ्लैश को तुरंत चालू या बंद करता है और अपनी कोई स्क्रीन नहीं खोलता। यदि फ्लैश न बदले तो एक छोटा संदेश बताता है।",
+          "why": "जब साधारण रोशनी काफी हो और आप फ़ोन का उपयोग जारी रखना चाहें।",
+          "next": "जब तक आप बंद न करें फ्लैश जलता रहता है; पंक्ति अपनी स्थिति नहीं दिखाती।",
+          "undo": "फ्लैश बंद करने के लिए पंक्ति पर दोबारा टैप करें।"
+        },
+        "e-shade": {
+          "one": "नोटिफिकेशन शेड से कैमरा फ्लैश।",
+          "what": "एक स्विच, जो केवल कैमरा फ्लैश वाले फ़ोन पर दिखता है। चालू रहने पर नोटिफिकेशन शेड में {ui:physical_flashlight_title} की स्थायी प्रविष्टि रहती है, और उस पर टैप करने से ऐप खोले बिना फ्लैश जलता या बुझता है।",
+          "why": "किसी भी स्क्रीन से टॉर्च तक पहुंचने के लिए उपयोग करें।",
+          "next": "Android 13 और नए संस्करणों में ऐप पहले नोटिफिकेशन की अनुमति मांगता है, और अनुमति देने तक स्विच बंद रहता है।",
+          "undo": "इसे बंद करें और प्रविष्टि शेड से हट जाती है।",
+          "tip": "यदि फ़ोन सेटिंग्स में ऐप के लिए नोटिफिकेशन ब्लॉक हैं तो प्रविष्टि नहीं दिखेगी। फ़ोन रीस्टार्ट होने के बाद प्रविष्टि अपने आप वापस आ जाती है।"
+        },
+        "e-help": {
+          "one": "यह पृष्ठ खोलता है।",
+          "what": "ऊपरी बार का प्रश्नचिह्न रोशनी सूची के लिए सहायता पृष्ठ खोलता है। दोनों फुल-स्क्रीन रोशनियों में यह बटन नहीं है।",
+          "why": "यह ऐप छोड़े बिना और बिना नेटवर्क के चित्र के साथ आपकी देखी हुई स्क्रीन समझाता है।",
+          "shortcut": "जुड़े हुए कीबोर्ड पर [[F1]] भी यही काम करता है।"
+        },
+        "e-watch": {
+          "name": "घड़ी",
+          "one": "घड़ी की अपनी वॉटर फ्लैशलाइट है।",
+          "what": "घड़ी पर {wear:wear_water_flashlight_app} प्रोग्राम डिस्प्ले को सफ़ेद रोशनी में बदल देता है। घड़ी में फ्लैश यूनिट नहीं है, इसलिए जलता डिस्प्ले ही पूरी रोशनी है। इसके चालू रहने पर हर स्पर्श अनदेखा होता है और स्क्रीन जलती रहती है, ताकि गीली कलाई इसे बंद न कर दे। यह टच लॉक है, पानी से सुरक्षा नहीं।",
+          "why": "जब स्क्रीन गीली हो और सामान्य स्पर्श से रोशनी बंद हो सकती हो तब घड़ी को रोशनी की तरह उपयोग करें।",
+          "next": "बाहर निकलने के लिए घड़ी का बटन दबाए रखें, तीन बार जल्दी-जल्दी दबाएं या घड़ी के बटन से स्क्रीन छोड़ें; बैक स्वाइप से रोशनी बंद नहीं होती। स्क्रीन पर {wear:wear_water_flashlight_exit_hint} संकेत दिखता है।",
+          "undo": "बाहर निकलने पर रोशनी बंद हो जाती है; प्रोग्राम सूची इसे फिर से चालू करती है।",
+          "tip": "यह घड़ी के अपने वॉटर-लॉक मोड की जगह नहीं लेता, जिसे कोई ऐप चालू नहीं कर सकता।"
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "प्रारंभ स्क्रीन, जहां बड़े कार्ड के ऊपर {ui:program_lights} शॉर्टकट है; बैक वहीं वापस ले जाता है।"
+        },
+        {
+          "help": "sos",
+          "note": "आपातकालीन संकेत रोशनियों से अलग एक स्वतंत्र प्रोग्राम है।"
+        }
+      ]
+    },
+    "it": {
+      "summary": "Torcia subacquea tattile, schermo luminoso e torcia fotocamera, e come uscire da ognuna.",
+      "lead": "Scegli la luce adatta al momento. Due delle luci riempiono l'intero schermo e non hanno un proprio pulsante di guida, quindi questa pagina spiega come uscire da ciascuna prima di aprirla.",
+      "alt": "La schermata {ui:program_lights}: tre righe - {ui:water_flashlight_title}, {ui:front_flashlight_title} e {ui:physical_flashlight_title} - l'interruttore {ui:flashlight_shortcut_settings_toggle_title} sotto e il pulsante di guida nella barra superiore.",
+      "order": [
+        "Scegli la luce: {e-water} per pioggia, fiume o mani bagnate, {e-front} per leggere una mappa o cercare nello zaino, {e-torch} per il fascio semplice del flash della fotocamera.",
+        "Prima di aprire {e-water}, ricorda come uscire: lo schermo ignora ogni tocco e solo tenendo premuto un tasto volume per due secondi o premendolo tre volte rapide la si chiude.",
+        "Prima di aprire {e-front}, ricorda che un tocco sullo schermo fuori dai controlli la chiude; trascina su o giù per cambiare la luminosità.",
+        "Tocca {e-torch} per accendere il flash della fotocamera e tocca di nuovo per spegnerlo; non si apre alcuna schermata.",
+        "Attiva {e-shade} per tenere il flash a portata di tocco nell'area notifiche."
+      ],
+      "elements": {
+        "e-water": {
+          "one": "Una lampada bianca il cui schermo ignora ogni tocco.",
+          "what": "Android chiede prima di bloccare l'app sullo schermo. Conferma prima di usarla con le mani bagnate; se rifiuti la richiesta di sistema, scegli {ui:water_flashlight_start} per riprovare o {ui:cancel} per tornare indietro. Una volta fissata, flash della fotocamera e schermo bianco si accendono insieme con l'ora e il suggerimento {ui:water_flashlight_locked_hint}. Tocchi e Indietro non chiudono la lampada.",
+          "why": "Usala sotto la pioggia, al fiume o con mani bagnate dove le gocce premerebbero i tasti; il widget {ui:widget_water_flashlight_label} la apre in un tocco.",
+          "next": "La luce resta accesa e lo schermo attivo finché non esci.",
+          "undo": "Tieni premuto un tasto volume per due secondi o premilo tre volte rapidamente: la luce si spegne e torni da dove eri venuto. Una sola pressione lascia la luce accesa.",
+          "shortcut": "[[Volume up]], [[Volume down]], oppure il tasto muto, fotocamera, auricolare o play/pausa se presente sul telefono.",
+          "tip": "È un blocco del tocco, non impermeabilità: non protegge il telefono dall'acqua. Il fissaggio blocca gesti ripetuti Home e Indietro dal bordo. Android mantiene la propria uscita d'emergenza per sbloccare: con navigazione a gesti scorri verso l'alto e tieni premuto; con i pulsanti segui le istruzioni di sistema. Se esci tramite il sistema, il flash si spegne. Il tasto di accensione spegne schermo e flash; tenere premuto o premere tre volte un tasto volume sblocca e chiude la lampada. Nessun pulsante di guida né [[F1]] interrompe questa schermata."
+        },
+        "e-front": {
+          "one": "Lo schermo come lampada, nel colore che scegli.",
+          "what": "Un tocco sullo schermo fuori dai controlli lo chiude. Finché è aperto l'intero schermo illumina e mostra l'ora: trascina su o giù, o tocca uno dei cinque livelli, per regolare la luminosità, e {ui:front_flashlight_color_button} cambia il colore.",
+          "why": "Usala per leggere una mappa o cercare in uno zaino; il widget {ui:widget_front_flashlight_label} la apre in un tocco.",
+          "next": "Lo schermo resta acceso mentre illumina; parte ogni volta alla massima luminosità e ricorda il colore.",
+          "undo": "Tocca lo schermo fuori dai controlli o premi Indietro: la luce si chiude e torni indietro.",
+          "shortcut": "[[Enter]] su una tastiera o il tasto centrale di un D-pad quando nessun controllo ha il focus.",
+          "tip": "Questa schermata non ha pulsante di guida e [[F1]] non fa nulla qui: un controllo di guida sarebbe un altro modo per spegnere la luce. Cambia solo la luminosità della finestra, mai l'impostazione di sistema del telefono."
+        },
+        "e-torch": {
+          "one": "Il flash della fotocamera come semplice torcia.",
+          "what": "Accende o spegne subito il flash della fotocamera senza aprire una schermata propria. Se non è possibile commutare il flash, lo segnala un breve messaggio.",
+          "why": "Usala quando basta un fascio semplice e vuoi continuare a usare il telefono.",
+          "next": "Il flash resta acceso finché non lo spegni; la riga non mostra uno stato proprio.",
+          "undo": "Tocca di nuovo la riga per spegnere il flash."
+        },
+        "e-shade": {
+          "one": "Il flash della fotocamera dall'area notifiche.",
+          "what": "Un interruttore visibile solo su un telefono con flash. Quando è attivo, una voce permanente {ui:physical_flashlight_title} resta nell'area notifiche e un tocco accende o spegne il flash senza aprire l'app.",
+          "why": "Usala per raggiungere la torcia da qualsiasi schermata.",
+          "next": "Su Android 13 e successivi l'app chiede prima il permesso per le notifiche, e l'interruttore resta disattivato finché non lo concedi.",
+          "undo": "Disattivala e la voce scompare dall'area notifiche.",
+          "tip": "Se le notifiche dell'app sono bloccate nelle impostazioni del telefono, la voce non compare. Dopo il riavvio del telefono la voce torna da sola."
+        },
+        "e-help": {
+          "one": "Apre questa pagina.",
+          "what": "Il punto interrogativo nella barra superiore apre la pagina per l'elenco delle luci. Le due luci a schermo intero non hanno questo pulsante.",
+          "why": "Spiega la schermata che stai guardando, con immagine, senza uscire dall'app e senza rete.",
+          "shortcut": "[[F1]] su una tastiera collegata fa lo stesso."
+        },
+        "e-watch": {
+          "name": "L'orologio",
+          "one": "L'orologio ha la propria torcia anti-goccia.",
+          "what": "Sull'orologio il programma {wear:wear_water_flashlight_app} trasforma il display in una luce bianca. L'orologio non ha flash, quindi il display acceso è l'intera luce. Mentre è accesa, ogni tocco è ignorato e lo schermo resta attivo affinché un polso bagnato non la spenga. È un blocco del tocco, non protezione dall'acqua.",
+          "why": "Usa l'orologio come luce quando lo schermo è bagnato e i tocchi normali la spegnerebbero.",
+          "next": "Per uscire tieni premuto un tasto dell'orologio, premilo tre volte in rapida successione o lascia la schermata con un tasto; uno scorrimento Indietro non chiude la luce. Lo schermo mostra il suggerimento {wear:wear_water_flashlight_exit_hint}.",
+          "undo": "Uscendo la luce si spegne; l'elenco dei programmi la riaccende.",
+          "tip": "Non sostituisce la modalità blocco acqua propria dell'orologio, che nessuna app può attivare."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "La schermata iniziale, dove {ui:program_lights} è una scorciatoia sopra la scheda grande; Indietro riporta lì."
+        },
+        {
+          "help": "sos",
+          "note": "Il segnale di emergenza è un programma a sé, separato dalle luci."
+        }
+      ]
+    },
+    "pt": {
+      "summary": "Lanterna de água, frontal e da câmera, e como sair de cada uma.",
+      "lead": "Escolha a luz ideal para o momento. Duas das luzes ocupam a tela inteira e não têm botão de ajuda próprio, então esta página explica como sair de cada uma antes de abri-la.",
+      "alt": "A tela {ui:program_lights}: três linhas - {ui:water_flashlight_title}, {ui:front_flashlight_title} e {ui:physical_flashlight_title} - o interruptor {ui:flashlight_shortcut_settings_toggle_title} abaixo e o botão de ajuda na barra superior.",
+      "order": [
+        "Escolha a luz: {e-water} para chuva, rio ou mãos molhadas, {e-front} para ler um mapa ou procurar algo na mochila, {e-torch} para o feixe simples do flash da câmera.",
+        "Antes de abrir {e-water}, lembre-se da saída: a tela ignora qualquer toque, e só segurar uma tecla de volume por dois segundos ou pressioná-la três vezes rápido sai dela.",
+        "Antes de abrir {e-front}, lembre-se de que um toque fora dos controles a fecha; arraste para cima ou para baixo para mudar o brilho.",
+        "Toque em {e-torch} para ligar o flash da câmera e toque novamente para desligar; nenhuma tela abre.",
+        "Ative {e-shade} para manter o flash da câmera a um toque na barra de notificações."
+      ],
+      "elements": {
+        "e-water": {
+          "one": "Uma lâmpada branca cuja tela ignora todos os toques.",
+          "what": "O Android pede primeiro para fixar o aplicativo. Confirme antes de usar a luz com as mãos molhadas; se recusar o pedido do sistema, escolha {ui:water_flashlight_start} para tentar novamente ou {ui:cancel} para voltar. Após fixar, o flash da câmera e a tela branca acendem juntos e mostram a hora e a dica {ui:water_flashlight_locked_hint}. Toques e Voltar não fecham a luz.",
+          "why": "Use na chuva, no rio ou com mãos molhadas onde gotas apertariam botões; o widget {ui:widget_water_flashlight_label} abre em um toque.",
+          "next": "A luz fica acesa e a tela ativa até você sair.",
+          "undo": "Segure uma tecla de volume por dois segundos ou pressione-a três vezes rápido: a luz apaga e você volta de onde veio. Um único toque mantém a luz acesa.",
+          "shortcut": "[[Volume up]], [[Volume down]], ou a tecla mudo, câmera, fone ou reproduzir/pausar se o telefone tiver.",
+          "tip": "Isto é um bloqueio de toque, não proteção contra água: não protege o telefone da água. Fixar bloqueia gestos repetidos de Início e Voltar. O Android mantém sua saída de emergência para desafixar: com gestos, deslize para cima e segure; com botões, siga as instruções de fixação do Android. Sair pelo sistema apaga o flash. O botão de energia desliga tela e flash; uma tecla de volume segurada ou pressionada três vezes desafixa e fecha a luz. Nenhum botão de ajuda ou [[F1]] interrompe esta tela."
+        },
+        "e-front": {
+          "one": "A tela como lâmpada, na cor que você escolher.",
+          "what": "Um toque na tela fora dos controles a fecha. Até lá toda a tela brilha e mostra a hora: arraste para cima ou para baixo, ou toque em um dos cinco níveis, para ajustar o brilho, e {ui:front_flashlight_color_button} muda a cor.",
+          "why": "Use para ler um mapa ou procurar na mochila; o widget {ui:widget_front_flashlight_label} abre em um toque.",
+          "next": "A tela fica ativa enquanto ilumina; a luz começa no brilho máximo sempre e lembra a cor.",
+          "undo": "Toque na tela fora dos controles ou pressione Voltar: a luz fecha e você volta para onde estava.",
+          "shortcut": "[[Enter]] no teclado ou o botão central do direcional quando nenhum controle tem o foco.",
+          "tip": "Esta tela não tem botão de ajuda e [[F1]] não faz nada aqui: um botão de ajuda seria mais uma forma de fechar a luz. Apenas o brilho da janela muda, nunca a configuração de brilho do telefone."
+        },
+        "e-torch": {
+          "one": "O flash da câmera como lanterna simples.",
+          "what": "Liga ou desliga o flash da câmera na hora sem abrir tela própria. Se o flash não puder ser alternado, uma mensagem curta informa.",
+          "why": "Use quando um feixe simples basta e você quer continuar usando o telefone.",
+          "next": "O flash fica aceso até você desligá-lo; a linha não mostra estado próprio.",
+          "undo": "Toque na linha novamente para desligar o flash."
+        },
+        "e-shade": {
+          "one": "O flash da câmera pela barra de notificações.",
+          "what": "Um interruptor exibido apenas em telefone com flash. Quando ligado, uma entrada permanente {ui:physical_flashlight_title} fica na barra de notificações e um toque nela acende ou apaga o flash sem abrir o app.",
+          "why": "Use para alcançar a lanterna de qualquer tela.",
+          "next": "No Android 13 e posteriores o app pede primeiro permissão para mostrar notificações, e o interruptor fica desligado até você permitir.",
+          "undo": "Desligue e a entrada sai da barra.",
+          "tip": "Se as notificações estiverem bloqueadas para o app nas configurações do telefone, a entrada não aparece. Após reiniciar o telefone a entrada volta sozinha."
+        },
+        "e-help": {
+          "one": "Abre esta página.",
+          "what": "O ponto de interrogação na barra superior abre a página da lista de luzes. As duas luzes em tela cheia não têm este botão.",
+          "why": "Explica a tela que você está vendo, com imagem, sem sair do aplicativo e sem rede.",
+          "shortcut": "[[F1]] em um teclado conectado faz o mesmo."
+        },
+        "e-watch": {
+          "name": "O relógio",
+          "one": "O relógio tem a própria lanterna de água.",
+          "what": "No relógio o programa {wear:wear_water_flashlight_app} transforma o visor em uma luz branca. O relógio não tem flash, então o visor aceso é toda a luz. Enquanto está ligada, todo toque é ignorado e a tela fica acesa para que um pulso molhado não a apague. É um bloqueio de toque, não proteção contra água.",
+          "why": "Use o relógio como luz quando a tela estiver molhada e toques comuns a apagariam.",
+          "next": "Para sair segure um botão do relógio, pressione-o três vezes em sequência rápida ou saia da tela com um botão do relógio; deslizar para Voltar não fecha a luz. A tela mostra a dica {wear:wear_water_flashlight_exit_hint}.",
+          "undo": "Sair apaga a luz; a lista de programas liga novamente.",
+          "tip": "Não substitui o modo próprio de bloqueio de água do relógio, que nenhum app pode ativar."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "A tela inicial, onde {ui:program_lights} fica como atalho acima do cartão grande; Voltar retorna para lá."
+        },
+        {
+          "help": "sos",
+          "note": "O sinal de emergência é um programa próprio, separado das luzes."
+        }
+      ]
+    },
+    "ur": {
+      "summary": "واٹر، فرنٹ اور کیمرہ فلیش لائٹس اور ہر ایک سے باہر نکلنے کا طریقہ۔",
+      "lead": "موقع کے مطابق مناسب روشنی منتخب کریں۔ ان میں سے دو روشنیاں پوری اسکرین گھیر لیتی ہیں اور ان کا اپنا مدد کا بٹن نہیں ہوتا، اس لیے یہ صفحہ کھولنے سے پہلے ہی ہر ایک سے نکلنے کا طریقہ بتاتا ہے۔",
+      "alt": "{ui:program_lights} اسکرین: تین قطاریں - {ui:water_flashlight_title}، {ui:front_flashlight_title} اور {ui:physical_flashlight_title} - ان کے نیچے {ui:flashlight_shortcut_settings_toggle_title} سوئچ اور اوپری بار میں مدد کا بٹن۔",
+      "order": [
+        "روشنی منتخب کریں: بارش، دریا یا گیلے ہاتھوں کے لیے {e-water}، نقشہ پڑھنے یا بیگ میں کچھ ڈھونڈنے کے لیے {e-front}، کیمرہ فلیش کی سادہ روشنی کے لیے {e-torch}۔",
+        "{e-water} کھولنے سے پہلے نکلنے کا طریقہ یاد رکھیں: اسکرین ہر لمس کو نظرانداز کرتی ہے، صرف والیوم بٹن کو دو سیکنڈ دبائے رکھنے یا تیزی سے تین بار دبانے سے باہر نکلا جا سکتا ہے۔",
+        "{e-front} کھولنے سے پہلے یاد رکھیں کہ اس کے کنٹرولز سے باہر اسکرین پر ٹیپ کرنے سے یہ بند ہو جاتی ہے؛ روشنی کم یا زیادہ کرنے کے لیے اوپر یا نیچے کھینچیں۔",
+        "کیمرہ فلیش آن کرنے کے لیے {e-torch} ٹیپ کریں اور آف کرنے کے لیے دوبارہ ٹیپ کریں؛ کوئی الگ اسکرین نہیں کھلتی۔",
+        "نوٹیفکیشن شیڈ میں ایک ٹیپ پر کیمرہ فلیش رکھنے کے لیے {e-shade} آن کریں۔"
+      ],
+      "elements": {
+        "e-water": {
+          "one": "ایک سفید لیمپ جس کی اسکرین ہر لمس کو نظرانداز کرتی ہے۔",
+          "what": "Android پہلے ایپ کو پن کرنے کا کہتا ہے۔ گیلے ہاتھوں سے روشنی استعمال کرنے سے پہلے تصدیق کریں؛ اگر آپ سسٹم کی درخواست مسترد کر دیں تو دوبارہ کوشش کے لیے {ui:water_flashlight_start} یا واپسی کے لیے {ui:cancel} منتخب کریں۔ پن ہونے پر کیمرہ فلیش اور سفید اسکرین ایک ساتھ روشن ہوتے ہیں اور وقت کے ساتھ {ui:water_flashlight_locked_hint} اشارہ دکھائی دیتا ہے۔ چھونے یا بیک بٹن سے لیمپ بند نہیں ہوتا۔",
+          "why": "بارش، دریا یا گیلے ہاتھوں کے ساتھ استعمال کریں جہاں پانی کے قطرے اسکرین پر بٹن دبا سکتے ہیں؛ ہوم اسکرین وجٹ {ui:widget_water_flashlight_label} اسے ایک ٹیپ میں کھولتا ہے۔",
+          "next": "جب تک آپ باہر نہ نکلیں روشنی جلتی رہتی ہے اور اسکرین جاگتی رہتی ہے۔",
+          "undo": "والیوم بٹن کو دو سیکنڈ دبائے رکھیں یا تیزی سے تین بار دبائیں: روشنی بجھ جاتی ہے اور آپ وہاں واپس آ جاتے ہیں جہاں سے آئے تھے۔ ایک بار دبانے سے روشنی جلتی رہتی ہے۔",
+          "shortcut": "[[Volume up]]، [[Volume down]]، یا فون پر موجود میوٹ، کیمرہ، ہیڈسیٹ یا پلے/پاز بٹن۔",
+          "tip": "یہ ٹچ لاک ہے، واٹر پروفنگ نہیں: یہ فون کو پانی سے نہیں بچاتا۔ پننگ بار بار ہوم اور کنارے کے بیک سوائپس روکتی ہے۔ Android ان پن کرنے کا اپنا ہنگامی راستہ رکھتا ہے: اشاروں والی نیویگیشن میں اوپر سوائپ کر کے دبائے رکھیں؛ بٹنوں کے ساتھ Android کی پننگ ہدایات پر عمل کریں۔ سسٹم کے ذریعے باہر نکلنے پر فلیش بند ہو جاتا ہے۔ پاور بٹن اسکرین اور فلیش بند کرتا ہے؛ دبایا ہوا یا تین بار دبایا گیا والیوم بٹن ان پن کر کے لیمپ بند کر دیتا ہے۔ کوئی مدد بٹن یا [[F1]] اس اسکرین میں مداخلت نہیں کرتا۔"
+        },
+        "e-front": {
+          "one": "آپ کی پسند کے رنگ میں لیمپ کے طور پر اسکرین۔",
+          "what": "اس کے کنٹرولز سے باہر اسکرین پر ٹیپ کرنے سے یہ بند ہو جاتی ہے۔ تب تک پوری اسکرین چمکتی ہے اور وقت دکھاتی ہے: روشنی بدلنے کے لیے اوپر یا نیچے کھینچیں یا پانچ درجوں میں سے کسی ایک پر ٹیپ کریں، اور {ui:front_flashlight_color_button} بٹن رنگ بدلتا ہے۔",
+          "why": "نقشہ پڑھنے یا بیگ میں کچھ تلاش کرنے کے لیے استعمال کریں؛ ہوم اسکرین وجٹ {ui:widget_front_flashlight_label} اسے ایک ٹیپ میں کھولتا ہے۔",
+          "next": "چمکتے وقت اسکرین جاگتی رہتی ہے؛ روشنی ہر بار پوری چمک سے شروع ہوتی ہے اور رنگ یاد رکھتی ہے۔",
+          "undo": "کنٹرولز سے باہر اسکرین پر ٹیپ کریں یا بیک دبائیں: روشنی بند ہو جاتی ہے اور آپ واپس آ جاتے ہیں۔",
+          "shortcut": "جب کسی کنٹرول پر فوکس نہ ہو تو کی بورڈ پر [[Enter]] یا ڈی پیڈ کا درمیانی بٹن۔",
+          "tip": "اس اسکرین کا کوئی مدد بٹن نہیں ہے اور [[F1]] یہاں کچھ نہیں کرتا: مدد کا کنٹرول روشنی بند کرنے کا ایک اور ذریعہ بن جاتا۔ صرف ونڈو کی چمک بدلتی ہے، فون کی اپنی چمک کی ترتیب کبھی نہیں بدلتی۔"
+        },
+        "e-torch": {
+          "one": "سادہ ٹارچ کے طور پر کیمرہ فلیش۔",
+          "what": "کیمرہ فلیش کو فوراً آن یا آف کرتا ہے اور اپنی کوئی اسکرین نہیں کھولتا۔ اگر فلیش نہ بدل سکے تو ایک مختصر پیغام بتاتا ہے۔",
+          "why": "جب سادہ روشنی کافی ہو اور آپ فون استعمال کرتے رہنا چاہیں۔",
+          "next": "آپ کے بند کرنے تک فلیش جلتا رہتا ہے؛ قطار خود اپنی حالت نہیں دکھاتی۔",
+          "undo": "فلیش بند کرنے کے لیے قطار پر دوبارہ ٹیپ کریں۔"
+        },
+        "e-shade": {
+          "one": "نوٹیفکیشن شیڈ سے کیمرہ فلیش۔",
+          "what": "ایک سوئچ، جو صرف کیمرہ فلیش والے فون پر نظر آتا ہے۔ آن ہونے پر نوٹیفکیشن شیڈ میں {ui:physical_flashlight_title} کا مستقل اندراج رہتا ہے، اور اس پر ٹیپ کرنے سے ایپ کھولے بغیر فلیش جلتا یا بجھتا ہے۔",
+          "why": "کسی بھی اسکرین سے ٹارچ تک پہنچنے کے لیے استعمال کریں۔",
+          "next": "Android 13 اور جدید ورژن میں ایپ پہلے اطلاعات دکھانے کی اجازت مانگتی ہے، اور اجازت دینے تک سوئچ بند رہتا ہے۔",
+          "undo": "اسے بند کر دیں اور اندراج شیڈ سے ہٹ جائے گا۔",
+          "tip": "اگر فون کی ترتیبات میں ایپ کی اطلاعات مسدود ہوں تو اندراج ظاہر نہیں ہوتا۔ فون دوبارہ شروع ہونے کے بعد اندراج خود واپس آ جاتا ہے۔"
+        },
+        "e-help": {
+          "one": "یہ صفحہ کھولتا ہے۔",
+          "what": "اوپری بار میں سوالیہ نشان روشنیوں کی فہرست کا صفحہ کھولتا ہے۔ دو فل اسکرین روشنیوں میں یہ بٹن نہیں ہوتا۔",
+          "why": "یہ ایپ چھوڑے بغیر اور نیٹ ورک کے بغیر تصویر کے ساتھ وہ اسکرین سمجھاتا ہے جو آپ دیکھ رہے ہیں۔",
+          "shortcut": "منسلک کی بورڈ پر [[F1]] بھی یہی کام کرتا ہے۔"
+        },
+        "e-watch": {
+          "name": "گھڑی",
+          "one": "گھڑی کی اپنی واٹر فلیش لائٹ ہے۔",
+          "what": "گھڑی پر {wear:wear_water_flashlight_app} پروگرام ڈسپلے کو سفید روشنی میں بدل دیتا ہے۔ گھڑی میں فلیش یونٹ نہیں ہوتا، اس لیے روشن ڈسپلے ہی پوری روشنی ہے۔ آن رہتے وقت ہر لمس نظرانداز ہوتا ہے اور اسکرین روشن رہتی ہے تاکہ گیلی کلائی روشنی بند نہ کر سکے۔ یہ ٹچ لاک ہے، پانی سے حفاظت نہیں۔",
+          "why": "جب اسکرین گیلی ہو اور عام لمس اسے بجھا دیں تو گھڑی کو روشنی کے طور پر استعمال کریں۔",
+          "next": "باہر نکلنے کے لیے گھڑی کا بٹن دبائے رکھیں، تیزی سے تین بار لگاتار دبائیں یا گھڑی کے بٹن سے اسکرین چھوڑیں؛ بیک سوائپ روشنی بند نہیں کرتا۔ اسکرین {wear:wear_water_flashlight_exit_hint} اشارہ دکھاتی ہے۔",
+          "undo": "باہر نکلنے سے روشنی بند ہو جاتی ہے؛ پروگراموں کی فہرست اسے دوبارہ آن کرتی ہے۔",
+          "tip": "یہ گھڑی کے اپنے واٹر لاک موڈ کا متبادل نہیں ہے، جسے کوئی ایپ آن نہیں کر سکتی۔"
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "ابتدائی اسکرین، جہاں بڑے کارڈ کے اوپر {ui:program_lights} شارٹ کٹ ہے؛ بیک وہیں واپس لے جاتا ہے۔"
+        },
+        {
+          "help": "sos",
+          "note": "ہنگامی سگنل روشنیوں سے الگ اپنا ایک پروگرام ہے۔"
+        }
+      ]
+    },
+    "zh-Hans": {
+      "summary": "防水误触手电、屏幕灯与相机手电，以及各自的退出方式。",
+      "lead": "根据场合选择合适的照明。其中两种灯光会占满全屏且没有自带帮助按钮，因此本页会在您打开之前先说明各自的退出方式。",
+      "alt": "{ui:program_lights} 屏幕：三行功能（{ui:water_flashlight_title}、{ui:front_flashlight_title} 与 {ui:physical_flashlight_title}）、下方的 {ui:flashlight_shortcut_settings_toggle_title} 开关以及顶栏中的帮助按钮。",
+      "order": [
+        "选择灯光：雨中、河边或湿手使用 {e-water}，看地图或在包里找东西使用 {e-front}，仅需普通相机闪光灯照明使用 {e-torch}。",
+        "打开 {e-water} 前请记住退出方式：屏幕会忽略一切触摸，只有长按音量键两秒或快速连按三次才能退出。",
+        "打开 {e-front} 前请记住点击控件以外的屏幕区域会关闭灯光；上下滑动可调节亮度。",
+        "点击 {e-torch} 开启相机闪光灯，再次点击即可关闭；不会打开单独界面。",
+        "开启 {e-shade} 可在通知栏中常驻快捷入口，一键开关相机闪光灯。"
+      ],
+      "elements": {
+        "e-water": {
+          "one": "屏幕忽略一切触摸的白光手电。",
+          "what": "Android 会先请求固定此应用。湿手使用前请确认固定；若取消系统提示，可选择 {ui:water_flashlight_start} 重试或 {ui:cancel} 返回。固定后相机闪光灯与白屏会同时亮起，屏幕显示时间和 {ui:water_flashlight_locked_hint} 提示。触摸和返回键均不会关闭此灯。",
+          "why": "适合雨天、涉水或湿手使用，防止水滴在屏幕上误触按钮；桌面小组件 {ui:widget_water_flashlight_label} 可一键开启。",
+          "next": "在您退出之前，灯光和屏幕常亮会一直保持。",
+          "undo": "长按任一音量键两秒，或快速连按三次：灯光熄灭并返回之前的页面。单按一次音量键会保持亮灯。",
+          "shortcut": "[[Volume up]]、[[Volume down]]，或手机配备的静音、相机、耳机及播放/暂停键。",
+          "tip": "这只是防误触锁定，并非防水功能，无法保护手机免于进水。固定应用会屏蔽重复的主页和边缘返回手势。Android 保留有系统紧急取消固定方式：手势导航请从底部上滑并按住；按键导航请按系统固定提示操作。若通过系统方式退出，闪光灯会熄灭。电源键会关闭屏幕和闪光灯；长按或连按三次音量键会解除固定并关闭手电。此屏幕没有帮助按钮，[[F1]] 也不会中断照明。"
+        },
+        "e-front": {
+          "one": "将屏幕作为可自选颜色的灯。",
+          "what": "点击控件以外的屏幕区域即可关闭。在此之前整块屏幕会发光并显示时间：上下拖动或点击五个亮度档位之一可调节亮度，{ui:front_flashlight_color_button} 按钮可切换颜色。",
+          "why": "适合查看地图或在包里翻找物品；桌面小组件 {ui:widget_front_flashlight_label} 可一键开启。",
+          "next": "发光期间屏幕保持常亮；每次打开均从最高亮度开始，并记住上次颜色。",
+          "undo": "点击控件外的屏幕区域或按返回键：灯光关闭并返回上一页面。",
+          "shortcut": "当没有控件获得焦点时，按键盘 [[Enter]] 或方向键中心键即可关闭。",
+          "tip": "此屏幕没有帮助按钮，[[F1]] 在此也不起作用：额外控件只会增加误关灯光的途径。此界面仅调整窗口亮度，不会修改手机系统的亮度设置。"
+        },
+        "e-torch": {
+          "one": "将相机闪光灯作为普通手电筒。",
+          "what": "立即打开或关闭相机闪光灯，不打开额外界面。若无法切换闪光灯，会显示简短提示。",
+          "why": "适合仅需普通照明并希望继续操作手机时使用。",
+          "next": "闪光灯会保持亮起直到您手动关闭；该列表行自身不显示开关状态。",
+          "undo": "再次点击该行即可关闭闪光灯。"
+        },
+        "e-shade": {
+          "one": "从通知栏开关相机闪光灯。",
+          "what": "仅在配有相机闪光灯的手机上显示的开关。开启后，通知栏中会常驻一条 {ui:physical_flashlight_title}，点击即可无需打开应用直接开关闪光灯。",
+          "why": "方便在任何界面快速开关手电筒。",
+          "next": "在 Android 13 及更高版本上，应用会先请求通知权限，未授予前该开关保持关闭。",
+          "undo": "取消勾选即可将快捷入口从通知栏移除。",
+          "tip": "如果在手机设置中禁止了本应用的通知权限，该入口不会显示。手机重启后该入口会自动恢复。"
+        },
+        "e-help": {
+          "one": "打开本页。",
+          "what": "顶栏中的问号按钮会打开灯光列表的帮助页。两种全屏灯光没有此按钮。",
+          "why": "无需离开应用或联网，即可配图说明当前屏幕的功能。",
+          "shortcut": "在外接键盘上按 [[F1]] 效果相同。"
+        },
+        "e-watch": {
+          "name": "手表端",
+          "one": "手表拥有自己的防误触手电。",
+          "what": "在手表上，{wear:wear_water_flashlight_app} 程序会把屏幕点亮为白光。手表没有闪光灯，因此点亮的屏幕就是全部光源。开启期间会忽略所有触摸并保持常亮，防止湿手腕误触关闭。这是防误触锁定，并非防水保护。",
+          "why": "当手表屏幕沾水、普通触控会误关灯光时用作照明。",
+          "next": "要退出请长按手表按键、快速连按三次，或用手表实体键退出屏幕；返回滑动不会关闭灯光。屏幕会显示 {wear:wear_water_flashlight_exit_hint} 提示。",
+          "undo": "退出后灯光熄灭；从程序列表可再次开启。",
+          "tip": "它不能替代手表系统自带的排水/防水锁模式，任何应用都无法代为开启该系统模式。"
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "起始屏幕，大卡片上方的 {ui:program_lights} 快捷按钮可打开此页；返回键回到那里。"
+        },
+        {
+          "help": "sos",
+          "note": "紧急信号是独立于照明功能的程序。"
+        }
       ]
     }
   }

@@ -58,7 +58,11 @@
         }
       },
       "related": [
-        { "help": "stopwatch", "anchor": "e-result", "note": "The stopwatch screen and the button that opens this window." }
+        {
+          "help": "stopwatch",
+          "anchor": "e-result",
+          "note": "The stopwatch screen and the button that opens this window."
+        }
       ]
     },
     "ru": {
@@ -118,7 +122,11 @@
         }
       },
       "related": [
-        { "help": "stopwatch", "anchor": "e-result", "note": "Экран секундомера и кнопка, которая открывает это окно." }
+        {
+          "help": "stopwatch",
+          "anchor": "e-result",
+          "note": "Экран секундомера и кнопка, которая открывает это окно."
+        }
       ]
     },
     "uk": {
@@ -178,7 +186,651 @@
         }
       },
       "related": [
-        { "help": "stopwatch", "anchor": "e-result", "note": "Екран секундоміра і кнопка, що відкриває це вікно." }
+        {
+          "help": "stopwatch",
+          "anchor": "e-result",
+          "note": "Екран секундоміра і кнопка, що відкриває це вікно."
+        }
+      ]
+    },
+    "ar": {
+      "summary": "حفظ الأوقات في ملف نصي أو مشاركتها.",
+      "lead": "تُفتح هذه النافذة من شاشة ساعة الإيقاف عند الضغط على {ui:stopwatch_action_result}. أضف وصفاً وملاحظة إذا شئت، راجع المعاينة، ثم احفظ النص في ملف أو شاركه؛ زر {ui:cancel} أو الرجوع يعيدك إلى ساعة الإيقاف.",
+      "alt": "نافذة {ui:stopwatch_result_title} فوق ساعة الإيقاف: الحقلان {ui:stopwatch_result_description_hint} و{ui:stopwatch_result_note_hint}، ونص {ui:stopwatch_result_preview_label} مع الأوقات، والأزرار {ui:cancel} و{ui:stopwatch_result_action_save}، وزر الأيقونة {ui:stopwatch_result_action_send} وزر المساعدة في العنوان.",
+      "order": [
+        "اكتب وصفاً {e-description} وملاحظة {e-note} إن أردت. كلاهما اختياري، وأي حقل فارغ لا يظهر في النص.",
+        "اقرأ المعاينة {e-preview}. هذا هو النص الدقيق الذي سيُحفظ أو يُشارك، لذا عدّل الحقلين أعلاه حتى يبدو كما تريد.",
+        "اضغط {e-save} لكتابة النص في ملف داخل مجلد التنزيلات، أو {e-send} لتمريره إلى تطبيق آخر عبر قائمة المشاركة بالنظام.",
+        "اضغط {ui:cancel} أو الرجوع أو [[Esc]] لإغلاق النافذة دون حفظ أو مشاركة؛ وتبقى ساعة الإيقاف كما كانت."
+      ],
+      "elements": {
+        "e-description": {
+          "one": "سطر عنوان للنتيجة (اختياري).",
+          "what": "سطر يوضع في أعلى النص، مثل اسم السباق. يُترك خارج النص إذا كان فارغاً.",
+          "why": "يوضح لمن يقرأ النص ما الذي تم قياسه.",
+          "next": "تظهره المعاينة فوراً.",
+          "undo": "نعم، عدّله أو امسحه؛ لا يخرج شيء من النافذة حتى تحفظ أو تشارك.",
+          "tip": "يبقى ما كتبته محفوظاً إذا أدرت الهاتف."
+        },
+        "e-note": {
+          "one": "ملاحظة إضافية (اختياري).",
+          "what": "سطر ثانٍ تحت الوصف، مثل تعليق حول الجري. يُحذف إذا كان فارغاً.",
+          "why": "استخدمه لأي تفاصيل لا توضحها الأوقات وحدها.",
+          "next": "تظهره المعاينة فوراً.",
+          "undo": "نعم، عدّله أو امسحه؛ لا يخرج شيء من النافذة حتى تحفظ أو تشارك."
+        },
+        "e-preview": {
+          "one": "النص الدقيق الذي سيُحفظ أو يُشارك.",
+          "what": "يعرض الوصف والملاحظة، وسطراً بتاريخ القياس ووقته، ثم سطراً لكل مشارك يضم الوقت الإجمالي وأوقات اللفات بترتيب تسجيلها.",
+          "why": "اقرأه قبل الحفظ أو المشاركة: ما تراه هنا هو ما سيخرج من النافذة.",
+          "next": "يتبع ما تكتبه في الحقلين أعلاه. الأوقات تعكس لحظة فتح هذه النافذة حتى لو كانت ساعة الإيقاف ما زالت تعد في الخلفية.",
+          "tip": "يمكنك تحديد النص في المعاينة ونسخه."
+        },
+        "e-save": {
+          "one": "يحفظ النص كملف في التنزيلات.",
+          "what": "يكتب المعاينة كملف نصي عادي في مجلد التنزيلات؛ يبدأ اسمه بـ Tourist_stopwatch ويحمل التاريخ والوقت.",
+          "why": "استخدمه للاحتفاظ بسجل الجري على الهاتف.",
+          "next": "تُغلق النافذة وتظهر رسالة قصيرة باسم الملف المحفوظ، أو تفيد بتعذر الحفظ.",
+          "undo": "الحفظ مجدداً ينشئ ملفاً آخر. والملف الذي لم تعد تريده يبقى في التنزيلات حتى تحذفه من هناك.",
+          "shortcut": "[[Enter]] على لوحة مفاتيح متصلة يحفظ النتيجة، ما لم يكن التركيز على أحد أزرار النافذة."
+        },
+        "e-send": {
+          "one": "يمرر النص إلى تطبيق آخر.",
+          "what": "يفتح قائمة المشاركة بالنظام ومعها نص المعاينة؛ هناك تختار التطبيق المستلم. ولا يذهب النص إلا عند اختيار تطبيق.",
+          "why": "استخدمه لتمرير الأوقات فوراً دون حفظ ملف.",
+          "next": "تُغلق النافذة وتُفتح قائمة المشاركة؛ ومن هناك يصبح النص بيد التطبيق الذي اخترته.",
+          "undo": "إغلاق قائمة المشاركة دون اختيار لا يرسل شيئاً؛ أما النص المرسل بالفعل من تطبيق آخر فلا يمكن سحبه من هنا."
+        },
+        "e-help": {
+          "one": "يفتح هذه الصفحة.",
+          "what": "علامة الاستفهام في عنوان النافذة تفتح هذه الصفحة.",
+          "why": "تشرح النافذة مع صورة، دون مغادرة التطبيق ودون شبكة.",
+          "next": "زر الرجوع يغلق المساعدة ويعيدك إلى هذه النافذة.",
+          "shortcut": "[[F1]] على لوحة مفاتيح متصلة يؤدي المهمة نفسها."
+        }
+      },
+      "related": [
+        {
+          "help": "stopwatch",
+          "anchor": "e-result",
+          "note": "شاشة ساعة الإيقاف والزر الذي يفتح هذه النافذة."
+        }
+      ]
+    },
+    "bn": {
+      "summary": "সময়গুলো টেক্সট ফাইল হিসেবে সংরক্ষণ করুন বা শেয়ার করুন।",
+      "lead": "স্টপওয়াচ স্ক্রিন থেকে {ui:stopwatch_action_result} চাপলে এই উইন্ডো খোলে। চাইলে বিবরণ ও নোট যোগ করুন, প্রিভিউ দেখে নিন, তারপর টেক্সটটি ফাইলে সংরক্ষণ করুন বা শেয়ার করুন; {ui:cancel} বা ব্যাক স্টপওয়াচে ফিরিয়ে আনে।",
+      "alt": "স্টপওয়াচের উপরে {ui:stopwatch_result_title} উইন্ডো: {ui:stopwatch_result_description_hint} ও {ui:stopwatch_result_note_hint} ফিল্ড, সময়সহ {ui:stopwatch_result_preview_label} টেক্সট, {ui:cancel} ও {ui:stopwatch_result_action_save} বোতাম, {ui:stopwatch_result_action_send} আইকন বোতাম এবং শিরোনামে সহায়তা বোতাম।",
+      "order": [
+        "একটি বিবরণ {e-description} এবং চাইলে একটি নোট {e-note} লিখুন। দুটিই ঐচ্ছিক, আর ফাঁকা ফিল্ড টেক্সটে রাখা হয় না।",
+        "প্রিভিউ {e-preview} পড়ুন। এটিই হুবহু সংরক্ষণ বা শেয়ার করা হবে, তাই পছন্দমতো না হওয়া পর্যন্ত উপরের ফিল্ডগুলো ঠিক করুন।",
+        "আপনার Downloads ফোল্ডারে ফাইলে লিখতে {e-save} চাপুন, অথবা সিস্টেম শেয়ার শিটের মাধ্যমে অন্য অ্যাপে পাঠাতে {e-send} চাপুন।",
+        "সংরক্ষণ বা শেয়ার না করে উইন্ডো বন্ধ করতে {ui:cancel}, ব্যাক বা [[Esc]] চাপুন; স্টপওয়াচ আগের মতোই থাকে।"
+      ],
+      "elements": {
+        "e-description": {
+          "one": "ফলাফলের শিরোনামের লাইন (ঐচ্ছিক)।",
+          "what": "টেক্সটের শীর্ষে থাকা একটি লাইন, যেমন দৌড়ের নাম। ফাঁকা থাকলে এটি বাদ পড়ে।",
+          "why": "যে এটি পড়বে তাকে জানায় কী মাপা হয়েছে।",
+          "next": "প্রিভিউতে সাথে সাথে দেখা যায়।",
+          "undo": "হ্যাঁ, সম্পাদনা বা পরিষ্কার করুন; সংরক্ষণ বা শেয়ার না করা পর্যন্ত উইন্ডো থেকে কিছুই বাইরে যায় না।",
+          "tip": "ফোন ঘোরালেও আপনার লেখা তথ্য থেকে যায়।"
+        },
+        "e-note": {
+          "one": "অতিরিক্ত মন্তব্য (ঐচ্ছিক)।",
+          "what": "বিবরণের নিচে দ্বিতীয় একটি লাইন, যেমন দৌড় সম্পর্কে মন্তব্য। ফাঁকা থাকলে এটি বাদ পড়ে।",
+          "why": "শুধু সময়গুলো যা বলে না এমন যেকোনো তথ্যের জন্য ব্যবহার করুন।",
+          "next": "প্রিভিউতে সাথে সাথে দেখা যায়।",
+          "undo": "হ্যাঁ, সম্পাদনা বা পরিষ্কার করুন; সংরক্ষণ বা শেয়ার না করা পর্যন্ত উইন্ডো থেকে কিছুই বাইরে যায় না।"
+        },
+        "e-preview": {
+          "one": "ঠিক যে টেক্সটটি সংরক্ষণ বা শেয়ার করা হবে।",
+          "what": "বিবরণ ও নোট, মাপার তারিখ ও সময়ের একটি লাইন, তারপর প্রতি অংশগ্রহণকারীর জন্য মোট সময় ও ল্যাপের সময়সহ একটি করে লাইন দেখায়।",
+          "why": "সংরক্ষণ বা শেয়ার করার আগে এটি পড়ে নিন: এখানে যা দেখছেন তা-ই উইন্ডো থেকে বের হবে।",
+          "next": "উপরের দুটি ফিল্ডে যা লিখবেন তা অনুসরণ করে। পেছনে স্টপওয়াচ চলতে থাকলেও সময়গুলো এই উইন্ডো খোলার মুহূর্তের হয়।",
+          "tip": "আপনি প্রিভিউ থেকে টেক্সট নির্বাচন করে কপি করতে পারেন।"
+        },
+        "e-save": {
+          "one": "Downloads-এ ফাইল হিসেবে টেক্সট সংরক্ষণ করে।",
+          "what": "প্রিভিউটি আপনার Downloads ফোল্ডারে একটি সাধারণ টেক্সট ফাইল হিসেবে লিখে রাখে; এর নাম Tourist_stopwatch দিয়ে শুরু হয় এবং তারিখ ও সময় থাকে।",
+          "why": "ফোনে দৌড়ের রেকর্ড রাখতে ব্যবহার করুন।",
+          "next": "উইন্ডো বন্ধ হয় এবং সংরক্ষিত ফাইলের নাম জানিয়ে একটি ছোট বার্তা দেখায়, অথবা সংরক্ষণ করা যায়নি তা জানায়।",
+          "undo": "আবার সংরক্ষণ করলে আরেকটি ফাইল তৈরি হয়। অপ্রয়োজনীয় ফাইল সেখান থেকে মুছে না ফেলা পর্যন্ত Downloads-এ থেকে যায়।",
+          "shortcut": "উইন্ডোর কোনো বোতামে ফোকাস না থাকলে সংযুক্ত কিবোর্ডে [[Enter]] চাপলে সংরক্ষণ হয়।"
+        },
+        "e-send": {
+          "one": "টেক্সটটি অন্য অ্যাপে পাঠায়।",
+          "what": "টেক্সট হিসেবে প্রিভিউসহ সিস্টেম শেয়ার শিট খোলে; সেখানে কোন অ্যাপ এটি পাবে তা বেছে নিন। অ্যাপ বেছে নিলেই টেক্সট যায়।",
+          "why": "ফাইল সংরক্ষণ না করেই সাথে সাথে সময়গুলো পাঠাতে ব্যবহার করুন।",
+          "next": "উইন্ডো বন্ধ হয় এবং শেয়ার শিট খোলে; এরপর টেক্সটটি আপনার বেছে নেওয়া অ্যাপের হাতে চলে যায়।",
+          "undo": "কিছু না বেছে শেয়ার শিট বন্ধ করলে কিছুই পাঠানো হয় না; অন্য অ্যাপ থেকে ইতোমধ্যে পাঠানো টেক্সট এখান থেকে ফেরানো যায় না।"
+        },
+        "e-help": {
+          "one": "এই পাতাটি খোলে।",
+          "what": "উইন্ডোর শিরোনামে থাকা প্রশ্নবোধক চিহ্ন এই পাতাটি খোলে।",
+          "why": "অ্যাপ না ছেড়ে এবং নেটওয়ার্ক ছাড়াই ছবিসহ উইন্ডোটি ব্যাখ্যা করে।",
+          "next": "ব্যাক সহায়তা বন্ধ করে এই উইন্ডোতে ফিরিয়ে আনে।",
+          "shortcut": "সংযুক্ত কিবোর্ডে [[F1]] চাপলেও একই কাজ হয়।"
+        }
+      },
+      "related": [
+        {
+          "help": "stopwatch",
+          "anchor": "e-result",
+          "note": "স্টপওয়াচ স্ক্রিন এবং যে বোতামটি এই উইন্ডো খোলে।"
+        }
+      ]
+    },
+    "de": {
+      "summary": "Die Zeiten als Textdatei speichern oder teilen.",
+      "lead": "Dieses Fenster öffnet sich auf dem Stoppuhr-Bildschirm über {ui:stopwatch_action_result}. Fügen Sie nach Wunsch eine Beschreibung und eine Notiz hinzu, prüfen Sie die Vorschau und speichern oder teilen Sie den Text; {ui:cancel} oder Zurück kehrt zur Stoppuhr zurück.",
+      "alt": "Das Fenster {ui:stopwatch_result_title} über der Stoppuhr: die Felder {ui:stopwatch_result_description_hint} und {ui:stopwatch_result_note_hint}, der Text {ui:stopwatch_result_preview_label} mit den Zeiten, die Schaltflächen {ui:cancel} und {ui:stopwatch_result_action_save}, die Symbolschaltfläche {ui:stopwatch_result_action_send} und die Hilfe-Schaltfläche im Titel.",
+      "order": [
+        "Geben Sie eine Beschreibung {e-description} und optional eine Notiz {e-note} ein. Beide sind freiwillig; ein leeres Feld wird ausgelassen.",
+        "Lesen Sie die Vorschau {e-preview}. Genau dieser Text wird gespeichert oder geteilt, passen Sie also die Felder oben bei Bedarf an.",
+        "Tippen Sie auf {e-save}, um den Text als Datei im Ordner Downloads zu speichern, oder auf {e-send}, um ihn über das System-Teilen-Menü an eine andere App zu übergeben.",
+        "Drücken Sie {ui:cancel}, Zurück oder [[Esc]], um das Fenster ohne Speichern oder Teilen zu schließen; die Stoppuhr bleibt unverändert."
+      ],
+      "elements": {
+        "e-description": {
+          "one": "Eine Titelzeile für das Ergebnis (optional).",
+          "what": "Eine Zeile ganz oben im Text, zum Beispiel der Name des Laufs. Bleibt sie leer, wird sie weggelassen.",
+          "why": "Sie zeigt dem Leser, was gemessen wurde.",
+          "next": "Die Vorschau übernimmt sie sofort.",
+          "undo": "Ja, bearbeiten oder leeren; nichts verlässt das Fenster, bevor Sie speichern oder teilen.",
+          "tip": "Ihre Eingabe bleibt beim Drehen des Telefons erhalten."
+        },
+        "e-note": {
+          "one": "Eine zusätzliche Bemerkung (optional).",
+          "what": "Eine zweite Zeile unter der Beschreibung, zum Beispiel eine Anmerkung zum Lauf. Bleibt sie leer, wird sie weggelassen.",
+          "why": "Für alles, was die reinen Zeiten nicht aussagen.",
+          "next": "Die Vorschau übernimmt sie sofort.",
+          "undo": "Ja, bearbeiten oder leeren; nichts verlässt das Fenster, bevor Sie speichern oder teilen."
+        },
+        "e-preview": {
+          "one": "Der genaue Text, der gespeichert oder geteilt wird.",
+          "what": "Zeigt Beschreibung und Notiz, eine Zeile mit Datum und Uhrzeit der Messung sowie eine Zeile pro Teilnehmer mit Gesamtzeit und Rundenzeiten in erfasster Reihenfolge.",
+          "why": "Prüfen Sie ihn vor dem Speichern oder Teilen: Was hier steht, verlässt das Fenster.",
+          "next": "Er folgt Ihren Eingaben in den beiden Feldern darüber. Die Zeiten stammen vom Moment des Öffnens, auch wenn die Stoppuhr dahinter weiterläuft.",
+          "tip": "Sie können Text in der Vorschau markieren und kopieren."
+        },
+        "e-save": {
+          "one": "Speichert den Text als Datei in Downloads.",
+          "what": "Schreibt die Vorschau als einfache Textdatei in den Ordner Downloads; der Dateiname beginnt mit Tourist_stopwatch und enthält Datum und Uhrzeit.",
+          "why": "Um ein Protokoll des Laufs auf dem Telefon aufzubewahren.",
+          "next": "Das Fenster schließt und eine kurze Meldung nennt die gespeicherte Datei oder informiert über einen Fehler.",
+          "undo": "Erneutes Speichern legt eine weitere Datei an. Nicht mehr benötigte Dateien bleiben in Downloads, bis Sie sie dort löschen.",
+          "shortcut": "[[Enter]] auf einer angeschlossenen Tastatur speichert, sofern keine Schaltfläche im Fenster fokussiert ist."
+        },
+        "e-send": {
+          "one": "Übergibt den Text an eine andere App.",
+          "what": "Öffnet das System-Teilen-Menü mit der Vorschau als Text; dort wählen Sie die Ziel-App. Der Text wird erst gesendet, wenn Sie eine App wählen.",
+          "why": "Um die Zeiten sofort weiterzugeben, ohne eine Datei zu speichern.",
+          "next": "Das Fenster schließt und das Teilen-Menü öffnet sich; ab dort liegt der Text bei der gewählten App.",
+          "undo": "Schließen des Teilen-Menüs ohne Auswahl sendet nichts; bereits aus einer anderen App gesendeter Text lässt sich hier nicht zurückholen."
+        },
+        "e-help": {
+          "one": "Öffnet diese Seite.",
+          "what": "Das Fragezeichen in der Titelleiste des Fensters öffnet diese Seite.",
+          "why": "Sie erklärt das Fenster mit einer Abbildung, innerhalb der App und ohne Netzwerk.",
+          "next": "Zurück schließt die Hilfe und kehrt zu diesem Fenster zurück.",
+          "shortcut": "[[F1]] auf einer angeschlossenen Tastatur bewirkt dasselbe."
+        }
+      },
+      "related": [
+        {
+          "help": "stopwatch",
+          "anchor": "e-result",
+          "note": "Der Stoppuhr-Bildschirm und die Schaltfläche, die dieses Fenster öffnet."
+        }
+      ]
+    },
+    "es": {
+      "summary": "Guarda los tiempos como archivo de texto o compártelos.",
+      "lead": "Esta ventana se abre desde la pantalla del cronómetro al pulsar {ui:stopwatch_action_result}. Añade una descripción y una nota si lo deseas, revisa la vista previa y luego guarda el texto en un archivo o compártelo; {ui:cancel} o Atrás vuelve al cronómetro.",
+      "alt": "La ventana {ui:stopwatch_result_title} sobre el cronómetro: los campos {ui:stopwatch_result_description_hint} y {ui:stopwatch_result_note_hint}, el texto {ui:stopwatch_result_preview_label} con los tiempos, los botones {ui:cancel} y {ui:stopwatch_result_action_save}, el botón de icono {ui:stopwatch_result_action_send} y el botón de ayuda en el título.",
+      "order": [
+        "Escribe una descripción {e-description} y, si quieres, una nota {e-note}. Ambos son opcionales, y un campo vacío no se incluye en el texto.",
+        "Lee la vista previa {e-preview}. Es el texto exacto que se guardará o compartirá, así que corrige los campos de arriba hasta que quede como quieres.",
+        "Pulsa {e-save} para guardar el texto en un archivo en tu carpeta de Descargas, o {e-send} para pasarlo a otra aplicación mediante la hoja de compartir del sistema.",
+        "Pulsa {ui:cancel}, Atrás o [[Esc]] para cerrar la ventana sin guardar ni compartir; el cronómetro sigue como estaba."
+      ],
+      "elements": {
+        "e-description": {
+          "one": "Una línea de título para el resultado (opcional).",
+          "what": "Una línea al inicio del texto, por ejemplo el nombre de la carrera. Si está vacía se omite.",
+          "why": "Indica a quien lea el texto qué se midió.",
+          "next": "La vista previa la muestra al instante.",
+          "undo": "Sí, edítala o bórrala; nada sale de la ventana hasta que guardes o compartas.",
+          "tip": "Lo que hayas escrito se mantiene si giras el teléfono."
+        },
+        "e-note": {
+          "one": "Un comentario adicional (opcional).",
+          "what": "Una segunda línea bajo la descripción, por ejemplo un comentario sobre la serie. Si está vacía se omite.",
+          "why": "Úsala para cualquier detalle que los tiempos no digan por sí solos.",
+          "next": "La vista previa la muestra al instante.",
+          "undo": "Sí, edítala o bórrala; nada sale de la ventana hasta que guardes o compartas."
+        },
+        "e-preview": {
+          "one": "El texto exacto que se guardará o compartirá.",
+          "what": "Muestra la descripción y la nota, una línea con la fecha y hora de la medición y luego una línea por participante con el tiempo total y los parciales en el orden registrado.",
+          "why": "Léela antes de guardar o compartir: lo que ves aquí es lo que saldrá de la ventana.",
+          "next": "Sigue lo que escribas en los dos campos anteriores. Los tiempos corresponden al momento en que abriste esta ventana, aunque el cronómetro siga contando detrás.",
+          "tip": "Puedes seleccionar texto en la vista previa y copiarlo."
+        },
+        "e-save": {
+          "one": "Guarda el texto como archivo en Descargas.",
+          "what": "Escribe la vista previa como archivo de texto plano en tu carpeta de Descargas; su nombre empieza por Tourist_stopwatch e incluye fecha y hora.",
+          "why": "Úsalo para guardar un registro en el teléfono.",
+          "next": "La ventana se cierra y un mensaje breve indica el archivo guardado o si no se pudo guardar.",
+          "undo": "Volver a guardar crea otro archivo. Un archivo que ya no quieras permanece en Descargas hasta que lo borres allí.",
+          "shortcut": "[[Enter]] en un teclado conectado guarda, salvo que un botón de la ventana tenga el foco."
+        },
+        "e-send": {
+          "one": "Pasa el texto a otra aplicación.",
+          "what": "Abre la hoja de compartir del sistema con la vista previa como texto; allí eliges qué aplicación lo recibe. El texto solo sale cuando eliges una app.",
+          "why": "Úsalo para compartir los tiempos de inmediato sin guardar un archivo.",
+          "next": "La ventana se cierra y se abre la hoja de compartir; desde ahí el texto queda en manos de la app elegida.",
+          "undo": "Cerrar la hoja de compartir sin elegir no envía nada; el texto ya enviado desde otra app no puede recuperarse desde aquí."
+        },
+        "e-help": {
+          "one": "Abre esta página.",
+          "what": "El signo de interrogación en el título de la ventana abre esta página.",
+          "why": "Explica la ventana con una imagen, sin salir de la app y sin red.",
+          "next": "Atrás cierra la ayuda y vuelve a esta ventana.",
+          "shortcut": "[[F1]] en un teclado conectado hace lo mismo."
+        }
+      },
+      "related": [
+        {
+          "help": "stopwatch",
+          "anchor": "e-result",
+          "note": "La pantalla del cronómetro y el botón que abre esta ventana."
+        }
+      ]
+    },
+    "fr": {
+      "summary": "Enregistrer les temps en fichier texte ou les partager.",
+      "lead": "Cette fenêtre s'ouvre depuis l'écran du chronomètre avec {ui:stopwatch_action_result}. Ajoutez une description et une note si vous le souhaitez, vérifiez l'aperçu, puis enregistrez le texte ou partagez-le ; {ui:cancel} ou Retour ramène au chronomètre.",
+      "alt": "La fenêtre {ui:stopwatch_result_title} au-dessus du chronomètre : les champs {ui:stopwatch_result_description_hint} et {ui:stopwatch_result_note_hint}, le texte {ui:stopwatch_result_preview_label} avec les temps, les boutons {ui:cancel} et {ui:stopwatch_result_action_save}, le bouton icône {ui:stopwatch_result_action_send} et le bouton d'aide dans le titre.",
+      "order": [
+        "Saisissez une description {e-description} et, si vous voulez, une note {e-note}. Les deux sont facultatifs et un champ vide est omis du texte.",
+        "Lisez l'aperçu {e-preview}. C'est exactement ce texte qui sera enregistré ou partagé ; corrigez les champs au-dessus si nécessaire.",
+        "Appuyez sur {e-save} pour enregistrer le texte dans votre dossier Téléchargements, ou sur {e-send} pour le transmettre à une autre application via le menu de partage du système.",
+        "Appuyez sur {ui:cancel}, Retour ou [[Esc]] pour fermer la fenêtre sans enregistrer ni partager ; le chronomètre reste inchangé."
+      ],
+      "elements": {
+        "e-description": {
+          "one": "Une ligne de titre pour le résultat (facultatif).",
+          "what": "Une ligne placée en haut du texte, par exemple le nom de la course. Elle est omise si elle reste vide.",
+          "why": "Elle indique au lecteur ce qui a été chronométré.",
+          "next": "L'aperçu l'affiche aussitôt.",
+          "undo": "Oui, modifiez ou videz le champ ; rien ne sort de la fenêtre tant que vous n'enregistrez pas ou ne partagez pas.",
+          "tip": "Votre saisie est conservée si vous faites pivoter le téléphone."
+        },
+        "e-note": {
+          "one": "Une remarque complémentaire (facultatif).",
+          "what": "Une deuxième ligne sous la description, par exemple une remarque sur la session. Elle est omise si elle reste vide.",
+          "why": "Sert pour toute information que les temps seuls ne disent pas.",
+          "next": "L'aperçu l'affiche aussitôt.",
+          "undo": "Oui, modifiez ou videz le champ ; rien ne sort de la fenêtre tant que vous n'enregistrez pas ou ne partagez pas."
+        },
+        "e-preview": {
+          "one": "Le texte exact qui sera enregistré ou partagé.",
+          "what": "Affiche la description et la note, une ligne avec la date et l'heure de la mesure, puis une ligne par participant avec le temps total et les tours dans l'ordre d'enregistrement.",
+          "why": "Relisez-le avant d'enregistrer ou de partager : ce qui figure ici est ce qui quittera la fenêtre.",
+          "next": "Suit vos saisies dans les deux champs ci-dessus. Les temps sont ceux du moment d'ouverture de cette fenêtre, même si le chronomètre continue derrière.",
+          "tip": "Vous pouvez sélectionner et copier le texte dans l'aperçu."
+        },
+        "e-save": {
+          "one": "Enregistre le texte en fichier dans Téléchargements.",
+          "what": "Enregistre l'aperçu en fichier texte brut dans Téléchargements ; le nom commence par Tourist_stopwatch et porte la date et l'heure.",
+          "why": "Pour garder une trace de la session sur le téléphone.",
+          "next": "La fenêtre se ferme et un message bref nomme le fichier enregistré ou signale un échec.",
+          "undo": "Enregistrer à nouveau crée un autre fichier. Un fichier inutile reste dans Téléchargements jusqu'à sa suppression manuelle.",
+          "shortcut": "[[Enter]] sur un clavier connecté enregistre, sauf si un bouton de la fenêtre a le focus."
+        },
+        "e-send": {
+          "one": "Transmet le texte à une autre application.",
+          "what": "Ouvre le menu de partage système avec l'aperçu en texte ; vous y choisissez l'application destinataire. Le texte ne part que si vous choisissez une app.",
+          "why": "Pour transmettre les temps tout de suite sans créer de fichier.",
+          "next": "La fenêtre se ferme et le menu de partage s'ouvre ; le texte est alors transmis à l'application choisie.",
+          "undo": "Fermer le menu de partage sans choisir n'envoie rien ; un texte déjà envoyé depuis une autre app ne peut pas être rappelé ici."
+        },
+        "e-help": {
+          "one": "Ouvre cette page.",
+          "what": "Le point d'interrogation dans le titre de la fenêtre ouvre cette page.",
+          "why": "Elle explique la fenêtre avec une image, sans quitter l'application et sans réseau.",
+          "next": "Retour ferme l'aide et revient à cette fenêtre.",
+          "shortcut": "[[F1]] sur un clavier connecté fait de même."
+        }
+      },
+      "related": [
+        {
+          "help": "stopwatch",
+          "anchor": "e-result",
+          "note": "L'écran du chronomètre et le bouton qui ouvre cette fenêtre."
+        }
+      ]
+    },
+    "hi": {
+      "summary": "समय को टेक्स्ट फ़ाइल के रूप में सहेजें या साझा करें।",
+      "lead": "स्टॉपवॉच स्क्रीन से {ui:stopwatch_action_result} दबाने पर यह विंडो खुलती है। चाहें तो विवरण और नोट जोड़ें, पूर्वावलोकन जांचें, फिर टेक्स्ट को फ़ाइल में सहेजें या साझा करें; {ui:cancel} या बैक स्टॉपवॉच पर वापस ले जाता है।",
+      "alt": "स्टॉपवॉच के ऊपर {ui:stopwatch_result_title} विंडो: {ui:stopwatch_result_description_hint} और {ui:stopwatch_result_note_hint} फ़ील्ड, समय के साथ {ui:stopwatch_result_preview_label} टेक्स्ट, {ui:cancel} और {ui:stopwatch_result_action_save} बटन, {ui:stopwatch_result_action_send} आइकन बटन और शीर्षक में सहायता बटन।",
+      "order": [
+        "विवरण {e-description} और चाहें तो नोट {e-note} लिखें। दोनों वैकल्पिक हैं, और खाली फ़ील्ड टेक्स्ट में शामिल नहीं होता।",
+        "पूर्वावलोकन {e-preview} पढ़ें। यही ठीक टेक्स्ट सहेजा या साझा किया जाएगा, इसलिए जब तक यह सही न दिखे, ऊपर के फ़ील्ड सुधारें।",
+        "टेक्स्ट को अपने Downloads फ़ोल्डर में फ़ाइल में लिखने के लिए {e-save} दबाएं, या सिस्टम शेयर शीट से किसी दूसरे ऐप को भेजने के लिए {e-send} दबाएं।",
+        "सहेजे या साझा किए बिना विंडो बंद करने के लिए {ui:cancel}, बैक या [[Esc]] दबाएं; स्टॉपवॉच वैसी ही रहती है।"
+      ],
+      "elements": {
+        "e-description": {
+          "one": "परिणाम के लिए शीर्षक पंक्ति (वैकल्पिक)।",
+          "what": "टेक्स्ट के सबसे ऊपर की पंक्ति, जैसे दौड़ का नाम। खाली होने पर इसे छोड़ दिया जाता है।",
+          "why": "यह पढ़ने वाले को बताती है कि क्या मापा गया था।",
+          "next": "पूर्वावलोकन इसे तुरंत दिखाता है।",
+          "undo": "हां, इसे संपादित या साफ करें; जब तक आप सहेजते या साझा नहीं करते, विंडो से कुछ भी बाहर नहीं जाता।",
+          "tip": "फ़ोन घुमाने पर भी आपका लिखा हुआ बना रहता है।"
+        },
+        "e-note": {
+          "one": "अतिरिक्त टिप्पणी (वैकल्पिक)।",
+          "what": "विवरण के नीचे दूसरी पंक्ति, जैसे दौड़ के बारे में कोई टिप्पणी। खाली होने पर इसे छोड़ दिया जाता है।",
+          "why": "ऐसी किसी भी बात के लिए उपयोग करें जो केवल समय से स्पष्ट न हो।",
+          "next": "पूर्वावलोकन इसे तुरंत दिखाता है।",
+          "undo": "हां, इसे संपादित या साफ करें; जब तक आप सहेजते या साझा नहीं करते, विंडो से कुछ भी बाहर नहीं जाता।"
+        },
+        "e-preview": {
+          "one": "ठीक वही टेक्स्ट जो सहेजा या साझा किया जाएगा।",
+          "what": "विवरण और नोट, माप की तारीख़ और समय की एक पंक्ति, फिर प्रत्येक प्रतिभागी के लिए कुल समय और रिकॉर्ड किए गए क्रम में लैप समय दिखाता है।",
+          "why": "सहेजने या साझा करने से पहले इसे पढ़ें: यहां जो दिखता है वही विंडो से बाहर जाता है।",
+          "next": "यह ऊपर के दो फ़ील्ड में आपके लिखे अनुसार बदलता है। पीछे स्टॉपवॉच चलती रहने पर भी इसमें समय इस विंडो को खोलने के क्षण के रहते हैं।",
+          "tip": "आप पूर्वावलोकन में टेक्स्ट चुनकर कॉपी कर सकते हैं।"
+        },
+        "e-save": {
+          "one": "टेक्स्ट को Downloads में फ़ाइल के रूप में सहेजता है।",
+          "what": "पूर्वावलोकन को आपके Downloads फ़ोल्डर में सादे टेक्स्ट फ़ाइल के रूप में लिखता है; इसका नाम Tourist_stopwatch से शुरू होता है और इसमें तारीख़ व समय शामिल होता है।",
+          "why": "फ़ोन पर दौड़ का रिकॉर्ड रखने के लिए उपयोग करें।",
+          "next": "विंडो बंद हो जाती है और एक छोटा संदेश सहेजी गई फ़ाइल का नाम दिखाता है, या बताता है कि सहेजा नहीं जा सका।",
+          "undo": "दोबारा सहेजने से एक और फ़ाइल बनती है। अनावश्यक फ़ाइल Downloads में तब तक रहती है जब तक आप उसे वहां से हटा न दें।",
+          "shortcut": "यदि विंडो में किसी बटन पर फ़ोकस न हो, तो जुड़े हुए कीबोर्ड पर [[Enter]] सहेजता है।"
+        },
+        "e-send": {
+          "one": "टेक्स्ट को दूसरे ऐप में भेजता है।",
+          "what": "टेक्स्ट के रूप में पूर्वावलोकन के साथ सिस्टम शेयर शीट खोलता है; वहां आप चुनते हैं कि कौन सा ऐप इसे प्राप्त करेगा। ऐप चुनने पर ही टेक्स्ट आगे जाता है।",
+          "why": "फ़ाइल सहेजे बिना समय तुरंत आगे भेजने के लिए उपयोग करें।",
+          "next": "विंडो बंद होती है और शेयर शीट खुलती है; वहां से टेक्स्ट आपके चुने हुए ऐप के पास पहुंचता है।",
+          "undo": "बिना चुने शेयर शीट बंद करने पर कुछ नहीं भेजा जाता; किसी अन्य ऐप से पहले भेजा जा चुका टेक्स्ट यहां से वापस नहीं लिया जा सकता।"
+        },
+        "e-help": {
+          "one": "यह पृष्ठ खोलता है।",
+          "what": "विंडो के शीर्षक में प्रश्नचिह्न यह पृष्ठ खोलता है।",
+          "why": "यह ऐप छोड़े बिना और बिना नेटवर्क के चित्र के साथ विंडो समझाता है।",
+          "next": "बैक सहायता बंद कर इस विंडो पर लौट आता है।",
+          "shortcut": "जुड़े हुए कीबोर्ड पर [[F1]] भी यही काम करता है।"
+        }
+      },
+      "related": [
+        {
+          "help": "stopwatch",
+          "anchor": "e-result",
+          "note": "स्टॉपवॉच स्क्रीन और वह बटन जो यह विंडो खोलता है।"
+        }
+      ]
+    },
+    "it": {
+      "summary": "Salva i tempi come file di testo o condividili.",
+      "lead": "Questa finestra si apre dalla schermata del cronometro premendo {ui:stopwatch_action_result}. Aggiungi se vuoi una descrizione e una nota, controlla l'anteprima, poi salva il testo in un file o condividilo; {ui:cancel} o Indietro riporta al cronometro.",
+      "alt": "La finestra {ui:stopwatch_result_title} sopra il cronometro: i campi {ui:stopwatch_result_description_hint} e {ui:stopwatch_result_note_hint}, il testo {ui:stopwatch_result_preview_label} con i tempi, i pulsanti {ui:cancel} e {ui:stopwatch_result_action_save}, il pulsante icona {ui:stopwatch_result_action_send} e il pulsante di guida nel titolo.",
+      "order": [
+        "Scrivi una descrizione {e-description} e, se vuoi, una nota {e-note}. Entrambi sono facoltativi e un campo vuoto viene omesso dal testo.",
+        "Leggi l'anteprima {e-preview}. È il testo esatto che verrà salvato o condiviso, quindi correggi i campi sopra finché non è come desideri.",
+        "Premi {e-save} per salvare il testo in un file nella cartella Download, oppure {e-send} per inviarlo a un'altra app tramite la condivisione di sistema.",
+        "Premi {ui:cancel}, Indietro o [[Esc]] per chiudere la finestra senza salvare né condividere; il cronometro resta com'era."
+      ],
+      "elements": {
+        "e-description": {
+          "one": "Una riga di titolo per il risultato (facoltativa).",
+          "what": "Una riga in cima al testo, ad esempio il nome della corsa. Se vuota viene omessa.",
+          "why": "Indica a chi legge che cosa è stato misurato.",
+          "next": "L'anteprima la mostra subito.",
+          "undo": "Sì, modificala o svuotala; nulla esce dalla finestra finché non salvi o condividi.",
+          "tip": "Ciò che hai digitato resta anche se ruoti il telefono."
+        },
+        "e-note": {
+          "one": "Un'annotazione aggiuntiva (facoltativa).",
+          "what": "Una seconda riga sotto la descrizione, ad esempio un appunto sulla prova. Se vuota viene omessa.",
+          "why": "Usala per tutto ciò che i soli tempi non dicono.",
+          "next": "L'anteprima la mostra subito.",
+          "undo": "Sì, modificala o svuotala; nulla esce dalla finestra finché non salvi o condividi."
+        },
+        "e-preview": {
+          "one": "Il testo esatto che sarà salvato o condiviso.",
+          "what": "Mostra la descrizione e la nota, una riga con data e ora della misurazione e poi una riga per partecipante con tempo totale e giri nell'ordine registrato.",
+          "why": "Leggila prima di salvare o condividere: ciò che vedi qui è ciò che lascerà la finestra.",
+          "next": "Segue quanto digiti nei due campi sopra. I tempi sono quelli del momento in cui hai aperto questa finestra, anche se il cronometro continua sotto.",
+          "tip": "Puoi selezionare il testo nell'anteprima e copiarlo."
+        },
+        "e-save": {
+          "one": "Salva il testo come file in Download.",
+          "what": "Scrive l'anteprima come file di testo semplice nella cartella Download; il nome inizia con Tourist_stopwatch e riporta data e ora.",
+          "why": "Usalo per conservare un riepilogo sul telefono.",
+          "next": "La finestra si chiude e un breve messaggio indica il file salvato o segnala che non è stato possibile salvare.",
+          "undo": "Salvare di nuovo crea un altro file. Un file che non ti serve resta in Download finché non lo elimini lì.",
+          "shortcut": "[[Enter]] su una tastiera collegata salva, a meno che un pulsante della finestra non abbia il focus."
+        },
+        "e-send": {
+          "one": "Passa il testo a un'altra app.",
+          "what": "Apre la scheda di condivisione di sistema con l'anteprima come testo; lì scegli l'app destinataria. Il testo parte solo quando scegli un'app.",
+          "why": "Usalo per passare i tempi subito senza salvare un file.",
+          "next": "La finestra si chiude e si apre la condivisione; da lì il testo passa all'app scelta.",
+          "undo": "Chiudere la condivisione senza scegliere non invia nulla; il testo già inviato da un'altra app non può essere richiamato da qui."
+        },
+        "e-help": {
+          "one": "Apre questa pagina.",
+          "what": "Il punto interrogativo nel titolo della finestra apre questa pagina.",
+          "why": "Spiega la finestra con un'immagine, senza uscire dall'app e senza rete.",
+          "next": "Indietro chiude la guida e riporta a questa finestra.",
+          "shortcut": "[[F1]] su una tastiera collegata fa lo stesso."
+        }
+      },
+      "related": [
+        {
+          "help": "stopwatch",
+          "anchor": "e-result",
+          "note": "La schermata del cronometro e il pulsante che apre questa finestra."
+        }
+      ]
+    },
+    "pt": {
+      "summary": "Salvar os tempos em um arquivo de texto ou compartilhá-los.",
+      "lead": "Esta janela abre a partir da tela do cronômetro ao tocar em {ui:stopwatch_action_result}. Adicione uma descrição e uma observação se quiser, confira a prévia e então salve o texto em um arquivo ou compartilhe; {ui:cancel} ou Voltar retorna ao cronômetro.",
+      "alt": "A janela {ui:stopwatch_result_title} sobre o cronômetro: os campos {ui:stopwatch_result_description_hint} e {ui:stopwatch_result_note_hint}, o texto {ui:stopwatch_result_preview_label} com os tempos, os botões {ui:cancel} e {ui:stopwatch_result_action_save}, o botão de ícone {ui:stopwatch_result_action_send} e o botão de ajuda no título.",
+      "order": [
+        "Digite uma descrição {e-description} e, se quiser, uma observação {e-note}. Ambas são opcionais, e um campo vazio fica fora do texto.",
+        "Leia a prévia {e-preview}. Esse é o texto exato que será salvo ou compartilhado, então ajuste os campos acima até ficar como deseja.",
+        "Toque em {e-save} para gravar o texto em um arquivo na pasta Downloads, ou em {e-send} para enviá-lo a outro app pelo menu de compartilhamento do sistema.",
+        "Toque em {ui:cancel}, Voltar ou [[Esc]] para fechar a janela sem salvar nem compartilhar; o cronômetro permanece como estava."
+      ],
+      "elements": {
+        "e-description": {
+          "one": "Uma linha de título para o resultado (opcional).",
+          "what": "Uma linha colocada no topo do texto, por exemplo o nome da corrida. Fica de fora quando vazia.",
+          "why": "Mostra a quem ler o texto o que foi medido.",
+          "next": "A prévia exibe a alteração na hora.",
+          "undo": "Sim, edite ou limpe; nada sai da janela até que você salve ou compartilhe.",
+          "tip": "O que você digitou permanece se você girar o telefone."
+        },
+        "e-note": {
+          "one": "Uma observação extra (opcional).",
+          "what": "Uma segunda linha abaixo da descrição, por exemplo um comentário sobre a atividade. Fica de fora quando vazia.",
+          "why": "Use para qualquer detalhe que os tempos não digam por si sós.",
+          "next": "A prévia exibe a alteração na hora.",
+          "undo": "Sim, edite ou limpe; nada sai da janela até que você salve ou compartilhe."
+        },
+        "e-preview": {
+          "one": "O texto exato que será salvo ou compartilhado.",
+          "what": "Mostra a descrição e a observação, uma linha com a data e a hora da medição e uma linha por participante com o tempo total e as voltas na ordem registrada.",
+          "why": "Leia antes de salvar ou compartilhar: o que aparece aqui é o que sai da janela.",
+          "next": "Acompanha o que você digita nos dois campos acima. Os tempos são do momento em que a janela foi aberta, mesmo se o cronômetro continuar contando atrás.",
+          "tip": "Você pode selecionar texto na prévia e copiá-lo."
+        },
+        "e-save": {
+          "one": "Salva o texto como arquivo em Downloads.",
+          "what": "Grava a prévia como arquivo de texto simples na pasta Downloads; o nome começa com Tourist_stopwatch e traz a data e a hora.",
+          "why": "Use para manter um registro no telefone.",
+          "next": "A janela fecha e uma mensagem breve informa o arquivo salvo ou avisa que não foi possível salvar.",
+          "undo": "Salvar novamente cria outro arquivo. Um arquivo que você não queira mais fica em Downloads até ser apagado lá.",
+          "shortcut": "[[Enter]] em um teclado conectado salva, a menos que um botão da janela esteja em foco."
+        },
+        "e-send": {
+          "one": "Envia o texto para outro aplicativo.",
+          "what": "Abre a planilha de compartilhamento do sistema com a prévia em texto; lá você escolhe qual app recebe. O texto só segue quando você escolhe um app.",
+          "why": "Use para repassar os tempos na hora sem salvar um arquivo.",
+          "next": "A janela fecha e o menu de compartilhamento abre; a partir daí o texto fica com o app escolhido.",
+          "undo": "Fechar o compartilhamento sem escolher nada não envia nada; texto já enviado por outro app não pode ser recolhido daqui."
+        },
+        "e-help": {
+          "one": "Abre esta página.",
+          "what": "O ponto de interrogação no título da janela abre esta página.",
+          "why": "Explica a janela com uma imagem, sem sair do aplicativo e sem rede.",
+          "next": "Voltar fecha a ajuda e retorna a esta janela.",
+          "shortcut": "[[F1]] em um teclado conectado faz o mesmo."
+        }
+      },
+      "related": [
+        {
+          "help": "stopwatch",
+          "anchor": "e-result",
+          "note": "A tela do cronômetro e o botão que abre esta janela."
+        }
+      ]
+    },
+    "ur": {
+      "summary": "اوقات کو ٹیکسٹ فائل میں محفوظ کریں یا شیئر کریں۔",
+      "lead": "اسٹاپ واچ اسکرین پر {ui:stopwatch_action_result} دبانے سے یہ ونڈو کھلتی ہے۔ چاہیں تو تفصیل اور نوٹ شامل کریں، پیش نظارہ چیک کریں، پھر متن کو فائل میں محفوظ کریں یا شیئر کریں؛ {ui:cancel} یا بیک اسٹاپ واچ پر واپس لے جاتا ہے۔",
+      "alt": "اسٹاپ واچ کے اوپر {ui:stopwatch_result_title} ونڈو: {ui:stopwatch_result_description_hint} اور {ui:stopwatch_result_note_hint} خانے، اوقات کے ساتھ {ui:stopwatch_result_preview_label} متن، {ui:cancel} اور {ui:stopwatch_result_action_save} بٹن، {ui:stopwatch_result_action_send} آئیکن بٹن اور عنوان میں مدد کا بٹن۔",
+      "order": [
+        "تفصیل {e-description} اور اگر چاہیں تو نوٹ {e-note} لکھیں۔ دونوں اختیاری ہیں، اور خالی خانہ متن میں شامل نہیں ہوتا۔",
+        "پیش نظارہ {e-preview} پڑھیں۔ یہی عین متن محفوظ یا شیئر ہوگا، اس لیے اوپر کے خانے درست کریں جب تک یہ آپ کی مرضی کے مطابق نہ ہو جائے۔",
+        "متن کو اپنے Downloads فولڈر میں فائل میں محفوظ کرنے کے لیے {e-save} دبائیں، یا سسٹم شیئر شیٹ کے ذریعے کسی اور ایپ کو دینے کے لیے {e-send} دبائیں۔",
+        "محفوظ یا شیئر کیے بغیر ونڈو بند کرنے کے لیے {ui:cancel}، بیک یا [[Esc]] دبائیں؛ اسٹاپ واچ ویسی ہی رہتی ہے۔"
+      ],
+      "elements": {
+        "e-description": {
+          "one": "نتیجے کے لیے عنوان کی سطر (اختیاری)۔",
+          "what": "متن کے اوپر رکھی گئی ایک سطر، مثلاً دوڑ کا نام۔ خالی ہونے پر اسے چھوڑ دیا جاتا ہے۔",
+          "why": "یہ متن پڑھنے والے کو بتاتی ہے کہ کیا ناپا گیا تھا۔",
+          "next": "پیش نظارہ اسے فوراً دکھاتا ہے۔",
+          "undo": "ہاں، اس میں ترمیم کریں یا صاف کریں؛ جب تک آپ محفوظ یا شیئر نہ کریں، ونڈو سے کچھ باہر نہیں جاتا۔",
+          "tip": "فون گھمانے پر بھی آپ کا لکھا ہوا متن برقرار رہتا ہے۔"
+        },
+        "e-note": {
+          "one": "اضافی تبصرہ (اختیاری)۔",
+          "what": "تفصیل کے نیچے دوسری سطر، مثلاً سرگرمی کے بارے میں کوئی نوٹ۔ خالی ہونے پر اسے چھوڑ دیا جاتا ہے۔",
+          "why": "ایسی کسی بھی بات کے لیے استعمال کریں جو صرف اوقات خود بیان نہ کرتے ہوں۔",
+          "next": "پیش نظارہ اسے فوراً دکھاتا ہے۔",
+          "undo": "ہاں، اس میں ترمیم کریں یا صاف کریں؛ جب تک آپ محفوظ یا شیئر نہ کریں، ونڈو سے کچھ باہر نہیں جاتا۔"
+        },
+        "e-preview": {
+          "one": "بالکل وہی متن جو محفوظ یا شیئر کیا جائے گا۔",
+          "what": "تفصیل اور نوٹ، پیمائش کی تاریخ و وقت کی سطر، اور پھر ہر شریک کے لیے کل وقت اور ریکارڈ کردہ ترتیب میں لیپ کے اوقات دکھاتا ہے۔",
+          "why": "محفوظ یا شیئر کرنے سے پہلے اسے پڑھیں: جو آپ یہاں دیکھتے ہیں وہی ونڈو سے باہر جائے گا۔",
+          "next": "یہ اوپر کے دو خانوں میں آپ کے لکھے کے مطابق بدلتا ہے۔ اگر پیچھے اسٹاپ واچ چل رہی ہو تب بھی اس میں وقت اس ونڈو کے کھلنے کے لمحے کا رہتا ہے۔",
+          "tip": "آپ پیش نظارہ میں متن منتخب کر کے کاپی کر سکتے ہیں۔"
+        },
+        "e-save": {
+          "one": "متن کو Downloads میں فائل کے طور پر محفوظ کرتا ہے۔",
+          "what": "پیش نظارہ کو آپ کے Downloads فولڈر میں سادہ ٹیکسٹ فائل کے طور پر لکھتا ہے؛ اس کا نام Tourist_stopwatch سے شروع ہوتا ہے اور تاریخ و وقت شامل ہوتا ہے۔",
+          "why": "فون پر سرگرمی کا ریکارڈ رکھنے کے لیے استعمال کریں۔",
+          "next": "ونڈو بند ہو جاتی ہے اور ایک مختصر پیغام محفوظ شدہ فائل کا نام بتاتا ہے یا اطلاع دیتا ہے کہ محفوظ نہیں ہو سکا۔",
+          "undo": "دوبارہ محفوظ کرنے سے ایک اور فائل بن جاتی ہے۔ جو فائل آپ کو مزید نہیں چاہیے وہ Downloads میں رہتی ہے جب تک آپ اسے وہاں سے حذف نہ کریں۔",
+          "shortcut": "منسلک کی بورڈ پر [[Enter]] محفوظ کرتا ہے، الا یہ کہ ونڈو کے کسی بٹن پر فوکس ہو۔"
+        },
+        "e-send": {
+          "one": "متن کو کسی اور ایپ میں منتقل کرتا ہے۔",
+          "what": "متن کے طور پر پیش نظارہ کے ساتھ سسٹم شیئر شیٹ کھولتا ہے؛ وہاں آپ چنتے ہیں کہ کون سی ایپ اسے وصول کرے گی۔ متن صرف ایپ منتخب کرنے پر آگے جاتا ہے۔",
+          "why": "فائل محفوظ کیے بغیر فوراً اوقات آگے بھیجنے کے لیے استعمال کریں۔",
+          "next": "ونڈو بند ہو جاتی ہے اور شیئر شیٹ کھل جاتی ہے؛ وہاں سے متن آپ کی منتخب کردہ ایپ کے پاس جاتا ہے۔",
+          "undo": "کچھ منتخب کیے بغیر شیئر شیٹ بند کرنے سے کچھ نہیں بھیجا جاتا؛ دوسری ایپ سے پہلے بھیجا جا چکا متن یہاں سے واپس نہیں لیا جا سکتا۔"
+        },
+        "e-help": {
+          "one": "یہ صفحہ کھولتا ہے۔",
+          "what": "ونڈو کے عنوان میں سوالیہ نشان یہ صفحہ کھولتا ہے۔",
+          "why": "یہ ایپ چھوڑے بغیر اور نیٹ ورک کے بغیر تصویر کے ساتھ ونڈو کی وضاحت کرتا ہے۔",
+          "next": "بیک مدد بند کر کے اس ونڈو پر واپس لے آتا ہے۔",
+          "shortcut": "منسلک کی بورڈ پر [[F1]] بھی یہی کام کرتا ہے۔"
+        }
+      },
+      "related": [
+        {
+          "help": "stopwatch",
+          "anchor": "e-result",
+          "note": "اسٹاپ واچ اسکرین اور وہ بٹن جو یہ ونڈو کھولتا ہے۔"
+        }
+      ]
+    },
+    "zh-Hans": {
+      "summary": "将计时结果保存为文本文件或分享。",
+      "lead": "在秒表屏幕按下 {ui:stopwatch_action_result} 时会打开此窗口。您可以按需填写描述和备注，查看预览，然后保存为文件或分享；按 {ui:cancel} 或返回键会回到秒表。",
+      "alt": "秒表上方的 {ui:stopwatch_result_title} 窗口：{ui:stopwatch_result_description_hint} 和 {ui:stopwatch_result_note_hint} 输入框、带计时的 {ui:stopwatch_result_preview_label} 文本、{ui:cancel} 和 {ui:stopwatch_result_action_save} 按钮、{ui:stopwatch_result_action_send} 图标按钮以及标题栏上的帮助按钮。",
+      "order": [
+        "输入描述 {e-description}，并按需填写备注 {e-note}。两项均为可选，留空的字段不会写入文本。",
+        "查看预览 {e-preview}。保存或分享的正是这段内容，如需调整请修改上方输入框直到满意为止。",
+        "按 {e-save} 将文本写入 Downloads 文件夹中的文件，或按 {e-send} 通过系统分享面板交给其他应用。",
+        "按 {ui:cancel}、返回键或 [[Esc]] 可不保存也不分享直接关闭窗口；秒表保持原样。"
+      ],
+      "elements": {
+        "e-description": {
+          "one": "结果的标题行（可选）。",
+          "what": "放在文本顶部的一行文字，例如跑步名称。留空时不写入。",
+          "why": "让阅读文本的人知道这次测量的是什么。",
+          "next": "预览会立即显示该内容。",
+          "undo": "可以，随时修改或清空；在您保存或分享之前，窗口中的内容不会传出。",
+          "tip": "旋转手机屏幕后，已输入的内容仍会保留。"
+        },
+        "e-note": {
+          "one": "附加说明（可选）。",
+          "what": "放在描述下方的第二行文字，例如本次计时的备注。留空时不写入。",
+          "why": "用于补充仅靠时间本身无法说明的信息。",
+          "next": "预览会立即显示该内容。",
+          "undo": "可以，随时修改或清空；在您保存或分享之前，窗口中的内容不会传出。"
+        },
+        "e-preview": {
+          "one": "将要保存或分享的准确文本。",
+          "what": "显示描述与备注、一行测量的日期与时间，随后每位参与者占一行，列出总时间以及按记录顺序排列的分圈时间。",
+          "why": "保存或分享前请先阅读：此处显示的内容就是将从窗口输出的内容。",
+          "next": "它会跟随上方两个输入框实时更新。其中的时间为打开此窗口那一刻的值，即使背后的秒表仍在计时。",
+          "tip": "您可以在预览中选中并复制文本。"
+        },
+        "e-save": {
+          "one": "将文本保存为 Downloads 中的文件。",
+          "what": "把预览写成纯文本文件存入 Downloads 文件夹；文件名以 Tourist_stopwatch 开头，包含日期与时间。",
+          "why": "用于在手机上保留本次计时的记录。",
+          "next": "窗口关闭并弹出简短提示，说明已保存的文件名或保存失败。",
+          "undo": "再次保存会生成一个新文件。不需要的文件会留在 Downloads 中，直到您前去删除。",
+          "shortcut": "外接键盘上，只要窗口内的按钮没有获得焦点，按 [[Enter]] 即可保存。"
+        },
+        "e-send": {
+          "one": "将文本交给其他应用。",
+          "what": "以预览文本打开系统分享面板，在其中选择接收应用。只有在您选定应用后文本才会传出。",
+          "why": "无需保存文件即可立即将计时结果发给他人。",
+          "next": "窗口关闭并打开分享面板；之后文本将交由您选择的应用处理。",
+          "undo": "未选择应用直接关闭分享面板不会发送任何内容；若已通过其他应用发出，无法从此处撤回。"
+        },
+        "e-help": {
+          "one": "打开本页。",
+          "what": "窗口标题栏上的问号图标会打开本帮助页面。",
+          "why": "无需离开应用或连接网络，即可配图说明此窗口的用法。",
+          "next": "按返回键关闭帮助并返回此窗口。",
+          "shortcut": "在外接键盘上按 [[F1]] 效果相同。"
+        }
+      },
+      "related": [
+        {
+          "help": "stopwatch",
+          "anchor": "e-result",
+          "note": "秒表屏幕以及打开此窗口的按钮。"
+        }
       ]
     }
   }

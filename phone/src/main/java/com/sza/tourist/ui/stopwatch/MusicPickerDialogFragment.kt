@@ -15,11 +15,19 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.sza.tourist.R
 import com.sza.tourist.databinding.DialogMusicPickerBinding
+import com.sza.tourist.domain.model.PermissionStatus
+import com.sza.tourist.domain.model.PermissionTask
 import com.sza.tourist.domain.model.stopwatch.MusicTrackOption
 import com.sza.tourist.domain.usecase.stopwatch.LoadMusicTracksUseCase
 import com.sza.tourist.help.HelpUi
+import com.sza.tourist.ui.common.permissions.PermissionDenialHandler
+import com.sza.tourist.ui.common.permissions.canRequestPermission
+import com.sza.tourist.ui.common.permissions.findPermissionEntry
+import com.sza.tourist.ui.common.permissions.markPermissionRequested
+import com.sza.tourist.ui.common.permissions.permissionRationale
 import com.sza.tourist.ui.dialog.DialogKeyboardDelegate
 import com.sza.tourist.ui.stopwatch.helpers.MusicTrackAdapter
+import com.sza.tourist.util.showBoundToHost
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -75,10 +83,33 @@ class MusicPickerDialogFragment : DialogFragment() {
 
     private fun ensurePermissionAndLoadTracks() {
         val permission = requiredAudioPermission()
-        if (ContextCompat.checkSelfPermission(requireContext(), permission) == PackageManager.PERMISSION_GRANTED) {
+        val ctx = requireContext()
+        if (ContextCompat.checkSelfPermission(ctx, permission) == PackageManager.PERMISSION_GRANTED) {
             loadTracks()
+            return
+        }
+        val hostActivity = activity
+        if (hostActivity != null && hostActivity.canRequestPermission(permission)) {
+            val titleRes = if (permission == Manifest.permission.READ_MEDIA_AUDIO) {
+                R.string.perm_title_read_media_audio
+            } else {
+                R.string.perm_title_read_external_storage
+            }
+            MaterialAlertDialogBuilder(ctx)
+                .setTitle(titleRes)
+                .setMessage(ctx.permissionRationale(permission, PermissionTask.STOPWATCH_MUSIC))
+                .setPositiveButton(R.string.grant_permission) { _, _ ->
+                    ctx.markPermissionRequested(permission)
+                    requestAudioPermission.launch(permission)
+                }
+                .setNegativeButton(R.string.cancel) { _, _ -> loadTracks() }
+                .setOnCancelListener { loadTracks() }
+                .showBoundToHost(ctx)
         } else {
-            requestAudioPermission.launch(permission)
+            hostActivity?.findPermissionEntry(permission)?.let { entry ->
+                PermissionDenialHandler.handle(hostActivity, entry, PermissionStatus.PERMANENTLY_DENIED)
+            }
+            loadTracks()
         }
     }
 

@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Layout for SettingsDropdownRow compound view.
-  Title, then a Material outlined field (TextInputLayout + read-only TextInputEditText)
+  Title + inline helper, then a Material outlined field (TextInputLayout + read-only TextInputEditText)
   that opens the row's own modal option list.
-  The help icon of the source stays behind with the in-app help (S0014).
+  Replaces raw <Spinner> usage in settings and dialog surfaces (S0567, ADR-1).
+  Title and helper share the sdr_titleCluster wrapper so value text mode can stretch the label column
+  without ever detaching the helper icon from the title it explains.
 -->
 <merge xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
@@ -14,6 +16,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <!-- Title line: title + helper inline. -->
         <LinearLayout
             android:id="@+id/sdr_titleLine"
             android:layout_width="match_parent"
@@ -21,12 +24,24 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <LinearLayout
+            <com.sza.tourist.ui.common.widget.SettingsTitleLine
                 android:id="@+id/sdr_titleCluster"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
+
+                <!-- Optional leading feature icon (S4570). Decorative; inside the cluster so it stays
+                     with the caption in the stacked, inline and value text forms alike. -->
+                <ImageView
+                    android:id="@+id/sdr_icon"
+                    android:layout_width="@dimen/settings_help_icon_size"
+                    android:layout_height="@dimen/settings_help_icon_size"
+                    android:layout_marginEnd="@dimen/settings_help_icon_margin"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    app:tint="?attr/colorOnSurfaceVariant"
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/sdr_title"
@@ -34,8 +49,23 @@
                     android:layout_height="wrap_content"
                     android:textSize="@dimen/toggler_title_text_size" />
 
-            </LinearLayout>
+                <ImageButton
+                    android:id="@+id/sdr_iconHelp"
+                    android:layout_width="@dimen/settings_help_icon_size"
+                    android:layout_height="@dimen/settings_help_icon_size"
+                    android:layout_marginStart="@dimen/settings_help_icon_margin"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription=""
+                    android:focusable="true"
+                    android:src="@drawable/ic_help_outline"
+                    app:tint="@color/text_color_secondary"
+                    android:visibility="gone" />
 
+            </com.sza.tourist.ui.common.widget.SettingsTitleLine>
+
+            <!-- Value text mode: the chosen entry sits at the end of the title line, matching the
+                 SettingsSelectionRow rows (Language, Device profile) it shares a section with. -->
             <TextView
                 android:id="@+id/sdr_valueText"
                 android:layout_width="wrap_content"
@@ -65,7 +95,7 @@
     </LinearLayout>
 
     <!--
-      A custom end icon instead of the ExposedDropdownMenu style, because that style hands the
+      S1390: a custom end icon instead of the ExposedDropdownMenu style, because that style hands the
       click to AutoCompleteTextView.showDropDown() and its non-modal popup is unreachable by D-pad and
       invisible to accessibility. The row opens a modal ListPopupWindow itself.
     -->
@@ -92,6 +122,9 @@
 
     </com.google.android.material.textfield.TextInputLayout>
 
+    <!-- Shown only in value text mode, in place of the outlined field. The glyph is the value-row
+         chevron, not the field's drop-down caret, so a value text row is indistinguishable from the
+         SettingsSelectionRow rows beside it (ARCHITECTURE.md: chevron '>' = value). -->
     <ImageView
         android:id="@+id/sdr_valueTextIcon"
         android:layout_width="@dimen/settings_help_icon_size"

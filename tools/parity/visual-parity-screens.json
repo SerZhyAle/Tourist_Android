@@ -1,0 +1,581 @@
+{
+  "$comment": "Screen matrix for tools/parity/capture-visual-parity.ps1 (TOURST-0119). Every screen compares FMS_A (original) against Tourist (copy) in the same state, except lights (touristOnly).",
+  "geo": {
+    "lon": 0.0,
+    "lat": 0.0
+  },
+  "screens": [
+    {
+      "id": "dashboard-permission-card",
+      "title": "Dashboard - permission card",
+      "target": "phone",
+      "formFactors": ["portrait", "landscape"],
+      "grantPermissions": false,
+      "fms": {
+        "start": "com.sza.fastmediasorter.ui.tourist.TouristInfoActivity",
+        "expect": "TouristInfoActivity",
+        "settle": 3
+      },
+      "tourist": {
+        "start": "com.sza.tourist.ui.tourist.TouristInfoActivity",
+        "expect": "TouristInfoActivity",
+        "settle": 3
+      }
+    },
+    {
+      "id": "dashboard-hero-compass",
+      "title": "Dashboard - hero compass",
+      "target": "phone",
+      "formFactors": ["portrait", "landscape"],
+      "grantPermissions": true,
+      "geo": true,
+      "fms": {
+        "start": "com.sza.fastmediasorter.ui.tourist.TouristInfoActivity",
+        "expect": "TouristInfoActivity",
+        "settle": 5,
+        "steps": [
+          { "scrollTop": true },
+          { "wait": 1 }
+        ]
+      },
+      "tourist": {
+        "start": "com.sza.tourist.ui.tourist.TouristInfoActivity",
+        "expect": "TouristInfoActivity",
+        "settle": 5,
+        "steps": [
+          { "scrollTop": true },
+          { "wait": 1 }
+        ]
+      }
+    },
+    {
+      "id": "dashboard-grid",
+      "title": "Dashboard - tiles grid",
+      "target": "phone",
+      "formFactors": ["portrait", "landscape"],
+      "grantPermissions": true,
+      "geo": true,
+      "fms": {
+        "start": "com.sza.fastmediasorter.ui.tourist.TouristInfoActivity",
+        "expect": "TouristInfoActivity",
+        "settle": 5,
+        "steps": [
+          { "scrollTop": true },
+          { "swipe": "up" },
+          { "wait": 1 }
+        ]
+      },
+      "tourist": {
+        "start": "com.sza.tourist.ui.tourist.TouristInfoActivity",
+        "expect": "TouristInfoActivity",
+        "settle": 5,
+        "steps": [
+          { "scrollTop": true },
+          { "swipe": "up" },
+          { "wait": 1 }
+        ]
+      }
+    },
+    {
+      "id": "dashboard-action-bar",
+      "title": "Dashboard - action bar",
+      "target": "phone",
+      "formFactors": ["portrait", "landscape"],
+      "grantPermissions": true,
+      "geo": true,
+      "fms": {
+        "start": "com.sza.fastmediasorter.ui.tourist.TouristInfoActivity",
+        "expect": "TouristInfoActivity",
+        "settle": 5,
+        "steps": [
+          { "swipe": "up" },
+          { "swipe": "up" },
+          { "wait": 1 }
+        ]
+      },
+      "tourist": {
+        "start": "com.sza.tourist.ui.tourist.TouristInfoActivity",
+        "expect": "TouristInfoActivity",
+        "settle": 5,
+        "steps": [
+          { "swipe": "up" },
+          { "swipe": "up" },
+          { "wait": 1 }
+        ]
+      }
+    },
+    {
+      "id": "counter",
+      "title": "Counter",
+      "target": "phone",
+      "formFactors": ["portrait", "landscape"],
+      "grantPermissions": true,
+      "fms": {
+        "start": "com.sza.fastmediasorter.ui.tourist.counter.TouristCounterActivity",
+        "expect": "TouristCounterActivity",
+        "settle": 2,
+        "steps": [
+          { "tapId": "btnPlusOne" },
+          { "tapId": "btnPlusOne" },
+          { "tapId": "btnPlusOne" }
+        ]
+      },
+      "tourist": {
+        "start": "com.sza.tourist.ui.tourist.counter.TouristCounterActivity",
+        "expect": "TouristCounterActivity",
+        "settle": 2,
+        "steps": [
+          { "tapId": "btnPlusOne" },
+          { "tapId": "btnPlusOne" },
+          { "tapId": "btnPlusOne" }
+        ]
+      }
+    },
+    {
+      "id": "counter-dialog-start",
+      "title": "Counter - start value dialog",
+      "target": "phone",
+      "formFactors": ["portrait", "landscape"],
+      "grantPermissions": true,
+      "fms": {
+        "start": "com.sza.fastmediasorter.ui.tourist.counter.TouristCounterActivity",
+        "expect": "TouristCounterActivity",
+        "settle": 2,
+        "steps": [
+          { "tapId": "btnStartValue", "scroll": true },
+          { "wait": 1 }
+        ]
+      },
+      "tourist": {
+        "start": "com.sza.tourist.ui.tourist.counter.TouristCounterActivity",
+        "expect": "TouristCounterActivity",
+        "settle": 2,
+        "steps": [
+          { "tapId": "btnStartValue", "scroll": true },
+          { "wait": 1 }
+        ]
+      }
+    },
+    {
+      "id": "counter-dialog-reset",
+      "title": "Counter - reset dialog",
+      "target": "phone",
+      "formFactors": ["portrait", "landscape"],
+      "grantPermissions": true,
+      "fms": {
+        "start": "com.sza.fastmediasorter.ui.tourist.counter.TouristCounterActivity",
+        "expect": "TouristCounterActivity",
+        "settle": 2,
+        "steps": [
+          { "tapId": "btnPlusOne" },
+          { "tapId": "btnReset", "scroll": true },
+          { "wait": 1 }
+        ]
+      },
+      "tourist": {
+        "start": "com.sza.tourist.ui.tourist.counter.TouristCounterActivity",
+        "expect": "TouristCounterActivity",
+        "settle": 2,
+        "steps": [
+          { "tapId": "btnPlusOne" },
+          { "tapId": "btnReset", "scroll": true },
+          { "wait": 1 }
+        ]
+      }
+    },
+    {
+      "id": "stopwatch-two-regions",
+      "title": "Stopwatch - two regions",
+      "target": "phone",
+      "formFactors": ["portrait", "landscape"],
+      "grantPermissions": true,
+      "fms": {
+        "start": "com.sza.fastmediasorter.ui.stopwatch.StopwatchActivity",
+        "expect": "StopwatchActivity",
+        "settle": 2,
+        "seed": {
+          "fmsSettings": {
+            "enable_stopwatch": true,
+            "stopwatch_participant_count": 2
+          }
+        },
+        "steps": [
+          { "wait": 2 },
+          { "tapId": "btnStopwatchStartAll" },
+          { "wait": 2 }
+        ]
+      },
+      "tourist": {
+        "start": "com.sza.tourist.ui.stopwatch.StopwatchActivity",
+        "expect": "StopwatchActivity",
+        "settle": 2,
+        "seed": {
+          "sharedPrefs": {
+            "settings": {
+              "stopwatch_participant_count": 2
+            }
+          }
+        },
+        "steps": [
+          { "wait": 2 },
+          { "tapId": "btnStopwatchStartAll" },
+          { "wait": 2 }
+        ]
+      }
+    },
+    {
+      "id": "stopwatch-settings",
+      "title": "Stopwatch - settings",
+      "target": "phone",
+      "formFactors": ["portrait", "landscape"],
+      "grantPermissions": true,
+      "fms": {
+        "start": "com.sza.fastmediasorter.ui.stopwatch.StopwatchActivity",
+        "expect": "SettingsActivity",
+        "settle": 2,
+        "seed": {
+          "fmsSettings": {
+            "enable_stopwatch": true,
+            "stopwatch_participant_count": 2
+          }
+        },
+        "steps": [
+          { "wait": 2 },
+          { "tapId": "btnStopwatchSettings" },
+          { "wait": 1.5 }
+        ]
+      },
+      "tourist": {
+        "start": "com.sza.tourist.ui.stopwatch.StopwatchActivity",
+        "expect": "StopwatchActivity",
+        "settle": 2,
+        "seed": {
+          "sharedPrefs": {
+            "settings": {
+              "stopwatch_participant_count": 2
+            }
+          }
+        },
+        "steps": [
+          { "wait": 2 },
+          { "tapId": "btnStopwatchSettings" },
+          { "wait": 1.5 }
+        ]
+      }
+    },
+    {
+      "id": "stopwatch-result",
+      "title": "Stopwatch - result dialog",
+      "target": "phone",
+      "formFactors": ["portrait", "landscape"],
+      "grantPermissions": true,
+      "fms": {
+        "start": "com.sza.fastmediasorter.ui.stopwatch.StopwatchActivity",
+        "expect": "StopwatchActivity",
+        "settle": 2,
+        "seed": {
+          "fmsSettings": {
+            "enable_stopwatch": true,
+            "stopwatch_participant_count": 2
+          }
+        },
+        "steps": [
+          { "wait": 2 },
+          { "tapId": "btnStopwatchStartAll" },
+          { "wait": 2 },
+          { "tapId": "btnStopwatchResult" },
+          { "wait": 1.5 }
+        ]
+      },
+      "tourist": {
+        "start": "com.sza.tourist.ui.stopwatch.StopwatchActivity",
+        "expect": "StopwatchActivity",
+        "settle": 2,
+        "seed": {
+          "sharedPrefs": {
+            "settings": {
+              "stopwatch_participant_count": 2
+            }
+          }
+        },
+        "steps": [
+          { "wait": 2 },
+          { "tapId": "btnStopwatchStartAll" },
+          { "wait": 2 },
+          { "tapId": "btnStopwatchResult" },
+          { "wait": 1.5 }
+        ]
+      }
+    },
+    {
+      "id": "sos",
+      "title": "SOS",
+      "target": "phone",
+      "formFactors": ["portrait", "landscape"],
+      "grantPermissions": true,
+      "avoidWhite": true,
+      "fms": {
+        "start": "com.sza.fastmediasorter.ui.sos.SosActivity",
+        "expect": "SosActivity",
+        "settle": 3,
+        "cleanup": [
+          { "tapId": "btnSosStop" }
+        ]
+      },
+      "tourist": {
+        "start": "com.sza.tourist.ui.sos.SosActivity",
+        "expect": "SosActivity",
+        "settle": 3,
+        "cleanup": [
+          { "tapId": "btnSosStop" }
+        ]
+      }
+    },
+    {
+      "id": "front-flashlight",
+      "title": "Front flashlight",
+      "target": "phone",
+      "formFactors": ["portrait", "landscape"],
+      "grantPermissions": true,
+      "fms": {
+        "start": "com.sza.fastmediasorter.ui.flashlight.FrontFlashlightActivity",
+        "expect": "FrontFlashlightActivity",
+        "settle": 2
+      },
+      "tourist": {
+        "start": "com.sza.tourist.ui.flashlight.FrontFlashlightActivity",
+        "expect": "FrontFlashlightActivity",
+        "settle": 2
+      }
+    },
+    {
+      "id": "front-flashlight-color-picker",
+      "title": "Front flashlight - colour picker",
+      "target": "phone",
+      "formFactors": ["portrait", "landscape"],
+      "grantPermissions": true,
+      "fms": {
+        "start": "com.sza.fastmediasorter.ui.flashlight.FrontFlashlightActivity",
+        "expect": "FrontFlashlightActivity",
+        "settle": 2,
+        "steps": [
+          { "tapId": "btnColor" },
+          { "wait": 1 }
+        ]
+      },
+      "tourist": {
+        "start": "com.sza.tourist.ui.flashlight.FrontFlashlightActivity",
+        "expect": "FrontFlashlightActivity",
+        "settle": 2,
+        "steps": [
+          { "tapId": "btnColor" },
+          { "wait": 1 }
+        ]
+      }
+    },
+    {
+      "id": "water-flashlight",
+      "title": "Water flashlight",
+      "target": "phone",
+      "formFactors": ["portrait", "landscape"],
+      "grantPermissions": true,
+      "fms": {
+        "start": "com.sza.fastmediasorter.ui.flashlight.WaterFlashlightActivity",
+        "expect": "WaterFlashlightActivity",
+        "settle": 2
+      },
+      "tourist": {
+        "start": "com.sza.tourist.ui.flashlight.WaterFlashlightActivity",
+        "expect": "WaterFlashlightActivity",
+        "settle": 2
+      }
+    },
+    {
+      "id": "lights",
+      "title": "Lights hub (Tourist only)",
+      "target": "phone",
+      "formFactors": ["portrait", "landscape"],
+      "touristOnly": true,
+      "grantPermissions": true,
+      "tourist": {
+        "start": "com.sza.tourist.ui.flashlight.LightsActivity",
+        "expect": "LightsActivity",
+        "settle": 2
+      }
+    },
+    {
+      "id": "settings",
+      "title": "Settings",
+      "target": "phone",
+      "formFactors": ["portrait", "landscape"],
+      "grantPermissions": true,
+      "fms": {
+        "start": "com.sza.fastmediasorter.ui.settings.SettingsActivity",
+        "extras": [
+          { "type": "int", "key": "extra_initial_tab", "value": 3 },
+          { "type": "string", "key": "extra_expand_section", "value": "additional_programs" }
+        ],
+        "expect": "SettingsActivity",
+        "settle": 2.5
+      },
+      "tourist": {
+        "start": "com.sza.tourist.ui.settings.SettingsActivity",
+        "expect": "SettingsActivity",
+        "settle": 2.5
+      }
+    },
+    {
+      "id": "widgets",
+      "title": "Home-screen widgets",
+      "target": "phone",
+      "formFactors": ["portrait", "landscape"],
+      "mode": "widgets",
+      "grantPermissions": true,
+      "fms": {
+        "appLabel": "FastMediaSorter",
+        "settle": 2
+      },
+      "tourist": {
+        "appLabel": "Tourist",
+        "settle": 2
+      }
+    },
+    {
+      "id": "watch-program-list",
+      "title": "Watch - program list",
+      "target": "wear",
+      "formFactors": ["round"],
+      "grantPermissions": true,
+      "fms": {
+        "start": "com.sza.fastmediasorter.wear.MainActivity",
+        "destination": "APPS",
+        "expect": "MainActivity",
+        "settle": 2.5
+      },
+      "tourist": {
+        "start": "com.sza.tourist.wear.MainActivity",
+        "destination": "HOME",
+        "expect": "MainActivity",
+        "settle": 2.5
+      }
+    },
+    {
+      "id": "watch-dashboard",
+      "title": "Watch - Tourist dashboard",
+      "target": "wear",
+      "formFactors": ["round"],
+      "grantPermissions": true,
+      "geo": true,
+      "fms": {
+        "start": "com.sza.fastmediasorter.wear.MainActivity",
+        "destination": "TOURIST",
+        "expect": "MainActivity",
+        "settle": 3
+      },
+      "tourist": {
+        "start": "com.sza.tourist.wear.MainActivity",
+        "destination": "TOURIST",
+        "expect": "MainActivity",
+        "settle": 3
+      }
+    },
+    {
+      "id": "watch-counter",
+      "title": "Watch - counter",
+      "target": "wear",
+      "formFactors": ["round"],
+      "grantPermissions": true,
+      "fms": {
+        "start": "com.sza.fastmediasorter.wear.MainActivity",
+        "destination": "TOURIST",
+        "expect": "MainActivity",
+        "settle": 2.5,
+        "steps": [
+          { "tapWearTextRes": "wear_tourist_counter", "scroll": true },
+          { "wait": 1.5 }
+        ]
+      },
+      "tourist": {
+        "start": "com.sza.tourist.wear.MainActivity",
+        "destination": "TOURIST",
+        "expect": "MainActivity",
+        "settle": 2.5,
+        "steps": [
+          { "tapWearTextRes": "wear_tourist_counter", "scroll": true },
+          { "wait": 1.5 }
+        ]
+      }
+    },
+    {
+      "id": "watch-stopwatch",
+      "title": "Watch - stopwatch",
+      "target": "wear",
+      "formFactors": ["round"],
+      "grantPermissions": true,
+      "fms": {
+        "start": "com.sza.fastmediasorter.wear.MainActivity",
+        "destination": "STOPWATCH",
+        "expect": "MainActivity",
+        "settle": 2.5
+      },
+      "tourist": {
+        "start": "com.sza.tourist.wear.MainActivity",
+        "destination": "STOPWATCH",
+        "expect": "MainActivity",
+        "settle": 2.5
+      }
+    },
+    {
+      "id": "watch-sos",
+      "title": "Watch - SOS",
+      "target": "wear",
+      "formFactors": ["round"],
+      "grantPermissions": true,
+      "avoidWhite": true,
+      "fms": {
+        "start": "com.sza.fastmediasorter.wear.MainActivity",
+        "destination": "SOS",
+        "expect": "MainActivity",
+        "settle": 2.5
+      },
+      "tourist": {
+        "start": "com.sza.tourist.wear.MainActivity",
+        "destination": "SOS",
+        "expect": "MainActivity",
+        "settle": 2.5
+      }
+    },
+    {
+      "id": "watch-water-flashlight",
+      "title": "Watch - water flashlight",
+      "target": "wear",
+      "formFactors": ["round"],
+      "grantPermissions": true,
+      "fms": {
+        "start": "com.sza.fastmediasorter.wear.MainActivity",
+        "destination": "WATER_FLASHLIGHT",
+        "expect": "MainActivity",
+        "settle": 2.5
+      },
+      "tourist": {
+        "start": "com.sza.tourist.wear.MainActivity",
+        "destination": "WATER_FLASHLIGHT",
+        "expect": "MainActivity",
+        "settle": 2.5
+      }
+    },
+    {
+      "id": "watch-face",
+      "title": "Watch - watch face",
+      "target": "watchface",
+      "formFactors": ["round"],
+      "mode": "watchface",
+      "fms": {
+        "settle": 2
+      },
+      "tourist": {
+        "settle": 2
+      }
+    }
+  ]
+}

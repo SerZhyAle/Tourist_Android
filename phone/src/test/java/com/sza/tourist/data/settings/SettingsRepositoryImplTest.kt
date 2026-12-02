@@ -1,7 +1,10 @@
 package com.sza.tourist.data.settings
 
 import android.app.Application
+import android.content.Context
+import com.sza.tourist.core.theme.ColorThemePrefs
 import com.sza.tourist.domain.model.AppSettings
+import com.sza.tourist.domain.model.PowerSavingTrigger
 import com.sza.tourist.domain.model.UnitSystem
 import com.sza.tourist.domain.model.sos.SosMode
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -36,6 +39,7 @@ class SettingsRepositoryImplTest {
 
         assertEquals(UnitSystem.DEFAULT, settings.unitSystem)
         assertTrue(settings.preventSleep)
+        assertEquals(AppSettings.DEFAULT_COLOR_THEME, settings.colorTheme)
         assertEquals(AppSettings.FRONT_FLASHLIGHT_DEFAULT_COLOR, settings.frontFlashlightColor)
         assertFalse(settings.flashlightShortcutNotificationEnabled)
         assertEquals(SosMode.ALL, settings.sosMode)
@@ -43,6 +47,8 @@ class SettingsRepositoryImplTest {
         assertFalse(settings.stopwatchMusicEnabled)
         assertEquals("", settings.stopwatchMusicUri)
         assertTrue(settings.stopwatchVolumeKeysControl)
+        assertFalse(settings.disableAnimations)
+        assertEquals(PowerSavingTrigger.DEFAULT, settings.powerSavingTrigger)
     }
 
     @Test
@@ -50,6 +56,7 @@ class SettingsRepositoryImplTest {
         SettingsRepositoryImpl(application).updateSettings {
             it.copy(
                 unitSystem = UnitSystem.IMPERIAL,
+                colorTheme = "DARK_BLUE",
                 frontFlashlightColor = 0xFF2196F3.toInt(),
                 flashlightShortcutNotificationEnabled = true,
                 sosMode = SosMode.LIGHT_ONLY,
@@ -57,12 +64,16 @@ class SettingsRepositoryImplTest {
                 stopwatchMusicEnabled = true,
                 stopwatchMusicUri = "content://media/external/audio/media/42",
                 stopwatchVolumeKeysControl = false,
+                disableAnimations = true,
+                powerSavingTrigger = PowerSavingTrigger.BELOW_10,
             )
         }
 
         val reread = SettingsRepositoryImpl(application).getSettings().first()
 
         assertEquals(UnitSystem.IMPERIAL, reread.unitSystem)
+        assertEquals("DARK_BLUE", reread.colorTheme)
+        assertEquals("DARK_BLUE", ColorThemePrefs.getMode(application))
         assertEquals(0xFF2196F3.toInt(), reread.frontFlashlightColor)
         assertTrue(reread.flashlightShortcutNotificationEnabled)
         assertEquals(SosMode.LIGHT_ONLY, reread.sosMode)
@@ -70,6 +81,8 @@ class SettingsRepositoryImplTest {
         assertTrue(reread.stopwatchMusicEnabled)
         assertEquals("content://media/external/audio/media/42", reread.stopwatchMusicUri)
         assertFalse(reread.stopwatchVolumeKeysControl)
+        assertTrue(reread.disableAnimations)
+        assertEquals(PowerSavingTrigger.BELOW_10, reread.powerSavingTrigger)
     }
 
     @Test
@@ -99,5 +112,43 @@ class SettingsRepositoryImplTest {
 
         assertFalse(settings.preventSleep)
         assertTrue(settings.flashlightShortcutNotificationEnabled)
+    }
+
+    @Test
+    fun `stored colorTheme outside the nine normalizes to AUTO`() = runTest {
+        application.getSharedPreferences("settings", Context.MODE_PRIVATE)
+            .edit()
+            .putString("color_theme", "NONEXISTENT_THEME")
+            .apply()
+
+        val settings = SettingsRepositoryImpl(application).getSettings().first()
+
+        assertEquals("AUTO", settings.colorTheme)
+        assertEquals("AUTO", ColorThemePrefs.getMode(application))
+    }
+
+    @Test
+    fun `legacy appearance Dark preference survives update unchanged`() = runTest {
+        application.getSharedPreferences("appearance", Context.MODE_PRIVATE)
+            .edit()
+            .putInt("theme", 2)
+            .apply()
+
+        val settings = SettingsRepositoryImpl(application).getSettings().first()
+
+        assertEquals("DARK", settings.colorTheme)
+        assertEquals("DARK", ColorThemePrefs.getMode(application))
+    }
+
+    @Test
+    fun `unknown stored power_saving_trigger resolves to default`() = runTest {
+        application.getSharedPreferences("settings", Context.MODE_PRIVATE)
+            .edit()
+            .putString("power_saving_trigger", "FUTURE_VALUE")
+            .apply()
+
+        val settings = SettingsRepositoryImpl(application).getSettings().first()
+
+        assertEquals(PowerSavingTrigger.DEFAULT, settings.powerSavingTrigger)
     }
 }

@@ -16,6 +16,7 @@
         android:layout_height="?actionBarSize"
         app:navigationIcon="@drawable/ic_arrow_back"
         app:navigationContentDescription="@string/back"
+        app:stbTitleIcon="@drawable/ic_stopwatch"
         app:title="@string/stopwatch_title" />
 
     <FrameLayout
@@ -108,15 +109,18 @@
                     android:valueTo="15" />
             </LinearLayout>
 
-            <com.sza.tourist.ui.common.widget.CommandFlowLayout
+            <LinearLayout
+                android:gravity="center"
                 android:id="@+id/stopwatchActionBar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
                 android:padding="@dimen/margin_small">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnStopwatchStartAll"
-                    style="@style/Widget.Tourist.Button.Command"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/margin_tiny"
@@ -127,7 +131,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnStopwatchResetAll"
-                    style="@style/Widget.Tourist.Button.Command"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/margin_tiny"
@@ -139,7 +143,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnStopwatchResult"
-                    style="@style/Widget.Tourist.Button.Command"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/margin_tiny"
@@ -150,7 +154,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnStopwatchSettings"
-                    style="@style/Widget.Tourist.Button.Command"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:clickable="true"
@@ -161,7 +165,7 @@
                     app:icon="@drawable/ic_settings"
                     app:iconGravity="textStart"
                     app:iconPadding="0dp" />
-            </com.sza.tourist.ui.common.widget.CommandFlowLayout>
+            </LinearLayout>
         </LinearLayout>
     </FrameLayout>
 </LinearLayout>

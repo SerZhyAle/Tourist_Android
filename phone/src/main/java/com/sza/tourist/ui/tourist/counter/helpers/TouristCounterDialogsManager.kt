@@ -23,7 +23,6 @@ class TouristCounterDialogsManager(
             .setPositiveButton(R.string.tourist_counter_reset) { _, _ -> onConfirm() }
             .setNegativeButton(R.string.cancel, null)
             .showBoundToHost(context)
-            ?.let { com.sza.tourist.ui.common.widget.DialogCommandPolicy.apply(it, destructive = true) }
     }
 
     fun confirmClearHistory(onConfirm: () -> Unit) {
@@ -32,7 +31,6 @@ class TouristCounterDialogsManager(
             .setPositiveButton(R.string.tourist_counter_clear_history) { _, _ -> onConfirm() }
             .setNegativeButton(R.string.cancel, null)
             .showBoundToHost(context)
-            ?.let { com.sza.tourist.ui.common.widget.DialogCommandPolicy.apply(it, destructive = true) }
     }
 
     /** A blank or out-of-range entry keeps the dialog open with an error rather than silently doing nothing. */
@@ -62,7 +60,6 @@ class TouristCounterDialogsManager(
         HelpUi.bindDialogKey(dialog, context, "counter.start")
         dialog.setOnShowListener {
             dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener { submit() }
-            com.sza.tourist.ui.common.widget.DialogCommandPolicy.apply(dialog)
         }
         dialog.showBoundToHost(context)
     }

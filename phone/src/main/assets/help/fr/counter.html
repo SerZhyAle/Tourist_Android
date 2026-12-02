@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Aide - Compteur</title>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sza-kit.css">
+<link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
+</head>
+<body class="help">
+<main class="container">
+<nav class="help-crumbs" aria-label="Index de l&#39;aide">
+  <a href="index.html">Index de l&#39;aide</a><span class="sep" aria-hidden="true">/</span><span>Compteur</span>
+</nav>
+<header class="hero">
+  <p class="kicker">Aide de l&#39;&#233;cran</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="Touriste">Compteur</h1>
+  <p class="lead">Le compteur compte tout ce que vous relevez &#224; la main en chemin. Chaque unit&#233; est un appui sur <b>+1</b> ; le total est conserv&#233; quand vous quittez l&#39;&#233;cran ou fermez l&#39;app. Ouvrez-le depuis le tableau de bord : touchez la tuile <b>Compteur</b>, puis la grande carte.</p>
+</header>
+<figure class="shot">
+  <div class="frame">
+    <img class="on-dark" src="../en/img/counter-dark.jpg" width="540" height="768" alt="L&#39;&#233;cran Compteur : le total en grands chiffres avec le nombre de d&#233;part dessous, les boutons -1 et +1, l&#39;interrupteur Autres boutons : +3 &#224; +1000, les boutons Nombre de d&#233;part et R&#233;initialiser, et la liste Historique ; le bouton d&#39;aide est en haut &#224; droite.">
+    <img class="on-light" src="../en/img/counter-light.jpg" width="540" height="768" alt="">
+      <a class="pin" style="--x:90.04%;--y:27.86%" href="#e-value" aria-label="1, Le compteur">1</a>
+      <a class="pin" style="--x:36.99%;--y:49.22%" href="#e-plus-one" aria-label="2, Ajouter un">2</a>
+      <a class="pin" style="--x:13.66%;--y:49.22%" href="#e-minus-one" aria-label="3, Soustraire un">3</a>
+      <a class="pin" style="--x:90.04%;--y:60.03%" href="#e-extra-steps" aria-label="4, Autres boutons : +3 &#224; +1000">4</a>
+      <a class="pin" style="--x:19.26%;--y:69.6%" href="#e-start" aria-label="5, Nombre de d&#233;part">5</a>
+      <a class="pin" style="--x:45.74%;--y:69.6%" href="#e-reset" aria-label="6, R&#233;initialiser">6</a>
+      <a class="pin" style="--x:90.04%;--y:82.55%" href="#e-history" aria-label="7, Historique">7</a>
+      <a class="pin" style="--x:94.12%;--y:13.74%" href="#e-help" aria-label="8, Aide (F1)">8</a>
+  </div>
+  <figcaption>Contenu de d&#233;monstration. S&#233;lectionnez un num&#233;ro pour lire la description de cette partie de l&#39;&#233;cran.</figcaption>
+</figure>
+<h2>Dans cet ordre</h2>
+<ol class="order">
+  <li>Lisez le total <a class="ref" href="#e-value">1</a> : le grand chiffre est le compte en cours, avec la valeur de d&#233;part dessous.</li>
+  <li>Si le comptage ne doit pas partir de 0, appuyez d&#39;abord sur <b>Nombre de d&#233;part</b> <a class="ref" href="#e-start">5</a> : le nombre saisi devient aussit&#244;t le total.</li>
+  <li>Touchez <b>+1</b> <a class="ref" href="#e-plus-one">2</a> &#224; chaque &#233;l&#233;ment compt&#233;, et <b>-1</b> <a class="ref" href="#e-minus-one">3</a> pour corriger une erreur.</li>
+  <li>Pour de plus grands pas, activez <b>Autres boutons : +3 &#224; +1000</b> <a class="ref" href="#e-extra-steps">4</a> et utilisez les boutons suppl&#233;mentaires.</li>
+  <li>Une fois un comptage termin&#233;, appuyez sur <b>R&#233;initialiser</b> <a class="ref" href="#e-reset">6</a> et confirmez : le total va dans l&#39;historique et le compteur revient &#224; la valeur de d&#233;part.</li>
+  <li>Consultez les r&#233;sultats pr&#233;c&#233;dents dans <b>Historique</b> <a class="ref" href="#e-history">7</a> ; le bouton <b>Effacer</b> vide la liste apr&#232;s confirmation.</li>
+  <li>Appuyez sur <a class="ref" href="#e-help">8</a> pour relire cette page.</li>
+</ol>
+<h2>Les &#233;l&#233;ments</h2>
+<div class="elements">
+  <details class="el" id="e-value">
+    <summary><span class="mk">1</span><span><span class="name">Le compteur</span><span class="one">Le total en cours, en grands chiffres.</span></span></summary>
+    <div class="full">
+      <p>Affiche le nombre compt&#233;, la valeur de d&#233;part dessous et, d&#232;s que vous avez compt&#233; depuis la derni&#232;re r&#233;initialisation, l&#39;heure de d&#233;but de ce comptage.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>C&#39;est le chiffre principal &#224; lire : la tuile <b>Compteur</b> du tableau de bord affiche le m&#234;me total.</dd>
+        <dt>Ensuite</dt><dd>Change aussit&#244;t &#224; chaque bouton et chaque modification est enregistr&#233;e.</dd>
+        <dt>Annuler</dt><dd>Ne descend jamais sous 0 et s&#39;arr&#234;te &#224; 999999999 ; <b>-1</b> retire une unit&#233; et <b>R&#233;initialiser</b> revient au nombre de d&#233;part.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-plus-one">
+    <summary><span class="mk">2</span><span><span class="name">Ajouter un</span><span class="one">Ajoute un au total.</span></span></summary>
+    <div class="full">
+      <p>Le grand bouton &#224; droite. Chaque appui ajoute aussit&#244;t 1 au total.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Utilisez-le pour chaque &#233;l&#233;ment compt&#233;.</dd>
+        <dt>Ensuite</dt><dd>Le chiffre se met &#224; jour et s&#39;enregistre ; le premier appui apr&#232;s r&#233;initialisation note aussi l&#39;heure de d&#233;but.</dd>
+        <dt>Annuler</dt><dd>Touchez <b>-1</b> pour en retirer un.</dd>
+      </dl>
+      <div class="note"><span class="tag">Astuce</span><p>Avec un clavier ou une croix directionnelle, l&#39;&#233;cran s&#39;ouvre avec le focus sur ce bouton : <kbd>Enter</kbd> ajoute donc un.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-minus-one">
+    <summary><span class="mk">3</span><span><span class="name">Soustraire un</span><span class="one">Retire un du total.</span></span></summary>
+    <div class="full">
+      <p>Le bouton plus petit &#224; gauche. Chaque appui retire 1 ; &#224; 0 il est gris&#233; et sans effet car le compte ne passe jamais sous z&#233;ro.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Sert &#224; corriger une erreur ou annuler un appui de trop.</dd>
+        <dt>Ensuite</dt><dd>Le chiffre est mis &#224; jour et enregistr&#233; aussit&#244;t.</dd>
+        <dt>Annuler</dt><dd>Touchez <b>+1</b> pour le remettre.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-extra-steps">
+    <summary><span class="mk">4</span><span><span class="name">Autres boutons : +3 &#224; +1000</span><span class="one">Affiche des boutons pour de plus grands pas.</span></span></summary>
+    <div class="full">
+      <p>Un interrupteur qui affiche ou masque six boutons suppl&#233;mentaires - <b>+3</b>, <b>+5</b>, <b>+10</b>, <b>+50</b>, <b>+100</b> et <b>+1000</b> - ajoutant chacun autant d&#39;un coup. Ils ne font qu&#39;ajouter ; il n&#39;y a pas de grands boutons pour soustraire.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Utile pour compter par groupes ou atteindre de grands nombres.</dd>
+        <dt>Ensuite</dt><dd>L&#39;&#233;tat de l&#39;interrupteur est m&#233;moris&#233; pour la prochaine ouverture du compteur.</dd>
+        <dt>Annuler</dt><dd>La d&#233;cocher masque les boutons sans changer aucun chiffre.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-start">
+    <summary><span class="mk">5</span><span><span class="name">Nombre de d&#233;part</span><span class="one">D&#233;finit le nombre d&#39;o&#249; part le comptage.</span></span></summary>
+    <div class="full">
+      <p>Ouvre une petite fen&#234;tre avec un champ pour un entier &#224; partir de 0, neuf chiffres au maximum ; <b>OK</b> valide et <b>Annuler</b> ferme sans changement. Ce nombre devient le point de d&#233;part <b>et le total actuel sur-le-champ</b>, et l&#39;ancien total n&#39;est pas enregistr&#233; dans l&#39;historique.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>&#192; utiliser quand le compte ne doit pas partir de 0, par exemple pour reprendre &#224; partir d&#39;un chiffre not&#233; plus t&#244;t.</dd>
+        <dt>Ensuite</dt><dd>Le grand chiffre passe &#224; cette valeur et <b>R&#233;initialiser</b> y reviendra ensuite. Un champ vide laisse la fen&#234;tre ouverte avec le message <b>Saisissez un nombre entier &#224; partir de 0</b>.</dd>
+        <dt>Annuler</dt><dd>Aucune annulation possible, et le compte remplac&#233; ne va pas dans l&#39;historique.</dd>
+      </dl>
+      <div class="note"><span class="tag">Astuce</span><p>La fen&#234;tre poss&#232;de son propre bouton d&#39;aide, et <kbd>F1</kbd> y ouvre aussi cette entr&#233;e.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-reset">
+    <summary><span class="mk">6</span><span><span class="name">R&#233;initialiser</span><span class="one">Cl&#244;t ce comptage et commence le suivant.</span></span></summary>
+    <div class="full">
+      <p>Demande confirmation en rappelant la valeur de d&#233;part ; avec <b>R&#233;initialiser</b>, enregistre le total actuel dans l&#39;historique avec ses heures de d&#233;but et de fin et ram&#232;ne le compteur &#224; la valeur de d&#233;part. <b>Annuler</b> laisse tout tel quel.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Quand un comptage est fini, qu&#39;un nouveau d&#233;marre et que vous souhaitez garder le r&#233;sultat.</dd>
+        <dt>Ensuite</dt><dd>Le grand chiffre affiche de nouveau la valeur de d&#233;part et le comptage clos appara&#238;t en haut de l&#39;historique.</dd>
+        <dt>Annuler</dt><dd>La r&#233;initialisation est irr&#233;versible, mais le comptage clos reste dans l&#39;historique.</dd>
+      </dl>
+      <div class="note"><span class="tag">Astuce</span><p>R&#233;initialiser sans rien avoir compt&#233; depuis la derni&#232;re r&#233;initialisation ou la d&#233;finition du point de d&#233;part n&#39;ajoute rien &#224; l&#39;historique.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-history">
+    <summary><span class="mk">7</span><span><span class="name">Historique</span><span class="one">Comptages termin&#233;s, les plus r&#233;cents en premier.</span></span></summary>
+    <div class="full">
+      <p>Liste chaque comptage clos avec <b>R&#233;initialiser</b> : le total atteint et la plage horaire ; tant qu&#39;il n&#39;y en a aucun, la liste affiche <b>Aucun comptage termin&#233; pour l&#39;instant</b>.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Sert &#224; revoir les r&#233;sultats des comptages pr&#233;c&#233;dents.</dd>
+        <dt>Ensuite</dt><dd><b>Effacer</b> demande <b>Effacer l&#39;historique du compteur ?</b> et efface toutes les lignes apr&#232;s confirmation ; il reste gris&#233; tant que la liste est vide.</dd>
+        <dt>Annuler</dt><dd>L&#39;effacement est irr&#233;versible et ne modifie pas le total en cours.</dd>
+      </dl>
+      <div class="note"><span class="tag">Astuce</span><p>L&#39;historique garde les 100 derniers comptages ; les plus anciens disparaissent en fin de liste.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-help">
+    <summary><span class="mk">8</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">Aide (F1)</span><span class="one">Ouvre cette page.</span></span></summary>
+    <div class="full">
+      <p>Le bouton d&#39;aide en haut &#224; droite ouvre cette page sans quitter l&#39;application.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Elle explique le compteur avec une image, sans r&#233;seau.</dd>
+        <dt>Annuler</dt><dd>L&#39;ouverture ne change rien ; Retour la ferme.</dd>
+        <dt>Raccourci</dt><dd><kbd>F1</kbd> sur un clavier connect&#233; fait de m&#234;me.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-watch">
+    <summary><span class="mk">9</span><span><span class="name">La montre</span> <span class="pill">Sur la montre</span><span class="one">La montre a son propre compteur, ouvert depuis le tableau de bord.</span></span></summary>
+    <div class="full">
+      <p>Sur la montre, le programme <b>Compteur</b> s&#39;ouvre depuis la tuile <b>Compteur</b> du tableau de bord. Il affiche le total en grand, un gros bouton <b>Ajouter un</b> avec un petit <b>Soustraire un</b> &#224; c&#244;t&#233;, l&#39;interrupteur <b>Autres incr&#233;ments</b> pour de grands pas, les puces <b>Nombre de d&#233;part</b> et <b>R&#233;initialiser</b>, et dessous <b>Historique</b> des comptages termin&#233;s. La montre garde son propre total sans le partager avec le t&#233;l&#233;phone.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Compter des personnes, des tours ou autre depuis le poignet sans sortir le t&#233;l&#233;phone.</dd>
+        <dt>Ensuite</dt><dd>Le total change aussit&#244;t et reste gard&#233; apr&#232;s fermeture. <b>R&#233;initialiser</b> et <b>Effacer l&#39;historique</b> demandent d&#39;abord confirmation. La fl&#232;che <b>Retour</b> &#224; gauche ram&#232;ne au tableau de bord et la lune <b>&#201;cran &#233;teint</b> &#224; droite &#233;teint l&#39;&#233;cran jusqu&#39;&#224; un double appui, un appui long ou un bouton de la montre.</dd>
+        <dt>Annuler</dt><dd><b>Soustraire un</b> retire un. Une r&#233;initialisation enregistre le total actuel dans <b>Historique</b> ; <b>Effacer l&#39;historique</b> supprime d&#233;finitivement la liste.</dd>
+      </dl>
+      <div class="note"><span class="tag">Astuce</span><p>Le compteur n&#39;est pr&#233;sent sur la montre que dans l&#39;&#233;dition install&#233;e hors boutique, car il s&#39;ouvre par la tuile du tableau de bord.</p></div>
+    </div>
+  </details>
+</div>
+<h2>Pages li&#233;es</h2>
+<ul class="related">
+  <li><a href="dashboard.html"><b>Tableau de bord Touriste</b><span class="pill">&#201;cran</span><small>L&#39;&#233;cran d&#39;accueil ; sa tuile <b>Compteur</b> montre le m&#234;me total et m&#232;ne ici.</small></a></li>
+  <li><a href="index.html"><b>Index de l&#39;aide</b><small>Retour ram&#232;ne &#224; l&#39;&#233;cran pr&#233;c&#233;dent.</small></a></li>
+</ul>
+<footer class="help-foot">
+  <span>Captur&#233; avec Touriste 2.61.1171.551, 2026-11-17.</span>
+  <a href="index.html">Index de l&#39;aide</a>
+</footer>
+</main>
+</body>
+</html>

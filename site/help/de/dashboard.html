@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Hilfe - Tourist-Dashboard</title>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sza-kit.css">
+<link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
+</head>
+<body class="help">
+<main class="container">
+<nav class="help-crumbs" aria-label="Hilfe&#252;bersicht">
+  <a href="index.html">Hilfe&#252;bersicht</a><span class="sep" aria-hidden="true">/</span><span>Tourist-Dashboard</span>
+</nav>
+<header class="hero">
+  <p class="kicker">Bildschirmhilfe</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="Tourist">Tourist-Dashboard</h1>
+  <p class="lead">Tourist startet auf dem Dashboard mit Schnellzugriff auf <b>Lampen</b>, <b>SOS-Signal</b>, <b>Stoppuhr</b> und <b>Einstellungen</b>. Ein Wert steht gro&#223; auf der gro&#223;en Karte, die &#252;brigen liegen als Kacheln darunter. Dies sind Werte Ihrer Telefonsensoren, kein geeichtes Messger&#228;t. Zur&#252;ck aus jedem Programm f&#252;hrt wieder hierher.</p>
+</header>
+<figure class="shot">
+  <div class="frame">
+    <img class="on-dark" src="../en/img/dashboard-dark.jpg" width="540" height="1200" alt="Der Bildschirm Tourist-Dashboard: die Schnellleiste mit Lampen, Stoppuhr und Einstellungen, die gro&#223;e Karte mit Geschwindigkeit samt Reset-Schaltfl&#228;che, darunter das Kachelraster, unten die Schaltfl&#228;chen Karte, Teilen, Strecke zur&#252;cksetzen und SOS-Signal, und die Hilfe-Schaltfl&#228;che oben rechts.">
+    <img class="on-light" src="../en/img/dashboard-light.jpg" width="540" height="1200" alt="">
+      <a class="pin" style="--x:91.06%;--y:22.12%" href="#e-hero" aria-label="4, Die gro&#223;e Karte">4</a>
+      <a class="pin" style="--x:91.2%;--y:15.88%" href="#e-hero-reset" aria-label="5, Zur&#252;cksetzen">5</a>
+      <a class="pin" style="--x:93%;--y:37.29%" href="#e-tiles" aria-label="6, Das Kachelraster">6</a>
+      <a class="pin" style="--x:10.79%;--y:94.08%" href="#e-map" aria-label="7, Karte">7</a>
+      <a class="pin" style="--x:31.3%;--y:94.08%" href="#e-share" aria-label="8, Teilen">8</a>
+      <a class="pin" style="--x:55.6%;--y:94.08%" href="#e-reset-trip" aria-label="9, Strecke zur&#252;cksetzen">9</a>
+      <a class="pin" style="--x:83.19%;--y:94.08%" href="#e-sos" aria-label="10, SOS-Signal">10</a>
+      <a class="pin" style="--x:94.12%;--y:8.79%" href="#e-help" aria-label="11, Hilfe (F1)">11</a>
+  </div>
+  <figcaption>Demodaten. W&#228;hlen Sie eine Nummer, um mehr &#252;ber diesen Teil des Bildschirms zu lesen.</figcaption>
+</figure>
+<h2>In dieser Reihenfolge</h2>
+<ol class="order">
+  <li>Steht oben die Karte <a class="ref" href="#e-permission">12</a>, tippen Sie darin auf <b>Zulassen</b> (oder <b>Einstellungen &#246;ffnen</b>): Ohne die Freigabe kann das Dashboard Position und Schritte nicht lesen.</li>
+  <li>Lesen Sie die gro&#223;e Karte <a class="ref" href="#e-hero">4</a>: Sie zeigt einen Wert gro&#223;, zuerst <b>Geschwindigkeit</b>; tippen Sie auf <b>Koordinaten</b>, um die Position zu kopieren, oder auf <b>Z&#228;hler</b>, um den Z&#228;hler zu &#246;ffnen.</li>
+  <li>Sehen Sie sich das Raster <a class="ref" href="#e-tiles">6</a> an und tippen Sie auf die gew&#252;nschte Kachel: Sie &#252;bernimmt den Platz der gro&#223;en Karte.</li>
+  <li>Nutzen Sie <a class="ref" href="#e-lights">1</a>, <a class="ref" href="#e-stopwatch">2</a> und <a class="ref" href="#e-settings">3</a> &#252;ber der gro&#223;en Karte f&#252;r <b>Lampen</b>, <b>Stoppuhr</b> oder <b>Einstellungen</b>; Zur&#252;ck f&#252;hrt hierher zur&#252;ck.</li>
+  <li>Die Schaltfl&#228;che <b>Karte</b> <a class="ref" href="#e-map">7</a> zeigt Sie in einer Karten-App, <b>Teilen</b> <a class="ref" href="#e-share">8</a> gibt die Position als Text weiter; beide verlassen die App.</li>
+  <li>Dr&#252;cken Sie zu Beginn einer neuen Etappe <b>Strecke zur&#252;cksetzen</b> <a class="ref" href="#e-reset-trip">9</a> oder die Reset-Schaltfl&#228;che <a class="ref" href="#e-hero-reset">5</a> auf der gro&#223;en Karte, damit die Tour bei null startet.</li>
+  <li>Tippen Sie auf <b>SOS-Signal</b> <a class="ref" href="#e-sos">10</a>, wenn Sie Aufmerksamkeit brauchen; tippen Sie auf <a class="ref" href="#e-help">11</a>, um diese Seite erneut zu lesen.</li>
+</ol>
+<h2>Die Elemente</h2>
+<div class="elements">
+  <details class="el" id="e-lights">
+    <summary><span class="mk">1</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7,2v11h3v9l7,-12h-4l4,-8z" fill="currentColor"/></svg><span class="name">Lampen</span><span class="one">Wasser-, Bildschirm- und Kamerataschenlampe.</span></span></summary>
+    <div class="full">
+      <p>&#214;ffnet die Lichter: die Wassertaschenlampe, die nasse Ber&#252;hrungen nicht ausschalten, die Bildschirmtaschenlampe als Lampe und die Kamerataschenlampe.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>W&#228;hlen Sie das passende Licht: die Wassertaschenlampe f&#252;r Regen und Fluss, die Frontlampe zum Kartenlesen, die Kameralampe f&#252;r den hellsten Strahl.</dd>
+        <dt>Weiter</dt><dd>Jedes Licht &#246;ffnet seinen eigenen Bildschirm; die Seite <b>Lampen</b> erkl&#228;rt den Ausstieg aus jedem einzelnen.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Das &#214;ffnen der Liste schaltet kein Licht ein; Zur&#252;ck f&#252;hrt hierher zur&#252;ck.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-stopwatch">
+    <summary><span class="mk">2</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15,1H9v2h6V1zM11,14h2V8h-2V14zM19.03,7.39l1.42,-1.42c-0.43,-0.51 -0.9,-0.99 -1.41,-1.41l-1.42,1.42C16.07,4.74 14.12,4 12,4c-4.97,0 -9,4.03 -9,9s4.02,9 9,9 9,-4.03 9,-9c0,-2.12 -0.74,-4.07 -1.97,-5.61zM12,20c-3.87,0 -7,-3.13 -7,-7s3.13,-7 7,-7 7,3.13 7,7 -3.13,7 -7,7z" fill="currentColor"/></svg><span class="name">Stoppuhr</span><span class="one">Eine Stoppuhr f&#252;r bis zu mehrere Personen gleichzeitig.</span></span></summary>
+    <div class="full">
+      <p>&#214;ffnet die Stoppuhr, die mehrere Teilnehmer nebeneinander misst, mit Runden, Ergebnissen und optionaler Musik.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>Geeignet f&#252;r L&#228;ufe, Staffeln oder jeden Fall, in dem mehrere Personen eine Zeit brauchen.</dd>
+        <dt>Weiter</dt><dd>Die Z&#228;hlung startet f&#252;r alle sofort beim &#214;ffnen; jeder Teilnehmer hat eigene Runden- und Stopp-Schaltfl&#228;chen, und alle zusammen lassen sich gemeinsam stoppen oder zur&#252;cksetzen.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Verlassen mit Zur&#252;ck f&#252;hrt hierher zur&#252;ck und l&#246;scht die Zeiten; <b>Alles zur&#252;cksetzen</b> startet sofort neu.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-settings">
+    <summary><span class="mk">3</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94c0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35C8.66,5.59 8.12,5.92 7.63,6.29L5.24,5.33c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6s3.6,1.62 3.6,3.6S13.98,15.6 12,15.6z" fill="currentColor"/></svg><span class="name">Einstellungen</span><span class="one">Anwendungseinstellungen.</span></span></summary>
+    <div class="full">
+      <p>&#214;ffnet Farbthema, Sprache, Einheiten, Bildschirm-wachhalten-Einstellungen und &#220;ber. Sprache, Einheiten und Wachhalten greifen sofort; das Wechseln des Farbthemas bittet um einen Neustart der App.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>Passen Sie Darstellung, Sprache und Ma&#223;einheiten an oder &#246;ffnen Sie &#220;ber und Diagnoseexport.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Zur&#252;ck f&#252;hrt zum Dashboard zur&#252;ck.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-hero">
+    <summary><span class="mk">4</span><span><span class="name">Die gro&#223;e Karte</span><span class="one">Die gew&#228;hlte Kachel in gro&#223;er Schrift.</span></span></summary>
+    <div class="full">
+      <p>Zeigt eine Kachel gro&#223;, zuerst <b>Geschwindigkeit</b>. Bei <b>Kompass</b> zeichnet die Karte eine Kompassrose, die sich mit dem Telefon dreht, samt Kurs in Grad, Himmelsrichtung sowie einer Zeile mit Sensorgenauigkeit und <b>Magnetisch Nord</b>; sobald eine Position vorliegt, erg&#228;nzt die Zeile den rechtweisenden Kurs. Die Kachel <b>Magnetfeld</b> zeigt bei vorhandenem Barometer zus&#228;tzlich den aktuellen Luftdruck in Millibar neben dem Sensorstatus. Die Kachel <b>Gyroskop</b> zeichnet ein 3D-Telefon, das sich mit Ihrem mitdreht, samt Drehgeschwindigkeit in Grad pro Sekunde; Bewegungssensoren werden nur gelesen, solange sie auf der gro&#223;en Karte liegt.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>Legen Sie hier den Wert ab, den Sie oft pr&#252;fen, damit ein Blick gen&#252;gt.</dd>
+        <dt>Weiter</dt><dd>Ein Tipp kopiert bei <b>Koordinaten</b> die Koordinaten in die Zwischenablage, sofern eine Position vorliegt, und &#246;ffnet bei <b>Z&#228;hler</b> den Z&#228;hler; bei jeder anderen Kachel bewirkt ein Tipp nichts.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Ein Tipp &#228;ndert keine Daten. Die Auswahl wird nicht gespeichert: Das Dashboard startet jedes Mal mit <b>Geschwindigkeit</b>.</dd>
+      </dl>
+      <div class="note"><span class="tag">Tipp</span><p>Bei <b>Stoppuhr</b> hat die Karte eigene Schaltfl&#228;chen: <b>Start</b> (wird im Lauf zu <b>Stopp</b>), <b>Zur&#252;cksetzen</b> und <b>Stoppuhr &#246;ffnen</b>. Die ersten beiden stoppen eine Person; die letzte &#246;ffnet die volle Stoppuhr f&#252;r mehrere.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-hero-reset">
+    <summary><span class="mk">5</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(12 12) translate(-10.55 -12)"><path d="M14,12c0,-1.1 -0.9,-2 -2,-2s-2,0.9 -2,2 0.9,2 2,2 2,-0.9 2,-2zM12,3c-4.97,0 -9,4.03 -9,9L0,12l4,4 4,-4L5,12c0,-3.87 3.13,-7 7,-7s7,3.13 7,7 -3.13,7 -7,7c-1.51,0 -2.91,-0.49 -4.06,-1.3l-1.42,1.44C8.04,20.3 9.94,21 12,21c4.97,0 9,-4.03 9,-9s-4.03,-9 -9,-9z" fill="currentColor"/></g></svg><span class="name">Zur&#252;cksetzen</span><span class="one">Startet die Tour oder den Schrittz&#228;hler neu.</span></span></summary>
+    <div class="full">
+      <p>Erscheint nur, wenn die gro&#223;e Karte eine Tour-Kachel zeigt: <b>Geschwindigkeit</b>, <b>Wegstrecke</b>, <b>Zeit unterwegs</b>, <b>Bewegungszeit</b>, <b>Aufstieg</b>, <b>Durchschnittsgeschwindigkeit</b> oder <b>Schritte</b>. Bei <b>Schritte</b> wird nur die Schrittzahl zur&#252;ckgesetzt; bei den anderen die ganze Tour: Strecke, Gesamt- und Bewegungszeit, An- und Abstieg, Durchschnitts- und H&#246;chstgeschwindigkeit.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>Zu Beginn einer neuen Etappe nutzen, damit die Zahlen nur diese Etappe beschreiben.</dd>
+        <dt>Weiter</dt><dd>Die Tourwerte fallen auf null und z&#228;hlen ab dem n&#228;chsten Messwert neu; die Schrittzahl startet ab dem n&#228;chsten gemeldeten Schritt von null.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Nein. Es gibt keine R&#252;ckfrage und der Reset l&#228;sst sich nicht r&#252;ckg&#228;ngig machen.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-tiles">
+    <summary><span class="mk">6</span><span><span class="name">Das Kachelraster</span><span class="one">Alle weiteren Werte, je eine Kachel.</span></span></summary>
+    <div class="full">
+      <p>Ein Raster kleinerer Kacheln, zwei pro Zeile, je eine f&#252;r jeden Wert au&#223;er der gro&#223;en Karte: etwa H&#246;he, Kompass, Koordinaten, Satelliten, Schritte, Tourdaten, Sonnenzeiten und Wetter. Ein Tipp auf eine Kachel holt sie auf die gro&#223;e Karte.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>Alles, was das Dashboard lesen kann, steht auf einer scrollbaren Seite ohne Men&#252;s.</dd>
+        <dt>Weiter</dt><dd>Die angetippte Kachel &#252;bernimmt die gro&#223;e Karte und die alte kehrt ins Raster zur&#252;ck.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Nichts wird ge&#228;ndert oder geht verloren; tippen Sie zum Zur&#252;ckholen auf die vorherige Kachel.</dd>
+      </dl>
+      <div class="note"><span class="tag">Tipp</span><p>Kacheln ohne passenden Sensor am Telefon werden ausgelassen. Die Wetterkacheln - etwa <b>Wetter</b>, <b>Wind</b> und <b>Luftfeuchtigkeit</b> - ben&#246;tigen Internet und eine Position: Daf&#252;r sendet die App Ihre Koordinaten an den Dienst Open-Meteo.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-map">
+    <summary><span class="mk">7</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5,3l-0.16,0.03L15,5.1 9,3 3.36,4.9c-0.21,0.07 -0.36,0.25 -0.36,0.48V20.5c0,0.28 0.22,0.5 0.5,0.5l0.16,-0.03L9,18.9l6,2.1 5.64,-1.9c0.21,-0.07 0.36,-0.25 0.36,-0.48V3.5c0,-0.28 -0.22,-0.5 -0.5,-0.5zM15,19l-6,-2.11V5l6,2.11V19z" fill="currentColor"/></svg><span class="name">Karte</span><span class="one">Zeigt Sie auf einer Karte.</span></span></summary>
+    <div class="full">
+      <p>&#220;bergibt Ihre Position an eine Karten-App auf dem Telefon; falls keine antwortet, &#246;ffnet sich ein Web-Kartenlink im Browser. Beides verl&#228;sst diese App, und ohne gefundene Position &#246;ffnet die Karten-App ohne Ihren Punkt.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>Um auf einer Karte zu sehen, wo Sie sich befinden.</dd>
+        <dt>Weiter</dt><dd>Die Karten-App (oder der Browser) &#246;ffnet vor dieser App, die dahinter offen bleibt.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Das &#214;ffnen einer Karte &#228;ndert in dieser App nichts.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-share">
+    <summary><span class="mk">8</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18,16.08c-0.76,0 -1.44,0.3 -1.96,0.77L8.91,12.7c0.05,-0.23 0.09,-0.46 0.09,-0.7s-0.04,-0.47 -0.09,-0.7l7.05,-4.11c0.54,0.5 1.25,0.81 2.04,0.81 1.66,0 3,-1.34 3,-3s-1.34,-3 -3,-3 -3,1.34 -3,3c0,0.24 0.04,0.47 0.09,0.7L8.04,9.81C7.5,9.31 6.79,9 6,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3c0.79,0 1.5,-0.31 2.04,-0.81l7.12,4.16c-0.05,0.21 -0.08,0.43 -0.08,0.65 0,1.61 1.31,2.92 2.92,2.92 1.61,0 2.92,-1.31 2.92,-2.92s-1.31,-2.92 -2.92,-2.92z" fill="currentColor"/></svg><span class="name">Teilen</span><span class="one">Gibt Ihre Position als Text weiter.</span></span></summary>
+    <div class="full">
+      <p>Legt Ihre Koordinaten und einen Web-Kartenlink in das System-Teilen-Men&#252;, wo Sie das Ziel w&#228;hlen. Solange keine Position feststeht, zeigt die Schaltfl&#228;che nur eine kurze Meldung und teilt nichts.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>Um jemandem Ihren Standort mitzuteilen.</dd>
+        <dt>Weiter</dt><dd>W&#228;hlen Sie im Teilen-Men&#252; einen Empf&#228;nger: Die App selbst sendet nichts.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Zur&#252;ck schlie&#223;t das Men&#252; und nichts geht hinaus; bereits aus einer anderen App Gesendetes l&#228;sst sich von hier nicht zur&#252;ckholen.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-reset-trip">
+    <summary><span class="mk">9</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(12 12) translate(-10.55 -12)"><path d="M14,12c0,-1.1 -0.9,-2 -2,-2s-2,0.9 -2,2 0.9,2 2,2 2,-0.9 2,-2zM12,3c-4.97,0 -9,4.03 -9,9L0,12l4,4 4,-4L5,12c0,-3.87 3.13,-7 7,-7s7,3.13 7,7 -3.13,7 -7,7c-1.51,0 -2.91,-0.49 -4.06,-1.3l-1.42,1.44C8.04,20.3 9.94,21 12,21c4.97,0 9,-4.03 9,-9s-4.03,-9 -9,-9z" fill="currentColor"/></g></svg><span class="name">Strecke zur&#252;cksetzen</span><span class="one">Startet die Tour ab null neu.</span></span></summary>
+    <div class="full">
+      <p>Setzt die gesamte Tour zur&#252;ck, nicht nur die Strecke - Tour- und Bewegungszeit, An- und Abstieg, Durchschnitts- und H&#246;chstgeschwindigkeit - unabh&#228;ngig von der gro&#223;en Karte. Einzige Ausnahme ist <b>Schritte</b>: Zeigt die gro&#223;e Karte diese Kachel, setzt die Schaltfl&#228;che nur die Schrittzahl zur&#252;ck.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>Dr&#252;cken Sie sie beim Aufbruch zu einer neuen Etappe, damit nur diese Etappe gez&#228;hlt wird.</dd>
+        <dt>Weiter</dt><dd>Die Tourwerte gehen auf null und z&#228;hlen ab dem n&#228;chsten Messwert neu; die Schrittzahl beginnt ab dem n&#228;chsten gemeldeten Schritt bei null.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Nein. Es wird nicht nachgefragt und der Reset l&#228;sst sich nicht r&#252;ckg&#228;ngig machen.</dd>
+      </dl>
+      <div class="note"><span class="tag">Tipp</span><p>Die Tour bleibt zwischen Besuchen und Neustarts erhalten und w&#228;chst nur, solange das Dashboard offen ist. Diese Schaltfl&#228;che und der Reset auf der gro&#223;en Karte setzen sie zur&#252;ck.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-sos">
+    <summary><span class="mk">10</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4,5h16c1.1,0 2,0.9 2,2v10c0,1.1 -0.9,2 -2,2H4c-1.1,0 -2,-0.9 -2,-2V7c0,-1.1 0.9,-2 2,-2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8,9.6c-0.3,-0.6 -0.9,-1 -1.7,-1 -1,0 -1.7,0.6 -1.7,1.4 0,1.9 3.5,1.2 3.5,3.2 0,0.9 -0.8,1.5 -1.8,1.5 -0.8,0 -1.5,-0.4 -1.8,-1.1M12,8.6c1.1,0 1.8,1.2 1.8,2.9s-0.7,2.9 -1.8,2.9 -1.8,-1.2 -1.8,-2.9 0.7,-2.9 1.8,-2.9zM19.4,9.6c-0.3,-0.6 -0.9,-1 -1.7,-1 -1,0 -1.7,0.6 -1.7,1.4 0,1.9 3.5,1.2 3.5,3.2 0,0.9 -0.8,1.5 -1.8,1.5 -0.8,0 -1.5,-0.4 -1.8,-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="name">SOS-Signal</span><span class="one">&#214;ffnet den SOS-Bildschirm.</span></span></summary>
+    <div class="full">
+      <p>&#214;ffnet den SOS-Bildschirm. Das Signal <b>startet sofort beim &#214;ffnen dieses Bildschirms</b>: Sirene und Stroboskop wiederholen das Morsezeichen SOS, und eine gekoppelte Uhr in Reichweite signalisiert mit. Es t&#246;nt und blinkt; es ruft niemanden an und sendet keine Nachricht.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>Nutzen Sie es, wenn Sie bemerkt werden m&#252;ssen. Die Schaltfl&#228;che bleibt am unteren Rand des Startbildschirms angeheftet, damit das Signal immer einen Tipp entfernt ist.</dd>
+        <dt>Weiter</dt><dd>Das Signal l&#228;uft, bis Sie <b>Signal stoppen</b> dr&#252;cken oder mit Zur&#252;ck verlassen; die Seite <b>SOS-Notsignal</b> erkl&#228;rt dies.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd><b>Signal stoppen</b> beendet das Signal sofort.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-help">
+    <summary><span class="mk">11</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">Hilfe (F1)</span><span class="one">&#214;ffnet diese Seite.</span></span></summary>
+    <div class="full">
+      <p>Die Hilfe-Schaltfl&#228;che rechts in der oberen Leiste &#246;ffnet diese Seite, ohne die App zu verlassen.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>Sie erkl&#228;rt das Dashboard mit Abbildung, ohne Netzwerk.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Das &#214;ffnen &#228;ndert nichts; Zur&#252;ck schlie&#223;t sie.</dd>
+        <dt>Tastenk&#252;rzel</dt><dd><kbd>F1</kbd> auf einer angeschlossenen Tastatur bewirkt dasselbe.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-permission">
+    <summary><span class="mk">12</span><span><span class="name">Berechtigung erforderlich</span> <span class="pill">Wird nur bei Bedarf angezeigt</span><span class="one">Fragt nach fehlenden Zugriffsrechten f&#252;r das Dashboard.</span></span></summary>
+    <div class="full">
+      <p>Eine Karte ganz oben, die nur bei fehlenden Rechten erscheint: zuerst Standort, dann k&#246;rperliche Aktivit&#228;t f&#252;r den Schrittz&#228;hler (nur auf Telefonen mit Schrittz&#228;hlung). Sie nennt, was nicht verf&#252;gbar bleibt, und bietet <b>Zulassen</b>; blendet das System die Abfrage nicht mehr ein, lautet die Schaltfl&#228;che <b>Einstellungen &#246;ffnen</b>.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>Ohne Standort kann das Dashboard weder Geschwindigkeit noch H&#246;he, Koordinaten oder Sonnenzeiten anzeigen, und ohne k&#246;rperliche Aktivit&#228;t z&#228;hlt es keine Schritte; die Karte nennt das fehlende Recht.</dd>
+        <dt>Weiter</dt><dd><b>Zulassen</b> &#246;ffnet den Systemdialog; <b>Einstellungen &#246;ffnen</b> &#246;ffnet die App-Seite in den Systemeinstellungen au&#223;erhalb dieser App. Nach Freigabe und R&#252;ckkehr verschwindet die Karte.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Sie k&#246;nnen den Zugriff sp&#228;ter in den Systemeinstellungen wieder entziehen; die Karte erscheint dann erneut.</dd>
+      </dl>
+      <div class="note"><span class="tag">Tipp</span><p>Das Dashboard arbeitet auch mit ungef&#228;hrem Standort: Die Werte sind dann ungenauer, und Satelliten sowie Sonnenzeiten erscheinen nur mit genauem Standort. Der Standort wird nur gelesen, solange dieser Bildschirm offen ist, niemals im Hintergrund.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-watch">
+    <summary><span class="mk">13</span><span><span class="name">Die Uhr</span> <span class="pill">Auf der Uhr</span><span class="one">Die Uhr startet in ihrer Programmliste und bietet eigenes Dashboard, Einstellungen, Ersteinrichtung, Programme-Kachel, Zifferblatt-Komplikationen zum Starten und eine Bildschirmsperre.</span></span></summary>
+    <div class="full">
+      <p>Beim Kaltstart zeigt die Uhr kurz das Startbild und beim ersten Start nach Neuinstallation den Rundgang <b>Willkommen</b>, der Schritt f&#252;r Schritt Standort, K&#246;rpersensoren (in Editionen au&#223;erhalb von Google Play), k&#246;rperliche Aktivit&#228;t und Benachrichtigungen erkl&#228;rt und abfragt, mit <b>Alle &#252;berspringen</b> und Zur&#252;ck zur vorherigen Seite; sp&#228;tere Starts &#252;berspringen ihn. Danach &#246;ffnet sich die Uhr-App mit einer Liste namens <b>Apps</b> und je einer Zeile f&#252;r <b>Tourist</b>, <b>Wasserlampe</b>, <b>SOS</b> und <b>Stoppuhr</b>, gefolgt von <b>Einstellungen</b> f&#252;r Bildschirm, Sonstiges, Berechtigungen und <b>&#220;ber die App</b>. Das zuletzt ge&#246;ffnete Programm r&#252;ckt f&#252;r den Schnellstart ganz nach oben. Im Kachelkarussell zeigt die Kachel <b>Programme</b> jedes Programm auf einer farblich passenden Fl&#228;che und erg&#228;nzt bei laufender Stoppuhr eine Leiste zum Zur&#252;ckspringen. Auf jedem Zifferblatt mit Komplikationen (einschlie&#223;lich der Slots von Tourist Watch Face) erscheinen vier Start-Komplikationsquellen - <b>Tourist</b>, <b>Wasserlampe</b>, <b>SOS</b> und <b>Stoppuhr</b> - in der Systemauswahl zum &#214;ffnen per Tipp. Die Uhr-App l&#228;uft ohne Telefon. Beim ersten Start der Telefon-App &#252;ber den Launcher mit verbundener Uhr schl&#228;gt ein Dialog vor, Tourist auf der Uhr zu installieren und das Tourist-Zifferblatt zu holen (&#246;ffnet die Store-Seite auf der Uhr oder mangels Uhr/Store auf dem Telefon); der Dialog erscheint einmalig, und <b>Zifferblatt holen</b> auf <b>&#220;ber die App</b> in den Einstellungen &#246;ffnet die Zifferblatt-Seite erneut. Auf der Uhr ist <b>Tourist</b> das Dashboard im Kleinformat: eine gro&#223;e Karte mit dem gew&#228;hlten Wert, die Chips <b>Strecke zur&#252;cksetzen</b>, <b>Schritte zur&#252;cksetzen</b>, <b>Sportler</b> und <b>SOS</b>, dann Kacheln f&#252;r die &#252;brigen Werte bis zu <b>Stoppuhr</b> und <b>Z&#228;hler</b>. Ein Tipp legt eine Kachel auf die gro&#223;e Karte, und <b>Sportler</b> wechselt in eine kontrastreiche Ansicht mit gro&#223;en Ziffern f&#252;r unterwegs. Die Werte stammen von den Sensoren und dem GPS der Uhr; das Wetter kommt &#252;ber das gekoppelte Telefon. Beim &#214;ffnen fragt die Uhr nach Standort und Aktivit&#228;t sowie in der Edition au&#223;erhalb des Store nach Herzfrequenz; bis der Standort erteilt ist, bleibt der Chip <b>Zugriff erlauben</b> oben. Standort wird nur bei ge&#246;ffnetem Bildschirm gelesen.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>Programme starten oder Geschwindigkeit, Richtung und Tour direkt am Handgelenk ablesen, wenn das Telefon im Rucksack oder au&#223;er Reichweite ist, und die Anzeige bei N&#228;sse oder Bewegung ruhig halten.</dd>
+        <dt>Weiter</dt><dd><b>SOS</b> &#246;ffnet den SOS-Bildschirm der Uhr, die Kacheln <b>Stoppuhr</b> und <b>Z&#228;hler</b> &#246;ffnen diese Programme; die Seiten zu SOS, Stoppuhr und Z&#228;hler beschreiben sie.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Der Pfeil <b>Zur&#252;ck</b> am linken Rand von Dashboard, Z&#228;hler und <b>&#220;ber die App</b> sowie die Zur&#252;ck-Wischgeste f&#252;hren zu <b>Apps</b>; der Mond <b>Bildschirm aus</b> rechts schaltet den Bildschirm zum Akkusparen dunkel (ein einzelnes Tippen zeigt kurz Uhrzeit, Datum und einen Kompassring in voller Helligkeit; <b>Doppeltippen, gedr&#252;ckt halten oder Uhrtaste dr&#252;cken, um den Bildschirm zu wecken</b>). Auf <b>Apps</b> beendet <b>App beenden</b> links die Uhr-App - oder wird bei laufender Stoppuhr zu <b>In den Hintergrund minimieren</b> - und der Mond rechts schickt die App in den Hintergrund. Bei aktiver Sperre ist keine Randsteuerung sichtbar, und die Sperre hebt sich nur durch Halten einer Uhrtaste, dreifaches schnelles Dr&#252;cken oder Verlassen per Uhrtaste; Zur&#252;ck-Wischen oder ein einzelner kurzer Tastendruck an die App &#228;ndern nichts. <b>Strecke zur&#252;cksetzen</b> und <b>Schritte zur&#252;cksetzen</b> fragen nicht nach und lassen sich wie auf dem Telefon nicht r&#252;ckg&#228;ngig machen.</dd>
+      </dl>
+      <div class="note"><span class="tag">Tipp</span><p>Die Steuerung <b>Sperren</b> auf der gro&#223;en Karte sperrt den Bildschirm: Jede Ber&#252;hrung und jedes Drehen von L&#252;nette oder Krone wird ignoriert, sodass ein nasses oder verschwitztes Handgelenk nichts verstellt, die Werte weiterlaufen und der Hinweis <b>Gesperrt. Zum Entsperren dreimal schnell zur&#252;ckwischen</b> den Ausstieg nennt. Kacheln f&#252;r Herzfrequenz und K&#246;rpertemperatur gibt es auf der Uhr nur in der Edition au&#223;erhalb des Store; die Google-Play-Edition zeigt alle &#252;brigen Werte.</p></div>
+    </div>
+  </details>
+</div>
+<h2>Verwandt</h2>
+<ul class="related">
+  <li><a href="lights.html"><b>Lampen</b><span class="pill">Bildschirm</span><small>Die drei Lichter und wie man jedes beendet.</small></a></li>
+  <li><a href="sos.html"><b>SOS-Notsignal</b><span class="pill">Bildschirm</span><small>Was das Signal tut und wie man es stoppt.</small></a></li>
+  <li><a href="stopwatch.html"><b>Stoppuhr</b><span class="pill">Bildschirm</span><small>Die Stoppuhr f&#252;r mehrere Personen, erreichbar &#252;ber den Schnellzugriff oder die Kachel <b>Stoppuhr</b>.</small></a></li>
+  <li><a href="counter.html"><b>Z&#228;hler</b><span class="pill">Bildschirm</span><small>Der Z&#228;hler, den die Kachel <b>Z&#228;hler</b> &#246;ffnet.</small></a></li>
+  <li><a href="settings.html"><b>Einstellungen</b><span class="pill">Bildschirm</span><small>Thema, Sprache, Einheiten, Bildschirm-wachhalten und &#220;ber.</small></a></li>
+  <li><a href="index.html"><b>Hilfe&#252;bersicht</b><small>Zur&#252;ck f&#252;hrt wieder zum vorherigen Bildschirm.</small></a></li>
+</ul>
+<footer class="help-foot">
+  <span>Erfasst mit Tourist 2.61.1171.551, 2026-11-17.</span>
+  <a href="index.html">Hilfe&#252;bersicht</a>
+</footer>
+</main>
+</body>
+</html>

@@ -32,7 +32,7 @@
 .PARAMETER Note
     The reason, in words (at least 12 characters; never "n/a").
 .PARAMETER Ticket
-    The ticket of this repository that made the edit, `Sxxxx`.
+    The ticket of this repository that made the edit, `TOURST-nnnn` (or the `Snnnn` of a ticket closed before the prefix migration).
 .PARAMETER Pack
     carry-back only: the request pack, repo-relative, `PLAN/<ticket>/requests/fms-<topic>.md`.
 .PARAMETER Resolve
@@ -87,7 +87,7 @@ if ($PSCmdlet.ParameterSetName -eq 'Resolve') {
 }
 
 if ($Note.Trim().Length -lt 12) { throw 'The note is mandatory and is the reason, in words; "n/a" is silence.' }
-if ($Ticket -and $Ticket -notmatch '^S\d{4}$') { throw "-Ticket '$Ticket' is not Sxxxx." }
+if ($Ticket -and $Ticket -notmatch '^(?:TOURST-|S)\d{4}$') { throw "-Ticket '$Ticket' is not TOURST-nnnn or Snnnn." }
 $destinationRel = ConvertTo-RelativeLedgerPath $Destination 'Destination'
 $destinationFile = Join-Path $destinationRootResolved $destinationRel
 if (-not (Test-Path -LiteralPath $destinationFile -PathType Leaf)) { throw "Destination file '$destinationRel' does not exist." }

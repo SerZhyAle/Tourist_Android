@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Ajuda - Contador</title>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sza-kit.css">
+<link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
+</head>
+<body class="help">
+<main class="container">
+<nav class="help-crumbs" aria-label="&#205;ndice de ajuda">
+  <a href="index.html">&#205;ndice de ajuda</a><span class="sep" aria-hidden="true">/</span><span>Contador</span>
+</nav>
+<header class="hero">
+  <p class="kicker">Ajuda da tela</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="Turista">Contador</h1>
+  <p class="lead">O contador registra tudo o que voc&#234; conta &#224; m&#227;o no caminho. Cada unidade &#233; um toque em <b>+1</b>; o n&#250;mero &#233; mantido quando voc&#234; sai da tela ou fecha o app. Abra pelo painel: toque no bloco <b>Contador</b> e depois no cart&#227;o grande.</p>
+</header>
+<figure class="shot">
+  <div class="frame">
+    <img class="on-dark" src="../en/img/counter-dark.jpg" width="540" height="768" alt="A tela Contador: a contagem em n&#250;meros grandes com o valor inicial abaixo, os bot&#245;es -1 e +1, o interruptor Mais bot&#245;es: de +3 a +1000, os bot&#245;es N&#250;mero inicial e Redefinir e a lista Hist&#243;rico; o bot&#227;o de ajuda fica no canto superior direito.">
+    <img class="on-light" src="../en/img/counter-light.jpg" width="540" height="768" alt="">
+      <a class="pin" style="--x:90.04%;--y:27.86%" href="#e-value" aria-label="1, A contagem">1</a>
+      <a class="pin" style="--x:36.99%;--y:49.22%" href="#e-plus-one" aria-label="2, Somar um">2</a>
+      <a class="pin" style="--x:13.66%;--y:49.22%" href="#e-minus-one" aria-label="3, Subtrair um">3</a>
+      <a class="pin" style="--x:90.04%;--y:60.03%" href="#e-extra-steps" aria-label="4, Mais bot&#245;es: de +3 a +1000">4</a>
+      <a class="pin" style="--x:19.26%;--y:69.6%" href="#e-start" aria-label="5, N&#250;mero inicial">5</a>
+      <a class="pin" style="--x:45.74%;--y:69.6%" href="#e-reset" aria-label="6, Redefinir">6</a>
+      <a class="pin" style="--x:90.04%;--y:82.55%" href="#e-history" aria-label="7, Hist&#243;rico">7</a>
+      <a class="pin" style="--x:94.12%;--y:13.74%" href="#e-help" aria-label="8, Ajuda (F1)">8</a>
+  </div>
+  <figcaption>Conte&#250;do de demonstra&#231;&#227;o. Selecione um n&#250;mero para ler sobre essa parte da tela.</figcaption>
+</figure>
+<h2>Nesta ordem</h2>
+<ol class="order">
+  <li>Leia a contagem <a class="ref" href="#e-value">1</a>: o n&#250;mero grande &#233; a contagem atual, com o n&#250;mero inicial abaixo.</li>
+  <li>Se a contagem n&#227;o come&#231;ar em 0, toque em <b>N&#250;mero inicial</b> <a class="ref" href="#e-start">5</a> primeiro: o n&#250;mero digitado vira a contagem na hora.</li>
+  <li>Toque no bot&#227;o <b>+1</b> <a class="ref" href="#e-plus-one">2</a> para cada item contado e em <b>-1</b> <a class="ref" href="#e-minus-one">3</a> para corrigir um erro.</li>
+  <li>Para passos maiores ligue <b>Mais bot&#245;es: de +3 a +1000</b> <a class="ref" href="#e-extra-steps">4</a> e use os bot&#245;es extras.</li>
+  <li>Quando uma contagem terminar, toque em <b>Redefinir</b> <a class="ref" href="#e-reset">6</a> e confirme: o resultado vai para o hist&#243;rico e a contagem volta ao n&#250;mero inicial.</li>
+  <li>Consulte resultados anteriores em <b>Hist&#243;rico</b> <a class="ref" href="#e-history">7</a>; o bot&#227;o <b>Limpar</b> limpa a lista ap&#243;s voc&#234; confirmar.</li>
+  <li>Toque em <a class="ref" href="#e-help">8</a> para ler esta p&#225;gina novamente.</li>
+</ol>
+<h2>Os elementos</h2>
+<div class="elements">
+  <details class="el" id="e-value">
+    <summary><span class="mk">1</span><span><span class="name">A contagem</span><span class="one">A contagem atual em n&#250;meros grandes.</span></span></summary>
+    <div class="full">
+      <p>Mostra o n&#250;mero contado, com o n&#250;mero inicial abaixo e, depois que algo for contado desde o &#250;ltimo rein&#237;cio, a hora em que essa contagem come&#231;ou.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>&#201; o n&#250;mero principal de leitura: o bloco <b>Contador</b> do painel mostra a mesma contagem.</dd>
+        <dt>A seguir</dt><dd>Muda na hora a cada bot&#227;o, e cada altera&#231;&#227;o &#233; salva.</dd>
+        <dt>Desfazer</dt><dd>Nunca fica abaixo de 0 e para em 999999999; <b>-1</b> tira um e <b>Redefinir</b> retorna ao n&#250;mero inicial.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-plus-one">
+    <summary><span class="mk">2</span><span><span class="name">Somar um</span><span class="one">Adiciona um &#224; contagem.</span></span></summary>
+    <div class="full">
+      <p>O bot&#227;o grande &#224; direita. Cada toque soma 1 &#224; contagem na hora.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>Use para cada item que contar.</dd>
+        <dt>A seguir</dt><dd>O n&#250;mero atualiza e &#233; salvo; o primeiro toque ap&#243;s um rein&#237;cio tamb&#233;m registra quando esta contagem come&#231;ou.</dd>
+        <dt>Desfazer</dt><dd>Toque em <b>-1</b> para voltar um.</dd>
+      </dl>
+      <div class="note"><span class="tag">Dica</span><p>Com teclado ou direcional, a tela abre com este bot&#227;o em foco, ent&#227;o <kbd>Enter</kbd> adiciona um.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-minus-one">
+    <summary><span class="mk">3</span><span><span class="name">Subtrair um</span><span class="one">Tira um da contagem.</span></span></summary>
+    <div class="full">
+      <p>O bot&#227;o menor &#224; esquerda. Cada toque subtrai 1; em 0 fica esmaecido e nada faz porque a contagem nunca fica negativa.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>Use para corrigir uma contagem errada ou desfazer um toque extra.</dd>
+        <dt>A seguir</dt><dd>O n&#250;mero atualiza e &#233; salvo na hora.</dd>
+        <dt>Desfazer</dt><dd>Toque em <b>+1</b> para repor.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-extra-steps">
+    <summary><span class="mk">4</span><span><span class="name">Mais bot&#245;es: de +3 a +1000</span><span class="one">Mostra bot&#245;es para passos maiores.</span></span></summary>
+    <div class="full">
+      <p>Um interruptor que exibe ou oculta mais seis bot&#245;es - <b>+3</b>, <b>+5</b>, <b>+10</b>, <b>+50</b>, <b>+100</b> e <b>+1000</b> - somando cada um esse valor de uma vez. Eles s&#243; somam; n&#227;o h&#225; bot&#245;es grandes de subtra&#231;&#227;o.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>Use quando contar em grupos ou quando o n&#250;mero for grande.</dd>
+        <dt>A seguir</dt><dd>O interruptor &#233; lembrado, ent&#227;o os bot&#245;es continuam l&#225; na pr&#243;xima vez que abrir o contador.</dd>
+        <dt>Desfazer</dt><dd>Desligar oculta os bot&#245;es e n&#227;o altera nenhum n&#250;mero.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-start">
+    <summary><span class="mk">5</span><span><span class="name">N&#250;mero inicial</span><span class="one">Define o n&#250;mero de onde a contagem come&#231;a.</span></span></summary>
+    <div class="full">
+      <p>Abre uma janelinha com um campo para n&#250;mero inteiro a partir de 0, at&#233; nove d&#237;gitos; <b>OK</b> aceita e <b>Cancelar</b> fecha sem altera&#231;&#245;es. O n&#250;mero vira o valor inicial <b>e a contagem atual na hora</b>, e a contagem substitu&#237;da n&#227;o &#233; salva no hist&#243;rico.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>Use quando a contagem n&#227;o deve iniciar em 0, por exemplo para continuar de um n&#250;mero anotado antes.</dd>
+        <dt>A seguir</dt><dd>O n&#250;mero grande salta para ele, e <b>Redefinir</b> voltar&#225; para ele depois. Um campo vazio mant&#233;m a janela aberta com a mensagem <b>Digite um n&#250;mero inteiro a partir de 0</b>.</dd>
+        <dt>Desfazer</dt><dd>N&#227;o h&#225; desfazer, e a contagem substitu&#237;da n&#227;o vai para o hist&#243;rico.</dd>
+      </dl>
+      <div class="note"><span class="tag">Dica</span><p>A janela tem o pr&#243;prio bot&#227;o de ajuda, e <kbd>F1</kbd> nela tamb&#233;m abre este item.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-reset">
+    <summary><span class="mk">6</span><span><span class="name">Redefinir</span><span class="one">Encerra esta contagem e inicia a pr&#243;xima.</span></span></summary>
+    <div class="full">
+      <p>Pede confirma&#231;&#227;o citando o n&#250;mero inicial; em <b>Redefinir</b> salva a contagem atual no hist&#243;rico com hora de in&#237;cio e fim e retorna o n&#250;mero ao valor inicial. <b>Cancelar</b> deixa tudo como estava.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>Use quando uma contagem acabou, outra come&#231;a e voc&#234; quer guardar o resultado.</dd>
+        <dt>A seguir</dt><dd>O n&#250;mero grande volta a mostrar o valor inicial e a contagem conclu&#237;da fica no topo do hist&#243;rico.</dd>
+        <dt>Desfazer</dt><dd>O rein&#237;cio n&#227;o pode ser desfeito, mas a contagem conclu&#237;da permanece no hist&#243;rico.</dd>
+      </dl>
+      <div class="note"><span class="tag">Dica</span><p>Reiniciar sem nada contado desde o &#250;ltimo rein&#237;cio ou desde a defini&#231;&#227;o do valor inicial n&#227;o adiciona nada ao hist&#243;rico.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-history">
+    <summary><span class="mk">7</span><span><span class="name">Hist&#243;rico</span><span class="one">Contagens conclu&#237;das, mais recentes primeiro.</span></span></summary>
+    <div class="full">
+      <p>Lista cada contagem encerrada com <b>Redefinir</b>: o n&#250;mero atingido e o per&#237;odo; at&#233; haver alguma, a lista exibe <b>Ainda n&#227;o h&#225; contagens conclu&#237;das</b>.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>Use para consultar como terminaram contagens anteriores.</dd>
+        <dt>A seguir</dt><dd><b>Limpar</b> pergunta <b>Limpar o hist&#243;rico do contador?</b> e, ao confirmar, remove todas as linhas; fica esmaecido enquanto a lista est&#225; vazia.</dd>
+        <dt>Desfazer</dt><dd>Limpar n&#227;o pode ser desfeito e n&#227;o muda a contagem atual.</dd>
+      </dl>
+      <div class="note"><span class="tag">Dica</span><p>O hist&#243;rico guarda as &#250;ltimas 100 contagens; as mais antigas saem do fim da lista.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-help">
+    <summary><span class="mk">8</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">Ajuda (F1)</span><span class="one">Abre esta p&#225;gina.</span></span></summary>
+    <div class="full">
+      <p>O bot&#227;o de ajuda no canto superior direito abre esta p&#225;gina sem sair do aplicativo.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>Explica o contador com uma imagem, sem rede.</dd>
+        <dt>Desfazer</dt><dd>Abrir n&#227;o altera nada; Voltar fecha.</dd>
+        <dt>Atalho</dt><dd><kbd>F1</kbd> em um teclado conectado faz o mesmo.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-watch">
+    <summary><span class="mk">9</span><span><span class="name">O rel&#243;gio</span> <span class="pill">No rel&#243;gio</span><span class="one">O rel&#243;gio tem o pr&#243;prio contador, aberto pelo painel.</span></span></summary>
+    <div class="full">
+      <p>No rel&#243;gio o programa <b>Contador</b> abre pelo bloco <b>Contador</b> do painel do rel&#243;gio. Mostra a contagem grande, um bot&#227;o grande <b>Somar um</b> com um pequeno <b>Subtrair um</b> ao lado, o interruptor <b>Mais incrementos</b> para passos maiores, os chips <b>N&#250;mero inicial</b> e <b>Redefinir</b> e abaixo <b>Hist&#243;rico</b> das contagens conclu&#237;das. O rel&#243;gio mant&#233;m a pr&#243;pria contagem sem compartilhar com o telefone.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>Contar pessoas, voltas ou qualquer coisa pelo pulso sem tirar o telefone do bolso.</dd>
+        <dt>A seguir</dt><dd>A contagem muda na hora e &#233; mantida ao fechar o programa. <b>Redefinir</b> e <b>Limpar hist&#243;rico</b> pedem confirma&#231;&#227;o antes. A seta <b>Voltar</b> na borda esquerda retorna ao painel, e o bot&#227;o da lua <b>Ecr&#227; desligado</b> na borda direita apaga a tela at&#233; toque duplo, toque longo ou bot&#227;o do rel&#243;gio acord&#225;-la.</dd>
+        <dt>Desfazer</dt><dd><b>Subtrair um</b> tira um. Um rein&#237;cio salva a contagem atual em <b>Hist&#243;rico</b>; <b>Limpar hist&#243;rico</b> apaga essa lista em definitivo.</dd>
+      </dl>
+      <div class="note"><span class="tag">Dica</span><p>O contador est&#225; no rel&#243;gio apenas na edi&#231;&#227;o instalada fora da loja, pois &#233; aberto pelo bloco do painel.</p></div>
+    </div>
+  </details>
+</div>
+<h2>Relacionados</h2>
+<ul class="related">
+  <li><a href="dashboard.html"><b>Painel do turista</b><span class="pill">Tela</span><small>A tela inicial; o bloco <b>Contador</b> mostra a mesma contagem e traz para c&#225;.</small></a></li>
+  <li><a href="index.html"><b>&#205;ndice de ajuda</b><small>Voltar retorna &#224; tela anterior.</small></a></li>
+</ul>
+<footer class="help-foot">
+  <span>Capturado em Turista 2.61.1171.551, 2026-11-17.</span>
+  <a href="index.html">&#205;ndice de ajuda</a>
+</footer>
+</main>
+</body>
+</html>

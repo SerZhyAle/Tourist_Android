@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -14,10 +15,14 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.invisibleToUser
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.Text
+import timber.log.Timber
 import com.sza.tourist.wear.R
+import com.sza.tourist.wear.ui.apps.waterflashlight.TouchLockSystemExitEffect
 import com.sza.tourist.wear.ui.apps.waterflashlight.WaterFlashlightExitGate
 import com.sza.tourist.wear.ui.apps.waterflashlight.onScreenKey
 import com.sza.tourist.wear.ui.player.common.rotaryActionSwallow
@@ -40,6 +45,11 @@ import com.sza.tourist.wear.ui.theme.WearAppTheme
  * before Compose delivers it - so on the watch the one hardware button that reaches an application
  * took the whole screen away instead of lifting the lock (measured on Galaxy Watch 7, 2026-09-17).
  * [BackHandler] is what intercepts it in place and counts it towards the streak.
+ *
+ * The overlay is a focusable full-screen leaf, which Compose would otherwise treat as covering every node
+ * below it and drop the whole dashboard from the accessibility tree, so a screen reader would find no
+ * reading while the lock is on. It is therefore invisible to accessibility: the sink for pointer, key and
+ * rotary input stays as it is, and the readings underneath stay in the tree.
  */
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -49,16 +59,22 @@ fun TouristLockOverlay(
 ) {
     val exitGate = remember { WaterFlashlightExitGate() }
     val currentUnlock by rememberUpdatedState(onUnlock)
+    TouchLockSystemExitEffect(onLeave = currentUnlock)
 
+    LaunchedEffect(Unit) {
+        Timber.d("TOURST-0103: tourist lock overlay shown, invisible to accessibility")
+    }
+
+    // S4876: OnBackPressedDispatcher carries no InputDevice origin, so swallowing it prevents wet-glass
+    // Back swipes from counting towards the unlock streak while still blocking back navigation.
     BackHandler {
-        if (exitGate.onBack(System.currentTimeMillis())) {
-            currentUnlock()
-        }
+        // Unidentified Back callback is swallowed so wet-glass swipes cannot unlock or leave Tourist.
     }
 
     Box(
         modifier = modifier
             .fillMaxSize()
+            .semantics { invisibleToUser() }
             .pointerInput(Unit) {
                 awaitPointerEventScope {
                     while (true) {

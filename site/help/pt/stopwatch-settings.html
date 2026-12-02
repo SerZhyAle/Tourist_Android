@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Ajuda - Defini&#231;&#245;es do cron&#243;metro</title>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sza-kit.css">
+<link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
+</head>
+<body class="help">
+<main class="container">
+<nav class="help-crumbs" aria-label="&#205;ndice de ajuda">
+  <a href="index.html">&#205;ndice de ajuda</a><span class="sep" aria-hidden="true">/</span><span>Defini&#231;&#245;es do cron&#243;metro</span>
+</nav>
+<header class="hero">
+  <p class="kicker">Ajuda da janela</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="Turista">Defini&#231;&#245;es do cron&#243;metro</h1>
+  <p class="lead">Esta janela abre pela tela do cron&#244;metro com o bot&#227;o de engrenagem (<b>Defini&#231;&#245;es do cron&#243;metro</b>). Escolha quantas pessoas cronometrar, se h&#225; m&#250;sica e o que fazem as teclas de volume; <b>Aplicar</b> mant&#233;m as escolhas e <b>Cancelar</b> ou Voltar retorna ao cron&#244;metro sem altera&#231;&#245;es.</p>
+</header>
+<figure class="shot">
+  <div class="frame">
+    <img class="on-dark" src="../en/img/stopwatch-settings-dark.jpg" width="540" height="1200" alt="A janela Defini&#231;&#245;es do cron&#243;metro sobre o cron&#244;metro: as linhas Participantes, Reproduzir m&#250;sica enquanto corre, Pista e As teclas de volume iniciam e param, os bot&#245;es Cancelar e Aplicar e o bot&#227;o de ajuda no t&#237;tulo.">
+    <img class="on-light" src="../en/img/stopwatch-settings-light.jpg" width="540" height="1200" alt="">
+      <a class="pin" style="--x:81.61%;--y:36.77%" href="#e-participants" aria-label="1, Participantes">1</a>
+      <a class="pin" style="--x:81.61%;--y:45.31%" href="#e-music" aria-label="2, Reproduzir m&#250;sica enquanto corre">2</a>
+      <a class="pin" style="--x:81.61%;--y:53.25%" href="#e-track" aria-label="3, Pista">3</a>
+      <a class="pin" style="--x:81.61%;--y:62.06%" href="#e-volume-keys" aria-label="4, As teclas de volume iniciam e param">4</a>
+      <a class="pin" style="--x:84.72%;--y:29.58%" href="#e-help" aria-label="5, Ajuda (F1)">5</a>
+  </div>
+  <figcaption>Conte&#250;do de demonstra&#231;&#227;o. Selecione um n&#250;mero para ler sobre essa parte da janela.</figcaption>
+</figure>
+<h2>Nesta ordem</h2>
+<ol class="order">
+  <li>Escolha o n&#250;mero de participantes <a class="ref" href="#e-participants">1</a>: 1, 2 ou 4. Fa&#231;a isso primeiro, pois define como a tela do cron&#244;metro &#233; dividida.</li>
+  <li>Ligue <a class="ref" href="#e-music">2</a> se quiser uma faixa durante a atividade, depois abra <a class="ref" href="#e-track">3</a> e toque em uma faixa; escolher uma faixa liga a m&#250;sica por conta pr&#243;pria.</li>
+  <li>Decida o que fazem as teclas de volume <a class="ref" href="#e-volume-keys">4</a>: deixe ligado para iniciar, marcar volta e parar com os bot&#245;es de volume, ou desligue para mant&#234;-los para o volume.</li>
+  <li>Toque em <b>Aplicar</b> para salvar as escolhas. <b>Cancelar</b>, Voltar ou <kbd>Esc</kbd> fecham a janela e deixam tudo como estava.</li>
+</ol>
+<h2>Os elementos</h2>
+<div class="elements">
+  <details class="el" id="e-participants">
+    <summary><span class="mk">1</span><span><span class="name">Participantes</span><span class="one">Quantas pessoas s&#227;o cronometradas: 1, 2 ou 4.</span></span></summary>
+    <div class="full">
+      <p>Uma lista suspensa com tr&#234;s op&#231;&#245;es: 1, 2 ou 4. A tela do cron&#244;metro &#233; dividida entre esse n&#250;mero de participantes, cada um com seu tempo e suas voltas.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>Escolha tantos participantes quanto pessoas houver para cronometrar; com um, toda a tela exibe um &#250;nico tempo.</dd>
+        <dt>A seguir</dt><dd>Ap&#243;s <b>Aplicar</b> a tela do cron&#244;metro exibe essa quantidade de &#225;reas, e com dois ou quatro surge um bot&#227;o para todos juntos.</dd>
+        <dt>Desfazer</dt><dd>Sim, escolha outro n&#250;mero. Reduzir apenas oculta participantes, e seus tempos voltam quando voc&#234; aumenta de novo.</dd>
+      </dl>
+      <div class="note"><span class="tag">Dica</span><p>Um participante oculto n&#227;o &#233; parado: quem estava contando continua contando fora da tela, e apenas os participantes na tela entram no resultado.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-music">
+    <summary><span class="mk">2</span><span><span class="name">Reproduzir m&#250;sica enquanto corre</span><span class="one">Reproduz uma faixa enquanto uma medi&#231;&#227;o est&#225; ativa.</span></span></summary>
+    <div class="full">
+      <p>Quando ligado, a faixa escolhida toca em repeti&#231;&#227;o enquanto pelo menos um participante estiver contando, e silencia quando todos estiverem parados.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>Ligue para uma corrida com m&#250;sica, desligue para uma silenciosa.</dd>
+        <dt>A seguir</dt><dd>Escolha a faixa na linha <b>Pista</b>; sem uma faixa o cron&#244;metro fica em sil&#234;ncio.</dd>
+        <dt>Desfazer</dt><dd>Sim, desligue novamente.</dd>
+      </dl>
+      <div class="note"><span class="tag">Dica</span><p>A m&#250;sica toca apenas enquanto a tela do cron&#244;metro est&#225; em primeiro plano: para quando voc&#234; troca de app ou bloqueia o telefone e recome&#231;a ao voltar se uma medi&#231;&#227;o estiver em andamento. Uma altera&#231;&#227;o feita durante o uso s&#243; vale a partir do pr&#243;ximo in&#237;cio.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-track">
+    <summary><span class="mk">3</span><span><span class="name">Pista</span><span class="one">Escolhe a m&#250;sica do telefone.</span></span></summary>
+    <div class="full">
+      <p>Abre a lista <b>Escolher m&#250;sica</b> com os arquivos de &#225;udio no telefone: o t&#237;tulo, com artista e dura&#231;&#227;o abaixo quando conhecidos; toque em uma faixa para escolher. A linha mostra a faixa escolhida ou <b>N&#227;o escolhida</b>.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>Escolha a m&#250;sica que deseja ouvir durante a corrida.</dd>
+        <dt>A seguir</dt><dd>Tocar em uma faixa retorna para c&#225;, mostra o nome dela na linha e liga <b>Reproduzir m&#250;sica enquanto corre</b>; a escolha &#233; mantida ao pressionar <b>Aplicar</b>.</dd>
+        <dt>Desfazer</dt><dd>Sim, escolha outra faixa ou desligue a m&#250;sica; Voltar fecha a lista sem escolher.</dd>
+      </dl>
+      <div class="note"><span class="tag">Dica</span><p>A lista pede acesso aos seus arquivos de &#225;udio e s&#243; mostra faixas depois que voc&#234; permite. Se avisar que nenhuma m&#250;sica foi encontrada, copie arquivos de &#225;udio para o telefone e abra a lista novamente.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-volume-keys">
+    <summary><span class="mk">4</span><span><span class="name">As teclas de volume iniciam e param</span><span class="one">Permite que os bot&#245;es de volume operem o cron&#244;metro.</span></span></summary>
+    <div class="full">
+      <p>Ligado por padr&#227;o. Enquanto o cron&#244;metro est&#225; aberto, aumentar volume inicia ou marca volta e diminuir volume para; desligado, os bot&#245;es voltam ao sistema e ajustam o volume normalmente.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>Use quando apertar um bot&#227;o for mais f&#225;cil do que tocar na tela; desligue se preferir manter os bot&#245;es para o volume.</dd>
+        <dt>A seguir</dt><dd>Com v&#225;rios participantes os bot&#245;es agem sobre o primeiro ou sobre o selecionado pelo teclado. Enquanto isso estiver ligado, o volume da m&#250;sica &#233; ajustado pelo controle deslizante na tela do cron&#244;metro.</dd>
+        <dt>Desfazer</dt><dd>Sim, desligue e toque em <b>Aplicar</b>; os bot&#245;es voltam para o sistema.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-help">
+    <summary><span class="mk">5</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">Ajuda (F1)</span><span class="one">Abre esta p&#225;gina.</span></span></summary>
+    <div class="full">
+      <p>O ponto de interroga&#231;&#227;o no t&#237;tulo da janela abre esta p&#225;gina.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>Explica a janela com uma imagem, sem sair do aplicativo e sem rede.</dd>
+        <dt>A seguir</dt><dd>Voltar fecha a ajuda e retorna a esta janela.</dd>
+        <dt>Atalho</dt><dd><kbd>F1</kbd> em um teclado conectado faz o mesmo.</dd>
+      </dl>
+    </div>
+  </details>
+</div>
+<h2>Relacionados</h2>
+<ul class="related">
+  <li><a href="stopwatch.html#e-settings"><b>Cron&#243;metro</b><span class="pill">Tela</span><small>A tela do cron&#244;metro e o bot&#227;o de engrenagem que abre esta janela.</small></a></li>
+  <li><a href="index.html"><b>&#205;ndice de ajuda</b><small>Voltar retorna &#224; tela anterior.</small></a></li>
+</ul>
+<footer class="help-foot">
+  <span>Capturado em Turista 2.61.1171.551, 2026-11-17.</span>
+  <a href="index.html">&#205;ndice de ajuda</a>
+</footer>
+</main>
+</body>
+</html>

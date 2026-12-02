@@ -12,6 +12,7 @@ on:
     paths:
       - 'site/**'
       - 'tools/site/**'
+      - 'phone/src/main/assets/help/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -35,10 +36,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check the site and the documents
         shell: pwsh
+        # TOURST-0111 (REPO-LAYOUT 0.12 rule 8): the document registry is local and gitignored, so a fresh clone
+        # carries none of it. The registry check reads it from disk and exits 2 when absent (DOC-INTERNAL-QUALITY
+        # 0.14 item AA point 3) - it is not a condition of a build that must succeed on a fresh clone; the three
+        # checks that judge only tracked files still are. A single -Check never calls the harness.
         run: |
           pwsh -NoProfile -File tools/site/check-site.ps1
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          pwsh -NoProfile -File tools/docs/check-docs.ps1 -Check all -NoHarness
+          pwsh -NoProfile -File tools/docs/check-docs.ps1 -Check links
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          pwsh -NoProfile -File tools/docs/check-docs.ps1 -Check style
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          pwsh -NoProfile -File tools/docs/check-docs.ps1 -Check assets
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
   deploy:

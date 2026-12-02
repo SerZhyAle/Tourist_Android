@@ -1,5 +1,6 @@
 package com.sza.tourist.wear.ui.apps.waterflashlight
 
+import android.view.KeyEvent
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -34,11 +35,11 @@ class WaterFlashlightExitGateTest {
     }
 
     @Test
-    fun `platform long press leaves however short the wall clock says it was`() {
+    fun `repeated downs of a short hold do not make it a long one`() {
         gate.onKeyDown(KEY, 1_000L)
-        gate.onKeyDown(KEY, 1_000L, longPress = true)
+        gate.onKeyDown(KEY, 1_500L)
 
-        assertTrue(gate.onKeyUp(KEY, 1_000L))
+        assertFalse(gate.onKeyUp(KEY, 1_500L))
     }
 
     @Test
@@ -50,9 +51,9 @@ class WaterFlashlightExitGateTest {
     }
 
     @Test
-    fun `a long press does not carry over to the next press`() {
-        gate.onKeyDown(KEY, 1_000L, longPress = true)
-        assertTrue(gate.onKeyUp(KEY, 1_000L))
+    fun `a held press does not carry over to the next press`() {
+        gate.onKeyDown(KEY, 1_000L)
+        assertTrue(gate.onKeyUp(KEY, 1_000L + WaterFlashlightExitGate.EXIT_HOLD_MS))
 
         gate.onKeyDown(KEY, 5_000L)
 
@@ -120,6 +121,61 @@ class WaterFlashlightExitGateTest {
         assertFalse(gate.onKeyUp(KEY, 1_250L))
 
         assertFalse(gate.onBack(1_300L))
+    }
+
+    @Test
+    fun `isIdentifiedHardwareKey accepts a non-virtual device without virtual hard key flag`() {
+        assertTrue(WaterFlashlightExitGate.isIdentifiedHardwareKey(deviceIsVirtual = false, flags = 0))
+    }
+
+    @Test
+    fun `isIdentifiedHardwareKey rejects a virtual input device`() {
+        assertFalse(WaterFlashlightExitGate.isIdentifiedHardwareKey(deviceIsVirtual = true, flags = 0))
+    }
+
+    @Test
+    fun `isIdentifiedHardwareKey rejects an unknown input device`() {
+        assertFalse(WaterFlashlightExitGate.isIdentifiedHardwareKey(deviceIsVirtual = null, flags = 0))
+    }
+
+    @Test
+    fun `isIdentifiedHardwareKey rejects an event flagged as a virtual hard key`() {
+        assertFalse(
+            WaterFlashlightExitGate.isIdentifiedHardwareKey(
+                deviceIsVirtual = false,
+                flags = KeyEvent.FLAG_VIRTUAL_HARD_KEY,
+            ),
+        )
+    }
+
+    @Test
+    fun `isSystemButtonLeave accepts an interactive non-reconfiguring stop`() {
+        assertTrue(
+            WaterFlashlightExitGate.isSystemButtonLeave(
+                isInteractive = true,
+                isChangingConfigurations = false,
+            ),
+        )
+    }
+
+    @Test
+    fun `isSystemButtonLeave rejects a stop while the screen is turning off`() {
+        assertFalse(
+            WaterFlashlightExitGate.isSystemButtonLeave(
+                isInteractive = false,
+                isChangingConfigurations = false,
+            ),
+        )
+    }
+
+    @Test
+    fun `isSystemButtonLeave rejects a configuration change stop`() {
+        assertFalse(
+            WaterFlashlightExitGate.isSystemButtonLeave(
+                isInteractive = true,
+                isChangingConfigurations = true,
+            ),
+        )
     }
 
     private companion object {

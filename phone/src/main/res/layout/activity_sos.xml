@@ -71,21 +71,21 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSosModeAll"
-                    style="@style/Widget.Tourist.Button.Choice"
+                    style="?attr/materialButtonOutlinedStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/sos_mode_all" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSosModeSoundOnly"
-                    style="@style/Widget.Tourist.Button.Choice"
+                    style="?attr/materialButtonOutlinedStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/sos_mode_sound_only" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSosModeLightOnly"
-                    style="@style/Widget.Tourist.Button.Choice"
+                    style="?attr/materialButtonOutlinedStyle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/sos_mode_light_only" />
@@ -96,8 +96,7 @@
                 android:id="@+id/btnSosStop"
                 style="@style/Widget.Tourist.Button.DialogDestructive"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:minHeight="@dimen/sos_stop_button_height"
+                android:layout_height="@dimen/sos_stop_button_height"
                 android:layout_gravity="end"
                 android:layout_marginTop="@dimen/margin_large"
                 android:text="@string/sos_stop_action"

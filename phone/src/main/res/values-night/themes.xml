@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Night half of the app theme: the items of FastMediaSorter's values-night Theme.FastMediaSorter.App
+         and .Base, renamed into this product's namespace (TOURST-0121). A values-night style replaces the
+         day one whole, so every day item is restated. -->
+    <style name="Theme.Tourist.Base" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Night blue_500 is the light #64B5F6; white on it is ~2:1 (toolbar, unselected tabs), so the
+             foreground is black. -->
+        <item name="colorPrimary">@color/blue_500</item>
+        <item name="colorPrimaryVariant">@color/blue_700</item>
+        <item name="colorOnPrimary">@color/black</item>
+        <!-- Secondary colours - the lighter teal accent. -->
+        <item name="colorSecondary">@color/teal_700</item>
+        <item name="colorSecondaryVariant">@color/teal_700</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <!-- Background colours of the night theme. -->
+        <item name="android:colorBackground">@color/item_normal</item>
+        <item name="colorSurface">@color/item_normal</item>
+        <item name="colorOnBackground">@color/white</item>
+        <item name="colorOnSurface">@color/white</item>
+        <!-- Roles defined by the app rather than inherited from the M3 baseline palette (FastMediaSorter S1895). -->
+        <item name="colorSurfaceVariant">@color/m3_surface_variant</item>
+        <item name="colorTertiary">@color/m3_tertiary</item>
+        <item name="colorError">@color/m3_error</item>
+        <item name="colorOnSurfaceVariant">#FFCAC4D0</item>
+        <item name="android:textColorSecondary">@color/text_color_secondary</item>
+        <item name="colorOutline">#FF938F99</item>
+        <item name="colorOutlineVariant">@color/m3_surface_variant</item>
+        <!-- Window background - dark in night mode; no starting window until the app is loaded. -->
+        <item name="android:windowBackground">@color/item_normal</item>
+        <item name="android:windowDisablePreview">true</item>
+        <!-- The seams of the day theme, restated because the night style replaces the day one whole. -->
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Tourist.MaterialAlertDialog</item>
+        <item name="materialSwitchStyle">@style/Widget.Tourist.Switch</item>
+        <item name="actionOverflowButtonStyle">@style/Widget.Tourist.Toolbar.OverflowButton</item>
+        <!-- Pre-35 transparent bars; see the day theme for the R8 reason. -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.Tourist" parent="Theme.Tourist.Base" />
+</resources>

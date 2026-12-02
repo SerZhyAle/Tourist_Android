@@ -69,10 +69,15 @@ fun touristMetricLabel(metric: TouristMetricType): String = stringResource(metri
 fun touristMetricValue(metric: TouristMetricType, state: WearTouristState, isMetric: Boolean): String =
     when (metric) {
         TouristMetricType.SPEED -> formatSpeedText(state.speedKmh, isMetric)
-        TouristMetricType.ALTITUDE -> formatAltitudeText(state.altitudeMeters, isMetric, R.string.wear_tourist_no_fix)
+        TouristMetricType.ALTITUDE -> formatAltitudeText(state.altitudeMeters, isMetric, gpsMissingTextRes(state))
         TouristMetricType.COMPASS -> formatCompassText(state.azimuthDegrees, state.cardinalDirection)
-        TouristMetricType.COORDINATES -> formatCoordinatesText(state.latitude, state.longitude)
-        TouristMetricType.SATELLITES -> "${state.usedSatellites ?: 0}/${state.satelliteCount ?: 0}"
+        TouristMetricType.COORDINATES ->
+            formatCoordinatesText(state.latitude, state.longitude, coordinatesMissingTextRes(state))
+        TouristMetricType.SATELLITES -> if (state.isApproximateLocationOnly) {
+            stringResource(R.string.wear_tourist_precise_needed)
+        } else {
+            "${state.usedSatellites ?: 0}/${state.satelliteCount ?: 0}"
+        }
         TouristMetricType.STEPS -> "${state.stepCount}"
         TouristMetricType.TRIP_DISTANCE -> formatDistanceText(state.tripDistanceMeters, isMetric)
         TouristMetricType.SUN_TIME -> formatSunTimeText(state.sunriseMillis, state.sunsetMillis)
@@ -103,11 +108,12 @@ fun touristMetricValue(metric: TouristMetricType, state: WearTouristState, isMet
         TouristMetricType.CADENCE -> state.cadenceStepsPerMinute?.let {
             "$it ${stringResource(R.string.wear_tourist_unit_steps_per_minute)}"
         } ?: stringResource(R.string.wear_tourist_status_accumulating)
-        TouristMetricType.GPS_ACCURACY -> formatGpsAccuracyText(state.gpsAccuracyMeters, isMetric)
+        TouristMetricType.GPS_ACCURACY ->
+            formatGpsAccuracyText(state.gpsAccuracyMeters, isMetric, gpsMissingTextRes(state))
         TouristMetricType.COURSE -> state.courseDegrees?.let { "${it.toInt()}°" }
             ?: stringResource(R.string.wear_tourist_status_course_undetermined)
         TouristMetricType.DECLINATION -> state.declinationDegrees?.let { String.format(Locale.US, "%+.1f°", it) }
-            ?: stringResource(R.string.wear_tourist_no_fix)
+            ?: stringResource(gpsMissingTextRes(state))
         TouristMetricType.LEVEL -> formatLevelText(state.pitchDegrees, state.rollDegrees)
         TouristMetricType.LIGHT -> state.lightLux?.let {
             "${String.format(Locale.US, "%.0f", it)} ${stringResource(R.string.wear_tourist_unit_lux)}"
@@ -200,11 +206,25 @@ private fun formatGainLossText(state: WearTouristState, isMetric: Boolean): Stri
     return "+${scale(state.gainMeters)} / -${scale(state.lossMeters)} $unit"
 }
 
+/**
+ * S4724: when only approximate location is granted, GPS-only readings (`ALTITUDE`, `GPS_ACCURACY`,
+ * `DECLINATION`, `SATELLITES`) cannot arrive until precise location is granted, while `COORDINATES`
+ * can still resolve from a coarse provider and therefore says it is searching for a location rather
+ * than searching for GPS.
+ */
+@StringRes
+fun gpsMissingTextRes(state: WearTouristState): Int =
+    if (state.isApproximateLocationOnly) R.string.wear_tourist_precise_needed else R.string.wear_tourist_no_fix
+
+@StringRes
+fun coordinatesMissingTextRes(state: WearTouristState): Int =
+    if (state.isApproximateLocationOnly) R.string.wear_tourist_no_fix_approximate else R.string.wear_tourist_no_fix
+
 @Composable
-private fun formatGpsAccuracyText(accuracyM: Float?, isMetric: Boolean): String {
+private fun formatGpsAccuracyText(accuracyM: Float?, isMetric: Boolean, @StringRes missingRes: Int): String {
     val grade = WearTripMotionPolicy.gpsAccuracyGrade(accuracyM)
     return if (accuracyM == null || grade == null) {
-        stringResource(R.string.wear_tourist_no_fix)
+        stringResource(missingRes)
     } else {
         val value = if (isMetric) accuracyM.toInt() else WearUnitScale.metresToFeet(accuracyM.toDouble()).toInt()
         "$value ${lengthUnit(isMetric)} • ${gpsAccuracyWord(grade)}"
@@ -257,11 +277,11 @@ private fun formatCompassText(azimuth: Float?, cardinal: String?): String {
 }
 
 @Composable
-private fun formatCoordinatesText(lat: Double?, lon: Double?): String {
+private fun formatCoordinatesText(lat: Double?, lon: Double?, @StringRes missingRes: Int): String {
     return if (lat != null && lon != null) {
         String.format(Locale.US, "%.3f, %.3f", lat, lon)
     } else {
-        stringResource(R.string.wear_tourist_no_fix)
+        stringResource(missingRes)
     }
 }
 

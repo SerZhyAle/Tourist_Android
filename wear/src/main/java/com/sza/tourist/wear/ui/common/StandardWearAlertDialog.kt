@@ -13,7 +13,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.sza.tourist.wear.ui.common.WearCommandChip as Chip
+import androidx.wear.compose.material.Chip
 import androidx.wear.compose.material.ChipColors
 import androidx.wear.compose.material.ChipDefaults
 import androidx.wear.compose.material.MaterialTheme
@@ -46,7 +46,6 @@ private val ALERT_MESSAGE_GAP = 8.dp
  */
 // A slot API's parameters are its contract: every one below is a distinct rendering decision the
 // caller has to be able to make, and folding them into a holder would only move the list.
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Suppress("LongParameterList")
 @Composable
 fun StandardWearAlertDialog(
@@ -108,12 +107,19 @@ fun StandardWearAlertDialog(
                 }
             }
             item {
-                androidx.compose.foundation.layout.FlowRow(
-                    horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
-                    verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
-                ) {
-                    if (cancelLabel != null) AlertActionChip(cancelLabel, onDismissRequest, ChipDefaults.secondaryChipColors())
-                    AlertActionChip(confirmLabel, onConfirm, confirmChipColors(isDestructive))
+                AlertActionChip(
+                    label = confirmLabel,
+                    onClick = onConfirm,
+                    colors = confirmChipColors(isDestructive)
+                )
+            }
+            if (cancelLabel != null) {
+                item {
+                    AlertActionChip(
+                        label = cancelLabel,
+                        onClick = onDismissRequest,
+                        colors = ChipDefaults.secondaryChipColors()
+                    )
                 }
             }
         }
@@ -129,7 +135,7 @@ private fun confirmChipColors(isDestructive: Boolean): ChipColors = if (isDestru
         contentColor = MaterialTheme.colors.onError
     )
 } else {
-    ChipDefaults.secondaryChipColors()
+    ChipDefaults.primaryChipColors()
 }
 
 @Composable
@@ -140,11 +146,12 @@ private fun AlertActionChip(
 ) {
     Chip(
         onClick = onClick,
-        modifier = Modifier,
+        modifier = Modifier.fillMaxWidth(),
         label = {
             Text(
                 text = label,
-                textAlign = TextAlign.Start
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
             )
         },
         colors = colors

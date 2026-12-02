@@ -18,6 +18,10 @@ data class AppSettings(
     // The measurement system every unit-bearing surface reads. Metric by default.
     val unitSystem: UnitSystem = UnitSystem.DEFAULT,
     val preventSleep: Boolean = true,
+    // Block screenshots / Recents preview on sensitive screens when enabled.
+    val secureSensitiveScreens: Boolean = true,
+    // Raw colour-theme choice ("AUTO", "LIGHT", "DARK", or one of the six custom accent themes).
+    val colorTheme: String = DEFAULT_COLOR_THEME,
     // ARGB of the front flashlight's glow. White is the start state; the picker writes any other
     // choice here and it survives the run.
     val frontFlashlightColor: Int = FRONT_FLASHLIGHT_DEFAULT_COLOR,
@@ -32,8 +36,12 @@ data class AppSettings(
     val stopwatchMusicEnabled: Boolean = false,
     val stopwatchMusicUri: String = "",
     val stopwatchVolumeKeysControl: Boolean = true,
+    // S2250 / S2536: decorative animation switch and automatic battery power-saving threshold.
+    val disableAnimations: Boolean = false,
+    val powerSavingTrigger: PowerSavingTrigger = PowerSavingTrigger.DEFAULT,
 ) {
     companion object {
+        const val DEFAULT_COLOR_THEME: String = "AUTO"
         /** Opaque white - the flashlight starts as a plain white lamp until a colour is picked. */
         const val FRONT_FLASHLIGHT_DEFAULT_COLOR: Int = 0xFFFFFFFF.toInt()
         const val STOPWATCH_DEFAULT_PARTICIPANTS: Int = 1

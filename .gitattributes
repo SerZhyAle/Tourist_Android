@@ -50,5 +50,7 @@ phone/src/test/resources/** binary
 wear/src/test/resources/** binary
 *.html text eol=lf
 *.css text eol=lf
+# Identity renditions and vendored glyphs are hashed in assets/identity/identity-manifest.json (PRODUCT-IDENTITY, TOURST-0097).
+*.svg text eol=lf
 # The family kit is served byte for byte as copied (site/assets/PROVENANCE.txt).
 site/assets/sza-kit.css -text

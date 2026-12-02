@@ -55,15 +55,26 @@ function Get-SurfaceKind {
     return 'screen'
 }
 
+function Get-LocaleResDir {
+    # Android res/values-* directory name for a locale code (en -> values, zh-Hans -> values-b+zh+Hans).
+    param([Parameter(Mandatory)][string]$Locale)
+    if ($Locale -eq 'en') { return 'values' }
+    if ($Locale -match '^([a-z]{2,3})-([A-Za-z0-9]+)$') { return "values-b+$($Matches[1])+$($Matches[2])" }
+    return "values-$Locale"
+}
+
 function Get-ShippedLocales {
-    # The UI's locale set: the source locale plus every values-xx directory with a strings file.
-    $found = @('en')
+    # The UI's locale set: the source locale plus every values-xx / values-b+xx+Script directory with a strings file.
+    $extra = [System.Collections.Generic.List[string]]::new()
     foreach ($d in Get-ChildItem -LiteralPath $script:ResRoot -Directory -Filter 'values-*') {
-        if ($d.Name -match '^values-([a-z]{2,3})$' -and (Test-Path (Join-Path $d.FullName 'strings.xml'))) {
-            $found += $Matches[1]
+        if (-not (Test-Path (Join-Path $d.FullName 'strings.xml'))) { continue }
+        if ($d.Name -match '^values-([a-z]{2,3})$') {
+            $extra.Add($Matches[1])
+        } elseif ($d.Name -match '^values-b\+([a-z]{2,3})\+([A-Za-z0-9]+)$') {
+            $extra.Add("$($Matches[1])-$($Matches[2])")
         }
     }
-    return $found
+    return @('en') + @($extra | Sort-Object)
 }
 
 function ConvertFrom-AndroidString {
@@ -110,7 +121,7 @@ function Read-Strings {
     # name -> text for a locale, the source locale underneath: what the UI shows in that language.
     param([Parameter(Mandatory)][string]$Locale)
     $files = @(Join-Path $script:ResRoot 'values\strings.xml')
-    if ($Locale -ne 'en') { $files += (Join-Path $script:ResRoot "values-$Locale\strings.xml") }
+    if ($Locale -ne 'en') { $files += (Join-Path $script:ResRoot "$(Get-LocaleResDir $Locale)\strings.xml") }
     return Read-StringFiles $files
 }
 
@@ -119,7 +130,7 @@ function Read-WearStrings {
     # A help page names a watch screen by these strings ({wear:name}), never by a copy of the words.
     param([Parameter(Mandatory)][string]$Locale)
     $files = @(Join-Path $script:WearResRoot 'values\strings.xml')
-    if ($Locale -ne 'en') { $files += (Join-Path $script:WearResRoot "values-$Locale\strings.xml") }
+    if ($Locale -ne 'en') { $files += (Join-Path $script:WearResRoot "$(Get-LocaleResDir $Locale)\strings.xml") }
     return Read-StringFiles $files
 }
 
@@ -172,7 +183,7 @@ function Get-StringsHash {
     # The strings the page names and the screenshot's labels come from, for one locale.
     param([Parameter(Mandatory)][string]$Locale)
     $files = @(Join-Path $script:ResRoot 'values\strings.xml')
-    if ($Locale -ne 'en') { $files += (Join-Path $script:ResRoot "values-$Locale\strings.xml") }
+    if ($Locale -ne 'en') { $files += (Join-Path $script:ResRoot "$(Get-LocaleResDir $Locale)\strings.xml") }
     $parts = $files | ForEach-Object { Get-TextSha256 $_ }
     $bytes = [System.Text.Encoding]::UTF8.GetBytes(($parts -join "`n"))
     return ([System.BitConverter]::ToString([System.Security.Cryptography.SHA256]::HashData($bytes)) -replace '-', '').ToLowerInvariant()

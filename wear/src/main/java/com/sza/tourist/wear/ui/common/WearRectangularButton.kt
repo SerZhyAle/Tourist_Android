@@ -5,7 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -24,7 +24,7 @@ import androidx.wear.compose.material.LocalTextStyle
 import androidx.wear.compose.material.MaterialTheme
 
 /** The one cell radius of the watch module. Anything rectangular here asks for it instead of writing 8.dp again. */
-internal val WearCellCorner: Dp = 4.dp
+internal val WearCellCorner: Dp = 8.dp
 
 internal val WearCellShape: Shape = RoundedCornerShape(WearCellCorner)
 
@@ -70,7 +70,7 @@ internal fun RectangularButton(
                 }
             )
             .then(modifier)
-            .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+            .size(ButtonDefaults.DefaultButtonSize)
             .clip(shape)
             .background(color = colors.backgroundColor(enabled = enabled).value, shape = shape)
     ) {

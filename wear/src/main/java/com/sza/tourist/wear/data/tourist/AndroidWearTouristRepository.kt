@@ -61,6 +61,9 @@ private const val CARDINAL_OFFSET_DEGREES = 22.5f
 private const val CARDINAL_SECTOR_DEGREES = 45f
 private const val CARDINAL_SECTORS_COUNT = 8
 private const val TEMPERATURE_TOKEN = "temperature"
+// Plausible skin/ambient temperature bounds in °C: rejects unconfigured emulator sentinels (-1e30) and NaN.
+private const val MIN_PLAUSIBLE_TEMPERATURE_C = -60f
+private const val MAX_PLAUSIBLE_TEMPERATURE_C = 100f
 private const val MIN_SATELLITES_FOR_FIX = 4
 
 /** The last GPS altitude with what the barometer needs to judge it as an anchor. */
@@ -147,6 +150,7 @@ class AndroidWearTouristRepository @Inject constructor(
                 updateAndEmit { prev ->
                     withTrip(prev, trip, grade).copy(
                         hasLocationPermission = hasLocationPermission(),
+                        hasPreciseLocationPermission = hasFineLocationPermission(),
                         stepCount = sessionSteps.get(),
                     )
                 }
@@ -169,11 +173,12 @@ class AndroidWearTouristRepository @Inject constructor(
 
     private fun initialState(sensorManager: SensorManager?): WearTouristState {
         val environment = environmentSensors.capabilities(sensorManager)
-        Timber.d("S0064: watch dashboard opened, bodySensorReadings=${capabilities.offersBodySensorReadings}")
+        Timber.d("TOURST-0064: watch dashboard opened, bodySensorReadings=${capabilities.offersBodySensorReadings}")
         return withTrip(WearTouristState(), tripTracker.snapshot.value, tripTracker.slopePercent()).copy(
             focusedMetric = TouristMetricType.SPEED,
             stepCount = sessionSteps.get(),
             hasLocationPermission = hasLocationPermission(),
+            hasPreciseLocationPermission = hasFineLocationPermission(),
             // Heading comes from the rotation vector alone (registerSensors), so only that sensor may
             // claim a compass; accelerometer plus magnetometer would show one that never points.
             hasCompassSensor = sensorManager?.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR) != null,
@@ -339,11 +344,11 @@ class AndroidWearTouristRepository @Inject constructor(
     ) {
         if (!hasLocationPermission() || locationManager == null) return
         val fineGranted = hasFineLocationPermission()
-        Timber.d("S0085: watch location granted=true fine=%s", fineGranted)
+        Timber.d("TOURST-0085: watch location granted=true fine=%s", fineGranted)
         val providers = if (fineGranted) {
             listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER)
         } else {
-            listOf(LocationManager.NETWORK_PROVIDER)
+            approximateProviders()
         }
         providers.forEach { provider ->
             runCatching {
@@ -367,6 +372,19 @@ class AndroidWearTouristRepository @Inject constructor(
             runCatching { locationManager.registerGnssStatusCallback(gnssCallback, Handler(Looper.getMainLooper())) }
                 .onFailure { Timber.w(it, "GNSS registration failed") }
         }
+    }
+
+    /**
+     * S4724: under coarse-only permission `GPS_PROVIDER` is forbidden, while on a watch `NETWORK_PROVIDER`
+     * is often absent or disabled; `FUSED_PROVIDER` (API 31+) and `PASSIVE_PROVIDER` still deliver an
+     * approximate fix so Coordinates and Sun times can resolve.
+     */
+    private fun approximateProviders(): List<String> = buildList {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            add(LocationManager.FUSED_PROVIDER)
+        }
+        add(LocationManager.NETWORK_PROVIDER)
+        add(LocationManager.PASSIVE_PROVIDER)
     }
 
     private fun createSensorListener(
@@ -501,7 +519,11 @@ class AndroidWearTouristRepository @Inject constructor(
             event.sensor.stringType.contains(TEMPERATURE_TOKEN, ignoreCase = true) ||
             event.sensor.name.contains(TEMPERATURE_TOKEN, ignoreCase = true)
         if (!isTemperature) return
-        val celsius = event.values.firstOrNull() ?: return
+        // An emulated sensor reports a sentinel near -1e30 until it is configured; it is no reading.
+        // NaN and infinities fall outside the range too, so one membership test covers them.
+        val celsius = event.values.firstOrNull()
+            ?.takeIf { it in MIN_PLAUSIBLE_TEMPERATURE_C..MAX_PLAUSIBLE_TEMPERATURE_C }
+            ?: return
         updateAndEmit { it.copy(bodyTemperatureCelsius = celsius) }
     }
 

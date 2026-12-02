@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="it" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Guida - Contatore</title>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sza-kit.css">
+<link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
+</head>
+<body class="help">
+<main class="container">
+<nav class="help-crumbs" aria-label="Indice della guida">
+  <a href="index.html">Indice della guida</a><span class="sep" aria-hidden="true">/</span><span>Contatore</span>
+</nav>
+<header class="hero">
+  <p class="kicker">Guida alla schermata</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="Turista">Contatore</h1>
+  <p class="lead">Il contatore tiene il conto di tutto ci&#242; che conti a mano lungo il percorso. Ogni conteggio &#232; un tocco su <b>+1</b>; il numero resta salvato quando esci dalla schermata o chiudi l&#39;app. Aprilo dal pannello: tocca il riquadro <b>Contatore</b>, poi tocca la scheda grande.</p>
+</header>
+<figure class="shot">
+  <div class="frame">
+    <img class="on-dark" src="../en/img/counter-dark.jpg" width="540" height="768" alt="La schermata Contatore: il conteggio in cifre grandi con il numero iniziale sotto, i pulsanti -1 e +1, l&#39;interruttore Altri pulsanti: da +3 a +1000, i pulsanti Numero iniziale e Azzera e l&#39;elenco Cronologia; il pulsante di guida &#232; in alto a destra.">
+    <img class="on-light" src="../en/img/counter-light.jpg" width="540" height="768" alt="">
+      <a class="pin" style="--x:90.04%;--y:27.86%" href="#e-value" aria-label="1, Il conteggio">1</a>
+      <a class="pin" style="--x:36.99%;--y:49.22%" href="#e-plus-one" aria-label="2, Aggiungi uno">2</a>
+      <a class="pin" style="--x:13.66%;--y:49.22%" href="#e-minus-one" aria-label="3, Sottrai uno">3</a>
+      <a class="pin" style="--x:90.04%;--y:60.03%" href="#e-extra-steps" aria-label="4, Altri pulsanti: da +3 a +1000">4</a>
+      <a class="pin" style="--x:19.26%;--y:69.6%" href="#e-start" aria-label="5, Numero iniziale">5</a>
+      <a class="pin" style="--x:45.74%;--y:69.6%" href="#e-reset" aria-label="6, Azzera">6</a>
+      <a class="pin" style="--x:90.04%;--y:82.55%" href="#e-history" aria-label="7, Cronologia">7</a>
+      <a class="pin" style="--x:94.12%;--y:13.74%" href="#e-help" aria-label="8, Guida (F1)">8</a>
+  </div>
+  <figcaption>Contenuto dimostrativo. Seleziona un numero per leggere la descrizione di quella parte della schermata.</figcaption>
+</figure>
+<h2>In questo ordine</h2>
+<ol class="order">
+  <li>Leggi il conteggio <a class="ref" href="#e-value">1</a>: il numero grande &#232; il valore attuale, con sotto il numero iniziale.</li>
+  <li>Se il conteggio non deve partire da 0, premi prima <b>Numero iniziale</b> <a class="ref" href="#e-start">5</a>: il numero inserito diventa subito il conteggio.</li>
+  <li>Tocca il pulsante <b>+1</b> <a class="ref" href="#e-plus-one">2</a> per ogni elemento contato e <b>-1</b> <a class="ref" href="#e-minus-one">3</a> per correggere un errore.</li>
+  <li>Per incrementi maggiori attiva <b>Altri pulsanti: da +3 a +1000</b> <a class="ref" href="#e-extra-steps">4</a> e usa i pulsanti aggiuntivi.</li>
+  <li>Al termine di un conteggio premi <b>Azzera</b> <a class="ref" href="#e-reset">6</a> e conferma: il risultato va nella cronologia e il conteggio torna al numero iniziale.</li>
+  <li>Consulta i risultati precedenti in <b>Cronologia</b> <a class="ref" href="#e-history">7</a>; il pulsante <b>Cancella</b> svuota l&#39;elenco dopo la conferma.</li>
+  <li>Premi <a class="ref" href="#e-help">8</a> per rileggere questa pagina.</li>
+</ol>
+<h2>Gli elementi</h2>
+<div class="elements">
+  <details class="el" id="e-value">
+    <summary><span class="mk">1</span><span><span class="name">Il conteggio</span><span class="one">Il conteggio attuale in cifre grandi.</span></span></summary>
+    <div class="full">
+      <p>Mostra il numero contato, con sotto il numero iniziale e, una volta contato qualcosa dall&#39;ultimo azzeramento, l&#39;ora di inizio di questo conteggio.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>&#200; il numero principale da leggere: il riquadro <b>Contatore</b> del pannello mostra lo stesso valore.</dd>
+        <dt>Avanti</dt><dd>Cambia subito a ogni pulsante e ogni variazione viene salvata.</dd>
+        <dt>Annulla</dt><dd>Non scende mai sotto 0 e si ferma a 999999999; <b>-1</b> toglie uno e <b>Azzera</b> riporta al numero iniziale.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-plus-one">
+    <summary><span class="mk">2</span><span><span class="name">Aggiungi uno</span><span class="one">Aggiunge uno al conteggio.</span></span></summary>
+    <div class="full">
+      <p>Il pulsante grande a destra. Ogni tocco aggiunge subito 1 al conteggio.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Usalo per ogni elemento contato.</dd>
+        <dt>Avanti</dt><dd>Il numero si aggiorna e viene salvato; il primo tocco dopo un azzeramento registra anche l&#39;inizio di questo conteggio.</dd>
+        <dt>Annulla</dt><dd>Tocca <b>-1</b> per togliere uno.</dd>
+      </dl>
+      <div class="note"><span class="tag">Suggerimento</span><p>Con tastiera o D-pad la schermata si apre con il focus su questo pulsante, quindi <kbd>Enter</kbd> aggiunge uno.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-minus-one">
+    <summary><span class="mk">3</span><span><span class="name">Sottrai uno</span><span class="one">Toglie uno dal conteggio.</span></span></summary>
+    <div class="full">
+      <p>Il pulsante pi&#249; piccolo a sinistra. Ogni tocco sottrae 1; a 0 &#232; attenuato e non fa nulla perch&#233; il conteggio non scende sotto zero.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Usalo per correggere un errore o annullare un tocco di troppo.</dd>
+        <dt>Avanti</dt><dd>Il numero si aggiorna e viene salvato subito.</dd>
+        <dt>Annulla</dt><dd>Tocca <b>+1</b> per rimetterlo.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-extra-steps">
+    <summary><span class="mk">4</span><span><span class="name">Altri pulsanti: da +3 a +1000</span><span class="one">Mostra pulsanti per passi pi&#249; grandi.</span></span></summary>
+    <div class="full">
+      <p>Un interruttore che mostra o nasconde altri sei pulsanti - <b>+3</b>, <b>+5</b>, <b>+10</b>, <b>+50</b>, <b>+100</b> e <b>+1000</b> - ognuno dei quali aggiunge quel valore in un colpo solo. Aggiungono soltanto; non ci sono pulsanti grandi per sottrarre.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Usali quando conti a gruppi o il numero &#232; alto.</dd>
+        <dt>Avanti</dt><dd>L&#39;interruttore viene ricordato, cos&#236; i pulsanti sono presenti anche alla riapertura.</dd>
+        <dt>Annulla</dt><dd>Disattivarla nasconde i pulsanti e non altera alcun numero.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-start">
+    <summary><span class="mk">5</span><span><span class="name">Numero iniziale</span><span class="one">Imposta il numero da cui inizia il conteggio.</span></span></summary>
+    <div class="full">
+      <p>Apre una finestrella con un campo per un numero intero da 0, al massimo nove cifre; <b>OK</b> lo accetta e <b>Annulla</b> chiude senza modifiche. Il numero diventa il valore iniziale <b>e subito il conteggio attuale</b>, e il conteggio sostituito non viene salvato nella cronologia.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Usalo quando il conteggio non deve iniziare da 0, ad esempio per riprendere da un numero annotato prima.</dd>
+        <dt>Avanti</dt><dd>Il numero grande passa subito a quel valore, e <b>Azzera</b> vi ritorner&#224; in seguito. Un campo vuoto lascia aperta la finestra con il messaggio <b>Inserisci un numero intero da 0 in su</b>.</dd>
+        <dt>Annulla</dt><dd>Non si pu&#242; annullare, e il conteggio sostituito non va nella cronologia.</dd>
+      </dl>
+      <div class="note"><span class="tag">Suggerimento</span><p>La finestra ha il proprio pulsante di guida, e anche <kbd>F1</kbd> al suo interno apre questa voce.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-reset">
+    <summary><span class="mk">6</span><span><span class="name">Azzera</span><span class="one">Chiude questo conteggio e avvia il successivo.</span></span></summary>
+    <div class="full">
+      <p>Chiede conferma citando il numero iniziale; su <b>Azzera</b> salva il conteggio attuale nella cronologia con ora di inizio e fine e riporta il numero al valore iniziale. <b>Annulla</b> lascia tutto com&#39;era.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Usalo quando un conteggio &#232; concluso, ne inizia un altro e vuoi conservare il risultato.</dd>
+        <dt>Avanti</dt><dd>Il numero grande mostra di nuovo il valore iniziale e il conteggio concluso si trova in cima alla cronologia.</dd>
+        <dt>Annulla</dt><dd>L&#39;azzeramento non si pu&#242; annullare, ma il conteggio concluso resta nella cronologia.</dd>
+      </dl>
+      <div class="note"><span class="tag">Suggerimento</span><p>Azzerare senza aver contato nulla dall&#39;ultimo azzeramento o dall&#39;impostazione del valore iniziale non aggiunge nulla alla cronologia.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-history">
+    <summary><span class="mk">7</span><span><span class="name">Cronologia</span><span class="one">Conteggi conclusi, i pi&#249; recenti in alto.</span></span></summary>
+    <div class="full">
+      <p>Elenca ogni conteggio terminato con <b>Azzera</b>: il numero raggiunto e l&#39;intervallo di tempo; finch&#233; non ce ne sono, l&#39;elenco mostra <b>Nessun conteggio concluso ancora</b>.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Usala per rivedere come sono terminati i conteggi precedenti.</dd>
+        <dt>Avanti</dt><dd><b>Cancella</b> chiede <b>Cancellare la cronologia del contatore?</b> e, alla conferma, rimuove tutte le righe; rimane attenuato mentre l&#39;elenco &#232; vuoto.</dd>
+        <dt>Annulla</dt><dd>La cancellazione non si pu&#242; annullare e non modifica il conteggio attuale.</dd>
+      </dl>
+      <div class="note"><span class="tag">Suggerimento</span><p>La cronologia conserva gli ultimi 100 conteggi; quelli pi&#249; vecchi escono dal fondo dell&#39;elenco.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-help">
+    <summary><span class="mk">8</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">Guida (F1)</span><span class="one">Apre questa pagina.</span></span></summary>
+    <div class="full">
+      <p>Il pulsante di guida nell&#39;angolo superiore destro apre questa pagina senza uscire dall&#39;app.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Spiega il contatore con un&#39;immagine, senza rete.</dd>
+        <dt>Annulla</dt><dd>Aprirla non cambia nulla; Indietro la chiude.</dd>
+        <dt>Scorciatoia</dt><dd><kbd>F1</kbd> su una tastiera collegata fa lo stesso.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-watch">
+    <summary><span class="mk">9</span><span><span class="name">L&#39;orologio</span> <span class="pill">Sull&#39;orologio</span><span class="one">L&#39;orologio ha il proprio contatore, aperto dal pannello.</span></span></summary>
+    <div class="full">
+      <p>Sull&#39;orologio il programma <b>Contatore</b> si apre dal riquadro <b>Contatore</b> del pannello dell&#39;orologio. Mostra il conteggio in grande, un grande pulsante <b>Aggiungi uno</b> con accanto il piccolo <b>Sottrai uno</b>, l&#39;interruttore <b>Altri incrementi</b> per passi maggiori, i chip <b>Numero iniziale</b> e <b>Azzera</b> e sotto <b>Cronologia</b> dei conteggi conclusi. L&#39;orologio tiene il proprio conteggio senza condividerlo con il telefono.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Contare persone, giri o altro dal polso senza tirare fuori il telefono.</dd>
+        <dt>Avanti</dt><dd>Il conteggio cambia subito e resta salvato alla chiusura del programma. <b>Azzera</b> e <b>Cancella cronologia</b> chiedono prima conferma. La freccia <b>Indietro</b> sul bordo sinistro riporta al pannello e il pulsante luna <b>Schermo spento</b> sul bordo destro oscura lo schermo finch&#233; doppio tocco, pressione prolungata o tasto dell&#39;orologio lo risveglia.</dd>
+        <dt>Annulla</dt><dd><b>Sottrai uno</b> toglie uno. Un azzeramento salva il conteggio attuale in <b>Cronologia</b>; <b>Cancella cronologia</b> elimina definitivamente quell&#39;elenco.</dd>
+      </dl>
+      <div class="note"><span class="tag">Suggerimento</span><p>Il contatore &#232; presente sull&#39;orologio solo nell&#39;edizione installata fuori dal Play Store, perch&#233; viene aperto dal riquadro del pannello.</p></div>
+    </div>
+  </details>
+</div>
+<h2>Correlati</h2>
+<ul class="related">
+  <li><a href="dashboard.html"><b>Pannello Turista</b><span class="pill">Schermata</span><small>La schermata iniziale; il suo riquadro <b>Contatore</b> mostra lo stesso conteggio e porta qui.</small></a></li>
+  <li><a href="index.html"><b>Indice della guida</b><small>Indietro riporta alla schermata precedente.</small></a></li>
+</ul>
+<footer class="help-foot">
+  <span>Acquisito con Turista 2.61.1171.551, 2026-11-17.</span>
+  <a href="index.html">Indice della guida</a>
+</footer>
+</main>
+</body>
+</html>

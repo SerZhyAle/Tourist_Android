@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>帮助 - 计数器</title>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sza-kit.css">
+<link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
+</head>
+<body class="help">
+<main class="container">
+<nav class="help-crumbs" aria-label="帮助目录">
+  <a href="index.html">帮助目录</a><span class="sep" aria-hidden="true">/</span><span>计数器</span>
+</nav>
+<header class="hero">
+  <p class="kicker">屏幕帮助</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="游客">计数器</h1>
+  <p class="lead">计数器用于在途中手动记录任何数量。每次计数只需轻点 <b>+1</b>；离开屏幕或关闭应用后数字仍会保留。从仪表盘打开：点击 <b>计数器</b> 磁贴，再点击大卡片。</p>
+</header>
+<figure class="shot">
+  <div class="frame">
+    <img class="on-dark" src="../en/img/counter-dark.jpg" width="540" height="768" alt="计数器 屏幕：大号显示的当前计数与下方的起始值、-1 与 +1 按钮、更多按钮：+3 至 +1000 开关、起始数字 与 重置 按钮以及 历史记录 列表；右上角为帮助按钮。">
+    <img class="on-light" src="../en/img/counter-light.jpg" width="540" height="768" alt="">
+      <a class="pin" style="--x:90.04%;--y:27.86%" href="#e-value" aria-label="1, 计数">1</a>
+      <a class="pin" style="--x:36.99%;--y:49.22%" href="#e-plus-one" aria-label="2, 加一">2</a>
+      <a class="pin" style="--x:13.66%;--y:49.22%" href="#e-minus-one" aria-label="3, 减一">3</a>
+      <a class="pin" style="--x:90.04%;--y:60.03%" href="#e-extra-steps" aria-label="4, 更多按钮：+3 至 +1000">4</a>
+      <a class="pin" style="--x:19.26%;--y:69.6%" href="#e-start" aria-label="5, 起始数字">5</a>
+      <a class="pin" style="--x:45.74%;--y:69.6%" href="#e-reset" aria-label="6, 重置">6</a>
+      <a class="pin" style="--x:90.04%;--y:82.55%" href="#e-history" aria-label="7, 历史记录">7</a>
+      <a class="pin" style="--x:94.12%;--y:13.74%" href="#e-help" aria-label="8, 帮助 (F1)">8</a>
+  </div>
+  <figcaption>演示内容。选择编号以查看屏幕对应部分的说明。</figcaption>
+</figure>
+<h2>操作顺序</h2>
+<ol class="order">
+  <li>查看计数 <a class="ref" href="#e-value">1</a>：大号数字为当前计数，下方为起始值。</li>
+  <li>如果计数不应从 0 开始，请先按 <b>起始数字</b> <a class="ref" href="#e-start">5</a>：输入的数字会立即成为当前计数。</li>
+  <li>每数一项就点击 <b>+1</b> 按钮 <a class="ref" href="#e-plus-one">2</a>，若数错可点击 <b>-1</b> 按钮 <a class="ref" href="#e-minus-one">3</a> 纠正。</li>
+  <li>需要较大步长时，开启 <b>更多按钮：+3 至 +1000</b> <a class="ref" href="#e-extra-steps">4</a> 并使用额外按钮。</li>
+  <li>一段计数结束后，按 <b>重置</b> <a class="ref" href="#e-reset">6</a> 并确认：结果会写入历史记录，计数回到起始值。</li>
+  <li>在 <b>历史记录</b> <a class="ref" href="#e-history">7</a> 中查看过往结果；那里的 <b>清除</b> 按钮会在确认后清空列表。</li>
+  <li>按 <a class="ref" href="#e-help">8</a> 可再次阅读本页。</li>
+</ol>
+<h2>界面元素</h2>
+<div class="elements">
+  <details class="el" id="e-value">
+    <summary><span class="mk">1</span><span><span class="name">计数</span><span class="one">以大号数字显示的当前计数。</span></span></summary>
+    <div class="full">
+      <p>显示已计数的数字，下方为起始值；若自上次重置后已有计数，还会显示本次计数的开始时间。</p>
+      <dl class="facts">
+        <dt>用途</dt><dd>它是主读数：仪表盘上的 <b>计数器</b> 磁贴显示的也是同一计数。</dd>
+        <dt>后续</dt><dd>每次按键都会立即变化并自动保存。</dd>
+        <dt>撤销</dt><dd>不会低于 0，上限为 999999999；<b>-1</b> 可减 1，<b>重置</b> 会将其恢复为起始值。</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-plus-one">
+    <summary><span class="mk">2</span><span><span class="name">加一</span><span class="one">将计数加一。</span></span></summary>
+    <div class="full">
+      <p>右侧的大按钮。每次点击都会立即为计数加 1。</p>
+      <dl class="facts">
+        <dt>用途</dt><dd>每数到一项时点击一次。</dd>
+        <dt>后续</dt><dd>数字更新并保存；重置后的第一次点击还会记录本次计数的开始时间。</dd>
+        <dt>撤销</dt><dd>点击 <b>-1</b> 可减去一。</dd>
+      </dl>
+      <div class="note"><span class="tag">提示</span><p>连接键盘或方向键时，打开此屏幕焦点默认在此按钮上，因此按 <kbd>Enter</kbd> 即可加一。</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-minus-one">
+    <summary><span class="mk">3</span><span><span class="name">减一</span><span class="one">将计数减一。</span></span></summary>
+    <div class="full">
+      <p>左侧的较小按钮。每次点击减 1；处于 0 时按钮变暗且无操作，因为计数不会低于零。</p>
+      <dl class="facts">
+        <dt>用途</dt><dd>用于纠正误计或撤销多余的一次点击。</dd>
+        <dt>后续</dt><dd>数字会立即更新并保存。</dd>
+        <dt>撤销</dt><dd>点击 <b>+1</b> 可加回。</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-extra-steps">
+    <summary><span class="mk">4</span><span><span class="name">更多按钮：+3 至 +1000</span><span class="one">显示更大步长的按钮。</span></span></summary>
+    <div class="full">
+      <p>一个开关，用于显示或隐藏另外六个按钮：<b>+3</b>、<b>+5</b>、<b>+10</b>、<b>+50</b>、<b>+100</b> 和 <b>+1000</b>，每个按钮一次加上对应数值。它们仅用于增加，没有大步长的减法按钮。</p>
+      <dl class="facts">
+        <dt>用途</dt><dd>适合成组计数或数值较大时使用。</dd>
+        <dt>后续</dt><dd>系统会记住该开关状态，下次打开计数器时按钮依然存在。</dd>
+        <dt>撤销</dt><dd>关闭后会隐藏这些按钮，不会改变任何数字。</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-start">
+    <summary><span class="mk">5</span><span><span class="name">起始数字</span><span class="one">设置计数开始的数值。</span></span></summary>
+    <div class="full">
+      <p>打开一个带单输入框的小窗口，可输入从 0 开始、最多九位的整数；按 <b>确定</b> 确认，按 <b>取消</b> 不做更改关闭窗口。该数值会立即成为起始值<b>以及当前计数</b>，被替换的计数不会写入历史记录。</p>
+      <dl class="facts">
+        <dt>用途</dt><dd>当计数不应从 0 开始（例如从先前记下的数字接着数）时使用。</dd>
+        <dt>后续</dt><dd>大号数字会立即跳至该值，之后 <b>重置</b> 也会回到该值。留空输入框会保持窗口打开并提示 <b>请输入大于等于 0 的整数</b>。</dd>
+        <dt>撤销</dt><dd>无法撤销，且被替换的计数不会进入历史记录。</dd>
+      </dl>
+      <div class="note"><span class="tag">提示</span><p>该窗口自带帮助按钮，在其中按 <kbd>F1</kbd> 也会打开本条说明。</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-reset">
+    <summary><span class="mk">6</span><span><span class="name">重置</span><span class="one">结束本次计数并开始下一次。</span></span></summary>
+    <div class="full">
+      <p>会提及起始值并请您确认；确认 <b>重置</b> 后会把当前计数连同开始与结束时间存入历史记录，并将数字恢复为起始值。<b>取消</b> 保持原样。</p>
+      <dl class="facts">
+        <dt>用途</dt><dd>当一段计数结束、准备重新计数且想保留结果时使用。</dd>
+        <dt>后续</dt><dd>大号数字重新显示起始值，已结束的计数排在历史列表最上方。</dd>
+        <dt>撤销</dt><dd>重置无法撤销，但已结束的计数会保留在历史记录中。</dd>
+      </dl>
+      <div class="note"><span class="tag">提示</span><p>如果自上次重置或设置起始值后尚未计数，此时重置不会向历史记录添加条目。</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-history">
+    <summary><span class="mk">7</span><span><span class="name">历史记录</span><span class="one">已完成的计数，最新记录在最前。</span></span></summary>
+    <div class="full">
+      <p>列出通过 <b>重置</b> 结束的每一次计数：最终数字及起止时段；在没有任何记录之前，列表显示 <b>还没有已完成的计数</b>。</p>
+      <dl class="facts">
+        <dt>用途</dt><dd>用于查看先前计数是如何结束的。</dd>
+        <dt>后续</dt><dd><b>清除</b> 会询问 <b>要清除计数器历史记录吗？</b>，确认后清除所有行；列表为空时该按钮变暗。</dd>
+        <dt>撤销</dt><dd>清空无法撤销，但不会改变当前计数。</dd>
+      </dl>
+      <div class="note"><span class="tag">提示</span><p>历史记录最多保留最近 100 次计数；更早的记录会从列表末尾移除。</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-help">
+    <summary><span class="mk">8</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">帮助 (F1)</span><span class="one">打开本页。</span></span></summary>
+    <div class="full">
+      <p>顶栏右上角的帮助按钮会在不离开应用的情况下打开本页。</p>
+      <dl class="facts">
+        <dt>用途</dt><dd>无需联网即可配图说明计数器的用法。</dd>
+        <dt>撤销</dt><dd>打开不会修改任何内容；按返回键关闭。</dd>
+        <dt>快捷键</dt><dd>在外接键盘上按 <kbd>F1</kbd> 效果相同。</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-watch">
+    <summary><span class="mk">9</span><span><span class="name">手表端</span> <span class="pill">手表端</span><span class="one">手表有独立的计数器，从仪表盘打开。</span></span></summary>
+    <div class="full">
+      <p>在手表上，<b>计数器</b> 程序从手表仪表盘的 <b>计数器</b> 磁贴打开。界面显示大号计数、较大的 <b>加一</b> 按钮与旁边的较小 <b>减一</b> 按钮、用于大步长的 <b>更多步长</b> 开关、<b>起始数字</b> 与 <b>重置</b> 芯片按钮，以及下方已完成计数的 <b>历史记录</b>。手表各自保存计数，不与手机共享。</p>
+      <dl class="facts">
+        <dt>用途</dt><dd>无需拿出手机，抬腕即可统计人数、圈数或其他项目。</dd>
+        <dt>后续</dt><dd>计数立即更新并在关闭程序后继续保留。<b>重置</b> 与 <b>清除历史记录</b> 会先请求确认。左侧边缘箭头 <b>返回</b> 返回仪表盘，右侧边缘月亮按钮 <b>屏幕已关闭</b> 可熄灭屏幕，直至双击、长按或按手表按键唤醒。</dd>
+        <dt>撤销</dt><dd><b>减一</b> 减一。重置会将当前计数存入 <b>历史记录</b>；<b>清除历史记录</b> 会永久删除该列表。</dd>
+      </dl>
+      <div class="note"><span class="tag">提示</span><p>只有非商店渠道安装的版本才在手表上提供计数器，因为它由仪表盘磁贴打开。</p></div>
+    </div>
+  </details>
+</div>
+<h2>相关页面</h2>
+<ul class="related">
+  <li><a href="dashboard.html"><b>游客仪表盘</b><span class="pill">屏幕</span><small>起始屏幕；其 <b>计数器</b> 磁贴显示同一计数并可跳转至此。</small></a></li>
+  <li><a href="index.html"><b>帮助目录</b><small>返回键可回到之前的屏幕。</small></a></li>
+</ul>
+<footer class="help-foot">
+  <span>截取自 游客 2.61.1171.551，2026-11-17。</span>
+  <a href="index.html">帮助目录</a>
+</footer>
+</main>
+</body>
+</html>

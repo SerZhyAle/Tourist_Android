@@ -6,8 +6,10 @@
 <meta name="referrer" content="no-referrer">
 <title>Help - Tourist dashboard</title>
 <script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../sza-kit.css">
 <link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
 </head>
 <body class="help">
 <main class="container">
@@ -16,38 +18,70 @@
 </nav>
 <header class="hero">
   <p class="kicker">Screen help</p>
-  <h1>Tourist dashboard</h1>
-  <p class="lead">The dashboard shows what your phone reads on the trail: one reading large on the big card, the others as tiles below it. These are readings of your phone&#39;s sensors, not an exact instrument. The buttons at the bottom open a map, share your position, reset the trip and open SOS.</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="Tourist">Tourist dashboard</h1>
+  <p class="lead">Tourist opens on the dashboard, with quick access to <b>Lights</b>, <b>SOS signal</b>, <b>Stopwatch</b> and <b>Settings</b>. One reading stands large on the big card and the others sit as tiles below it. These are readings of your phone&#39;s sensors, not an exact instrument. Back from any program returns here.</p>
 </header>
 <figure class="shot">
   <div class="frame">
-    <img class="on-dark" src="img/dashboard-dark.jpg" width="540" height="1200" alt="The Tourist dashboard screen: the big card with Speed and its reset button, the grid of smaller tiles below it, the buttons Map, Share, Reset Trip and SOS signal along the bottom, and the Help button in the top-right corner.">
+    <img class="on-dark" src="img/dashboard-dark.jpg" width="540" height="1200" alt="The Tourist dashboard screen: the shortcut row with Lights, Stopwatch and Settings, the big card with Speed and its reset button, the grid of smaller tiles below it, the buttons Map, Share, Reset Trip and SOS signal along the bottom, and the Help button in the top-right corner.">
     <img class="on-light" src="img/dashboard-light.jpg" width="540" height="1200" alt="">
-      <a class="pin" style="--x:91.06%;--y:22.12%" href="#e-hero" aria-label="1, The big card">1</a>
-      <a class="pin" style="--x:91.2%;--y:15.88%" href="#e-hero-reset" aria-label="2, Reset">2</a>
-      <a class="pin" style="--x:93%;--y:37.29%" href="#e-tiles" aria-label="3, The grid of tiles">3</a>
-      <a class="pin" style="--x:10.79%;--y:94.08%" href="#e-map" aria-label="4, Map">4</a>
-      <a class="pin" style="--x:31.3%;--y:94.08%" href="#e-share" aria-label="5, Share">5</a>
-      <a class="pin" style="--x:55.6%;--y:94.08%" href="#e-reset-trip" aria-label="6, Reset Trip">6</a>
-      <a class="pin" style="--x:83.19%;--y:94.08%" href="#e-sos" aria-label="7, SOS signal">7</a>
-      <a class="pin" style="--x:94.12%;--y:8.79%" href="#e-help" aria-label="8, Help (F1)">8</a>
+      <a class="pin" style="--x:91.06%;--y:22.12%" href="#e-hero" aria-label="4, The big card">4</a>
+      <a class="pin" style="--x:91.2%;--y:15.88%" href="#e-hero-reset" aria-label="5, Reset">5</a>
+      <a class="pin" style="--x:93%;--y:37.29%" href="#e-tiles" aria-label="6, The grid of tiles">6</a>
+      <a class="pin" style="--x:10.79%;--y:94.08%" href="#e-map" aria-label="7, Map">7</a>
+      <a class="pin" style="--x:31.3%;--y:94.08%" href="#e-share" aria-label="8, Share">8</a>
+      <a class="pin" style="--x:55.6%;--y:94.08%" href="#e-reset-trip" aria-label="9, Reset Trip">9</a>
+      <a class="pin" style="--x:83.19%;--y:94.08%" href="#e-sos" aria-label="10, SOS signal">10</a>
+      <a class="pin" style="--x:94.12%;--y:8.79%" href="#e-help" aria-label="11, Help (F1)">11</a>
   </div>
   <figcaption>Demo content. Select a number to read about that part of the screen.</figcaption>
 </figure>
 <h2>In this order</h2>
 <ol class="order">
-  <li>If the card <a class="ref" href="#e-permission">9</a> is at the top, press <b>Allow</b> (or <b>Open settings</b>) in it: without the access the dashboard cannot read your position or steps.</li>
-  <li>Read the big card <a class="ref" href="#e-hero">1</a>: it shows one reading in large type, <b>Speed</b> at first.</li>
-  <li>Look through the grid <a class="ref" href="#e-tiles">3</a> and tap the tile you want to read large: it takes the place of the big card.</li>
-  <li>While the big card <a class="ref" href="#e-hero">1</a> shows <b>Coordinates</b>, tapping it copies the position; on <b>Counter</b> it opens the counter.</li>
-  <li>The <b>Map</b> button <a class="ref" href="#e-map">4</a> shows you in a maps app, the <b>Share</b> button <a class="ref" href="#e-share">5</a> passes the position on as text; both leave the app.</li>
-  <li>At the start of a new leg press the <b>Reset Trip</b> button <a class="ref" href="#e-reset-trip">6</a>, or the reset button <a class="ref" href="#e-hero-reset">2</a> on the big card, so the trip counts from zero.</li>
-  <li>Press the <b>SOS signal</b> button <a class="ref" href="#e-sos">7</a> when you need to be noticed; press <a class="ref" href="#e-help">8</a> to read this page again.</li>
+  <li>If the card <a class="ref" href="#e-permission">12</a> is at the top, press <b>Allow</b> (or <b>Open settings</b>) in it: without the access the dashboard cannot read your position or steps.</li>
+  <li>Read the big card <a class="ref" href="#e-hero">4</a>: it shows one reading in large type, <b>Speed</b> at first; tap it on <b>Coordinates</b> to copy the position or on <b>Counter</b> to open the counter.</li>
+  <li>Look through the grid <a class="ref" href="#e-tiles">6</a> and tap the tile you want to read large: it takes the place of the big card.</li>
+  <li>Use <a class="ref" href="#e-lights">1</a>, <a class="ref" href="#e-stopwatch">2</a> and <a class="ref" href="#e-settings">3</a> above the big card to open <b>Lights</b>, <b>Stopwatch</b> or <b>Settings</b>; Back returns here.</li>
+  <li>The <b>Map</b> button <a class="ref" href="#e-map">7</a> shows you in a maps app, the <b>Share</b> button <a class="ref" href="#e-share">8</a> passes the position on as text; both leave the app.</li>
+  <li>At the start of a new leg press the <b>Reset Trip</b> button <a class="ref" href="#e-reset-trip">9</a>, or the reset button <a class="ref" href="#e-hero-reset">5</a> on the big card, so the trip counts from zero.</li>
+  <li>Press the <b>SOS signal</b> button <a class="ref" href="#e-sos">10</a> when you need to be noticed; press <a class="ref" href="#e-help">11</a> to read this page again.</li>
 </ol>
 <h2>The elements</h2>
 <div class="elements">
+  <details class="el" id="e-lights">
+    <summary><span class="mk">1</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7,2v11h3v9l7,-12h-4l4,-8z" fill="currentColor"/></svg><span class="name">Lights</span><span class="one">Water, front and camera flashlights.</span></span></summary>
+    <div class="full">
+      <p>Opens the lights: the water flashlight that wet touches cannot switch off, the front flashlight that turns the screen into a lamp, and the camera flashlight.</p>
+      <dl class="facts">
+        <dt>Why</dt><dd>Pick the light that fits the moment: the water flashlight for rain and rivers, the front one for reading a map, the camera one for the brightest beam.</dd>
+        <dt>Next</dt><dd>Each light opens on its own screen; the <b>Lights</b> page explains how to leave every one of them.</dd>
+        <dt>Undo</dt><dd>Opening the list switches no light on; Back returns here.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-stopwatch">
+    <summary><span class="mk">2</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15,1H9v2h6V1zM11,14h2V8h-2V14zM19.03,7.39l1.42,-1.42c-0.43,-0.51 -0.9,-0.99 -1.41,-1.41l-1.42,1.42C16.07,4.74 14.12,4 12,4c-4.97,0 -9,4.03 -9,9s4.02,9 9,9 9,-4.03 9,-9c0,-2.12 -0.74,-4.07 -1.97,-5.61zM12,20c-3.87,0 -7,-3.13 -7,-7s3.13,-7 7,-7 7,3.13 7,7 -3.13,7 -7,7z" fill="currentColor"/></svg><span class="name">Stopwatch</span><span class="one">A stopwatch for up to several people at once.</span></span></summary>
+    <div class="full">
+      <p>Opens the stopwatch, which times several participants side by side, with laps, results and optional music.</p>
+      <dl class="facts">
+        <dt>Why</dt><dd>It suits a race, a relay or any case where more than one person needs a time.</dd>
+        <dt>Next</dt><dd>The count starts for everyone as soon as the screen opens; each participant has their own lap and stop buttons, and the group can be stopped or reset together.</dd>
+        <dt>Undo</dt><dd>Leaving the screen with Back returns here and clears the times; <b>Reset all</b> starts over at once.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-settings">
+    <summary><span class="mk">3</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94c0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35C8.66,5.59 8.12,5.92 7.63,6.29L5.24,5.33c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6s3.6,1.62 3.6,3.6S13.98,15.6 12,15.6z" fill="currentColor"/></svg><span class="name">Settings</span><span class="one">Application settings.</span></span></summary>
+    <div class="full">
+      <p>Opens color theme, language, units, screen-awake settings and About. Language, units and screen-awake apply immediately; changing the color theme prompts to restart the app.</p>
+      <dl class="facts">
+        <dt>Why</dt><dd>Adjust the app&#39;s appearance, language and measurement units or read About and export diagnostics.</dd>
+        <dt>Undo</dt><dd>Back returns to the dashboard.</dd>
+      </dl>
+    </div>
+  </details>
   <details class="el" id="e-hero">
-    <summary><span class="mk">1</span><span><span class="name">The big card</span><span class="one">The tile you picked, in large type.</span></span></summary>
+    <summary><span class="mk">4</span><span><span class="name">The big card</span><span class="one">The tile you picked, in large type.</span></span></summary>
     <div class="full">
       <p>Shows one tile large, <b>Speed</b> at first. On <b>Compass</b> the card draws a compass rose that turns as you turn the phone, with the heading in degrees, the cardinal direction and a line with the sensor&#39;s accuracy and <b>Magnetic north</b>; once the phone has a position, the line adds the true heading. The <b>Magnetic field</b> tile also shows live ambient pressure in millibars beside its sensor status when the phone provides a barometer reading. The <b>Gyroscope</b> tile draws a 3D phone that turns as you turn yours, with the turning speed in degrees per second; it reads the motion sensors only while it is on the big card.</p>
       <dl class="facts">
@@ -59,7 +93,7 @@
     </div>
   </details>
   <details class="el" id="e-hero-reset">
-    <summary><span class="mk">2</span><span><span class="name">Reset</span><span class="one">Starts the trip, or the step count, over.</span></span></summary>
+    <summary><span class="mk">5</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(12 12) translate(-10.55 -12)"><path d="M14,12c0,-1.1 -0.9,-2 -2,-2s-2,0.9 -2,2 0.9,2 2,2 2,-0.9 2,-2zM12,3c-4.97,0 -9,4.03 -9,9L0,12l4,4 4,-4L5,12c0,-3.87 3.13,-7 7,-7s7,3.13 7,7 -3.13,7 -7,7c-1.51,0 -2.91,-0.49 -4.06,-1.3l-1.42,1.44C8.04,20.3 9.94,21 12,21c4.97,0 9,-4.03 9,-9s-4.03,-9 -9,-9z" fill="currentColor"/></g></svg><span class="name">Reset</span><span class="one">Starts the trip, or the step count, over.</span></span></summary>
     <div class="full">
       <p>Appears only when the big card shows a tile of the trip: <b>Speed</b>, <b>Trip Distance</b>, <b>Time on trip</b>, <b>Moving time</b>, <b>Ascent</b>, <b>Average speed</b> or <b>Steps</b>. On <b>Steps</b> it resets only the step count; on the others it resets the whole trip: distance, time on trip and moving time, ascent and descent, average and maximum speed.</p>
       <dl class="facts">
@@ -70,7 +104,7 @@
     </div>
   </details>
   <details class="el" id="e-tiles">
-    <summary><span class="mk">3</span><span><span class="name">The grid of tiles</span><span class="one">All the other readings, one tile each.</span></span></summary>
+    <summary><span class="mk">6</span><span><span class="name">The grid of tiles</span><span class="one">All the other readings, one tile each.</span></span></summary>
     <div class="full">
       <p>A grid of smaller tiles, two to a row, one for each reading that is not on the big card: for example altitude, compass, coordinates, satellites, steps, the trip figures, sun times and weather. Tapping a tile moves it to the big card.</p>
       <dl class="facts">
@@ -82,7 +116,7 @@
     </div>
   </details>
   <details class="el" id="e-map">
-    <summary><span class="mk">4</span><span><span class="name">Map</span><span class="one">Shows you on a map.</span></span></summary>
+    <summary><span class="mk">7</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5,3l-0.16,0.03L15,5.1 9,3 3.36,4.9c-0.21,0.07 -0.36,0.25 -0.36,0.48V20.5c0,0.28 0.22,0.5 0.5,0.5l0.16,-0.03L9,18.9l6,2.1 5.64,-1.9c0.21,-0.07 0.36,-0.25 0.36,-0.48V3.5c0,-0.28 -0.22,-0.5 -0.5,-0.5zM15,19l-6,-2.11V5l6,2.11V19z" fill="currentColor"/></svg><span class="name">Map</span><span class="one">Shows you on a map.</span></span></summary>
     <div class="full">
       <p>Hands your position to a maps app on the phone; if no app can open it, a web maps link opens in a browser. Both leave this app, and until a position is found the maps app opens without your point.</p>
       <dl class="facts">
@@ -93,7 +127,7 @@
     </div>
   </details>
   <details class="el" id="e-share">
-    <summary><span class="mk">5</span><span><span class="name">Share</span><span class="one">Passes your position on as text.</span></span></summary>
+    <summary><span class="mk">8</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18,16.08c-0.76,0 -1.44,0.3 -1.96,0.77L8.91,12.7c0.05,-0.23 0.09,-0.46 0.09,-0.7s-0.04,-0.47 -0.09,-0.7l7.05,-4.11c0.54,0.5 1.25,0.81 2.04,0.81 1.66,0 3,-1.34 3,-3s-1.34,-3 -3,-3 -3,1.34 -3,3c0,0.24 0.04,0.47 0.09,0.7L8.04,9.81C7.5,9.31 6.79,9 6,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3c0.79,0 1.5,-0.31 2.04,-0.81l7.12,4.16c-0.05,0.21 -0.08,0.43 -0.08,0.65 0,1.61 1.31,2.92 2.92,2.92 1.61,0 2.92,-1.31 2.92,-2.92s-1.31,-2.92 -2.92,-2.92z" fill="currentColor"/></svg><span class="name">Share</span><span class="one">Passes your position on as text.</span></span></summary>
     <div class="full">
       <p>Puts your coordinates and a web maps link into the system share sheet, where you choose where they go. Until a position is found the button only shows a short message and shares nothing.</p>
       <dl class="facts">
@@ -104,7 +138,7 @@
     </div>
   </details>
   <details class="el" id="e-reset-trip">
-    <summary><span class="mk">6</span><span><span class="name">Reset Trip</span><span class="one">Starts the trip over from zero.</span></span></summary>
+    <summary><span class="mk">9</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(12 12) translate(-10.55 -12)"><path d="M14,12c0,-1.1 -0.9,-2 -2,-2s-2,0.9 -2,2 0.9,2 2,2 2,-0.9 2,-2zM12,3c-4.97,0 -9,4.03 -9,9L0,12l4,4 4,-4L5,12c0,-3.87 3.13,-7 7,-7s7,3.13 7,7 -3.13,7 -7,7c-1.51,0 -2.91,-0.49 -4.06,-1.3l-1.42,1.44C8.04,20.3 9.94,21 12,21c4.97,0 9,-4.03 9,-9s-4.03,-9 -9,-9z" fill="currentColor"/></g></svg><span class="name">Reset Trip</span><span class="one">Starts the trip over from zero.</span></span></summary>
     <div class="full">
       <p>Resets the whole trip, not only its distance - time on trip and moving time, ascent and descent, average and maximum speed - whatever the big card shows. The one exception is <b>Steps</b>: when the big card shows it, this button resets only the step count.</p>
       <dl class="facts">
@@ -116,18 +150,18 @@
     </div>
   </details>
   <details class="el" id="e-sos">
-    <summary><span class="mk">7</span><span><span class="name">SOS signal</span><span class="one">Opens the SOS screen.</span></span></summary>
+    <summary><span class="mk">10</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4,5h16c1.1,0 2,0.9 2,2v10c0,1.1 -0.9,2 -2,2H4c-1.1,0 -2,-0.9 -2,-2V7c0,-1.1 0.9,-2 2,-2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8,9.6c-0.3,-0.6 -0.9,-1 -1.7,-1 -1,0 -1.7,0.6 -1.7,1.4 0,1.9 3.5,1.2 3.5,3.2 0,0.9 -0.8,1.5 -1.8,1.5 -0.8,0 -1.5,-0.4 -1.8,-1.1M12,8.6c1.1,0 1.8,1.2 1.8,2.9s-0.7,2.9 -1.8,2.9 -1.8,-1.2 -1.8,-2.9 0.7,-2.9 1.8,-2.9zM19.4,9.6c-0.3,-0.6 -0.9,-1 -1.7,-1 -1,0 -1.7,0.6 -1.7,1.4 0,1.9 3.5,1.2 3.5,3.2 0,0.9 -0.8,1.5 -1.8,1.5 -0.8,0 -1.5,-0.4 -1.8,-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="name">SOS signal</span><span class="one">Opens the SOS screen.</span></span></summary>
     <div class="full">
       <p>Opens the SOS screen. The signal <b>starts as soon as that screen opens</b>: a siren and a strobe repeat the Morse SOS pattern, and a paired watch signals too when it is in range. It sounds and blinks; it does not call anyone and sends no message.</p>
       <dl class="facts">
-        <dt>Why</dt><dd>Use it when you need to be noticed. It is on the dashboard so the signal is one tap away, without going back to the start screen.</dd>
+        <dt>Why</dt><dd>Use it when you need to be noticed. The button stays pinned at the bottom of the start screen so the signal is always one tap away.</dd>
         <dt>Next</dt><dd>The signal keeps going until you press <b>Stop signal</b> or leave that screen with Back; the <b>SOS emergency signal</b> page explains it.</dd>
         <dt>Undo</dt><dd><b>Stop signal</b> ends the signal at once.</dd>
       </dl>
     </div>
   </details>
   <details class="el" id="e-help">
-    <summary><span class="mk">8</span><span><span class="name">Help (F1)</span><span class="one">Opens this page.</span></span></summary>
+    <summary><span class="mk">11</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">Help (F1)</span><span class="one">Opens this page.</span></span></summary>
     <div class="full">
       <p>The help button in the top-right corner of the top bar opens this page without leaving the app.</p>
       <dl class="facts">
@@ -138,7 +172,7 @@
     </div>
   </details>
   <details class="el" id="e-permission">
-    <summary><span class="mk">9</span><span><span class="name">Permission required</span> <span class="pill">Shown only when needed</span><span class="one">Asks for access the dashboard is missing.</span></span></summary>
+    <summary><span class="mk">12</span><span><span class="name">Permission required</span> <span class="pill">Shown only when needed</span><span class="one">Asks for access the dashboard is missing.</span></span></summary>
     <div class="full">
       <p>A card at the top of the screen that appears only when an access is missing: location first, then physical activity for the step count (only on phones that count steps). It says what stays unavailable and offers <b>Allow</b>; when the system no longer shows its request, the button reads <b>Open settings</b>.</p>
       <dl class="facts">
@@ -150,24 +184,25 @@
     </div>
   </details>
   <details class="el" id="e-watch">
-    <summary><span class="mk">10</span><span><span class="name">The watch</span> <span class="pill">On the watch</span><span class="one">The watch has its own dashboard, with a lock for the screen.</span></span></summary>
+    <summary><span class="mk">13</span><span><span class="name">The watch</span> <span class="pill">On the watch</span><span class="one">The watch opens on its program list and carries its own dashboard, settings, first-run walk, Programs tile, watch-face launch complications and screen lock.</span></span></summary>
     <div class="full">
-      <p>On the watch the program <b>Tourist</b> is the dashboard in small: a big card with the reading you picked, the chips <b>Reset Trip</b>, <b>Reset Steps</b>, <b>Athlete</b> and <b>SOS</b>, then tiles for the other readings, ending with the tiles <b>Stopwatch</b> and <b>Counter</b>, which open those programs. A tap on a tile puts it on the big card, and <b>Athlete</b> switches to a high-contrast card with large digits for reading on the move. The readings come from the watch&#39;s own sensors and GPS; the weather arrives through the paired phone. When the screen opens, the watch asks for location and activity access, and for heart-rate access in the edition installed outside the store, and until location is granted a <b>Grant access</b> chip stays at the top. Location is read only while the screen is open.</p>
+      <p>On cold start the watch briefly shows the branded first frame and on the first launch after a fresh install runs the <b>Welcome</b> walk, explaining and asking step by step for location, body sensors (in builds outside Google Play), physical activity and notifications, with <b>Skip all</b> and Back to return one page; later launches skip the walk. The watch app then opens on a list titled <b>Programs</b>, with one row for each program on the watch - <b>Tourist</b>, <b>Water flashlight</b>, <b>SOS</b> and <b>Stopwatch</b> - followed by a <b>Settings</b> button for Screen, Other, Permissions and <b>About</b>. The program you opened last moves to the top row of the list so you can reopen it in one tap. In the watch tile carousel, the <b>Programs</b> tile shows each available program on a coloured plate matching its list accent, and adds a bar to reopen the stopwatch while it is running. On any watch face that accepts complications (including Tourist Watch Face slots), four launch complication sources - <b>Tourist</b>, <b>Water flashlight</b>, <b>SOS</b> and <b>Stopwatch</b> - appear in the system complication picker to open that program in one tap. The watch app runs without the phone. The first time the phone app starts from the launcher with a watch connected, a dialog offers to install Tourist on the watch and to get the Tourist watch face (opening the store page on the watch, or on the phone when no watch or no store answers); the dialog shows once, and <b>Get the watch face</b> on the <b>About</b> page of Settings opens the face&#39;s page again. On the watch, <b>Tourist</b> is the dashboard in small: a big card with the reading you picked, the chips <b>Reset Trip</b>, <b>Reset Steps</b>, <b>Athlete</b> and <b>SOS</b>, then tiles for the other readings, ending with <b>Stopwatch</b> and <b>Counter</b>. A tap on a tile puts it on the big card, and <b>Athlete</b> switches to a high-contrast card with large digits for reading on the move. The readings come from the watch&#39;s own sensors and GPS; the weather arrives through the paired phone. When the screen opens, the watch asks for location and activity access, and for heart-rate access in the edition installed outside the store, and until location is granted a <b>Grant access</b> chip stays at the top. Location is read only while the screen is open.</p>
       <dl class="facts">
-        <dt>Why</dt><dd>Read speed, direction and the trip on the wrist, and keep the reading steady while the wrist is wet or moving.</dd>
+        <dt>Why</dt><dd>Start a program or read speed, direction and the trip on the wrist, with the phone in the bag or out of range, and keep the reading steady while the wrist is wet or moving.</dd>
         <dt>Next</dt><dd><b>SOS</b> opens the watch&#39;s SOS screen, and the tiles <b>Stopwatch</b> and <b>Counter</b> open those programs; the SOS, stopwatch and counter pages describe them.</dd>
-        <dt>Undo</dt><dd>The arrow <b>Go back</b> at the left edge, or the Back swipe of the watch, returns to the program list. While the lock is on the arrow is not drawn, and the lock lifts only on three quick Back swipes, or on a watch button held down on a watch whose button reaches the app; one swipe or one press changes nothing. <b>Reset Trip</b> and <b>Reset Steps</b> ask for no confirmation, and a reset cannot be undone, as on the phone.</dd>
+        <dt>Undo</dt><dd>The arrow <b>Go back</b> at the left edge of the dashboard, the counter and <b>About</b>, or the Back swipe of the watch, returns to <b>Programs</b>; the moon button <b>Screen off</b> at the right edge blanks the screen to save battery (a single tap on the dark screen briefly shows the time, date and a compass spark ring at full brightness; <b>Double tap, press and hold, or use the watch button to wake the screen</b>). On <b>Programs</b>, the left-edge control <b>Exit app</b> ends the watch app - or becomes <b>Minimize to background</b> while the stopwatch is running - and the right-edge moon button sends the app to the background. While the lock is on neither edge control is drawn, and the lock lifts only when you hold a watch button, press it three times in quick succession, or leave the screen with a watch button; a Back swipe or a single short press of a button that reaches the app changes nothing. <b>Reset Trip</b> and <b>Reset Steps</b> ask for no confirmation, and a reset cannot be undone, as on the phone.</dd>
       </dl>
-      <div class="note"><span class="tag">Tip</span><p>The control <b>Lock</b> on the big card locks the screen: every touch and every turn of the bezel or crown is ignored, so a wet or sweaty wrist changes nothing, the readings stay live, and the hint <b>Locked. Swipe back 3 times fast to unlock</b> says how to leave. The heart-rate and body-temperature tiles are on the watch only in the edition installed outside the store; the edition from Google Play shows every other reading.</p></div>
+      <div class="note"><span class="tag">Tip</span><p>The control <b>Lock</b> on the big card locks the screen: every touch and every turn of the bezel or crown is ignored, so a wet or sweaty wrist changes nothing, the readings stay live, and the hint <b>Locked. Hold or press a watch button to unlock</b> says how to leave. The heart-rate and body-temperature tiles are on the watch only in the edition installed outside the store; the edition from Google Play shows every other reading.</p></div>
     </div>
   </details>
 </div>
 <h2>Related</h2>
 <ul class="related">
-  <li><a href="home.html"><b>Tourist</b><span class="pill">Screen</span><small>The start screen.</small></a></li>
-  <li><a href="counter.html"><b>Counter</b><span class="pill">Screen</span><small>The counter that the <b>Counter</b> tile opens.</small></a></li>
-  <li><a href="stopwatch.html"><b>Stopwatch</b><span class="pill">Screen</span><small>The stopwatch for several people: the <b>Open stopwatch</b> button on the <b>Stopwatch</b> tile opens it.</small></a></li>
+  <li><a href="lights.html"><b>Lights</b><span class="pill">Screen</span><small>The three lights and how to leave each.</small></a></li>
   <li><a href="sos.html"><b>SOS emergency signal</b><span class="pill">Screen</span><small>What the signal does and how to stop it.</small></a></li>
+  <li><a href="stopwatch.html"><b>Stopwatch</b><span class="pill">Screen</span><small>The stopwatch for several people, opened from the shortcut or the <b>Stopwatch</b> tile.</small></a></li>
+  <li><a href="counter.html"><b>Counter</b><span class="pill">Screen</span><small>The counter that the <b>Counter</b> tile opens.</small></a></li>
+  <li><a href="settings.html"><b>Settings</b><span class="pill">Screen</span><small>Theme, language, units, screen-awake settings and About.</small></a></li>
   <li><a href="index.html"><b>Help index</b><small>Back returns to the screen you came from.</small></a></li>
 </ul>
 <footer class="help-foot">

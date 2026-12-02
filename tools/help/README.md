@@ -26,5 +26,13 @@ The existing capture and baseline findings are tracked with S0014. At release, i
 emulator, run `capture-help.ps1`, `build-help.ps1` and `check-help.ps1`, and rebuild the app with the pages.
 
 `phone/src/main/assets/help/sza-kit.css` and `help.css` are copies of the catalog's reference files
-(`product-web-pages/reference/sza-kit.css` and `in-app-help/reference/help.css`, read 2026-10-25); they make no
-request and are refreshed from the catalog, never edited here.
+(`product-web-pages/reference/sza-kit.css` and `in-app-help/reference/help.css`, `help.css` re-read 2026-11-23); they make
+no request and are refreshed from the catalog, never edited here. What this product's pages draw beyond the catalog anatomy
+is styled by its own layer `tourist-help.css`, linked after them (TOURST-0097).
+
+**The product's picture and the glyphs (`CONTEXT-HELP` 0.6 items Q and R, TOURST-0097).** Every page and the index carry
+`tourist-mark.svg` - the `help.head` rendition of `PRODUCT-IDENTITY`, written by `tools/identity/build-identity.ps1` - before
+the title and as the favicon. An element of `help-map.json` whose control draws an `ICON-SET` glyph names its vocabulary id in
+`"glyph"`, and its entry shows that drawing before the name, inline in the text colour, read from the vendored catalog copy in
+`assets/identity/glyphs/` (a new id is vendored and pinned by `build-identity.ps1` first). The gate fails a page without the
+picture or the favicon, an entry without its glyph, and an entry with a glyph its row does not name.

@@ -29,3 +29,25 @@ internal fun rememberCloseAppAction(): () -> Unit {
         }
     }
 }
+
+/**
+ * S2472: the home screen's minimize command, paired with [rememberCloseAppAction].
+ *
+ * moveTaskToBack, the same call the host's HOME BackHandler already uses for the same meaning: the
+ * app leaves the foreground and nothing else changes. Used while the stopwatch ongoing activity is
+ * running and by the home screen's sleep affordance.
+ */
+@Composable
+internal fun rememberMinimizeAppAction(): () -> Unit {
+    val context = LocalContext.current
+    return remember(context) {
+        {
+            val activity = context as? Activity
+            if (activity == null) {
+                Timber.w("Minimize app: composition host is not an Activity, nothing to send back")
+            } else {
+                activity.moveTaskToBack(true)
+            }
+        }
+    }
+}

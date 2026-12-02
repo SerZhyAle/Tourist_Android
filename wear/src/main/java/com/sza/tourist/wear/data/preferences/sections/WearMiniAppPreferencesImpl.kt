@@ -4,6 +4,7 @@ import androidx.datastore.preferences.core.edit
 import com.sza.tourist.wear.data.preferences.WearPreferenceKeys
 import com.sza.tourist.wear.data.preferences.WearPreferenceSection
 import com.sza.tourist.wear.data.preferences.WearSettingsDataStore
+import com.sza.tourist.wear.domain.model.WearAppId
 import com.sza.tourist.wear.domain.repository.preferences.WearMiniAppPreferences
 import com.sza.tourist.wear.domain.stopwatch.WearStopwatchState
 import kotlinx.coroutines.flow.Flow
@@ -57,5 +58,19 @@ class WearMiniAppPreferencesImpl @Inject constructor(
 
     override suspend fun setTouristTrip(value: String?) {
         writeNullableString(WearPreferenceKeys.TOURIST_TRIP, value)
+    }
+
+    // S3116: which program this wrist opened last is local behaviour, not a setting to replicate to
+    // the phone. A name this build no longer knows is dropped on the way out, so the home list never
+    // addresses a screen that no longer exists.
+    override val lastUsedApp: Flow<WearAppId?> = store.data.map { prefs ->
+        prefs[WearPreferenceKeys.LAST_USED_APP]
+            ?.let { name -> runCatching { WearAppId.valueOf(name) }.getOrNull() }
+    }
+
+    override suspend fun setLastUsedApp(id: WearAppId) {
+        store.edit { prefs ->
+            prefs[WearPreferenceKeys.LAST_USED_APP] = id.name
+        }
     }
 }

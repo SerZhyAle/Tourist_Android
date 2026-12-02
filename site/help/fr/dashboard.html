@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Aide - Tableau de bord Touriste</title>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sza-kit.css">
+<link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
+</head>
+<body class="help">
+<main class="container">
+<nav class="help-crumbs" aria-label="Index de l&#39;aide">
+  <a href="index.html">Index de l&#39;aide</a><span class="sep" aria-hidden="true">/</span><span>Tableau de bord Touriste</span>
+</nav>
+<header class="hero">
+  <p class="kicker">Aide de l&#39;&#233;cran</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="Touriste">Tableau de bord Touriste</h1>
+  <p class="lead">Tourist s&#39;ouvre sur le tableau de bord avec un acc&#232;s rapide &#224; <b>Lampes</b>, <b>Signal SOS</b>, <b>Chronom&#232;tre</b> et <b>Param&#232;tres</b>. Une mesure s&#39;affiche en grand sur la grande carte et les autres figurent en tuiles dessous. Ce sont des relev&#233;s des capteurs de votre t&#233;l&#233;phone, pas un instrument de pr&#233;cision. Retour depuis tout programme ram&#232;ne ici.</p>
+</header>
+<figure class="shot">
+  <div class="frame">
+    <img class="on-dark" src="../en/img/dashboard-dark.jpg" width="540" height="1200" alt="L&#39;&#233;cran Tableau de bord Touriste : la rang&#233;e de raccourcis avec Lampes, Chronom&#232;tre et Param&#232;tres, la grande carte avec Vitesse et son bouton de remise &#224; z&#233;ro, la grille de petites tuiles dessous, les boutons Carte, Partager, R&#233;initialiser le trajet et Signal SOS en bas, et le bouton d&#39;aide en haut &#224; droite.">
+    <img class="on-light" src="../en/img/dashboard-light.jpg" width="540" height="1200" alt="">
+      <a class="pin" style="--x:91.06%;--y:22.12%" href="#e-hero" aria-label="4, La grande carte">4</a>
+      <a class="pin" style="--x:91.2%;--y:15.88%" href="#e-hero-reset" aria-label="5, R&#233;initialiser">5</a>
+      <a class="pin" style="--x:93%;--y:37.29%" href="#e-tiles" aria-label="6, La grille de tuiles">6</a>
+      <a class="pin" style="--x:10.79%;--y:94.08%" href="#e-map" aria-label="7, Carte">7</a>
+      <a class="pin" style="--x:31.3%;--y:94.08%" href="#e-share" aria-label="8, Partager">8</a>
+      <a class="pin" style="--x:55.6%;--y:94.08%" href="#e-reset-trip" aria-label="9, R&#233;initialiser le trajet">9</a>
+      <a class="pin" style="--x:83.19%;--y:94.08%" href="#e-sos" aria-label="10, Signal SOS">10</a>
+      <a class="pin" style="--x:94.12%;--y:8.79%" href="#e-help" aria-label="11, Aide (F1)">11</a>
+  </div>
+  <figcaption>Contenu de d&#233;monstration. S&#233;lectionnez un num&#233;ro pour lire la description de cette partie de l&#39;&#233;cran.</figcaption>
+</figure>
+<h2>Dans cet ordre</h2>
+<ol class="order">
+  <li>Si la carte <a class="ref" href="#e-permission">12</a> est en haut, appuyez sur <b>Autoriser</b> (ou <b>Ouvrir les param&#232;tres</b>) : sans cette autorisation le tableau de bord ne peut lire ni position ni pas.</li>
+  <li>Lisez la grande carte <a class="ref" href="#e-hero">4</a> : elle affiche une mesure en gros caract&#232;res, d&#39;abord <b>Vitesse</b> ; touchez-la sur <b>Coordonn&#233;es</b> pour copier la position ou sur <b>Compteur</b> pour ouvrir le compteur.</li>
+  <li>Parcourez la grille <a class="ref" href="#e-tiles">6</a> et touchez la tuile &#224; afficher en grand : elle prend la place de la grande carte.</li>
+  <li>Utilisez <a class="ref" href="#e-lights">1</a>, <a class="ref" href="#e-stopwatch">2</a> et <a class="ref" href="#e-settings">3</a> au-dessus de la grande carte pour ouvrir <b>Lampes</b>, <b>Chronom&#232;tre</b> ou <b>Param&#232;tres</b> ; Retour ram&#232;ne ici.</li>
+  <li>Le bouton <b>Carte</b> <a class="ref" href="#e-map">7</a> vous situe dans une application de cartes, <b>Partager</b> <a class="ref" href="#e-share">8</a> transmet la position en texte ; les deux quittent l&#39;app.</li>
+  <li>Au d&#233;part d&#39;une nouvelle &#233;tape, appuyez sur <b>R&#233;initialiser le trajet</b> <a class="ref" href="#e-reset-trip">9</a> ou sur la remise &#224; z&#233;ro <a class="ref" href="#e-hero-reset">5</a> de la grande carte pour repartir de z&#233;ro.</li>
+  <li>Appuyez sur <b>Signal SOS</b> <a class="ref" href="#e-sos">10</a> quand vous devez vous signaler ; appuyez sur <a class="ref" href="#e-help">11</a> pour relire cette page.</li>
+</ol>
+<h2>Les &#233;l&#233;ments</h2>
+<div class="elements">
+  <details class="el" id="e-lights">
+    <summary><span class="mk">1</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7,2v11h3v9l7,-12h-4l4,-8z" fill="currentColor"/></svg><span class="name">Lampes</span><span class="one">Lampes de pluie, frontale et appareil photo.</span></span></summary>
+    <div class="full">
+      <p>Ouvre les lampes : la lampe de pluie qu&#39;un toucher mouill&#233; ne peut &#233;teindre, la lampe frontale qui transforme l&#39;&#233;cran en lampe et le flash de l&#39;appareil photo.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Choisissez la lumi&#232;re adapt&#233;e : la lampe de pluie pour l&#39;averse et les cours d&#39;eau, la frontale pour lire une carte, le flash pour le faisceau le plus fort.</dd>
+        <dt>Ensuite</dt><dd>Chaque lampe s&#39;ouvre sur son propre &#233;cran ; la page <b>Lampes</b> explique comment quitter chacune.</dd>
+        <dt>Annuler</dt><dd>Ouvrir la liste n&#39;allume aucune lampe ; Retour ram&#232;ne ici.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-stopwatch">
+    <summary><span class="mk">2</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15,1H9v2h6V1zM11,14h2V8h-2V14zM19.03,7.39l1.42,-1.42c-0.43,-0.51 -0.9,-0.99 -1.41,-1.41l-1.42,1.42C16.07,4.74 14.12,4 12,4c-4.97,0 -9,4.03 -9,9s4.02,9 9,9 9,-4.03 9,-9c0,-2.12 -0.74,-4.07 -1.97,-5.61zM12,20c-3.87,0 -7,-3.13 -7,-7s3.13,-7 7,-7 7,3.13 7,7 -3.13,7 -7,7z" fill="currentColor"/></svg><span class="name">Chronom&#232;tre</span><span class="one">Un chronom&#232;tre pour plusieurs personnes &#224; la fois.</span></span></summary>
+    <div class="full">
+      <p>Ouvre le chronom&#232;tre, qui mesure plusieurs participants c&#244;te &#224; c&#244;te, avec tours, r&#233;sultats et musique en option.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Convient &#224; une course, un relais ou toute mesure &#224; plusieurs.</dd>
+        <dt>Ensuite</dt><dd>Le d&#233;compte part pour tous d&#232;s l&#39;ouverture ; chaque participant a ses boutons de tour et d&#39;arr&#234;t, et tout le groupe peut &#234;tre arr&#234;t&#233; ou remis &#224; z&#233;ro ensemble.</dd>
+        <dt>Annuler</dt><dd>Quitter l&#39;&#233;cran avec Retour ram&#232;ne ici et efface les temps ; <b>Tout r&#233;initialiser</b> recommence aussit&#244;t.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-settings">
+    <summary><span class="mk">3</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94c0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35C8.66,5.59 8.12,5.92 7.63,6.29L5.24,5.33c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6s3.6,1.62 3.6,3.6S13.98,15.6 12,15.6z" fill="currentColor"/></svg><span class="name">Param&#232;tres</span><span class="one">Param&#232;tres de l&#39;application.</span></span></summary>
+    <div class="full">
+      <p>Ouvre le th&#232;me de couleur, la langue, les unit&#233;s, le maintien d&#39;&#233;cran allum&#233; et &#192; propos. Langue, unit&#233;s et &#233;cran allum&#233; s&#39;appliquent aussit&#244;t ; changer de th&#232;me propose de red&#233;marrer l&#39;app.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>R&#233;glez l&#39;apparence, la langue et les unit&#233;s ou consultez &#192; propos et l&#39;export de diagnostic.</dd>
+        <dt>Annuler</dt><dd>Retour ram&#232;ne au tableau de bord.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-hero">
+    <summary><span class="mk">4</span><span><span class="name">La grande carte</span><span class="one">La tuile choisie, en grands caract&#232;res.</span></span></summary>
+    <div class="full">
+      <p>Affiche une tuile en grand, d&#39;abord <b>Vitesse</b>. Sur <b>Boussole</b>, la carte dessine une rose des vents qui pivote avec le t&#233;l&#233;phone, avec le cap en degr&#233;s, le point cardinal et une ligne donnant la pr&#233;cision du capteur et <b>Nord magn&#233;tique</b> ; d&#232;s qu&#39;une position est obtenue, la ligne ajoute le cap vrai. La tuile <b>Champ magn&#233;tique</b> indique aussi la pression atmosph&#233;rique en millibars pr&#232;s de l&#39;&#233;tat du capteur si le t&#233;l&#233;phone a un barom&#232;tre. La tuile <b>Gyroscope</b> dessine un t&#233;l&#233;phone 3D qui suit le v&#244;tre avec la vitesse angulaire en degr&#233;s par seconde ; les capteurs de mouvement ne sont lus que tant qu&#39;elle est sur la grande carte.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Placez ici la mesure consult&#233;e souvent afin qu&#39;un coup d&#39;œil suffise.</dd>
+        <dt>Ensuite</dt><dd>Un appui copie les coordonn&#233;es dans le presse-papiers lorsqu&#39;elle affiche <b>Coordonn&#233;es</b> avec une position disponible, et ouvre le compteur lorsqu&#39;elle affiche <b>Compteur</b> ; sur toute autre tuile un appui ne fait rien.</dd>
+        <dt>Annuler</dt><dd>Un appui ne modifie aucune donn&#233;e. Le choix n&#39;est pas conserv&#233; : le tableau de bord s&#39;ouvre toujours sur <b>Vitesse</b>.</dd>
+      </dl>
+      <div class="note"><span class="tag">Astuce</span><p>Sur <b>Chronom&#232;tre</b>, la carte a ses propres boutons : <b>D&#233;marrer</b> (devient <b>Arr&#234;ter</b> pendant le d&#233;compte), <b>R&#233;initialiser</b> et <b>Ouvrir le chronom&#232;tre</b>. Les deux premiers mesurent une personne ; le dernier ouvre le chronom&#232;tre complet pour plusieurs.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-hero-reset">
+    <summary><span class="mk">5</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(12 12) translate(-10.55 -12)"><path d="M14,12c0,-1.1 -0.9,-2 -2,-2s-2,0.9 -2,2 0.9,2 2,2 2,-0.9 2,-2zM12,3c-4.97,0 -9,4.03 -9,9L0,12l4,4 4,-4L5,12c0,-3.87 3.13,-7 7,-7s7,3.13 7,7 -3.13,7 -7,7c-1.51,0 -2.91,-0.49 -4.06,-1.3l-1.42,1.44C8.04,20.3 9.94,21 12,21c4.97,0 9,-4.03 9,-9s-4.03,-9 -9,-9z" fill="currentColor"/></g></svg><span class="name">R&#233;initialiser</span><span class="one">Red&#233;marre le trajet ou le compteur de pas.</span></span></summary>
+    <div class="full">
+      <p>N&#39;appara&#238;t que lorsque la grande carte affiche une tuile du trajet : <b>Vitesse</b>, <b>Distance du trajet</b>, <b>Dur&#233;e du trajet</b>, <b>Temps de d&#233;placement</b>, <b>Mont&#233;e</b>, <b>Vitesse moyenne</b> ou <b>Pas</b>. Sur <b>Pas</b>, ne remet &#224; z&#233;ro que les pas ; sur les autres, remet &#224; z&#233;ro tout le trajet : distance, dur&#233;e totale et en mouvement, d&#233;nivel&#233; positif et n&#233;gatif, vitesse moyenne et maximale.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>&#192; utiliser au d&#233;part d&#39;une nouvelle &#233;tape pour que les chiffres ne concernent que celle-ci.</dd>
+        <dt>Ensuite</dt><dd>Les valeurs du trajet repassent &#224; z&#233;ro et repartent au relev&#233; suivant ; le compteur de pas repart de z&#233;ro au prochain pas d&#233;tect&#233;.</dd>
+        <dt>Annuler</dt><dd>Non. Aucune confirmation n&#39;est demand&#233;e et l&#39;action est irr&#233;versible.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-tiles">
+    <summary><span class="mk">6</span><span><span class="name">La grille de tuiles</span><span class="one">Toutes les autres mesures, une tuile chacune.</span></span></summary>
+    <div class="full">
+      <p>Une grille de petites tuiles, deux par ligne, une par mesure qui n&#39;est pas sur la grande carte : altitude, boussole, coordonn&#233;es, satellites, pas, trajet, heures du soleil et m&#233;t&#233;o. Toucher une tuile la place sur la grande carte.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Tout ce que lit le tableau de bord tient sur une seule page d&#233;filante, sans menu.</dd>
+        <dt>Ensuite</dt><dd>La tuile touch&#233;e prend la place de la grande carte et l&#39;ancienne retourne dans la grille.</dd>
+        <dt>Annuler</dt><dd>Rien n&#39;est modifi&#233; ni perdu ; touchez la tuile pr&#233;c&#233;dente pour la rappeler.</dd>
+      </dl>
+      <div class="note"><span class="tag">Astuce</span><p>Les tuiles dont le capteur est absent sur le t&#233;l&#233;phone sont omises. Les tuiles m&#233;t&#233;o - comme <b>M&#233;t&#233;o</b>, <b>Vent</b> et <b>Humidit&#233;</b> - exigent Internet et une position : l&#39;app envoie vos coordonn&#233;es au service Open-Meteo.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-map">
+    <summary><span class="mk">7</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5,3l-0.16,0.03L15,5.1 9,3 3.36,4.9c-0.21,0.07 -0.36,0.25 -0.36,0.48V20.5c0,0.28 0.22,0.5 0.5,0.5l0.16,-0.03L9,18.9l6,2.1 5.64,-1.9c0.21,-0.07 0.36,-0.25 0.36,-0.48V3.5c0,-0.28 -0.22,-0.5 -0.5,-0.5zM15,19l-6,-2.11V5l6,2.11V19z" fill="currentColor"/></svg><span class="name">Carte</span><span class="one">Vous situe sur une carte.</span></span></summary>
+    <div class="full">
+      <p>Transmet votre position &#224; une application de cartes sur le t&#233;l&#233;phone ; si aucune ne peut l&#39;ouvrir, un lien cartographique s&#39;ouvre dans le navigateur. Les deux quittent l&#39;app et, tant qu&#39;aucune position n&#39;est trouv&#233;e, la carte s&#39;ouvre sans votre point.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Pour voir o&#249; vous vous trouvez sur une carte.</dd>
+        <dt>Ensuite</dt><dd>L&#39;application de cartes (ou le navigateur) s&#39;ouvre devant cette app, qui reste ouverte derri&#232;re.</dd>
+        <dt>Annuler</dt><dd>Ouvrir une carte ne modifie rien dans cette app.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-share">
+    <summary><span class="mk">8</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18,16.08c-0.76,0 -1.44,0.3 -1.96,0.77L8.91,12.7c0.05,-0.23 0.09,-0.46 0.09,-0.7s-0.04,-0.47 -0.09,-0.7l7.05,-4.11c0.54,0.5 1.25,0.81 2.04,0.81 1.66,0 3,-1.34 3,-3s-1.34,-3 -3,-3 -3,1.34 -3,3c0,0.24 0.04,0.47 0.09,0.7L8.04,9.81C7.5,9.31 6.79,9 6,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3c0.79,0 1.5,-0.31 2.04,-0.81l7.12,4.16c-0.05,0.21 -0.08,0.43 -0.08,0.65 0,1.61 1.31,2.92 2.92,2.92 1.61,0 2.92,-1.31 2.92,-2.92s-1.31,-2.92 -2.92,-2.92z" fill="currentColor"/></svg><span class="name">Partager</span><span class="one">Transmet votre position en texte.</span></span></summary>
+    <div class="full">
+      <p>Place vos coordonn&#233;es et un lien cartographique dans le menu de partage syst&#232;me o&#249; vous choisissez la destination. Tant qu&#39;aucune position n&#39;est acquise, le bouton affiche seulement un bref avis et ne partage rien.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Pour indiquer &#224; quelqu&#39;un o&#249; vous &#234;tes.</dd>
+        <dt>Ensuite</dt><dd>Choisissez un destinataire dans la fen&#234;tre de partage : l&#39;app n&#39;envoie rien elle-m&#234;me.</dd>
+        <dt>Annuler</dt><dd>Retour ferme le menu et rien ne part ; ce qui a d&#233;j&#224; &#233;t&#233; envoy&#233; depuis une autre app ne peut pas &#234;tre annul&#233; ici.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-reset-trip">
+    <summary><span class="mk">9</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(12 12) translate(-10.55 -12)"><path d="M14,12c0,-1.1 -0.9,-2 -2,-2s-2,0.9 -2,2 0.9,2 2,2 2,-0.9 2,-2zM12,3c-4.97,0 -9,4.03 -9,9L0,12l4,4 4,-4L5,12c0,-3.87 3.13,-7 7,-7s7,3.13 7,7 -3.13,7 -7,7c-1.51,0 -2.91,-0.49 -4.06,-1.3l-1.42,1.44C8.04,20.3 9.94,21 12,21c4.97,0 9,-4.03 9,-9s-4.03,-9 -9,-9z" fill="currentColor"/></g></svg><span class="name">R&#233;initialiser le trajet</span><span class="one">Repart le trajet &#224; z&#233;ro.</span></span></summary>
+    <div class="full">
+      <p>Remet &#224; z&#233;ro tout le trajet, pas seulement la distance - dur&#233;e totale et en mouvement, d&#233;nivel&#233;s, vitesses moyenne et maximale - quelle que soit la tuile sur la grande carte. Seule exception : <b>Pas</b>, o&#249; ce bouton ne r&#233;initialise que les pas.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Appuyez dessus en entamant une nouvelle &#233;tape pour compter uniquement cette &#233;tape.</dd>
+        <dt>Ensuite</dt><dd>Les chiffres du trajet reviennent &#224; z&#233;ro et repartent d&#232;s le relev&#233; suivant ; les pas repartent de z&#233;ro d&#232;s le prochain pas d&#233;tect&#233;.</dd>
+        <dt>Annuler</dt><dd>Non. Aucune confirmation n&#39;est demand&#233;e et la remise &#224; z&#233;ro est irr&#233;versible.</dd>
+      </dl>
+      <div class="note"><span class="tag">Astuce</span><p>Le trajet est conserv&#233; d&#39;une visite &#224; l&#39;autre et apr&#232;s red&#233;marrage, et ne progresse que tant que le tableau de bord est ouvert. Ce bouton et la remise &#224; z&#233;ro sur la grande carte permettent de recommencer.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-sos">
+    <summary><span class="mk">10</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4,5h16c1.1,0 2,0.9 2,2v10c0,1.1 -0.9,2 -2,2H4c-1.1,0 -2,-0.9 -2,-2V7c0,-1.1 0.9,-2 2,-2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8,9.6c-0.3,-0.6 -0.9,-1 -1.7,-1 -1,0 -1.7,0.6 -1.7,1.4 0,1.9 3.5,1.2 3.5,3.2 0,0.9 -0.8,1.5 -1.8,1.5 -0.8,0 -1.5,-0.4 -1.8,-1.1M12,8.6c1.1,0 1.8,1.2 1.8,2.9s-0.7,2.9 -1.8,2.9 -1.8,-1.2 -1.8,-2.9 0.7,-2.9 1.8,-2.9zM19.4,9.6c-0.3,-0.6 -0.9,-1 -1.7,-1 -1,0 -1.7,0.6 -1.7,1.4 0,1.9 3.5,1.2 3.5,3.2 0,0.9 -0.8,1.5 -1.8,1.5 -0.8,0 -1.5,-0.4 -1.8,-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="name">Signal SOS</span><span class="one">Ouvre l&#39;&#233;cran SOS.</span></span></summary>
+    <div class="full">
+      <p>Ouvre l&#39;&#233;cran SOS. Le signal <b>d&#233;marre d&#232;s l&#39;ouverture de cet &#233;cran</b> : une sir&#232;ne et un flash r&#233;p&#232;tent le code Morse SOS, et une montre associ&#233;e signale aussi si elle est &#224; port&#233;e. Il &#233;met son et lumi&#232;re ; il n&#39;appelle personne et n&#39;envoie aucun message.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>&#192; utiliser quand vous devez vous signaler. Le bouton reste &#233;pingl&#233; en bas de l&#39;accueil pour &#234;tre toujours &#224; port&#233;e d&#39;un appui.</dd>
+        <dt>Ensuite</dt><dd>Le signal continue jusqu&#39;&#224; l&#39;appui sur <b>Arr&#234;ter le signal</b> ou la sortie avec Retour ; la page <b>Signal d&#39;urgence SOS</b> le d&#233;taille.</dd>
+        <dt>Annuler</dt><dd><b>Arr&#234;ter le signal</b> arr&#234;te aussit&#244;t le signal.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-help">
+    <summary><span class="mk">11</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">Aide (F1)</span><span class="one">Ouvre cette page.</span></span></summary>
+    <div class="full">
+      <p>Le bouton d&#39;aide en haut &#224; droite ouvre cette page sans quitter l&#39;application.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Elle explique le tableau de bord avec une image, sans r&#233;seau.</dd>
+        <dt>Annuler</dt><dd>L&#39;ouverture ne change rien ; Retour la ferme.</dd>
+        <dt>Raccourci</dt><dd><kbd>F1</kbd> sur un clavier connect&#233; fait de m&#234;me.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-permission">
+    <summary><span class="mk">12</span><span><span class="name">Autorisation requise</span> <span class="pill">Affich&#233; uniquement si n&#233;cessaire</span><span class="one">Demande une autorisation manquante au tableau de bord.</span></span></summary>
+    <div class="full">
+      <p>Une carte en haut de l&#39;&#233;cran qui n&#39;appara&#238;t que s&#39;il manque un acc&#232;s : la position d&#39;abord, puis l&#39;activit&#233; physique pour les pas (uniquement sur les t&#233;l&#233;phones qui comptent les pas). Elle pr&#233;cise ce qui reste indisponible et propose <b>Autoriser</b> ; si le syst&#232;me n&#39;affiche plus l&#39;invite, le bouton affiche <b>Ouvrir les param&#232;tres</b>.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Sans position le tableau de bord ne peut lire ni vitesse, ni altitude, ni coordonn&#233;es ni heures solaires, et sans activit&#233; physique il ne compte pas les pas ; la carte indique lequel manque.</dd>
+        <dt>Ensuite</dt><dd><b>Autoriser</b> ouvre la fen&#234;tre syst&#232;me ; <b>Ouvrir les param&#232;tres</b> ouvre la fiche de l&#39;app dans les r&#233;glages syst&#232;me hors de l&#39;app. Une fois accord&#233;e et de retour ici, la carte dispara&#238;t.</dd>
+        <dt>Annuler</dt><dd>Vous pouvez retirer l&#39;acc&#232;s plus tard dans les param&#232;tres syst&#232;me ; la carte r&#233;appara&#238;tra.</dd>
+      </dl>
+      <div class="note"><span class="tag">Astuce</span><p>Le tableau de bord fonctionne avec la position approximative : les mesures sont alors moins pr&#233;cises, et satellites et heures solaires ne s&#39;affichent qu&#39;avec la position exacte. La position n&#39;est lue que tant que cet &#233;cran est ouvert, jamais en arri&#232;re-plan.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-watch">
+    <summary><span class="mk">13</span><span><span class="name">La montre</span> <span class="pill">Sur la montre</span><span class="one">La montre s&#39;ouvre sur sa liste de programmes et int&#232;gre tableau de bord, r&#233;glages, guide initial, tuile Programmes, complications de lancement sur le cadran et verrouillage d&#39;&#233;cran.</span></span></summary>
+    <div class="full">
+      <p>Au d&#233;marrage &#224; froid, la montre affiche bri&#232;vement l&#39;&#233;cran de marque et, lors du premier lancement apr&#232;s installation, d&#233;roule le parcours <b>Bienvenue</b> qui explique et demande pas &#224; pas la position, les capteurs corporels (sur les &#233;ditions hors Google Play), l&#39;activit&#233; physique et les notifications, avec <b>Tout ignorer</b> et Retour pour revenir d&#39;une page ; les lancements suivants passent ce parcours. L&#39;application ouvre ensuite une liste intitul&#233;e <b>Applications</b> avec une ligne par programme - <b>Touriste</b>, <b>Lampe d&#39;eau</b>, <b>SOS</b> et <b>Chronom&#232;tre</b> - suivie du bouton <b>Param&#232;tres</b> pour &#201;cran, Autres, Autorisations et <b>&#192; propos</b>. Le dernier programme ouvert remonte en t&#234;te de liste pour &#234;tre relanc&#233; en un appui. Dans le carrousel de tuiles de la montre, <b>Programmes</b> pr&#233;sente chaque programme disponible sur une pastille de sa couleur et ajoute une barre pour rouvrir le chronom&#232;tre lorsqu&#39;il tourne. Sur tout cadran acceptant des complications (y compris les emplacements de Tourist Watch Face), quatre sources de lancement - <b>Touriste</b>, <b>Lampe d&#39;eau</b>, <b>SOS</b> et <b>Chronom&#232;tre</b> - apparaissent dans le s&#233;lecteur syst&#232;me pour ouvrir chaque programme d&#39;un geste. L&#39;application montre fonctionne sans le t&#233;l&#233;phone. Au premier lancement de l&#39;app t&#233;l&#233;phone depuis l&#39;accueil avec une montre connect&#233;e, un dialogue propose d&#39;installer Tourist sur la montre et d&#39;obtenir le cadran Tourist (ouvrant la fiche boutique sur la montre, ou sur le t&#233;l&#233;phone si aucune montre ou boutique ne r&#233;pond) ; il ne s&#39;affiche qu&#39;une fois, et <b>Obtenir le cadran</b> dans <b>&#192; propos</b> des Param&#232;tres rouvre la page du cadran. Sur la montre, <b>Touriste</b> est le tableau de bord en format compact : une grande carte avec la mesure choisie, les puces <b>R&#233;initialiser le trajet</b>, <b>R&#233;initialiser les pas</b>, <b>Athl&#232;te</b> et <b>SOS</b>, puis les tuiles des autres mesures jusqu&#39;&#224; <b>Chronom&#232;tre</b> et <b>Compteur</b>. Toucher une tuile la place sur la grande carte, et <b>Athl&#232;te</b> passe &#224; une carte tr&#232;s contrast&#233;e &#224; grands chiffres pour lire en mouvement. Les mesures viennent des capteurs et du GPS de la montre ; la m&#233;t&#233;o arrive via le t&#233;l&#233;phone associ&#233;. &#192; l&#39;ouverture l&#39;&#233;cran demande position et activit&#233;, ainsi que fr&#233;quence cardiaque hors boutique ; tant que la position manque, la puce <b>Autoriser l&#39;acc&#232;s</b> reste en haut. La position n&#39;est lue que tant que l&#39;&#233;cran est ouvert.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Lancer un programme ou lire vitesse, cap et trajet au poignet quand le t&#233;l&#233;phone est rang&#233; ou hors de port&#233;e, en gardant l&#39;affichage stable m&#234;me sous la pluie ou en mouvement.</dd>
+        <dt>Ensuite</dt><dd><b>SOS</b> ouvre le SOS de la montre, et les tuiles <b>Chronom&#232;tre</b> et <b>Compteur</b> ouvrent ces programmes ; les pages SOS, chronom&#232;tre et compteur les d&#233;taillent.</dd>
+        <dt>Annuler</dt><dd>La fl&#232;che <b>Retour</b> &#224; gauche du tableau de bord, du compteur et de <b>&#192; propos</b>, ou le geste Retour, ram&#232;ne &#224; <b>Applications</b> ; la lune <b>&#201;cran &#233;teint</b> &#224; droite &#233;teint l&#39;&#233;cran pour &#233;conomiser la batterie (un appui sur l&#39;&#233;cran noir montre bri&#232;vement heure, date et anneau boussole &#224; pleine luminosit&#233; ; <b>Touchez deux fois, maintenez appuy&#233; ou utilisez le bouton de la montre pour r&#233;veiller l&#39;&#233;cran</b>). Sur <b>Applications</b>, <b>Quitter l&#39;application</b> &#224; gauche ferme l&#39;app - ou devient <b>R&#233;duire en arri&#232;re-plan</b> si le chronom&#232;tre tourne - et la lune &#224; droite l&#39;envoie en arri&#232;re-plan. Sous verrouillage, aucun bouton lat&#233;ral n&#39;appara&#238;t et seul un appui long sur un bouton de la montre, trois appuis rapides ou une sortie par bouton physique l&#232;ve le verrou ; un geste Retour ou un simple appui court ne change rien. <b>R&#233;initialiser le trajet</b> et <b>R&#233;initialiser les pas</b> ne demandent pas confirmation et sont irr&#233;versibles, comme sur le t&#233;l&#233;phone.</dd>
+      </dl>
+      <div class="note"><span class="tag">Astuce</span><p>La commande <b>Verrouiller</b> sur la grande carte verrouille l&#39;&#233;cran : tout appui et toute rotation de la lunette ou couronne sont ignor&#233;s afin qu&#39;un poignet mouill&#233; ou en sueur ne modifie rien pendant que les relev&#233;s restent actifs, et l&#39;indice <b>Verrouill&#233;. Balayez 3 fois vite vers l&#39;arri&#232;re pour d&#233;verrouiller</b> explique comment sortir. Les tuiles de fr&#233;quence cardiaque et de temp&#233;rature corporelle n&#39;existent sur la montre que dans l&#39;&#233;dition hors boutique ; celle de Google Play affiche toutes les autres.</p></div>
+    </div>
+  </details>
+</div>
+<h2>Pages li&#233;es</h2>
+<ul class="related">
+  <li><a href="lights.html"><b>Lampes</b><span class="pill">&#201;cran</span><small>Les trois lampes et comment quitter chacune.</small></a></li>
+  <li><a href="sos.html"><b>Signal de d&#233;tresse SOS</b><span class="pill">&#201;cran</span><small>Ce que fait le signal et comment l&#39;arr&#234;ter.</small></a></li>
+  <li><a href="stopwatch.html"><b>Chronom&#232;tre</b><span class="pill">&#201;cran</span><small>Le chronom&#232;tre pour plusieurs personnes, ouvert par le raccourci ou la tuile <b>Chronom&#232;tre</b>.</small></a></li>
+  <li><a href="counter.html"><b>Compteur</b><span class="pill">&#201;cran</span><small>Le compteur qu&#39;ouvre la tuile <b>Compteur</b>.</small></a></li>
+  <li><a href="settings.html"><b>Param&#232;tres</b><span class="pill">&#201;cran</span><small>Th&#232;me, langue, unit&#233;s, maintien d&#39;&#233;cran et &#192; propos.</small></a></li>
+  <li><a href="index.html"><b>Index de l&#39;aide</b><small>Retour ram&#232;ne &#224; l&#39;&#233;cran pr&#233;c&#233;dent.</small></a></li>
+</ul>
+<footer class="help-foot">
+  <span>Captur&#233; avec Touriste 2.61.1171.551, 2026-11-17.</span>
+  <a href="index.html">Index de l&#39;aide</a>
+</footer>
+</main>
+</body>
+</html>

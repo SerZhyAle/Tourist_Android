@@ -19,6 +19,8 @@
     <item name="settings_imperial" type="id" />
     <item name="settings_awake" type="id" />
     <item name="settings_awake_description" type="id" />
+    <item name="settings_disable_animations" type="id" />
+    <item name="settings_power_saving" type="id" />
     <item name="settings_description" type="id" />
     <item name="settings_version" type="id" />
     <item name="settings_resources" type="id" />
@@ -33,15 +35,32 @@
     <item name="settings_related" type="id" />
     <item name="settings_related_description" type="id" />
     <item name="settings_content" type="id" />
-    <item name="settings_menu" type="id" />
     <item name="settings_nav_main" type="id" />
-    <item name="settings_nav_about" type="id" />
+    <item name="settings_nav_operations" type="id" />
     <item name="settings_main_page" type="id" />
-    <item name="settings_about_page" type="id" />
-    <item name="row_settings" type="id" />
+    <item name="settings_operations_page" type="id" />
+    <item name="settings_group_interface" type="id" />
+    <item name="settings_group_about" type="id" />
+    <item name="settings_group_programs" type="id" />
+    <item name="settings_group_system" type="id" />
+    <item name="settings_open_stopwatch_settings" type="id" />
     <item name="settings_license" type="id" />
     <item name="settings_privacy" type="id" />
     <item name="settings_watch" type="id" />
     <item name="settings_watch_description" type="id" />
     <item name="settings_watch_face" type="id" />
+    <item name="settings_author" type="id" />
+    <item name="settings_author_site" type="id" />
+    <item name="settings_product_site" type="id" />
+    <item name="settings_online_guide" type="id" />
+    <item name="settings_watch_app_mention" type="id" />
+    <item name="settings_watch_app_link" type="id" />
+    <item name="settings_watch_face_link" type="id" />
+    <item name="settings_add_home_widget" type="id" />
+    <item name="settings_permissions" type="id" />
+
+    <!-- The toolbar's own overflow ("three dots") button. The framework creates that view inside
+         ActionMenuPresenter, so no layout can name it; it receives this id through
+         Widget.Tourist.Toolbar.OverflowButton (FastMediaSorter S4763, restored by TOURST-0121). -->
+    <item name="toolbarOverflowButton" type="id" />
 </resources>

@@ -10,7 +10,7 @@
     the "Updated on" date when the page shows one, and whether -ExpectText (for example the first words of the short
     description) appears. Writes nothing; one anonymous GET per line, no cookie, no account.
 
-    The track half of rung 3 (rules 12, 15) and the commit mode (rule 18) have no API publisher here: the owner reads
+    The track half of rung 3 (rules 12, 15) and the commit mode (rule 18) are read back by publish-play-release.ps1 -Mode ReadBack (a configured track and a lifecycle GET, never public serving); the owner reads
     the console's release pages and records them in docs/play/PLAY_RELEASE_RECORD.md.
 
 .EXAMPLE

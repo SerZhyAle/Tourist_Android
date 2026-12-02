@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Hilfe - Z&#228;hler</title>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sza-kit.css">
+<link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
+</head>
+<body class="help">
+<main class="container">
+<nav class="help-crumbs" aria-label="Hilfe&#252;bersicht">
+  <a href="index.html">Hilfe&#252;bersicht</a><span class="sep" aria-hidden="true">/</span><span>Z&#228;hler</span>
+</nav>
+<header class="hero">
+  <p class="kicker">Bildschirmhilfe</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="Tourist">Z&#228;hler</h1>
+  <p class="lead">Der Z&#228;hler z&#228;hlt alles, was Sie unterwegs von Hand z&#228;hlen. Jeder Schritt ist ein Tipp auf <b>+1</b>; der Stand bleibt beim Verlassen des Bildschirms oder Schlie&#223;en der App erhalten. Vom Dashboard &#246;ffnen: Tippen Sie auf die Kachel <b>Z&#228;hler</b> und dann auf die gro&#223;e Karte.</p>
+</header>
+<figure class="shot">
+  <div class="frame">
+    <img class="on-dark" src="../en/img/counter-dark.jpg" width="540" height="768" alt="Der Bildschirm Z&#228;hler: der Stand in gro&#223;en Ziffern mit dem Startwert darunter, die Schaltfl&#228;chen -1 und +1, der Schalter Weitere Tasten: +3 bis +1000, die Schaltfl&#228;chen Startzahl und Zur&#252;cksetzen sowie die Liste Verlauf; die Hilfe-Schaltfl&#228;che sitzt oben rechts.">
+    <img class="on-light" src="../en/img/counter-light.jpg" width="540" height="768" alt="">
+      <a class="pin" style="--x:90.04%;--y:27.86%" href="#e-value" aria-label="1, Der Z&#228;hlerstand">1</a>
+      <a class="pin" style="--x:36.99%;--y:49.22%" href="#e-plus-one" aria-label="2, Eins addieren">2</a>
+      <a class="pin" style="--x:13.66%;--y:49.22%" href="#e-minus-one" aria-label="3, Eins subtrahieren">3</a>
+      <a class="pin" style="--x:90.04%;--y:60.03%" href="#e-extra-steps" aria-label="4, Weitere Tasten: +3 bis +1000">4</a>
+      <a class="pin" style="--x:19.26%;--y:69.6%" href="#e-start" aria-label="5, Startzahl">5</a>
+      <a class="pin" style="--x:45.74%;--y:69.6%" href="#e-reset" aria-label="6, Zur&#252;cksetzen">6</a>
+      <a class="pin" style="--x:90.04%;--y:82.55%" href="#e-history" aria-label="7, Verlauf">7</a>
+      <a class="pin" style="--x:94.12%;--y:13.74%" href="#e-help" aria-label="8, Hilfe (F1)">8</a>
+  </div>
+  <figcaption>Demodaten. W&#228;hlen Sie eine Nummer, um mehr &#252;ber diesen Teil des Bildschirms zu lesen.</figcaption>
+</figure>
+<h2>In dieser Reihenfolge</h2>
+<ol class="order">
+  <li>Lesen Sie den Z&#228;hlerstand <a class="ref" href="#e-value">1</a>: Die gro&#223;e Zahl ist der aktuelle Stand, darunter steht der Startwert.</li>
+  <li>Soll die Z&#228;hlung nicht bei 0 beginnen, tippen Sie zuerst auf <b>Startzahl</b> <a class="ref" href="#e-start">5</a>: Die eingegebene Zahl wird sofort zum Stand.</li>
+  <li>Tippen Sie f&#252;r jeden gez&#228;hlten Posten auf <b>+1</b> <a class="ref" href="#e-plus-one">2</a> und zur Korrektur eines Fehlers auf <b>-1</b> <a class="ref" href="#e-minus-one">3</a>.</li>
+  <li>F&#252;r gr&#246;&#223;ere Schritte aktivieren Sie <b>Weitere Tasten: +3 bis +1000</b> <a class="ref" href="#e-extra-steps">4</a> und nutzen die Zusatzschaltfl&#228;chen.</li>
+  <li>Ist eine Z&#228;hlung fertig, tippen Sie auf <b>Zur&#252;cksetzen</b> <a class="ref" href="#e-reset">6</a> und best&#228;tigen Sie: Das Ergebnis wandert in den Verlauf und der Stand kehrt zum Startwert zur&#252;ck.</li>
+  <li>Schlagen Sie fr&#252;here Ergebnisse in <b>Verlauf</b> <a class="ref" href="#e-history">7</a> nach; die Schaltfl&#228;che <b>L&#246;schen</b> dort leert die Liste nach Best&#228;tigung.</li>
+  <li>Tippen Sie auf <a class="ref" href="#e-help">8</a>, um diese Seite erneut zu lesen.</li>
+</ol>
+<h2>Die Elemente</h2>
+<div class="elements">
+  <details class="el" id="e-value">
+    <summary><span class="mk">1</span><span><span class="name">Der Z&#228;hlerstand</span><span class="one">Der aktuelle Stand in gro&#223;en Ziffern.</span></span></summary>
+    <div class="full">
+      <p>Zeigt die gez&#228;hlte Zahl mit dem Startwert darunter und, sobald seit dem letzten Zur&#252;cksetzen gez&#228;hlt wurde, der Startzeit dieser Z&#228;hlung.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>Die zentrale Zahl zum Ablesen: Die Kachel <b>Z&#228;hler</b> auf dem Dashboard zeigt denselben Stand.</dd>
+        <dt>Weiter</dt><dd>&#196;ndert sich sofort mit jeder Schaltfl&#228;che, und jede &#196;nderung wird gespeichert.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Er f&#228;llt nie unter 0 und stoppt bei 999999999; <b>-1</b> nimmt eins zur&#252;ck und <b>Zur&#252;cksetzen</b> setzt auf den Startwert zur&#252;ck.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-plus-one">
+    <summary><span class="mk">2</span><span><span class="name">Eins addieren</span><span class="one">Z&#228;hlt eins hinzu.</span></span></summary>
+    <div class="full">
+      <p>Die gro&#223;e Schaltfl&#228;che rechts. Jeder Tipp erh&#246;ht den Stand sofort um 1.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>F&#252;r jedes gez&#228;hlte Element antippen.</dd>
+        <dt>Weiter</dt><dd>Die Zahl aktualisiert sich und wird gespeichert; der erste Tipp nach dem Zur&#252;cksetzen h&#228;lt zudem den Beginn dieser Z&#228;hlung fest.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Tippen Sie auf <b>-1</b>, um eins zur&#252;ckzunehmen.</dd>
+      </dl>
+      <div class="note"><span class="tag">Tipp</span><p>Mit Tastatur oder Steuerkreuz startet der Bildschirm mit Fokus auf dieser Schaltfl&#228;che; <kbd>Enter</kbd> z&#228;hlt also eins hoch.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-minus-one">
+    <summary><span class="mk">3</span><span><span class="name">Eins subtrahieren</span><span class="one">Zieht eins vom Stand ab.</span></span></summary>
+    <div class="full">
+      <p>Die kleinere Schaltfl&#228;che links. Jeder Tipp zieht 1 ab; bei 0 ist sie abgeblendet und wirkungslos, weil der Stand nie negativ wird.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>Zum Korrigieren eines Verz&#228;hlers oder eines &#252;berz&#228;hligen Tipps.</dd>
+        <dt>Weiter</dt><dd>Die Zahl aktualisiert sich und wird sofort gespeichert.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Tippen Sie auf <b>+1</b>, um eins wieder hinzuzuf&#252;gen.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-extra-steps">
+    <summary><span class="mk">4</span><span><span class="name">Weitere Tasten: +3 bis +1000</span><span class="one">Zeigt Schaltfl&#228;chen f&#252;r gr&#246;&#223;ere Schritte.</span></span></summary>
+    <div class="full">
+      <p>Ein Schalter, der sechs weitere Schaltfl&#228;chen ein- oder ausblendet - <b>+3</b>, <b>+5</b>, <b>+10</b>, <b>+50</b>, <b>+100</b> und <b>+1000</b> - die jeweils diesen Betrag auf einmal addieren. Sie z&#228;hlen nur hoch; gr&#246;&#223;ere Minus-Schaltfl&#228;chen gibt es nicht.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>Wenn Sie in Gruppen z&#228;hlen oder die Zahl gro&#223; ist.</dd>
+        <dt>Weiter</dt><dd>Der Zustand wird gemerkt, sodass die Schaltfl&#228;chen beim n&#228;chsten &#214;ffnen des Z&#228;hlers wieder da sind.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Das Ausschalten verbirgt die Schaltfl&#228;chen und ver&#228;ndert keine Zahl.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-start">
+    <summary><span class="mk">5</span><span><span class="name">Startzahl</span><span class="one">Legt den Wert fest, bei dem die Z&#228;hlung beginnt.</span></span></summary>
+    <div class="full">
+      <p>&#214;ffnet ein kleines Fenster mit einem Feld f&#252;r eine ganze Zahl ab 0 mit h&#246;chstens neun Stellen; <b>OK</b> &#252;bernimmt sie und <b>Abbrechen</b> schlie&#223;t ohne &#196;nderung. Die Zahl wird sofort zum Startwert <b>und zum aktuellen Stand</b>, und der ersetzte Stand wird nicht im Verlauf gespeichert.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>Wenn die Z&#228;hlung nicht bei 0 starten soll, etwa um bei einem fr&#252;her notierten Wert weiterzumachen.</dd>
+        <dt>Weiter</dt><dd>Die gro&#223;e Zahl springt darauf, und <b>Zur&#252;cksetzen</b> kehrt sp&#228;ter dorthin zur&#252;ck. Ein leeres Feld h&#228;lt das Fenster mit dem Hinweis <b>Gib eine ganze Zahl ab 0 ein</b> offen.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Es gibt kein R&#252;ckg&#228;ngig, und der ersetzte Stand gelangt nicht in den Verlauf.</dd>
+      </dl>
+      <div class="note"><span class="tag">Tipp</span><p>Das Fenster hat eine eigene Hilfe-Schaltfl&#228;che, und <kbd>F1</kbd> darin &#246;ffnet ebenfalls diesen Eintrag.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-reset">
+    <summary><span class="mk">6</span><span><span class="name">Zur&#252;cksetzen</span><span class="one">Beendet diese Z&#228;hlung und beginnt die n&#228;chste.</span></span></summary>
+    <div class="full">
+      <p>Fragt unter Nennung des Startwerts nach Best&#228;tigung; bei <b>Zur&#252;cksetzen</b> wird der aktuelle Stand samt Start- und Endzeit im Verlauf gesichert und auf den Startwert zur&#252;ckgesetzt. <b>Abbrechen</b> bel&#228;sst alles unver&#228;ndert.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>Wenn eine Z&#228;hlung abgeschlossen ist, eine neue beginnt und das Ergebnis behalten werden soll.</dd>
+        <dt>Weiter</dt><dd>Die gro&#223;e Zahl zeigt wieder den Startwert, und die abgeschlossene Z&#228;hlung steht oben im Verlauf.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Das Zur&#252;cksetzen l&#228;sst sich nicht r&#252;ckg&#228;ngig machen, doch der abgeschlossene Stand bleibt im Verlauf.</dd>
+      </dl>
+      <div class="note"><span class="tag">Tipp</span><p>Ein Zur&#252;cksetzen ohne Z&#228;hlung seit dem letzten Reset oder seit dem Festlegen des Startwerts tr&#228;gt nichts in den Verlauf ein.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-history">
+    <summary><span class="mk">7</span><span><span class="name">Verlauf</span><span class="one">Abgeschlossene Z&#228;hlungen, neueste zuerst.</span></span></summary>
+    <div class="full">
+      <p>Listet jede mit <b>Zur&#252;cksetzen</b> beendete Z&#228;hlung mit Endzahl und Zeitraum auf; solange keine vorliegt, steht dort <b>Noch keine abgeschlossenen Z&#228;hlungen</b>.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>Zum Nachschlagen, wie fr&#252;here Z&#228;hlungen endeten.</dd>
+        <dt>Weiter</dt><dd><b>L&#246;schen</b> fragt <b>Z&#228;hlerverlauf l&#246;schen?</b> und entfernt nach Best&#228;tigung alle Eintr&#228;ge; ist die Liste leer, bleibt sie abgeblendet.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Das Leeren l&#228;sst sich nicht r&#252;ckg&#228;ngig machen und &#228;ndert nicht den aktuellen Stand.</dd>
+      </dl>
+      <div class="note"><span class="tag">Tipp</span><p>Der Verlauf speichert die letzten 100 Z&#228;hlungen; &#228;ltere fallen am Listenende heraus.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-help">
+    <summary><span class="mk">8</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">Hilfe (F1)</span><span class="one">&#214;ffnet diese Seite.</span></span></summary>
+    <div class="full">
+      <p>Die Hilfe-Schaltfl&#228;che rechts in der oberen Leiste &#246;ffnet diese Seite, ohne die App zu verlassen.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>Sie erkl&#228;rt den Z&#228;hler mit Abbildung, ohne Netzwerk.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Das &#214;ffnen &#228;ndert nichts; Zur&#252;ck schlie&#223;t sie.</dd>
+        <dt>Tastenk&#252;rzel</dt><dd><kbd>F1</kbd> auf einer angeschlossenen Tastatur bewirkt dasselbe.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-watch">
+    <summary><span class="mk">9</span><span><span class="name">Die Uhr</span> <span class="pill">Auf der Uhr</span><span class="one">Die Uhr hat einen eigenen Z&#228;hler, der vom Dashboard ge&#246;ffnet wird.</span></span></summary>
+    <div class="full">
+      <p>Auf der Uhr &#246;ffnet sich <b>Z&#228;hler</b> &#252;ber die Kachel <b>Z&#228;hler</b> des Uhr-Dashboards. Er zeigt den Stand gro&#223;, eine gro&#223;e Schaltfl&#228;che <b>Eins addieren</b> mit einer kleinen <b>Eins subtrahieren</b> daneben, den Schalter <b>Weitere Z&#228;hlschritte</b> f&#252;r gr&#246;&#223;ere Schritte, die Chips <b>Startzahl</b> und <b>Zur&#252;cksetzen</b> sowie darunter <b>Verlauf</b> abgeschlossener Z&#228;hlungen. Die Uhr f&#252;hrt einen eigenen Z&#228;hler ohne Abgleich mit dem Telefon.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>Personen, Runden oder anderes direkt am Handgelenk z&#228;hlen, ohne das Telefon herauszunehmen.</dd>
+        <dt>Weiter</dt><dd>Der Stand &#228;ndert sich sofort und bleibt nach dem Schlie&#223;en erhalten. <b>Zur&#252;cksetzen</b> und <b>Verlauf l&#246;schen</b> fragen zuerst nach Best&#228;tigung. Der Pfeil <b>Zur&#252;ck</b> links f&#252;hrt zur&#252;ck zum Dashboard, und der Mond rechts (<b>Bildschirm aus</b>) dunkelt den Bildschirm ab, bis Doppeltipp, langes Dr&#252;cken oder eine Uhrtaste ihn weckt.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd><b>Eins subtrahieren</b> zieht eins ab. Ein Reset sichert den aktuellen Stand in <b>Verlauf</b>; <b>Verlauf l&#246;schen</b> l&#246;scht diese Liste endg&#252;ltig.</dd>
+      </dl>
+      <div class="note"><span class="tag">Tipp</span><p>Der Z&#228;hler steht auf der Uhr nur in der Edition au&#223;erhalb des Store zur Verf&#252;gung, da er &#252;ber die Dashboard-Kachel ge&#246;ffnet wird.</p></div>
+    </div>
+  </details>
+</div>
+<h2>Verwandt</h2>
+<ul class="related">
+  <li><a href="dashboard.html"><b>Tourist-Dashboard</b><span class="pill">Bildschirm</span><small>Der Startbildschirm; seine Kachel <b>Z&#228;hler</b> zeigt denselben Stand und f&#252;hrt hierher.</small></a></li>
+  <li><a href="index.html"><b>Hilfe&#252;bersicht</b><small>Zur&#252;ck f&#252;hrt wieder zum vorherigen Bildschirm.</small></a></li>
+</ul>
+<footer class="help-foot">
+  <span>Erfasst mit Tourist 2.61.1171.551, 2026-11-17.</span>
+  <a href="index.html">Hilfe&#252;bersicht</a>
+</footer>
+</main>
+</body>
+</html>

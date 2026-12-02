@@ -100,7 +100,50 @@ finally { Pop-Location }
 Write-Host ("build-debug: Gradle exit $gradleExit after {0:N0} s" -f $timer.Elapsed.TotalSeconds)
 if ($gradleExit -ne 0) { exit $gradleExit }
 
-if ($NoDeliver) { exit 0 }
-# The call operator, not `pwsh -File`: -File would bind the lists as one string.
-& (Join-Path $root 'tools\release\publish-apk.ps1') @deliver
-exit $LASTEXITCODE
+function Register-DebugBuildsInLedger([string[]] $Modules, [string[]] $Variants) {
+    $harness = Join-Path $root 'tools\harness.ps1'
+    if (-not (Test-Path -LiteralPath $harness -PathType Leaf)) {
+        Write-Warning 'build-debug: tools/harness.ps1 not found; release ledger not updated.'
+        return
+    }
+    foreach ($m in $Modules) {
+        $flavors = if ($m -eq 'watchface') { @('default') } else { $Variants }
+        foreach ($f in $flavors) {
+            $apkDir = if ($m -eq 'watchface') {
+                Join-Path $root 'watchface\build\outputs\apk\debug'
+            } else {
+                Join-Path $root "$m\build\outputs\apk\$f\debug"
+            }
+            $metaPath = Join-Path $apkDir 'output-metadata.json'
+            if (-not (Test-Path -LiteralPath $metaPath -PathType Leaf)) {
+                Write-Warning "build-debug: $metaPath missing; release ledger skipped for $m/$f."
+                continue
+            }
+            try {
+                $meta = Get-Content -LiteralPath $metaPath -Raw -Encoding utf8 | ConvertFrom-Json
+                $elem = @($meta.elements) | Select-Object -First 1
+                if (-not $elem -or [string]::IsNullOrWhiteSpace([string]$elem.versionName) -or [string]::IsNullOrWhiteSpace([string]$elem.outputFile)) {
+                    Write-Warning "build-debug: $metaPath lacks versionName or outputFile for $m/$f."
+                    continue
+                }
+                $apkPath = Join-Path $apkDir ([string]$elem.outputFile)
+                & pwsh -NoProfile -File $harness releases/release-ledger build `
+                    -Package $m -Flavor $f -Kind debug -Version ([string]$elem.versionName) -Artifact $apkPath
+                if ($LASTEXITCODE -ne 0) {
+                    Write-Warning "build-debug: release-ledger build ($m/$f) exited $LASTEXITCODE (ignored)."
+                }
+            } catch {
+                Write-Warning "build-debug: release-ledger build ($m/$f) failed: $($_.Exception.Message)"
+            }
+        }
+    }
+}
+
+$deliverExit = 0
+if (-not $NoDeliver) {
+    # The call operator, not `pwsh -File`: -File would bind the lists as one string.
+    & (Join-Path $root 'tools\release\publish-apk.ps1') @deliver
+    $deliverExit = $LASTEXITCODE
+}
+Register-DebugBuildsInLedger -Modules $Module -Variants $Variant
+exit $deliverExit

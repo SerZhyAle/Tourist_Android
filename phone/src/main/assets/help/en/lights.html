@@ -6,8 +6,10 @@
 <meta name="referrer" content="no-referrer">
 <title>Help - Lights</title>
 <script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../sza-kit.css">
 <link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
 </head>
 <body class="help">
 <main class="container">
@@ -16,12 +18,12 @@
 </nav>
 <header class="hero">
   <p class="kicker">Screen help</p>
-  <h1>Lights</h1>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="Tourist">Lights</h1>
   <p class="lead">Pick the light that fits the moment. Two of the lights fill the whole screen and have no help button of their own, so this page tells you how to leave each one before you open it.</p>
 </header>
 <figure class="shot">
   <div class="frame">
-    <img class="on-dark" src="img/lights-dark.jpg" width="540" height="600" alt="The Lights screen: three rows - Water flashlight, Front flashlight and Camera flashlight - the checkbox Flashlight in the notification shade below them, and the Help button in the top bar.">
+    <img class="on-dark" src="img/lights-dark.jpg" width="540" height="600" alt="The Lights screen: three rows - Water flashlight, Front flashlight and Camera flashlight - the switch Flashlight in the notification shade below them, and the Help button in the top bar.">
     <img class="on-light" src="img/lights-light.jpg" width="540" height="600" alt="">
       <a class="pin" style="--x:91.06%;--y:31.75%" href="#e-water" aria-label="1, Water flashlight">1</a>
       <a class="pin" style="--x:91.06%;--y:45%" href="#e-front" aria-label="2, Front flashlight">2</a>
@@ -68,7 +70,7 @@
     </div>
   </details>
   <details class="el" id="e-torch">
-    <summary><span class="mk">3</span><span><span class="name">Camera flashlight</span><span class="one">The camera flash as a plain torch.</span></span></summary>
+    <summary><span class="mk">3</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7,2v11h3v9l7,-12h-4l4,-8z" fill="currentColor"/></svg><span class="name">Camera flashlight</span><span class="one">The camera flash as a plain torch.</span></span></summary>
     <div class="full">
       <p>Switches the camera flash on or off at once and opens no screen of its own. If the flash cannot be switched, a short message says so.</p>
       <dl class="facts">
@@ -81,17 +83,17 @@
   <details class="el" id="e-shade">
     <summary><span class="mk">4</span><span><span class="name">Flashlight in the notification shade</span><span class="one">The camera flash from the notification shade.</span></span></summary>
     <div class="full">
-      <p>A checkbox, shown only on a phone with a camera flash. When it is on, a permanent entry <b>Camera flashlight</b> waits in the notification shade, and a tap on it lights or puts out the flash without opening the app.</p>
+      <p>A switch, shown only on a phone with a camera flash. When it is on, a permanent entry <b>Camera flashlight</b> waits in the notification shade, and a tap on it lights or puts out the flash without opening the app.</p>
       <dl class="facts">
         <dt>Why</dt><dd>Use it to reach the torch from any screen.</dd>
-        <dt>Next</dt><dd>On Android 13 and later the app first asks for permission to show notifications, and the checkbox stays off until you allow it.</dd>
+        <dt>Next</dt><dd>On Android 13 and later the app first asks for permission to show notifications, and the switch stays off until you allow it.</dd>
         <dt>Undo</dt><dd>Switch it off and the entry leaves the shade.</dd>
       </dl>
       <div class="note"><span class="tag">Tip</span><p>If notifications are blocked for the app in the phone settings, the entry does not appear. After the phone restarts the entry comes back by itself.</p></div>
     </div>
   </details>
   <details class="el" id="e-help">
-    <summary><span class="mk">5</span><span><span class="name">Help (F1)</span><span class="one">Opens this page.</span></span></summary>
+    <summary><span class="mk">5</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">Help (F1)</span><span class="one">Opens this page.</span></span></summary>
     <div class="full">
       <p>The question mark in the top bar opens the page for the list of lights. The two full-screen lights do not have this button.</p>
       <dl class="facts">
@@ -106,7 +108,7 @@
       <p>On the watch the program <b>Water flashlight</b> turns the display into a white light. The watch has no flash unit, so the lit display is the whole light. While it is on, every touch is ignored and the screen stays lit, so a wet wrist cannot switch the light off. It is a touch lock, not protection from water.</p>
       <dl class="facts">
         <dt>Why</dt><dd>Use the watch as a light when the screen is wet and ordinary touches would put it out.</dd>
-        <dt>Next</dt><dd>To leave, swipe back three times in quick succession, or hold a watch button on a watch whose button reaches the app. The screen shows the hint <b>Locked. Swipe back 3 times fast to exit</b>.</dd>
+        <dt>Next</dt><dd>To leave, hold a watch button, press it three times in quick succession, or leave the screen with a watch button; a Back swipe does not close the light. The screen shows the hint <b>Locked. Hold or press a watch button to exit</b>.</dd>
         <dt>Undo</dt><dd>Leaving turns the light off; the list of programs turns it on again.</dd>
       </dl>
       <div class="note"><span class="tag">Tip</span><p>It does not replace the watch&#39;s own water-lock mode, which no app can switch on.</p></div>
@@ -115,7 +117,7 @@
 </div>
 <h2>Related</h2>
 <ul class="related">
-  <li><a href="home.html"><b>Tourist</b><span class="pill">Screen</span><small>The start screen, where the lights are one row.</small></a></li>
+  <li><a href="dashboard.html"><b>Tourist dashboard</b><span class="pill">Screen</span><small>The start screen, where <b>Lights</b> is a shortcut above the big card; Back returns there.</small></a></li>
   <li><a href="sos.html"><b>SOS emergency signal</b><span class="pill">Screen</span><small>The emergency signal is a program of its own, separate from the lights.</small></a></li>
   <li><a href="index.html"><b>Help index</b><small>Back returns to the screen you came from.</small></a></li>
 </ul>

@@ -13,6 +13,8 @@ per feature record of FastMediaSorter's inventory `docs/ALL_FEATURES.jsonl` (rea
 | `record-parity.ps1` | writes or replaces one row after the same validation the check applies. |
 | `test-parity.ps1` | self-test on a throw-away tree (release tier, child processes). |
 | `_parity.ps1` | shared code, dot-sourced. |
+| `capture-visual-parity.ps1` | captures side-by-side PNG screenshots of FMS_A vs Tourist on leased phone and watch emulators and writes `index.html` under `temp/visual-parity/` (TOURST-0119). |
+| `visual-parity-screens.json` | screen matrix (24 phone and watch screens) for `capture-visual-parity.ps1`. |
 
 ```powershell
 pwsh -NoProfile -File tools/fast-check.ps1 -Area parity      # between releases, about 1 second
@@ -69,3 +71,25 @@ stays in the product and agrees with its column of the register, and this map is
 joins the register is an open owner input of S0050 section 3.3. The map does not replace the drift check: a changed file
 of an already ported feature is `tools/port-ledger/check-drift.ps1`'s question, and a new FastMediaSorter source file is
 S0052's.
+
+## Visual parity captures (TOURST-0119)
+
+`capture-visual-parity.ps1` captures paired screenshots of FastMediaSorter (`FMS_A`, original) and Tourist (copy)
+across phone (`portrait`, `landscape`) and Wear OS (`round`) form factors in `light` and `dark` themes, writing
+PNGs, `manifest.json` and a filterable side-by-side `index.html` into `temp/visual-parity/`:
+
+```powershell
+pwsh -NoProfile -File tools/parity/capture-visual-parity.ps1 -List
+pwsh -NoProfile -File tools/parity/capture-visual-parity.ps1 -CheckApks
+pwsh -NoProfile -File tools/parity/capture-visual-parity.ps1 -RenderOnly -OutDir temp/visual-parity
+pwsh -NoProfile -File tools/parity/capture-visual-parity.ps1 -PhoneSerial emulator-5554 -WearSerial emulator-5556
+```
+
+- **FMS_A stays read-only:** the script discovers the newest debug APK on disk under FMS_A's build outputs
+  (preferring matching emulator ABI when splits exist) or `DOWNLOADS/FastMediaSorter_*_debug.apk`, and never
+  builds FMS_A from this repository. Explicit `-Fms*Apk` / `-Tourist*Apk` parameters override discovery.
+- **Device lease and cleanup:** live emulator runs accept only `emulator-NNNN` serials, claim `avd:<name>` via
+  `device-lease.ps1` before touching each target, restore night mode, rotation, locale and System UI Demo state in
+  `finally`, and release the claimed leases.
+- **Tier:** `-List`, `-CheckApks` and `-RenderOnly` run in under 1 s; a full live emulator capture is a release /
+  device run.

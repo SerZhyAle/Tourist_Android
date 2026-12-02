@@ -20,6 +20,7 @@ The ledger format is `PORT-LEDGER` 0.1 (rules 2, 4, 7 and 10 of the catalog cont
 | `classify-local.ps1 -Resolve LDnnnn -State applied\|declined -Evidence "<answer>"` | FastMediaSorter answered a request | closes the request |
 | `baseline-history.py` | once, 2026-11-14 | wrote `docs/port-history-baseline.jsonl` from the git history; refuses to run if the file exists |
 | `baseline-from-history.ps1` | once, 2026-11-14 | seeded `destinationSha256` from a snapshot that matches its ledger row on the same day |
+| `measure-fidelity.ps1 [-SummaryOnly] [-MaxKept N] [-Json] [-OutDir <dir>]` | on demand (read-only, between releases) | prints `kept` and `copied` line shares per ledger row and lists local-only `.kt`/`.xml` files outside the ledger (TOURST-0119) |
 | `test-port-ledger.ps1 [-Section ledger\|local\|age\|docs\|scope]` | at release after editing these scripts | self-test on a throw-away tree; touches neither repository |
 
 Paths are relative to their repository root, with forward slashes. The FastMediaSorter root is
@@ -207,6 +208,18 @@ blocking.
 
 A new kit capability is built in FastMediaSorter first and ported here afterwards through the ledger; the two
 tickets name each other. This is written in `CLAUDE.md` section 2, with the carry-back rule.
+
+## Fidelity measurement (TOURST-0119)
+
+`measure-fidelity.ps1` normalizes each ledger row's FastMediaSorter source and Tourist destination (renaming
+packages and product names, trimming lines, dropping blanks, imports, package declarations and comments) and
+computes two multiset line shares: `kept` (how much of the source survives in the destination) and `copied`
+(how much of the destination comes from the source). It also lists `.kt` and `.xml` files under `phone/src`,
+`wear/src` and `watchface/src` that have no ledger row (excluding `/res/values*`, which are watched per key).
+
+The script is read-only by default, runs under 5 seconds (see `.claude/rules/verification.md` for measured wall
+times), and accepts `-SummaryOnly`, `-MaxKept <0..1>`, `-Json`, and `-OutDir <dir>` (to export
+`ledger-similarity.json` and `local-only-files.json`).
 
 Run every script as `pwsh -NoProfile -File tools/port-ledger/<script>.ps1 ..` from the repository root
 (`baseline-history.py` as `python -I`). Between releases, parse an edited script with

@@ -52,6 +52,7 @@ data class WearTouristState(
     val sunsetMillis: Long? = null,
     val isDaylight: Boolean = true,
     val hasLocationPermission: Boolean = false,
+    val hasPreciseLocationPermission: Boolean = false,
     val hasCompassSensor: Boolean = true,
     val hasPressureSensor: Boolean = true,
     val hasStepSensor: Boolean = true,
@@ -61,4 +62,8 @@ data class WearTouristState(
     val hasMagneticSensor: Boolean = false,
     val hasLevelSensor: Boolean = false,
     val weather: WearTouristWeatherPayload? = null,
-)
+) {
+    /** S4724: coarse location is granted without fine location, so GPS-only readings cannot arrive. */
+    val isApproximateLocationOnly: Boolean
+        get() = hasLocationPermission && !hasPreciseLocationPermission
+}

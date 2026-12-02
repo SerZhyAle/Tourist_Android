@@ -104,6 +104,7 @@ class ColorPickerDialog : DialogFragment() {
 
     override fun onStart() {
         super.onStart()
+        DialogKeyboardDelegate.applyToDialogFragment(dialog, onConfirm = ::confirmSelection)
         binding.btnOk.requestFocus()
     }
 

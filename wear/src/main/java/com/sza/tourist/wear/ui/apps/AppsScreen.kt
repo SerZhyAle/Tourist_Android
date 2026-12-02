@@ -13,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -36,6 +35,7 @@ import com.sza.tourist.wear.ui.common.ThumbnailCell
 import com.sza.tourist.wear.ui.common.WearListColumn
 import com.sza.tourist.wear.ui.common.WearScreenScaffold
 import com.sza.tourist.wear.ui.common.rememberWearListState
+import com.sza.tourist.wear.ui.home.HomeCommandBar
 import com.sza.tourist.wear.ui.navigation.WearLaunchRoutes
 import com.sza.tourist.wear.ui.navigation.WearRoutes
 import com.sza.tourist.wear.util.GridColumnFit
@@ -77,15 +77,43 @@ fun AppsScreen(
                     )
                 }
 
-                appItems(
-                    apps = uiState.apps,
-                    columns = columns,
-                    onAppClick = { app ->
-                        navController.navigate(
-                            WearLaunchRoutes.routeFor(destinationFor(app.id))
-                        )
+                val lastUsed = uiState.lastUsedApp
+                val remainingApps = if (lastUsed == null) {
+                    uiState.apps
+                } else {
+                    uiState.apps.filterNot { it.id == lastUsed.id }
+                }
+                val openApp: (WearApp) -> Unit = { app ->
+                    navController.navigate(
+                        WearLaunchRoutes.routeFor(destinationFor(app.id))
+                    )
+                }
+
+                // S3116: the program opened most recently sits at the top of the home list, under
+                // its own name, icon and accent, opening the exact route its catalog entry opens.
+                if (lastUsed != null) {
+                    if (columns == SINGLE_COLUMN) {
+                        item(key = "last_used_${lastUsed.id.name}") {
+                            AppChip(app = lastUsed, onClick = { openApp(lastUsed) })
+                        }
+                    } else {
+                        item(key = "last_used_${lastUsed.id.name}") {
+                            AppRow(apps = listOf(lastUsed), columns = columns, onAppClick = openApp)
+                        }
                     }
+                }
+
+                appItems(
+                    apps = remainingApps,
+                    columns = columns,
+                    onAppClick = openApp
                 )
+
+                item {
+                    HomeCommandBar(
+                        onSettingsClick = { navController.navigate(WearRoutes.SETTINGS) }
+                    )
+                }
             }
         }
     }

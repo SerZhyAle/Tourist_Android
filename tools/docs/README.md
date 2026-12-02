@@ -1,7 +1,7 @@
 # Documentation checks
 
 `DOC-INTERNAL-QUALITY` rules 1-3, 5 and 6 over the internal corpus: `AGENTS.md`, `CLAUDE.md`, `README.md`,
-every file under `docs/`, and the Markdown files under `tools/`. The specification workspace is local. Rule 4 (generated documents) is the
+every file under `docs/`, and the Markdown files under `tools/` and `.claude/rules/`. The specification workspace is local. Rule 4 (generated documents) is the
 help gate's (`tools/help/check-help.ps1`); rule 7 (offline safety) is held by reading.
 
 | Script | When | What it does |

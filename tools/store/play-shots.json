@@ -1,0 +1,32 @@
+{
+  "$comment": "What capture-play-screenshots.ps1 takes for the Play listings (TOURST-0104, PRODUCT-IDENTITY rule 7). Each shot names its file under docs/play/screenshots/<target>/<locale>/ (watchface: no locale folder), how the screen is reached (start = the Activity, steps as in docs/help/src/capture.json: wait, key back, scrollTop, tapId, tapText = a string resource of the target's own table found by its text in the current language), and expect, the screen that must be in front. The theme is the dark one, the look the listing shows. geo is the synthetic fix of docs/help/src/capture.json: no real place, no account.",
+  "package": "com.sza.tourist",
+  "watchfacePackage": "com.sza.tourist.watchface",
+  "theme": "dark",
+  "phone": {
+    "size": [1080, 1920],
+    "shots": [
+      { "file": "01_dashboard.png", "start": ".MainActivity", "expect": "TouristInfoActivity", "geo": true, "settle": 6, "steps": [ { "wait": 3 }, { "scrollTop": true } ] },
+      { "file": "03_lights.png", "start": ".ui.flashlight.LightsActivity", "expect": "LightsActivity" },
+      { "file": "04_water_flashlight.png", "start": ".ui.flashlight.WaterFlashlightActivity", "expect": "WaterFlashlightActivity", "settle": 2 },
+      { "file": "05_sos.png", "start": ".ui.sos.SosActivity", "expect": "SosActivity", "avoidWhite": true },
+      { "file": "06_stopwatch.png", "start": ".ui.stopwatch.StopwatchActivity", "expect": "StopwatchActivity", "seed": { "settings": { "stopwatch_participant_count": 4 } }, "steps": [ { "tapId": "btnStopwatchStartAll" }, { "wait": 3 } ] }
+    ]
+  },
+  "wear": {
+    "size": [454, 454],
+    "shots": [
+      { "file": "01_programs.png", "start": ".MainActivity", "expect": "MainActivity" },
+      { "file": "02_stopwatch.png", "start": ".MainActivity", "expect": "MainActivity", "steps": [ { "tapText": "wear_app_stopwatch", "scroll": true }, { "wait": 2 } ] },
+      { "file": "03_water_flashlight.png", "start": ".MainActivity", "expect": "MainActivity", "steps": [ { "tapText": "wear_water_flashlight_app", "scroll": true }, { "wait": 2 } ] },
+      { "file": "04_sos_modes.png", "start": ".MainActivity", "expect": "MainActivity", "steps": [ { "tapText": "wear_app_sos", "scroll": true }, { "wait": 2 } ] }
+    ]
+  },
+  "watchface": {
+    "size": [454, 454],
+    "shots": [
+      { "file": "01_watch_face.png", "ambient": false },
+      { "file": "02_watch_face_ambient.png", "ambient": true }
+    ]
+  }
+}

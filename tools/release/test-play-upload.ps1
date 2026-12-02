@@ -1,7 +1,7 @@
 #requires -Version 7.0
 <#
 .SYNOPSIS
-    Exercise tools/release/check-play-upload.ps1 (GOOGLE-PLAY 0.1 rung 2) and the foreground-service type reader with
+    Exercise tools/release/check-play-upload.ps1 (GOOGLE-PLAY 0.4 sections 4 and 8C) and the foreground-service type reader with
     synthetic facts and histories.
 .NOTES
     Exit codes: 0 all cases pass, 1 a case fails, 2 the fixture could not run.
@@ -62,7 +62,7 @@ try {
     Invoke-Case 'shared code in one app' (New-Facts -Wear @{ versionCode = 261115203 }) (New-History) 1 @('share code 261115203')
     Invoke-Case 'below the target floor' (New-Facts -Wear @{ targetSdk = 34 }) (New-History) 1 @('wear-store targets 34, floor 35')
     Invoke-Case 'stale floors' (New-Facts) (New-History -ReadOn '2026-09-01') 4 @('PLAY-UPLOAD OPEN', 're-read')
-    Invoke-Case 'first bundle, undeclared type' (New-Facts) (New-History -Declared @()) 4 @('PLAY-UPLOAD OPEN', 'first bundle of com.sza.tourist', 'draft release')
+    Invoke-Case 'first bundle, undeclared type' (New-Facts) (New-History -Declared @()) 4 @('PLAY-UPLOAD OPEN', 'first bundle of com.sza.tourist', 'stop before API upload')
 
     $last = [ordered]@{ version = '2.61.1101.000'; packages = [ordered]@{
         'phone-store' = [ordered]@{ minSdk = 26; nativeCode = @(); requiredFeatures = @('android.hardware.faketouch'); fgsPermissions = @('android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK'); fgsTypes = @('mediaPlayback') }
@@ -73,8 +73,10 @@ try {
         (New-History -Used @(261101000) -Last $last) 1 @('phone-store now requires android.hardware.screen.portrait')
     Invoke-Case 'update, higher minSdk' (New-Facts -Wear @{ minSdk = 30 }) (New-History -Used @(261101000) -Last $last) 1 @('wear-store minSdk 28 -> 30')
     Invoke-Case 'update, feature dropped widens' (New-Facts -Phone @{ requiredFeatures = @() }) (New-History -Used @(261101000) -Last $last) 0 @('PLAY-UPLOAD PASS')
-    Invoke-Case 'update, gains a type' (New-Facts -Wear @{ fgsTypes = @('health'); fgsPermissions = @('android.permission.FOREGROUND_SERVICE_HEALTH') }) `
-        (New-History -Used @(261101000) -Declared @('mediaPlayback', 'health') -Last $last) 1 @('wear-store gains foreground-service type health', 'wear-store gains android.permission.FOREGROUND_SERVICE_HEALTH')
+    $newType = New-Facts -Wear @{ fgsTypes = @('health'); fgsPermissions = @('android.permission.FOREGROUND_SERVICE_HEALTH') }
+    $delta = 'wear-store added types [health], permissions [android.permission.FOREGROUND_SERVICE_HEALTH]'
+    Invoke-Case 'update, new type declared' $newType (New-History -Used @(261101000) -Declared @('mediaPlayback', 'health') -Last $last) 0 @('PLAY-UPLOAD PASS', $delta)
+    Invoke-Case 'update, new type undeclared' $newType (New-History -Used @(261101000) -Last $last) 1 @('PLAY-UPLOAD FAIL', 'wear-store type health is not declared', 'stop before API upload', $delta)
     Invoke-Case 'unknown app' ([ordered]@{ version = 'x'; packages = [ordered]@{ face = [ordered]@{ applicationId = 'com.example'; formFactor = 'watchface'
         versionCode = 1; targetSdk = 36; minSdk = 36; nativeCode = @(); requiredFeatures = @(); fgsPermissions = @(); fgsTypes = @() } } }) (New-History) 1 @('com.example has no entry')
 

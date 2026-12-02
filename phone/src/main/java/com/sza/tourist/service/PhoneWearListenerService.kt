@@ -39,7 +39,7 @@ class PhoneWearListenerService : WearableListenerService() {
 
     override fun onMessageReceived(event: MessageEvent) {
         // Probe of S0008: the device pass reads this line to tell that the message reached the phone.
-        Timber.d("S0008: phone received a Data Layer message at ${event.path}")
+        Timber.d("TOURST-0008: phone received a Data Layer message at ${event.path}")
         applicationScope.launch {
             sosCommandFromWatchHandler.handle(event.path, event.data)
         }

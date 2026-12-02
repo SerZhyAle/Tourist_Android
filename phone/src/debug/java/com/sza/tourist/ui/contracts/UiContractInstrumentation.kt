@@ -64,27 +64,25 @@ class UiContractInstrumentation : Instrumentation() {
         frame(activity) { activity.window.decorView.invalidate() }
         screenshot("showcase-initial.png")
         onMain {
-            val heading = activity.option.findViewById<View>(R.id.scr_headingArea)
-            activity.option.setCheckedSilently(false)
-            heading.performClick()
-            checkThat("caption activation toggles", activity.option.isChecked)
-            activity.option.findViewById<View>(R.id.scr_subtitle).performClick()
-            checkThat("explanation does not toggle", activity.option.isChecked)
-            activity.option.isEnabled = false
-            heading.performClick()
-            checkThat("disabled activation does not toggle", activity.option.isChecked)
-            activity.option.isEnabled = true
-            heading.isFocusableInTouchMode = true
-            checkThat("checkbox accepts keyboard focus", heading.requestFocus())
-            checkThat("focus does not edit", activity.option.isChecked)
+            val row = activity.option
+            row.setCheckedSilently(false)
+            row.performClick()
+            checkThat("row activation toggles", row.isChecked)
+            row.isEnabled = false
+            row.performClick()
+            checkThat("disabled activation does not toggle", row.isChecked)
+            row.isEnabled = true
+            row.isFocusableInTouchMode = true
+            checkThat("switch row accepts keyboard focus", row.requestFocus())
+            checkThat("focus does not edit", row.isChecked)
         }
-        sendKeySync(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_SPACE))
-        sendKeySync(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_SPACE))
+        sendKeySync(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_ENTER))
+        sendKeySync(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ENTER))
         waitForIdleSync()
-        onMain { checkThat("hardware space toggles once", !activity.option.isChecked) }
-        // A real parent-intercepted scroll starts inside the heading.
+        onMain { checkThat("hardware enter toggles once", !activity.option.isChecked) }
+        // A real parent-intercepted scroll starts inside the row.
         val position = IntArray(2)
-        onMain { activity.option.findViewById<View>(R.id.scr_headingArea).getLocationOnScreen(position) }
+        onMain { activity.option.getLocationOnScreen(position) }
         val down = SystemClock.uptimeMillis()
         pointer(down, down, MotionEvent.ACTION_DOWN, position[0] + 20f, position[1] + 30f)
         for (step in 1..12) {
@@ -95,16 +93,17 @@ class UiContractInstrumentation : Instrumentation() {
         waitForIdleSync()
         onMain {
             checkThat("scroll does not toggle", !activity.option.isChecked)
-            val group = activity.group
-            val header = group.findViewById<View>(R.id.cg_header)
+            val groupHeader = activity.groupHeader
+            val groupBody = activity.groupBody
+            val header = groupHeader.findViewById<View>(R.id.csh_headerRow)
             header.performClick()
-            checkThat("whole header collapses", !group.isExpanded && group.body.visibility == View.GONE)
+            checkThat("whole header collapses", !groupHeader.isExpanded() && groupBody.visibility == View.GONE)
             header.performClick()
-            checkThat("whole header expands", group.isExpanded && group.body.visibility == View.VISIBLE)
-            group.body.performClick()
-            checkThat("body does not collapse", group.isExpanded)
+            checkThat("whole header expands", groupHeader.isExpanded() && groupBody.visibility == View.VISIBLE)
+            groupBody.performClick()
+            checkThat("body does not collapse", groupHeader.isExpanded())
             checkThat("touch target minimum", header.height >= 48 * activity.resources.displayMetrics.density - 1)
-            val caption = activity.option.findViewById<TextView>(R.id.scr_title)
+            val caption = activity.option.findViewById<TextView>(R.id.str_title)
             val surface = MaterialColors.getColor(caption, com.google.android.material.R.attr.colorSurface)
             val contrast = ColorUtils.calculateContrast(caption.currentTextColor, surface)
             assertions.put(JSONObject().put("name", "caption contrast").put("ratio", contrast).put("ink", caption.currentTextColor).put("face", surface))
@@ -133,43 +132,41 @@ class UiContractInstrumentation : Instrumentation() {
     }
 
     private fun navigationTimings() {
-        for (target in listOf("main", "about")) {
+        for (target in listOf("general", "operations")) {
             repeat(20) { sample ->
-                val activity = settings(if (target == "main") "about" else "main")
+                val activity = settings(if (target == "general") "operations" else "general")
                 val elapsed = frame(activity) { activity.findViewById<View>(destination(target)).performClick() }
                 timings.put(JSONObject().put("destination", target).put("kind", "first-visit").put("sample", sample + 1).put("ms", elapsed))
                 onMain { activity.finish() }
                 waitForIdleSync()
             }
         }
-        val activity = settings("main")
+        val activity = settings("general")
         repeat(20) { sample ->
-            for (target in listOf("about", "main")) {
+            for (target in listOf("operations", "general")) {
                 val elapsed = frame(activity) { activity.findViewById<View>(destination(target)).performClick() }
                 timings.put(JSONObject().put("destination", target).put("kind", "warm").put("sample", sample + 1).put("ms", elapsed))
             }
         }
-        screenshot("settings-main.png")
-        frame(activity) { activity.findViewById<View>(R.id.settings_nav_about).performClick() }
-        screenshot("settings-about.png")
+        screenshot("settings-general.png")
+        frame(activity) { activity.findViewById<View>(R.id.settings_nav_operations).performClick() }
+        screenshot("settings-operations.png")
         onMain { activity.finish() }
     }
 
     private fun captureSettings() {
-        val activity = settings("main")
+        val activity = settings("general")
         val before = targetContext.getSharedPreferences("settings", 0).all
-        screenshot("settings-main.png")
-        frame(activity) { activity.findViewById<View>(R.id.settings_nav_about).performClick() }
-        screenshot("settings-about.png")
+        screenshot("settings-general.png")
+        frame(activity) { activity.findViewById<View>(R.id.settings_nav_operations).performClick() }
+        screenshot("settings-operations.png")
         frame(activity) { activity.findViewById<View>(R.id.settings_nav_main).performClick() }
         checkThat("navigation does not edit settings", before == targetContext.getSharedPreferences("settings", 0).all)
         onMain {
             checkThat("selected page is visible", activity.findViewById<View>(R.id.settings_main_page).isShown)
-            checkThat("other page is hidden", !activity.findViewById<View>(R.id.settings_about_page).isShown)
-            activity.findViewById<View>(R.id.settings_menu)?.performClick()
+            checkThat("other page is hidden", !activity.findViewById<View>(R.id.settings_operations_page).isShown)
         }
         waitForIdleSync()
-        screenshot("settings-menu.png")
         onMain { activity.finish() }
     }
 
@@ -189,7 +186,7 @@ class UiContractInstrumentation : Instrumentation() {
         return activity
     }
 
-    private fun destination(page: String) = if (page == "main") R.id.settings_nav_main else R.id.settings_nav_about
+    private fun destination(page: String) = if (page == "general") R.id.settings_nav_main else R.id.settings_nav_operations
 
     private fun frame(activity: Activity, activate: () -> Unit): Double {
         val committed = CountDownLatch(1)

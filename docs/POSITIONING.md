@@ -1,8 +1,8 @@
 # Product positioning - the source
 
-Every discoverability field of Tourist is written from this file: the Play listing in English, Russian and Ukrainian
-(`docs/play/PLAY_LISTING.md`, `-ru.md`, `-uk.md`), the repository description and topics, the README's first paragraph and
-the landing's head. No field is written from another field; where two disagree, this file decides which one is wrong.
+Every discoverability field of Tourist is written from this file: the Play listing in 13 portfolio languages
+(`docs/play/PLAY_LISTING.md` for English and `-<loc>.md` for `ar`, `bn`, `de`, `es`, `fr`, `hi`, `it`, `pt`, `ru`, `uk`, `ur`, `zh-Hans`),
+the repository description and topics, the README's first paragraph and the landing's head. No field is written from another field; where two disagree, this file decides which one is wrong.
 `tools/promotion/assert-promotion.ps1` holds the agreement that a script can read (section 3). The campaign that keeps it
 is S0012 (canon PROMOTION.md section 2).
 
@@ -17,6 +17,21 @@ One sentence, the opening of every full description. One name for the thing ever
 | en | ru | uk |
 | --- | --- | --- |
 | Tourist puts the tools of a day hike in one app on your phone and your Wear OS watch: a compass dashboard, an SOS signal, a flashlight that stays on in the rain, and a stopwatch for the whole group. | Tourist собирает инструменты для однодневного похода в одном приложении на телефоне и часах Wear OS: панель с компасом, сигнал SOS, фонарик, который не гаснет под дождём, и секундомер на всю группу. | Tourist збирає інструменти для одноденного походу в одному застосунку на телефоні й годиннику Wear OS: панель із компасом, сигнал SOS, ліхтарик, який не гасне під дощем, і секундомір на всю групу. |
+
+### 1.1 Additional Play locales
+
+| Locale | Product sentence |
+| --- | --- |
+| ar | يجمع Tourist أدوات رحلة المشي في تطبيق واحد على هاتفك وساعة Wear OS: لوحة بوصلة، وإشارة SOS، ومصباح يبقى مضاءً تحت المطر، وساعة إيقاف للمجموعة كلها. |
+| bn | Tourist আপনার ফোন ও Wear OS ঘড়িতে দিনের হাইকিংয়ের সরঞ্জামগুলো এক অ্যাপে আনে: কম্পাস ড্যাশবোর্ড, SOS সংকেত, বৃষ্টিতেও জ্বলে থাকা টর্চ ও দলের স্টপওয়াচ। |
+| de | Tourist vereint die Werkzeuge für eine Tagestour in einer App auf Telefon und Wear-OS-Uhr: Kompass-Dashboard, SOS-Signal, eine Lampe gegen Regen und eine Gruppenstoppuhr. |
+| es | Tourist reúne las herramientas de una ruta en una sola app para tu teléfono y reloj Wear OS: panel con brújula, señal SOS, linterna bloqueada bajo la lluvia y cronómetro grupal. |
+| fr | Tourist réunit les outils d'une randonnée dans une seule app sur téléphone et montre Wear OS : tableau de bord boussole, signal SOS, lampe bloquée sous la pluie et chronomètre de groupe. |
+| hi | Tourist आपके फ़ोन और Wear OS घड़ी पर एक दिन की यात्रा के उपकरण एक ही ऐप में लाता है: कंपास डैशबोर्ड, SOS संकेत, बारिश में भी चालू रहने वाली टॉर्च और समूह स्टॉपवॉच। |
+| it | Tourist riunisce gli strumenti per un'escursione in una sola app su telefono e orologio Wear OS: pannello bussola, segnale SOS, torcia bloccata sotto la pioggia e cronometro di gruppo. |
+| pt | Tourist reúne as ferramentas de uma trilha em um só app no celular e relógio Wear OS: painel com bússola, sinal SOS, lanterna que segue acesa na chuva e cronômetro de grupo. |
+| ur | Tourist آپ کے فون اور Wear OS گھڑی پر ایک دن کی ہائیک کے آلات ایک ہی ایپ میں جمع کرتا ہے: کمپاس ڈیش بورڈ، SOS اشارہ، بارش میں جلتی رہنے والی ٹارچ اور گروپ اسٹاپ واچ۔ |
+| zh-Hans | Tourist 将一日徒步所需的工具集于手机与 Wear OS 手表的同一个应用中：指南针仪表盘、SOS 信号、雨中也能保持点亮的电筒以及分组秒表。 |
 
 ## 2. The worksheet
 
@@ -49,7 +64,7 @@ pointer is cut.
 | A3 | A dashboard with a compass hero tile, speed, altitude, coordinates, satellites, sunrise and sunset and the trip distance | `phone/src/main/java/com/sza/tourist/domain/usecase/tourist/ObserveTouristDashboardUseCase.kt`, `phone/src/main/java/com/sza/tourist/ui/tourist/helpers/TouristHeroTileManager.kt` |
 | A4 | A stopwatch for several participants, with an ongoing activity on the watch | `phone/src/main/java/com/sza/tourist/ui/stopwatch/StopwatchActivity.kt`, `wear/src/main/java/com/sza/tourist/wear/ui/apps/stopwatch/WearStopwatchOngoingNotificationManager.kt` |
 | A5 | Location is read only while a screen is open, with no Google Play services dependency for it, and the developer receives none of the user's data | `phone/src/main/AndroidManifest.xml`, `docs/play/PLAY_DATA_SAFETY.md` |
-| A6 | Help on every screen of the phone app, offline, in English, Russian and Ukrainian | `phone/src/main/assets/help/help-map.json` |
+| A6 | Help on every screen of the phone app, offline, across all 13 portfolio languages (en, ar, bn, de, es, fr, hi, it, pt, ru, uk, ur, zh-Hans) | `phone/src/main/assets/help/help-map.json` |
 
 ### 2.3 Value
 
@@ -99,6 +114,21 @@ network).
 
 Play has no keyword field: the search phrases are the words the listing, the README and the landing use in plain
 sentences, never a list and never repeated for ranking.
+
+### 3.1 Additional Play locales
+
+| Locale | Play title | Play short description | Search phrases |
+| --- | --- | --- | --- |
+| ar | Tourist: عدة رحلات ومشي | لوحة بوصلة وSOS ومصباح وساعة إيقاف للرحلات على الهاتف والساعة | تطبيق رحلات، بوصلة للمشي، عدة رحلات، Wear OS للرحلات، مصباح SOS |
+| bn | Tourist: হাইকিং কিট | হাইকের জন্য কম্পাস ড্যাশবোর্ড, SOS, টর্চ এবং স্টপওয়াচ, ফোন ও ঘড়িতে | হাইকিং অ্যাপ, হাইকিং কম্পাস, হাইকিং কিট, Wear OS হাইকিং, SOS টর্চ |
+| de | Tourist: Wanderausrüstung | Kompass-Dashboard, SOS, Lampen und Stoppuhr für Touren auf Telefon und Uhr | Wander-App, Wanderkompass, Wanderausrüstung, Wear OS Wandern, SOS-Lampe |
+| es | Tourist: Kit de senderismo | Brújula, SOS, linternas y cronómetro para rutas en teléfono y reloj | app de senderismo, brújula de ruta, kit de senderismo, Wear OS senderismo, linterna SOS |
+| fr | Tourist : Kit de randonnée | Boussole, SOS, lampes et chronomètre de randonnée sur téléphone et montre | app randonnée, boussole randonnée, kit randonnée, Wear OS randonnée, lampe SOS |
+| hi | Tourist: हाइकिंग किट | हाइक के लिए कंपास डैशबोर्ड, SOS, टॉर्च और स्टॉपवॉच, फ़ोन और घड़ी पर | हाइकिंग ऐप, हाइकिंग कंपास, हाइकिंग किट, Wear OS हाइकिंग, SOS टॉर्च |
+| it | Tourist: Kit escursionismo | Bussola, SOS, torce e cronometro per escursioni su telefono e orologio | app escursionismo, bussola trekking, kit escursionismo, Wear OS trekking, torcia SOS |
+| pt | Tourist: Kit de trilha | Bússola, SOS, lanternas e cronômetro para trilhas no celular e relógio | app de trilha, bússola para trilha, kit de trilha, Wear OS trilha, lanterna SOS |
+| ur | Tourist: ہائیکنگ کٹ | ہائیک کے لیے کمپاس ڈیش بورڈ، SOS، ٹارچ اور اسٹاپ واچ، فون اور گھڑی پر | ہائیکنگ ایپ، ہائیکنگ کمپاس، ہائیکنگ کٹ، Wear OS ہائیکنگ، SOS ٹارچ |
+| zh-Hans | Tourist：徒步工具包 | 手机与手表的徒步指南针仪表盘、SOS 信号、手电筒和秒表 | 徒步应用, 徒步指南针, 徒步工具包, Wear OS 徒步, SOS 手电 |
 
 | Field | Value |
 | --- | --- |

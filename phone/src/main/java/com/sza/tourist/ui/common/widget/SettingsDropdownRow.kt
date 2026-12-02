@@ -1,17 +1,22 @@
 package com.sza.tourist.ui.common.widget
 
 import android.content.Context
+import android.text.TextUtils
 import android.util.AttributeSet
 import android.util.TypedValue
+import android.view.Gravity
 import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
+import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ListPopupWindow
+import android.widget.ListView
 import android.widget.TextView
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.core.content.res.use
 import androidx.core.view.updateLayoutParams
@@ -19,44 +24,62 @@ import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.sza.tourist.R
 import com.sza.tourist.databinding.ViewSettingsDropdownRowBinding
+import com.sza.tourist.utils.widestUnbreakableRunPx
 import kotlin.math.ceil
 
 /**
- * Reusable dropdown row for settings and dialog surfaces.
+ * Canonical reusable dropdown row for settings and dialog surfaces.
  *
- * Layout: title, then a Material outlined field (TextInputLayout + read-only TextInputEditText).
- * The row opens its own modal [ListPopupWindow] so the option list receives D-pad keys and appears
- * in the accessibility window walk.
+ * Layout: title + inline helper, then a Material outlined field (TextInputLayout + read-only
+ * TextInputEditText). Replaces raw [android.widget.Spinner] usage (S0567, ADR-1).
  *
- * The help-icon chrome of the source stays behind with the in-app help (S0014). Public XML attributes
- * use the `sdr_` prefix (see `attrs.xml`).
+ * S1390: the row opens its own modal [ListPopupWindow] instead of relying on the
+ * `ExposedDropdownMenu` style. That style delegates to `AutoCompleteTextView.showDropDown()`, whose
+ * popup is deliberately non-focusable - so it never received D-pad keys and never appeared in the
+ * accessibility or uiautomator window walk. A modal popup takes window focus, which fixes both.
+ *
+ * The help-icon chrome is the shared [HelpRowDelegate]. Public XML attributes use the
+ * `sdr_` prefix (see `attrs.xml`).
  */
 class SettingsDropdownRow @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0,
-) : LinearLayout(context, attrs, defStyleAttr) {
+) : LinearLayout(context, attrs, defStyleAttr), LabelColumnRow, HelpableRow {
 
     private val binding = ViewSettingsDropdownRowBinding.inflate(LayoutInflater.from(context), this)
 
     private val textGroup: LinearLayout = binding.sdrTextGroup
+    private val iconView: ImageView = binding.sdrIcon
     private val titleView: TextView = binding.sdrTitle
     private val subtitleView: TextView = binding.sdrSubtitle
+    private val helpIcon: ImageButton = binding.sdrIconHelp
+    private val help = HelpRowDelegate(helpIcon, "SettingsDropdownRow")
     private val inputLayout: TextInputLayout = binding.sdrInputLayout
     private val valueView: TextInputEditText = binding.sdrValue
     private val valueTextView: TextView = binding.sdrValueText
     private val valueTextIcon: ImageView = binding.sdrValueTextIcon
+
+    /**
+     * `true` when the optional help icon is visible.
+     */
+    override val isHelpVisible: Boolean
+        get() = help.isHelpVisible
 
     private var itemSelectedListener: ((Int) -> Unit)? = null
     private var entries: List<CharSequence> = emptyList()
     private var selectedIndex: Int = -1
     private var optionsPopup: ListPopupWindow? = null
 
+    // -1 (MATCH_PARENT) keeps the legacy fill behaviour; a positive value caps the field to a fixed width.
     private var fieldWidthPx: Int = LayoutParams.MATCH_PARENT
     private var valueAsText: Boolean = false
     private var labelColumnWidthPx: Int = 0
 
+    // null until value text mode picks a form; then true = hugging the content, false = weighted group.
     private var valueAsTextHugged: Boolean? = null
+
+    // Value text mode only: true when the value is drawn under the caption instead of beside it.
     private var valueStacked: Boolean = false
 
     init {
@@ -64,6 +87,7 @@ class SettingsDropdownRow @JvmOverloads constructor(
 
         bindItemSelection()
         applyAttributes(attrs, defStyleAttr)
+        help.syncVisibility()
     }
 
     /**
@@ -81,6 +105,19 @@ class SettingsDropdownRow @JvmOverloads constructor(
     }
 
     /**
+     * Sets the optional leading feature icon; `0` hides the slot (S4570).
+     */
+    fun setIcon(@DrawableRes resId: Int) {
+        if (resId == 0) {
+            iconView.setImageDrawable(null)
+            iconView.visibility = View.GONE
+        } else {
+            iconView.setImageResource(resId)
+            iconView.visibility = View.VISIBLE
+        }
+    }
+
+    /**
      * Sets the subtitle text. Empty/null hides the subtitle without breaking row layout.
      */
     fun setSubtitle(text: CharSequence?) {
@@ -91,6 +128,8 @@ class SettingsDropdownRow @JvmOverloads constructor(
             subtitleView.text = text
             subtitleView.visibility = View.VISIBLE
         }
+        // A subtitle may arrive long after inflation - the power saving row names its active cause from
+        // a battery broadcast - and it decides which value text form the row takes (S2780).
         if (valueAsText) syncValueAsTextTextGroup()
     }
 
@@ -139,10 +178,26 @@ class SettingsDropdownRow @JvmOverloads constructor(
         itemSelectedListener = listener
     }
 
+    /**
+     * Stores the help payload and makes the help icon available.
+     */
+    override fun setHelp(@StringRes titleRes: Int, @StringRes messageRes: Int) {
+        help.setHelp(titleRes, messageRes)
+    }
+
+    /**
+     * Shows or hides the help icon without dropping the stored help payload.
+     */
+    override fun setHelpVisible(visible: Boolean) {
+        help.setHelpVisible(visible)
+    }
+
     override fun setEnabled(enabled: Boolean) {
         super.setEnabled(enabled)
+        iconView.isEnabled = enabled
         titleView.isEnabled = enabled
         subtitleView.isEnabled = enabled
+        help.setEnabled(enabled)
         inputLayout.isEnabled = enabled
         valueView.isEnabled = enabled
         valueTextView.isEnabled = enabled
@@ -156,6 +211,19 @@ class SettingsDropdownRow @JvmOverloads constructor(
         super.onDetachedFromWindow()
     }
 
+    /**
+     * Caps the value text so the trailing chevron always keeps its slot.
+     *
+     * The row hugs its content, because the glyph belongs beside the value and not at the row's far
+     * edge (S0644). Hugging means the value is measured before the glyph and may take the whole row,
+     * which is what left the one Streams entry long enough to wrap without a chevron (S2783).
+     *
+     * A row outside a label column stacks the value under the caption when it does not fit beside it
+     * and the room is narrower than its widest word or under a third of the row: at a large accessibility
+     * font scale the caption alone nearly fills the row, and the value was left one glyph wide, wrapping
+     * per letter (S3863), or a column that split a word in the middle (S4788). The decision is
+     * [SettingsValueStackPolicy], shared with [SettingsSelectionRow].
+     */
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         if (valueAsText && MeasureSpec.getMode(widthMeasureSpec) != MeasureSpec.UNSPECIFIED) {
             val gap = resources.getDimensionPixelSize(R.dimen.settings_help_icon_margin)
@@ -167,9 +235,12 @@ class SettingsDropdownRow @JvmOverloads constructor(
                 measureLabelNaturalWidth()
             }
             val besideRoom = content - label - glyph - gap
-            val stack = labelColumnWidthPx <= 0 &&
-                besideRoom < measureValueNaturalWidth() &&
-                besideRoom < content / STACK_VALUE_ROOM_DIVISOR
+            val stack = labelColumnWidthPx <= 0 && SettingsValueStackPolicy.shouldStack(
+                content,
+                besideRoom,
+                measureValueNaturalWidth(),
+                valueTextView.widestUnbreakableRunPx(),
+            )
             setValueStacked(stack)
             val room = if (stack) content - glyph - gap else besideRoom
             val cap = room.coerceAtLeast(0)
@@ -181,9 +252,12 @@ class SettingsDropdownRow @JvmOverloads constructor(
     }
 
     private fun bindItemSelection() {
+        // The field only displays the chosen value, so a D-pad focus must never raise the keyboard.
         valueView.showSoftInputOnFocus = false
         valueView.setOnClickListener { showOptions() }
         inputLayout.setEndIconOnClickListener { showOptions() }
+        // The field is read-only, so its own key handling would swallow the confirm keys without acting
+        // on them - D-pad and keyboard users need an explicit open (CLAUDE.md Rule 16).
         valueView.setOnKeyListener { _, keyCode, event ->
             if (!isConfirmKey(keyCode)) return@setOnKeyListener false
             if (event.action == KeyEvent.ACTION_UP) showOptions()
@@ -195,11 +269,22 @@ class SettingsDropdownRow @JvmOverloads constructor(
         keyCode == KeyEvent.KEYCODE_ENTER ||
         keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER
 
+    /**
+     * Opens the option list as a modal [ListPopupWindow]. Modality is the whole point: a modal popup
+     * owns window focus, so the list receives D-pad keys and is reported to accessibility and
+     * uiautomator, neither of which was true of the former inline dropdown (S1390).
+     */
     private fun showOptions() {
         if (!isEnabled || entries.isEmpty() || optionsPopup != null) return
-        val adapter = ArrayAdapter(context, android.R.layout.simple_list_item_1, entries)
+        // S2185: never narrower than the field it is anchored to, but expands past a compact
+        // field (e.g. sdr_fieldMaxWidth) to fit the widest entry - see measurePopupContentWidth.
+        // S4837: the single-choice layout is what carries the checked state that marks the current entry.
+        val adapter = ArrayAdapter(context, android.R.layout.simple_list_item_single_choice, entries)
         val popup = ListPopupWindow(context).apply {
             anchorView = if (valueAsText) this@SettingsDropdownRow else inputLayout
+            // The row anchor spans the whole row while a value-as-text value sits at its end, so the
+            // default start alignment opened the list at the far side from the value.
+            if (valueAsText) setDropDownGravity(Gravity.END)
             isModal = true
             width = measurePopupContentWidth(context, adapter, minWidthPx = if (valueAsText) 0 else inputLayout.width)
             height = ListPopupWindow.WRAP_CONTENT
@@ -212,7 +297,14 @@ class SettingsDropdownRow @JvmOverloads constructor(
         }
         optionsPopup = popup
         popup.show()
-        if (selectedIndex in entries.indices) popup.listView?.setSelection(selectedIndex)
+        if (selectedIndex in entries.indices) {
+            popup.listView?.let { list ->
+                list.choiceMode = ListView.CHOICE_MODE_SINGLE
+                list.setItemChecked(selectedIndex, true)
+                // Start the D-pad walk on the current value instead of the first row.
+                list.setSelection(selectedIndex)
+            }
+        }
     }
 
     private fun dismissOptions() {
@@ -230,6 +322,13 @@ class SettingsDropdownRow @JvmOverloads constructor(
         context.obtainStyledAttributes(attrs, R.styleable.SettingsDropdownRow, defStyleAttr, 0).use { typedArray ->
             setTitle(typedArray.getText(R.styleable.SettingsDropdownRow_sdr_title) ?: "")
             setSubtitle(typedArray.getText(R.styleable.SettingsDropdownRow_sdr_subtitle))
+            setIcon(typedArray.getResourceId(R.styleable.SettingsDropdownRow_sdr_icon, 0))
+            help.setPayload(
+                typedArray.getText(R.styleable.SettingsDropdownRow_sdr_helpTitle),
+                typedArray.getText(R.styleable.SettingsDropdownRow_sdr_helpMessage),
+            )
+            val showHelp = typedArray.getBoolean(R.styleable.SettingsDropdownRow_sdr_showHelp, false)
+            help.applyInitialVisibility(showHelp)
             val entriesRes = typedArray.getResourceId(R.styleable.SettingsDropdownRow_sdr_entries, 0)
             if (entriesRes != 0) {
                 setEntries(resources.getTextArray(entriesRes).toList())
@@ -251,6 +350,10 @@ class SettingsDropdownRow @JvmOverloads constructor(
         }
     }
 
+    /**
+     * Switches the row to a single inline line - label left of the field - for dense landscape
+     * settings layouts (S0618). The default (portrait/stacked) path is left untouched.
+     */
     private fun applyInlineLayout() {
         orientation = HORIZONTAL
         gravity = android.view.Gravity.CENTER_VERTICAL
@@ -261,6 +364,7 @@ class SettingsDropdownRow @JvmOverloads constructor(
         }
         binding.sdrTitleLineSpacer.visibility = View.GONE
         inputLayout.updateLayoutParams<LayoutParams> {
+            // A fixed field width opts out of weight-based stretching for short-value selectors.
             if (fieldWidthPx != LayoutParams.MATCH_PARENT) {
                 width = fieldWidthPx
                 weight = 0f
@@ -272,6 +376,11 @@ class SettingsDropdownRow @JvmOverloads constructor(
         }
     }
 
+    /**
+     * Value text mode: the outlined field is dropped and the chosen entry is drawn on the title line,
+     * so this row reads identically to the SettingsSelectionRow rows it sits beside - same value style,
+     * same trailing chevron. The whole row becomes the trigger, since there is no field left to click.
+     */
     private fun applyValueAsTextLayout() {
         orientation = HORIZONTAL
         gravity = android.view.Gravity.CENTER_VERTICAL
@@ -292,8 +401,20 @@ class SettingsDropdownRow @JvmOverloads constructor(
         if (background.resourceId != 0) setBackgroundResource(background.resourceId)
     }
 
+    /**
+     * Picks the text group's form for value text mode from whether the row shows a subtitle.
+     *
+     * Without one the group hugs its content, so the chevron sits right after the value. With one the
+     * group keeps its weight: the subtitle spans the full row width, and a hugged group would squeeze
+     * it into a column as narrow as the title line above it (S2780). Either way the value stays on the
+     * title line immediately after the caption, which is the point of the mode. Same split as
+     * [SettingsSelectionRow], which reached it first (S0644).
+     */
     private fun syncValueAsTextTextGroup() {
+        // A stacked value needs the full row width below the caption, so the group stops hugging then.
         val hug = subtitleView.visibility == View.GONE && !valueStacked
+        // The subtitle is rewritten on every settings emission, and updateLayoutParams always requests
+        // a layout pass - so re-apply only when the form actually changes.
         if (hug == valueAsTextHugged) return
         valueAsTextHugged = hug
         textGroup.updateLayoutParams<LayoutParams> {
@@ -306,6 +427,10 @@ class SettingsDropdownRow @JvmOverloads constructor(
         binding.sdrTitleLineSpacer.visibility = if (hug || valueStacked) View.GONE else View.VISIBLE
     }
 
+    /**
+     * Moves the value under the caption or back beside it. Called from [onMeasure], so it touches
+     * the layout only when the form flips - the pass that flips it measures the new form directly.
+     */
     private fun setValueStacked(stacked: Boolean) {
         if (stacked == valueStacked) return
         valueStacked = stacked
@@ -318,19 +443,70 @@ class SettingsDropdownRow @JvmOverloads constructor(
             if (valueAsTextHugged == true || stacked) View.GONE else View.VISIBLE
     }
 
+    /**
+     * Single-line width of the value, read off the paint so the cap [onMeasure] applied never
+     * feeds back into the decision it is derived from.
+     */
     private fun measureValueNaturalWidth(): Int {
         val text = valueTextView.text ?: ""
         return ceil(valueTextView.paint.measureText(text, 0, text.length)).toInt() +
             valueTextView.paddingStart + valueTextView.paddingEnd
     }
 
-    private fun measureLabelNaturalWidth(): Int {
-        val unbounded = MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+    /**
+     * Natural width of the leading icon, the title and its help icon, measured unconstrained so an
+     * already applied column width is never fed back to [SettingsValueRowGroup].
+     */
+    override fun measureLabelNaturalWidth(): Int {
+        val unbounded = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
         titleView.measure(unbounded, unbounded)
-        return titleView.measuredWidth
+        var width = titleView.measuredWidth
+        if (iconView.visibility == View.VISIBLE) {
+            width += resources.getDimensionPixelSize(R.dimen.settings_help_icon_size) +
+                resources.getDimensionPixelSize(R.dimen.settings_help_icon_margin)
+        }
+        if (helpIcon.visibility == View.VISIBLE) {
+            helpIcon.measure(unbounded, unbounded)
+            width += helpIcon.measuredWidth + resources.getDimensionPixelSize(R.dimen.settings_help_icon_margin)
+        }
+        return width
     }
 
-    private companion object {
-        const val STACK_VALUE_ROOM_DIVISOR = 3
+    /**
+     * Width of the value plus the trailing chevron and their gaps - what the row needs to the right
+     * of its label column.
+     */
+    override fun measureTrailingNaturalWidth(): Int {
+        var width = resources.getDimensionPixelSize(R.dimen.margin_medium)
+        if (valueTextView.visibility != View.GONE) {
+            // Read off the paint rather than by measuring the view, which already carries the cap
+            // onMeasure put on it - feeding that cap back would let the group size a column that only
+            // fits because the value was truncated to make it fit.
+            width += measureValueNaturalWidth()
+        }
+        if (valueTextIcon.visibility != View.GONE) {
+            width += resources.getDimensionPixelSize(R.dimen.settings_help_icon_size) +
+                resources.getDimensionPixelSize(R.dimen.settings_help_icon_margin)
+        }
+        return width
+    }
+
+    /**
+     * Pins the label column so the value starts where its siblings' values start. The value still
+     * follows the label immediately - the column is sized by the longest caption, not by the row -
+     * and carries a readable gap, because on the longest row the column ends exactly where the
+     * caption does and the two texts would otherwise touch.
+     * Zero restores the row's own hug layout, for when the group decided a column does not fit.
+     */
+    override fun applyLabelColumnWidth(widthPx: Int) {
+        val column = widthPx > 0
+        labelColumnWidthPx = widthPx
+        titleView.maxLines = if (column) 1 else Int.MAX_VALUE
+        titleView.ellipsize = if (column) TextUtils.TruncateAt.END else null
+        binding.sdrTitleCluster.updateLayoutParams<LinearLayout.LayoutParams> {
+            width = if (column) widthPx else LayoutParams.WRAP_CONTENT
+            weight = 0f
+            marginEnd = if (column) resources.getDimensionPixelSize(R.dimen.margin_medium) else 0
+        }
     }
 }

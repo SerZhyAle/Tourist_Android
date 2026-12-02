@@ -123,7 +123,7 @@ class WatchWearListenerServiceTest {
 
     private fun serviceOffering(takeoverPrograms: Boolean): WatchWearListenerService =
         WatchWearListenerService().also { service ->
-            service.sosSyncBus = bus
+            service.lazySosSyncBus = dagger.Lazy { bus }
             service.capabilities = FakeCapabilities(takeoverPrograms)
             service.settingsPushResponder = dagger.Lazy { responder }
             service.launchSos = { launches++ }

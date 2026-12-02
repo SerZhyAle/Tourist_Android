@@ -15,6 +15,7 @@
         android:layout_height="?actionBarSize"
         app:navigationIcon="@drawable/ic_arrow_back"
         app:navigationContentDescription="@string/back"
+        app:stbTitleIcon="@drawable/ic_tourist"
         app:title="@string/tourist_info_title" />
 
     <!-- explains a missing grant and offers the request; gone while every needed grant is present. -->
@@ -97,11 +98,25 @@
                 android:layout_weight="1"
                 android:fillViewport="true">
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardHeroTile"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                app:cardCornerRadius="@dimen/tourist_card_corner_radius"
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Quick shortcuts to Lights, Stopwatch and Settings. -->
+                    <include
+                        android:id="@+id/programShortcuts"
+                        layout="@layout/include_tourist_program_shortcuts"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/margin_small" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardHeroTile"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        app:cardCornerRadius="@dimen/tourist_card_corner_radius"
                 app:cardElevation="@dimen/tourist_card_elevation"
                 app:strokeWidth="@dimen/tourist_card_stroke_width"
                 app:strokeColor="?attr/colorPrimary">
@@ -319,11 +334,13 @@
 
 
                     <!-- the STOPWATCH tile is itself a primitive stopwatch; the row is hidden for every other tile. -->
-                    <com.sza.tourist.ui.common.widget.CommandFlowLayout
+                    <LinearLayout
                         android:id="@+id/layoutHeroStopwatch"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/margin_small"
+                        android:gravity="center"
+                        android:orientation="horizontal"
                         android:visibility="gone"
                         tools:visibility="gone">
 
@@ -355,7 +372,7 @@
                             app:icon="@drawable/ic_stopwatch"
                             android:text="@string/tourist_stopwatch_action_open_full"
                             tools:text="Open stopwatch" />
-                    </com.sza.tourist.ui.common.widget.CommandFlowLayout>
+                    </LinearLayout>
                     <TextView
                         android:id="@+id/tvHeroSecondaryDetail"
                         android:layout_width="match_parent"
@@ -366,16 +383,30 @@
                         tools:text="Max: 0.0 km/h • Trip: 0.00 km" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
             </androidx.core.widget.NestedScrollView>
 
             <!-- Action Bar -->
-            <com.sza.tourist.ui.common.widget.CommandFlowLayout
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/layoutActionButtons"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:paddingTop="@dimen/padding_small">
 
-                
+                <androidx.constraintlayout.helper.widget.Flow
+                    android:id="@+id/flowActionButtons"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:constraint_referenced_ids="btnOpenMap,btnShareLocation,btnResetTrip,btnSos"
+                    app:flow_wrapMode="chain"
+                    app:flow_horizontalStyle="packed"
+                    app:flow_horizontalBias="0.5"
+                    app:flow_horizontalGap="@dimen/margin_small"
+                    app:flow_verticalGap="@dimen/margin_small"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnOpenMap"
@@ -409,11 +440,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:backgroundTint="@color/color_program_accent_red"
-            android:textColor="@color/white"
-            app:iconTint="@color/white"
                     android:text="@string/tourist_action_sos"
                     app:icon="@drawable/ic_sos" />
-            </com.sza.tourist.ui.common.widget.CommandFlowLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
         </LinearLayout>
 
         <!-- Right Side: Secondary Tiles Grid -->

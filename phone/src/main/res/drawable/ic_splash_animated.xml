@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    TOURST-0099: splash icon entrance - the mark scales into place, then the wordmark and slogan
+    rise to their resting positions. Motion only, no alpha fade, so an early splash dismiss
+    always leaves the brand readable (by analogy with FastMediaSorter S1706).
+-->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_splash_app_brand">
+    <target
+        android:name="mark"
+        android:animation="@animator/splash_mark_scale" />
+    <target
+        android:name="wordmark"
+        android:animation="@animator/splash_text_enter" />
+    <target
+        android:name="slogan"
+        android:animation="@animator/splash_slogan_enter" />
+</animated-vector>

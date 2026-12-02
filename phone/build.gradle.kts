@@ -11,10 +11,10 @@ android {
     namespace = "com.sza.tourist"
 
     defaultConfig {
-        // Frozen anchor (owner, 2026-10-02): one id for the phone and the watch app, because the Data
+        // Frozen anchor (owner, 2026-10-02): one base id for the phone and the watch app, because the Data
         // Layer routes by (package name, signing certificate) and drops a message whose package name
-        // differs across the two devices. The noLegal variant shares it too. Never a suffix, never a
-        // rename once a package ships.
+        // differs across the two devices. The store and noLegal flavors share it without a flavor suffix;
+        // debug builds append ".debug" on both phone and wear together (TOURST-0113).
         applicationId = "com.sza.tourist"
         val license = rootProject.file("LICENSE").readText().replace("\\", "\\\\")
             .replace("\"", "\\\"").replace("\r", "").replace("\n", "\\n")
@@ -27,6 +27,12 @@ android {
     }
 
     buildTypes {
+        debug {
+            // TOURST-0113: phone-debug and wear-debug share com.sza.tourist.debug for Wear Data Layer
+            // routing while installing side by side with the Google Play release build.
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-DEBUG"
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true

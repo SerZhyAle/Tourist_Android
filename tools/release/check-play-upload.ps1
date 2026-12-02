@@ -1,7 +1,7 @@
 #requires -Version 7.0
 <#
 .SYNOPSIS
-    GOOGLE-PLAY 0.1 section 4 rung 2: the pre-upload checks a Play-bound bundle must pass before it is offered.
+    GOOGLE-PLAY 0.4 sections 4 and 8C: check the local pre-upload facts of each Play-bound bundle.
 
 .DESCRIPTION
     Judges the facts of a release candidate's Play-bound packages (written by tools/release/preflight.ps1 as
@@ -13,8 +13,8 @@
                        from Play's target-API page no more than -FloorMaxAgeDays before -Today (OPEN otherwise)
       play-reach       rule 9: against the release before, no required feature it did not carry, no higher minSdk, no
                        dropped ABI; with no release before, the candidate defines the baseline (PASS, listed)
-      play-fgs         rule 22: no foreground-service type or FOREGROUND_SERVICE_* permission the release before did not
-                       carry; a type absent from App content (declaredFgsTypes) is a FAIL until it is declared there
+      play-fgs         rule 22 and section 8C: report added foreground-service types and FOREGROUND_SERVICE_* permissions;
+                       a missing App content declaration stops the API path (OPEN for first use, FAIL for an update)
 
     Reads JSON only and runs no tool, so it is fast and testable (tools/release/test-play-upload.ps1). Countries
     (rule 9's fourth property) are a console setting, recorded in docs/play/PLAY_RELEASE_RECORD.md, not judged here.
@@ -107,32 +107,34 @@ try {
     elseif ($defined.Count) { Add-Row 'play-reach' 'PASS' "no release before: this candidate defines the baseline ($($defined -join '; '))" }
     else { Add-Row 'play-reach' 'PASS' 'no new required feature, no higher minSdk, no dropped ABI against the release before' }
 
-    # --- rule 22 --------------------------------------------------------------------------------
-    # The App content form lists only the types of a bundle Play already holds: for an app that has never had a bundle on a
-    # track (lastRelease null) an undeclared type cannot be declared before the upload, so it is OPEN with the order that
-    # works - upload into a draft release, declare, then commit - instead of a FAIL nothing could clear. The owner's choice
-    # of 2026-11-17 (S0027), a dated exception of GOOGLE-PLAY 0.1 rule 22 in the catalog registry until the clarification
-    # StreamsPlayer Android proposed that day is decided. An update (lastRelease set) keeps the FAIL.
+    # --- rule 22 and section 8C ------------------------------------------------------------------
     $problems = @()
     $opens = @()
     $seen = @()
+    $changes = @()
     foreach ($group in $packages | Group-Object applicationId) {
         $app = Get-Prop $hist.apps $group.Name
         $declared = @(Get-Prop $app 'declaredFgsTypes')
+        $last = Get-Prop $app 'lastRelease'
+        $readOn = Get-Prop $app 'declaredFgsReadOn'
         foreach ($p in $group.Group) {
             $types = @($p.fgsTypes | Where-Object { $_ })
             $perms = @($p.fgsPermissions | Where-Object { $_ })
-            $before = Get-Prop (Get-Prop (Get-Prop $app 'lastRelease') 'packages') $p.key
-            if ($before) {
-                foreach ($t in $types) { if ($t -notin @($before.fgsTypes)) { $problems += "$($p.key) gains foreground-service type $t" } }
-                foreach ($x in $perms) { if ($x -notin @($before.fgsPermissions)) { $problems += "$($p.key) gains $x" } }
+            $before = Get-Prop (Get-Prop $last 'packages') $p.key
+            $previousTypes = @(Get-Prop $before 'fgsTypes')
+            $previousPermissions = @(Get-Prop $before 'fgsPermissions')
+            $addedTypes = @($types | Where-Object { $_ -notin $previousTypes })
+            $addedPermissions = @($perms | Where-Object { $_ -notin $previousPermissions })
+            if ($addedTypes.Count -or $addedPermissions.Count) {
+                $changes += "$($p.key) added types [$($addedTypes -join ', ')], permissions [$($addedPermissions -join ', ')]"
             }
             foreach ($t in $types) {
                 if ($t -in $declared) { continue }
-                if ($null -eq (Get-Prop $app 'lastRelease')) {
-                    $opens += "$($p.key) type $t - first bundle of $($group.Name): upload it into a draft release, declare $t in App content > Foreground service permissions, then commit the release (read $(Get-Prop $app 'declaredFgsReadOn'))"
+                $missing = "$($p.key) type $t is not declared in App content (read $readOn)"
+                if ($null -eq $last) {
+                    $opens += "$missing - first bundle of $($group.Name): stop before API upload until the declaration is saved and confirmed"
                 } else {
-                    $problems += "$($p.key) type $t is not declared in App content (read $(Get-Prop $app 'declaredFgsReadOn'))"
+                    $problems += "$missing - stop before API upload until the declaration is saved and confirmed"
                 }
             }
             if ($types.Count) { $seen += "$($p.key): $($types -join ', ')" }
@@ -141,8 +143,9 @@ try {
     $problems = @($problems | Select-Object -Unique)
     $opens = @($opens | Select-Object -Unique)
     $fgsStatus = if ($problems.Count) { 'FAIL' } elseif ($opens.Count) { 'OPEN' } else { 'PASS' }
-    $fgsDetail = if ($problems.Count) { $problems -join '; ' } elseif ($opens.Count) { $opens -join '; ' }
-        elseif ($seen.Count) { "declared and unchanged: $($seen -join '; ')" } else { 'no foreground-service type in any Play-bound package' }
+    $fgsDetail = if ($problems.Count -or $opens.Count) { ($problems + $opens) -join '; ' }
+        elseif ($seen.Count) { "declared: $($seen -join '; ')" } else { 'no foreground-service type in any Play-bound package' }
+    if ($changes.Count) { $fgsDetail += "; manifest delta: $($changes -join '; ')" }
     Add-Row 'play-fgs' $fgsStatus $fgsDetail
 
     if ($OutFile) {

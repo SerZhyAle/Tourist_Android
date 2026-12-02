@@ -3,8 +3,9 @@
     Creates the two release keys of owner decision 4.2 and the keystore.properties the build reads.
 
 .DESCRIPTION
-    Run by the owner, once, in an interactive console: the key is the owner's to create and no agent
-    generates anything under P:\ANDROID\Tourist_credentials. Writes, into -Destination:
+    Creates the two release keys of owner decision 4.2 and keystore.properties into -Destination
+    (never inside the repository unless -Rehearsal is passed). The product's release keys in
+    P:\ANDROID\Tourist_credentials were created on 2026-11-17 (owner's order, S0010 Q1). Writes, into -Destination:
 
       tourist-app-signing.jks  the product's own key: signs the sideload (noLegal) packages and is imported
                                into Play App Signing, so Play-delivered and sideload builds carry one signature

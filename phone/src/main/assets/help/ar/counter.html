@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>المساعدة - العدّاد</title>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sza-kit.css">
+<link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
+</head>
+<body class="help">
+<main class="container">
+<nav class="help-crumbs" aria-label="فهرس المساعدة">
+  <a href="index.html">فهرس المساعدة</a><span class="sep" aria-hidden="true">/</span><span>العدّاد</span>
+</nav>
+<header class="hero">
+  <p class="kicker">مساعدة الشاشة</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="سائح">العدّاد</h1>
+  <p class="lead">يحسب العداد أي شيء تعدّه يدوياً في الطريق. كل عدّة هي لمسة على <b>+1</b>؛ ويُحفظ الرقم عند مغادرة الشاشة أو إغلاق التطبيق. افتحه من لوحة المعلومات: اضغط بطاقة <b>العدّاد</b> ثم اضغط البطاقة الكبيرة.</p>
+</header>
+<figure class="shot">
+  <div class="frame">
+    <img class="on-dark" src="../en/img/counter-dark.jpg" width="540" height="768" alt="شاشة العدّاد: العدد بأرقام كبيرة وتحته رقم البداية، والزران -1 و+1، ومفتاح أزرار إضافية: +3 إلى +1000، والزران الرقم الابتدائي وإعادة تعيين، وقائمة السجل؛ وزر المساعدة في الزاوية العليا.">
+    <img class="on-light" src="../en/img/counter-light.jpg" width="540" height="768" alt="">
+      <a class="pin" style="--x:90.04%;--y:27.86%" href="#e-value" aria-label="1, العدد">1</a>
+      <a class="pin" style="--x:36.99%;--y:49.22%" href="#e-plus-one" aria-label="2, إضافة واحد">2</a>
+      <a class="pin" style="--x:13.66%;--y:49.22%" href="#e-minus-one" aria-label="3, طرح واحد">3</a>
+      <a class="pin" style="--x:90.04%;--y:60.03%" href="#e-extra-steps" aria-label="4, أزرار إضافية: +3 إلى +1000">4</a>
+      <a class="pin" style="--x:19.26%;--y:69.6%" href="#e-start" aria-label="5, الرقم الابتدائي">5</a>
+      <a class="pin" style="--x:45.74%;--y:69.6%" href="#e-reset" aria-label="6, إعادة تعيين">6</a>
+      <a class="pin" style="--x:90.04%;--y:82.55%" href="#e-history" aria-label="7, السجل">7</a>
+      <a class="pin" style="--x:94.12%;--y:13.74%" href="#e-help" aria-label="8, المساعدة (F1)">8</a>
+  </div>
+  <figcaption>محتوى تجريبي. اختر رقماً لقراءة وصف ذلك الجزء من الشاشة.</figcaption>
+</figure>
+<h2>بهذا الترتيب</h2>
+<ol class="order">
+  <li>اقرأ العدد <a class="ref" href="#e-value">1</a>: الرقم الكبير هو العدد الحالي، وتحته رقم البداية.</li>
+  <li>إذا لم يكن العد ليبدأ من 0، اضغط <b>الرقم الابتدائي</b> <a class="ref" href="#e-start">5</a> أولاً: الرقم الذي تدخله يصبح العدد الحالي فوراً.</li>
+  <li>المس زر <b>+1</b> <a class="ref" href="#e-plus-one">2</a> لكل عنصر تعدّه، وزر <b>-1</b> <a class="ref" href="#e-minus-one">3</a> لتصحيح خطأ.</li>
+  <li>للخطوات الأكبر فعّل <b>أزرار إضافية: +3 إلى +1000</b> <a class="ref" href="#e-extra-steps">4</a> واستخدم الأزرار الإضافية.</li>
+  <li>عند انتهاء عدّ واحد اضغط <b>إعادة تعيين</b> <a class="ref" href="#e-reset">6</a> وأكّد: ينتقل الناتج إلى السجل ويعود العدد إلى رقم البداية.</li>
+  <li>راجع النتائج السابقة في <b>السجل</b> <a class="ref" href="#e-history">7</a>؛ والزر <b>مسح</b> هناك يفرغ القائمة بعد التأكيد.</li>
+  <li>اضغط <a class="ref" href="#e-help">8</a> لقراءة هذه الصفحة مجدداً.</li>
+</ol>
+<h2>العناصر</h2>
+<div class="elements">
+  <details class="el" id="e-value">
+    <summary><span class="mk">1</span><span><span class="name">العدد</span><span class="one">العدد الحالي بأرقام كبيرة.</span></span></summary>
+    <div class="full">
+      <p>يعرض الرقم الذي عددته، وتحته رقم البداية، ومتى بدأت هذا العد إذا عددت شيئاً بعد آخر إعادة ضبط.</p>
+      <dl class="facts">
+        <dt>السبب</dt><dd>هو الرقم الأساسي للقراءة: وتعرض بطاقة <b>العدّاد</b> في لوحة المعلومات العدد نفسه.</dd>
+        <dt>التالي</dt><dd>يتغير فوراً مع كل زر، وكل تغيير يُحفظ.</dd>
+        <dt>التراجع</dt><dd>لا ينزل أبداً دون 0 ويتوقف عند 999999999؛ <b>-1</b> يُرجع واحداً و<b>إعادة تعيين</b> يعيده إلى رقم البداية.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-plus-one">
+    <summary><span class="mk">2</span><span><span class="name">إضافة واحد</span><span class="one">يضيف واحداً إلى العدد.</span></span></summary>
+    <div class="full">
+      <p>الزر الكبير على اليمين. كل لمسة تضيف 1 إلى العدد فوراً.</p>
+      <dl class="facts">
+        <dt>السبب</dt><dd>استخدمه مع كل عنصر تعدّه.</dd>
+        <dt>التالي</dt><dd>يتحدث الرقم ويُحفظ؛ كما تسجل اللمسة الأولى بعد إعادة الضبط وقت بدء هذا العد.</dd>
+        <dt>التراجع</dt><dd>المس <b>-1</b> لإنقاص واحد.</dd>
+      </dl>
+      <div class="note"><span class="tag">نصيحة</span><p>مع لوحة مفاتيح أو لوحة اتجاهات تُفتح الشاشة والتركيز على هذا الزر، لذا <kbd>Enter</kbd> يضيف واحداً.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-minus-one">
+    <summary><span class="mk">3</span><span><span class="name">طرح واحد</span><span class="one">ينقص واحداً من العدد.</span></span></summary>
+    <div class="full">
+      <p>الزر الأصغر على اليسار. كل لمسة تطرح 1؛ وعند 0 يكون باهتاً ولا يفعل شيئاً لأن العدد لا ينزل تحت الصفر.</p>
+      <dl class="facts">
+        <dt>السبب</dt><dd>استخدمه لتصحيح خطأ في العد أو التراجع عن لمسة زائدة.</dd>
+        <dt>التالي</dt><dd>يتحدث الرقم ويُحفظ فوراً.</dd>
+        <dt>التراجع</dt><dd>المس <b>+1</b> لإعادته.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-extra-steps">
+    <summary><span class="mk">4</span><span><span class="name">أزرار إضافية: +3 إلى +1000</span><span class="one">يعرض أزراراً لخطوات أكبر.</span></span></summary>
+    <div class="full">
+      <p>مفتاح تبديل يظهر أو يخفي ستة أزرار إضافية - <b>+3</b> و<b>+5</b> و<b>+10</b> و<b>+50</b> و<b>+100</b> و<b>+1000</b> - يضيف كل منها هذا المقدار دفعة واحدة. وهي تضيف فقط؛ ولا توجد أزرار طرح كبيرة.</p>
+      <dl class="facts">
+        <dt>السبب</dt><dd>استخدمها عندما تعدّ في مجموعات أو يكون الرقم كبيراً.</dd>
+        <dt>التالي</dt><dd>يُحفظ وضع المفتاح، فتبقى الأزرار ظاهرة في المرة التالية التي تفتح فيها العداد.</dd>
+        <dt>التراجع</dt><dd>إطفاؤه يخفي الأزرار ولا يغير أي رقم.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-start">
+    <summary><span class="mk">5</span><span><span class="name">الرقم الابتدائي</span><span class="one">يحدد الرقم الذي يبدأ منه العد.</span></span></summary>
+    <div class="full">
+      <p>يفتح نافذة صغيرة بحقل واحد لعدد صحيح من 0 بحد أقصى تسع خانات؛ <b>موافق</b> يعتمده و<b>إلغاء</b> يغلق النافذة دون تغيير. يصبح الرقم هو رقم البداية <b>والعدد الحالي فوراً</b>، ولا يُحفظ العدد الذي استُبدل في السجل.</p>
+      <dl class="facts">
+        <dt>السبب</dt><dd>استخدمه عندما لا ينبغي أن يبدأ العد من 0، مثلاً للمتابعة من رقم دوّنته سابقاً.</dd>
+        <dt>التالي</dt><dd>يقفز الرقم الكبير إليه، وسيرجع <b>إعادة تعيين</b> إليه لاحقاً. الحقل الفارغ يبقي النافذة مفتوحة مع رسالة <b>أدخل عددًا صحيحًا من 0</b>.</dd>
+        <dt>التراجع</dt><dd>لا يوجد تراجع، والعدد المستبدل لا يدخل السجل.</dd>
+      </dl>
+      <div class="note"><span class="tag">نصيحة</span><p>للنافذة زر مساعدة خاص بها، كما يفتح <kbd>F1</kbd> فيها هذا البند أيضاً.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-reset">
+    <summary><span class="mk">6</span><span><span class="name">إعادة تعيين</span><span class="one">ينهي هذا العد ويبدأ التالي.</span></span></summary>
+    <div class="full">
+      <p>يطلب التأكيد مع ذكر رقم البداية؛ وعند الضغط على <b>إعادة تعيين</b> يحفظ العدد الحالي في السجل مع وقت البدء والانتهاء ويعيد الرقم إلى رقم البداية. <b>إلغاء</b> يبقي كل شيء كما كان.</p>
+      <dl class="facts">
+        <dt>السبب</dt><dd>استخدمه عند انتهاء عدّ وبداية عدّ جديد مع الرغبة في الاحتفاظ بالنتيجة.</dd>
+        <dt>التالي</dt><dd>يعود الرقم الكبير لعرض رقم البداية، ويوضع العد المنتهي في أعلى السجل.</dd>
+        <dt>التراجع</dt><dd>لا يمكن التراجع عن إعادة الضبط، لكن العد المنتهي يبقى في السجل.</dd>
+      </dl>
+      <div class="note"><span class="tag">نصيحة</span><p>إعادة الضبط عندما لم يُعدّ شيء منذ آخر إعادة ضبط أو منذ تحديد رقم البداية لا تضيف شيئاً إلى السجل.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-history">
+    <summary><span class="mk">7</span><span><span class="name">السجل</span><span class="one">العدادات المنتهية، الأحدث أولاً.</span></span></summary>
+    <div class="full">
+      <p>يسرد كل عدّ أنهيته بزر <b>إعادة تعيين</b>: الرقم الذي بلغه والفترة التي استغرقها؛ وحتى يوجد واحد، تعرض القائمة <b>لا توجد عمليات عدّ مكتملة بعد</b>.</p>
+      <dl class="facts">
+        <dt>السبب</dt><dd>استخدمه لمراجعة نتائج العدّ السابقة.</dd>
+        <dt>التالي</dt><dd>يسأل <b>مسح</b> السؤال <b>مسح سجل العدّاد؟</b>، وعند التأكيد يحذف كل الصفوف؛ ويكون باهتاً ما دامت القائمة فارغة.</dd>
+        <dt>التراجع</dt><dd>لا يمكن التراجع عن المسح، ولا يغير العدد الحالي.</dd>
+      </dl>
+      <div class="note"><span class="tag">نصيحة</span><p>يحتفظ السجل بآخر 100 عدّة؛ وتخرج الأقدم من نهاية القائمة.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-help">
+    <summary><span class="mk">8</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">المساعدة (F1)</span><span class="one">يفتح هذه الصفحة.</span></span></summary>
+    <div class="full">
+      <p>زر المساعدة في الزاوية العليا للشريط العلوي يفتح هذه الصفحة دون مغادرة التطبيق.</p>
+      <dl class="facts">
+        <dt>السبب</dt><dd>تشرح العداد مع صورة، دون الحاجة إلى شبكة.</dd>
+        <dt>التراجع</dt><dd>فتحها لا يغير شيئاً؛ وزر الرجوع يغلقها.</dd>
+        <dt>الاختصار</dt><dd><kbd>F1</kbd> على لوحة مفاتيح متصلة يؤدي المهمة نفسها.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-watch">
+    <summary><span class="mk">9</span><span><span class="name">الساعة</span> <span class="pill">على الساعة</span><span class="one">للساعة عدادها الخاص الذي يُفتح من لوحة المعلومات.</span></span></summary>
+    <div class="full">
+      <p>على الساعة يُفتح برنامج <b>العدّاد</b> من بطاقة <b>العدّاد</b> في لوحة معلومات الساعة. يعرض العدد بخط كبير، وزر <b>إضافة واحد</b> كبير وبجانبه زر <b>طرح واحد</b> صغير، ومفتاح <b>المزيد من الزيادات</b> للخطوات الأكبر، وشريحتَي <b>الرقم الابتدائي</b> و<b>إعادة تعيين</b>، وتحتها <b>السجل</b> للعدادات المنتهية. تحتفظ الساعة بعدادها المستقل ولا تشاركه مع عداد الهاتف.</p>
+      <dl class="facts">
+        <dt>السبب</dt><dd>عدّ الأشخاص أو اللفات أو أي شيء من المعصم دون إخراج الهاتف.</dd>
+        <dt>التالي</dt><dd>يتغير العدد فوراً ويُحفظ بعد إغلاق البرنامج. يطلب <b>إعادة تعيين</b> و<b>مسح السجل</b> التأكيد أولاً. السهم <b>رجوع</b> عند الحافة اليسرى يعيدك إلى لوحة المعلومات، وزر القمر <b>إيقاف الشاشة</b> عند الحافة اليمنى يطفئ الشاشة حتى يوقظها نقر مزدوج أو ضغط مطول أو زر الساعة.</dd>
+        <dt>التراجع</dt><dd><b>طرح واحد</b> ينقص واحداً. إعادة الضبط تحفظ العدد الحالي في <b>السجل</b>؛ و<b>مسح السجل</b> يحذف تلك القائمة نهائياً.</dd>
+      </dl>
+      <div class="note"><span class="tag">نصيحة</span><p>العداد متاح على الساعة فقط في الإصدار المثبت خارج المتجر، لأن بطاقة لوحة المعلومات هي ما يفتحه.</p></div>
+    </div>
+  </details>
+</div>
+<h2>ذات صلة</h2>
+<ul class="related">
+  <li><a href="dashboard.html"><b>لوحة السائح</b><span class="pill">شاشة</span><small>شاشة البداية؛ تعرض بطاقة <b>العدّاد</b> فيها العدد نفسه وتؤدي إلى هنا.</small></a></li>
+  <li><a href="index.html"><b>فهرس المساعدة</b><small>زر الرجوع يعيدك إلى الشاشة التي أتيت منها.</small></a></li>
+</ul>
+<footer class="help-foot">
+  <span>تم الالتقاط من سائح 2.61.1171.551، 2026-11-17.</span>
+  <a href="index.html">فهرس المساعدة</a>
+</footer>
+</main>
+</body>
+</html>

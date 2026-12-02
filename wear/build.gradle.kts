@@ -16,6 +16,7 @@ android {
         // Frozen anchor (owner, 2026-10-02): MUST stay identical to the phone's applicationId. The Data
         // Layer routes by (package name, signing certificate) and drops anything whose package name
         // differs across the two devices, below the app - a mismatch is invisible to both sides.
+        // Debug builds append ".debug" on both phone and wear together (TOURST-0113).
         applicationId = "com.sza.tourist"
     }
 
@@ -25,6 +26,12 @@ android {
     }
 
     buildTypes {
+        debug {
+            // TOURST-0113: phone-debug and wear-debug share com.sza.tourist.debug for Wear Data Layer
+            // routing while installing side by side with the Google Play release build.
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-DEBUG"
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -70,6 +77,12 @@ dependencies {
     implementation(libs.androidx.wear.wear)
     implementation(libs.androidx.wear.input)
     implementation(libs.androidx.wear.ongoing)
+    implementation(libs.androidx.concurrent.futures.ktx)
+    implementation(libs.androidx.wear.tiles)
+    implementation(libs.androidx.protolayout.protolayout)
+    implementation(libs.androidx.protolayout.material)
+    implementation(libs.androidx.protolayout.expression)
+    implementation(libs.androidx.watchface.complications.data.source.ktx)
     implementation(libs.google.gms.play.services.wearable)
     implementation(libs.kotlinx.coroutines.play.services)
 

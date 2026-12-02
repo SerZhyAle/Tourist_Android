@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TOURST-0099: the wordmark rises into its resting place a beat after the mark (by analogy with FMS_A S1706). -->
+<objectAnimator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:propertyName="translateY"
+    android:valueFrom="-6.0"
+    android:valueTo="-14.0"
+    android:valueType="floatType"
+    android:startOffset="60"
+    android:duration="340"
+    android:interpolator="@android:interpolator/decelerate_quint" />

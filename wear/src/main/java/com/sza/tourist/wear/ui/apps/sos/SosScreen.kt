@@ -2,8 +2,6 @@ package com.sza.tourist.wear.ui.apps.sos
 
 import android.view.WindowManager
 import androidx.compose.foundation.background
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.wear.compose.material.ChipDefaults
-import com.sza.tourist.wear.ui.common.WearCommandChip as CompactChip
+import androidx.wear.compose.material.CompactChip
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.Text
 import com.sza.tourist.wear.R
@@ -97,8 +95,7 @@ private fun SosArmingContent(onSelect: (SosMode) -> Unit) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = CONTENT_SIDE_PADDING)
-                .verticalScroll(rememberScrollState()),
+                .padding(horizontal = CONTENT_SIDE_PADDING),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(CHIP_SPACING),
         ) {

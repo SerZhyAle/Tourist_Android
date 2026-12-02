@@ -3,5 +3,5 @@
     <application>
         <activity android:name=".ui.contracts.UiShowcaseActivity" android:exported="false" />
     </application>
-    <instrumentation android:name=".ui.contracts.UiContractInstrumentation" android:targetPackage="com.sza.tourist" android:functionalTest="true" />
+    <instrumentation android:name=".ui.contracts.UiContractInstrumentation" android:targetPackage="${applicationId}" android:functionalTest="true" />
 </manifest>

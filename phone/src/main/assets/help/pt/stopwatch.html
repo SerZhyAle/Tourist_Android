@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Ajuda - Cron&#243;metro</title>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sza-kit.css">
+<link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
+</head>
+<body class="help">
+<main class="container">
+<nav class="help-crumbs" aria-label="&#205;ndice de ajuda">
+  <a href="index.html">&#205;ndice de ajuda</a><span class="sep" aria-hidden="true">/</span><span>Cron&#243;metro</span>
+</nav>
+<header class="hero">
+  <p class="kicker">Ajuda da tela</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="Turista">Cron&#243;metro</h1>
+  <p class="lead">O cron&#244;metro marca o tempo de uma, duas ou quatro pessoas lado a lado, cada uma com seu pr&#243;prio tempo e voltas. Ele come&#231;a a contar para todos assim que a tela abre e continua contando com o telefone bloqueado ou com outro app na frente, mas os tempos s&#227;o apagados quando voc&#234; sai com Voltar. Destina-se a medi&#231;&#245;es do dia a dia, n&#227;o como instrumento oficial.</p>
+</header>
+<figure class="shot">
+  <div class="frame">
+    <img class="on-dark" src="../en/img/stopwatch-dark.jpg" width="540" height="1200" alt="A tela Cron&#243;metro: uma &#225;rea para cada participante com tempo grande, voltas e dois bot&#245;es; abaixo o controle deslizante Volume da m&#250;sica e uma linha de bot&#245;es - iniciar ou parar todos, Repor tudo, Resultado e a engrenagem de configura&#231;&#245;es. O bot&#227;o de ajuda fica no canto superior direito.">
+    <img class="on-light" src="../en/img/stopwatch-light.jpg" width="540" height="1200" alt="">
+      <a class="pin" style="--x:93%;--y:16.83%" href="#e-participants" aria-label="1, Participantes">1</a>
+      <a class="pin" style="--x:91.98%;--y:88.58%" href="#e-volume" aria-label="2, Volume da m&#250;sica">2</a>
+      <a class="pin" style="--x:10.79%;--y:94.29%" href="#e-start-all" aria-label="3, Iniciar tudo">3</a>
+      <a class="pin" style="--x:32.92%;--y:94.29%" href="#e-reset-all" aria-label="4, Repor tudo">4</a>
+      <a class="pin" style="--x:53.98%;--y:94.29%" href="#e-result" aria-label="5, Resultado">5</a>
+      <a class="pin" style="--x:70.97%;--y:94.29%" href="#e-settings" aria-label="6, Defini&#231;&#245;es do cron&#243;metro">6</a>
+      <a class="pin" style="--x:94.12%;--y:8.79%" href="#e-help" aria-label="7, Ajuda (F1)">7</a>
+  </div>
+  <figcaption>Conte&#250;do de demonstra&#231;&#227;o. Selecione um n&#250;mero para ler sobre essa parte da tela.</figcaption>
+</figure>
+<h2>Nesta ordem</h2>
+<ol class="order">
+  <li>Se for cronometrar mais de uma pessoa, abra primeiro as configura&#231;&#245;es <a class="ref" href="#e-settings">6</a> e escolha dois ou quatro participantes para que cada um tenha sua &#225;rea antes do in&#237;cio.</li>
+  <li>A contagem come&#231;a sozinha ao abrir a tela. Para come&#231;ar do zero toque em <a class="ref" href="#e-reset-all">4</a>, depois inicie cada participante na pr&#243;pria &#225;rea <a class="ref" href="#e-participants">1</a>, ou todos juntos com <a class="ref" href="#e-start-all">3</a> quando houver v&#225;rios.</li>
+  <li>Toque no primeiro bot&#227;o da &#225;rea do participante <a class="ref" href="#e-participants">1</a> para marcar uma volta sem parar a contagem.</li>
+  <li>Toque no segundo bot&#227;o quando um participante terminar; para parar todos juntos toque em <a class="ref" href="#e-start-all">3</a>, que agora exibe <b>Parar tudo</b>.</li>
+  <li>Toque em <a class="ref" href="#e-result">5</a> para transformar os tempos em texto que voc&#234; pode salvar ou compartilhar.</li>
+  <li>Toque em <a class="ref" href="#e-reset-all">4</a> depois que a atividade acabar e estiver salva. Os tempos n&#227;o s&#227;o guardados: sair da tela com Voltar os apaga.</li>
+</ol>
+<h2>Os elementos</h2>
+<div class="elements">
+  <details class="el" id="e-participants">
+    <summary><span class="mk">1</span><span><span class="name">Participantes</span><span class="one">Uma &#225;rea separada para cada pessoa cronometrada.</span></span></summary>
+    <div class="full">
+      <p>Cada participante tem uma &#225;rea com tempo grande (minutos, segundos e cent&#233;simos, com horas ap&#243;s a primeira hora) e uma lista de voltas, mais recentes no topo. O primeiro bot&#227;o mostra <b>Iniciar</b> parado e <b>Volta</b> contando; o segundo mostra <b>Parar</b> contando e <b>Repor</b> parado.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>Cada participante conta por conta pr&#243;pria: iniciar, marcar volta ou parar um nunca afeta outro.</dd>
+        <dt>A seguir</dt><dd><b>Volta</b> adiciona uma linha com o tempo daquele momento e a contagem segue; <b>Iniciar</b> ap&#243;s parar continua do tempo parado.</dd>
+        <dt>Desfazer</dt><dd>Ap&#243;s <b>Parar</b> voc&#234; pode tocar em <b>Iniciar</b> novamente, mas <b>Repor</b> apaga tempo e voltas desse participante em definitivo, sem confirma&#231;&#227;o.</dd>
+        <dt>Atalho</dt><dd>Em teclado conectado: <kbd>1</kbd>-<kbd>4</kbd> selecionam um participante, <kbd>Space</kbd> ou <kbd>Enter</kbd> inicia ou marca volta, <kbd>S</kbd> para, <kbd>R</kbd> zera o tempo (mesmo contando). Com um participante as teclas atuam nele na hora; com v&#225;rios, escolha antes quem deseja.</dd>
+      </dl>
+      <div class="note"><span class="tag">Dica</span><p>Tocar no tempo grande funciona como o primeiro bot&#227;o. Com <b>As teclas de volume iniciam e param</b> ligado nas configura&#231;&#245;es, aumentar volume inicia ou marca volta e diminuir volume para - para o primeiro participante ou o escolhido no teclado.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-volume">
+    <summary><span class="mk">2</span><span><span class="name">Volume da m&#250;sica</span><span class="one">Define o volume em que a m&#250;sica toca.</span></span></summary>
+    <div class="full">
+      <p>O controle deslizante acima dos bot&#245;es ajusta o volume de m&#237;dia do telefone, que &#233; o n&#237;vel em que a m&#250;sica toca. Ele aparece esteja a m&#250;sica ligada ou n&#227;o.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>Enquanto <b>As teclas de volume iniciam e param</b> estiver ligado, as teclas de volume operam o cron&#244;metro em vez de mudar o som, ent&#227;o este controle ajusta o volume.</dd>
+        <dt>A seguir</dt><dd>O novo n&#237;vel se aplica na hora.</dd>
+        <dt>Desfazer</dt><dd>Sim, mova o controle deslizante de volta.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-start-all">
+    <summary><span class="mk">3</span><span><span class="name">Iniciar tudo</span><span class="one">Inicia ou para todos os participantes juntos.</span></span></summary>
+    <div class="full">
+      <p>Enquanto todos estiverem parados exibe <b>Iniciar tudo</b> e inicia todos juntos; enquanto pelo menos um estiver contando exibe <b>Parar tudo</b> e para todos juntos. &#201; mostrado com dois ou quatro participantes.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>Use para largada ou chegada em conjunto: todos come&#231;am ou param no mesmo instante.</dd>
+        <dt>A seguir</dt><dd>Participantes parados mant&#234;m tempos e voltas, e iniciar de novo continua deles.</dd>
+        <dt>Desfazer</dt><dd>N&#227;o apaga nada: <b>Parar tudo</b> preserva cada tempo e o pr&#243;ximo in&#237;cio continua dele.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-reset-all">
+    <summary><span class="mk">4</span><span><span class="name">Repor tudo</span><span class="one">Para todos e apaga todos os tempos e voltas.</span></span></summary>
+    <div class="full">
+      <p>Para cada participante e zera o tempo e a lista de voltas de cada um, incluindo os ocultos por uma contagem menor de participantes.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>Use para preparar uma nova atividade ou depois de salvar ou compartilhar o resultado.</dd>
+        <dt>A seguir</dt><dd>Cada &#225;rea mostra zero e aguarda <b>Iniciar</b>.</dd>
+        <dt>Desfazer</dt><dd>N&#227;o. Os tempos e voltas s&#227;o perdidos em definitivo e n&#227;o h&#225; confirma&#231;&#227;o, ent&#227;o salve ou compartilhe o resultado antes.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-result">
+    <summary><span class="mk">5</span><span><span class="name">Resultado</span><span class="one">Transforma os tempos em texto para salvar ou compartilhar.</span></span></summary>
+    <div class="full">
+      <p>Abre a janela <b>Resultado do cron&#243;metro</b> com os tempos e voltas dos participantes na tela. Se nada tiver sido medido, uma mensagem curta exibe <b>Ainda n&#227;o foi medido nada</b>.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>Use para guardar um registro da atividade ou repassar os tempos.</dd>
+        <dt>A seguir</dt><dd>A janela mostra os tempos como estavam quando voc&#234; tocou no bot&#227;o; atr&#225;s dela o cron&#244;metro segue contando se estava contando.</dd>
+        <dt>Desfazer</dt><dd>Abrir n&#227;o altera nada; <b>Cancelar</b> retorna ao cron&#244;metro.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-settings">
+    <summary><span class="mk">6</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94c0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35C8.66,5.59 8.12,5.92 7.63,6.29L5.24,5.33c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6s3.6,1.62 3.6,3.6S13.98,15.6 12,15.6z" fill="currentColor"/></svg><span class="name">Defini&#231;&#245;es do cron&#243;metro</span><span class="one">Participantes, m&#250;sica e teclas de volume.</span></span></summary>
+    <div class="full">
+      <p>O bot&#227;o de engrenagem abre a janela <b>Defini&#231;&#245;es do cron&#243;metro</b>, onde voc&#234; escolhe quantas pessoas cronometrar, se h&#225; m&#250;sica e o que fazem as teclas de volume.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>Use antes da atividade para preparar a tela para seu grupo ou incluir m&#250;sica.</dd>
+        <dt>A seguir</dt><dd>As escolhas passam a valer ao pressionar <b>Aplicar</b>; o cron&#244;metro segue contando e nenhum tempo &#233; apagado.</dd>
+        <dt>Desfazer</dt><dd>Abrir n&#227;o altera nada; <b>Cancelar</b> fecha a janela sem salvar.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-help">
+    <summary><span class="mk">7</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">Ajuda (F1)</span><span class="one">Abre esta p&#225;gina.</span></span></summary>
+    <div class="full">
+      <p>Um ponto de interroga&#231;&#227;o no canto superior direito abre esta p&#225;gina.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>Explica a tela com uma imagem, sem sair do aplicativo e sem rede.</dd>
+        <dt>A seguir</dt><dd>O cron&#244;metro continua contando enquanto a ajuda est&#225; aberta; Voltar retorna a ele.</dd>
+        <dt>Atalho</dt><dd><kbd>F1</kbd> em um teclado conectado faz o mesmo.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-watch">
+    <summary><span class="mk">8</span><span><span class="name">O rel&#243;gio</span> <span class="pill">No rel&#243;gio</span><span class="one">O rel&#243;gio tem o pr&#243;prio cron&#244;metro, com menu e p&#225;gina de resultado.</span></span></summary>
+    <div class="full">
+      <p>No rel&#243;gio o programa <b>Cron&#243;metro</b> marca o tempo de uma, duas ou quatro pessoas lado a lado. Cada uma tem uma &#225;rea com tempo e dois bot&#245;es: <b>Iniciar</b> (vira <b>Volta</b> contando) e <b>Parar</b> (vira <b>Reiniciar</b> parado). Abaixo das &#225;reas, o controle <b>Menu</b> abre um painel com <b>Iniciar tudo</b>, <b>Parar tudo</b>, <b>Reiniciar tudo</b>, o n&#250;mero de <b>Participantes</b> (1, 2 ou 4), <b>Resultado</b> e <b>Voltar</b>. <b>Resultado</b> mostra a medi&#231;&#227;o conclu&#237;da em texto no pr&#243;prio rel&#243;gio, pois o rel&#243;gio n&#227;o tem arquivo nem menu de compartilhamento. A tela fica ligada durante a medi&#231;&#227;o.</p>
+      <dl class="facts">
+        <dt>Por qu&#234;</dt><dd>Cronometrar v&#225;rias pessoas ou trechos pelo pulso; as a&#231;&#245;es sobre toda a medi&#231;&#227;o ficam atr&#225;s de um menu para que um toque acidental n&#227;o pare todos juntos.</dd>
+        <dt>A seguir</dt><dd>Um toque em <b>Menu</b> abre o painel; um toque fora dos bot&#245;es ou <b>Voltar</b> o fecha. Segurar <b>Menu</b> sai do cron&#244;metro.</dd>
+        <dt>Desfazer</dt><dd><b>Reiniciar</b> e <b>Reiniciar tudo</b> apagam o tempo e as voltas em definitivo e n&#227;o pedem confirma&#231;&#227;o.</dd>
+      </dl>
+    </div>
+  </details>
+</div>
+<h2>Relacionados</h2>
+<ul class="related">
+  <li><a href="dashboard.html"><b>Painel do turista</b><span class="pill">Tela</span><small>A tela inicial; abra esta tela pelo bot&#227;o <b>Cron&#244;metro</b> ou pelo bot&#227;o <b>Abrir cron&#244;metro</b> no bloco <b>Cron&#244;metro</b>, e Voltar retorna para l&#225;.</small></a></li>
+  <li><a href="stopwatch-settings.html"><b>Defini&#231;&#245;es do cron&#243;metro</b><span class="pill">Janela</span><small>Participantes, m&#250;sica e teclas de volume.</small></a></li>
+  <li><a href="stopwatch-result.html"><b>Resultado do cron&#243;metro</b><span class="pill">Janela</span><small>Salvar ou compartilhar os tempos como texto.</small></a></li>
+  <li><a href="index.html"><b>&#205;ndice de ajuda</b><small>Voltar retorna &#224; tela anterior.</small></a></li>
+</ul>
+<footer class="help-foot">
+  <span>Capturado em Turista 2.61.1171.551, 2026-11-17.</span>
+  <a href="index.html">&#205;ndice de ajuda</a>
+</footer>
+</main>
+</body>
+</html>

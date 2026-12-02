@@ -1,5 +1,7 @@
 package com.sza.tourist.wear.ui.apps.waterflashlight
 
+import android.view.KeyEvent
+
 /**
  * Decides whether an input on the water flashlight is the owner leaving or water pressing.
  *
@@ -24,7 +26,6 @@ class WaterFlashlightExitGate {
 
     private var pressedKeyCode: Long? = null
     private var pressedAtMs = 0L
-    private var longPressSeen = false
     private var streakPresses = 0
     private var streakStartMs = 0L
 
@@ -33,30 +34,24 @@ class WaterFlashlightExitGate {
      * starts the clock - re-stamping on every repeat would make a held key look freshly pressed and no
      * hold could ever reach the threshold.
      *
-     * [longPress] is the platform's own verdict (`FLAG_LONG_PRESS`, or a repeat of the same key). It
-     * ends the light on its own, so a watch whose event timestamps disagree with the wall clock still
-     * has a way out.
+     * S4876: only the caller's elapsed time ([EXIT_HOLD_MS]) decides a hold. Android's `FLAG_LONG_PRESS`
+     * fires at ~500 ms and `repeatCount > 0` on the very first key repeat, so honouring either ended the
+     * lock a full second before the contract's 1500 ms hold.
      */
-    fun onKeyDown(keyCode: Long, nowMs: Long, longPress: Boolean = false) {
+    fun onKeyDown(keyCode: Long, nowMs: Long) {
         if (pressedKeyCode != keyCode) {
             pressedKeyCode = keyCode
             pressedAtMs = nowMs
-            longPressSeen = false
-        }
-        if (longPress) {
-            longPressSeen = true
         }
     }
 
     /** True when this release is a deliberate exit. */
     fun onKeyUp(keyCode: Long, nowMs: Long): Boolean {
         val pressedAt = pressedAtMs.takeIf { pressedKeyCode == keyCode }
-        val heldLong = longPressSeen
         pressedKeyCode = null
-        longPressSeen = false
         if (pressedAt != null) {
             streakPresses = 0
-            return heldLong || nowMs - pressedAt >= EXIT_HOLD_MS
+            return nowMs - pressedAt >= EXIT_HOLD_MS
         }
         return countStreakPress(nowMs)
     }
@@ -86,5 +81,34 @@ class WaterFlashlightExitGate {
         const val EXIT_HOLD_MS = 1500L
         const val STREAK_WINDOW_MS = 2000L
         const val STREAK_PRESSES_TO_LEAVE = 3
+
+        /**
+         * S4876: true only when a `KEYCODE_BACK` event carries positive hardware origin - a non-virtual
+         * input device (`device.isVirtual == false`) and no `FLAG_VIRTUAL_HARD_KEY`.
+         *
+         * Touch-driven Back swipes and navigation-bar Back taps either go straight to `OnBackPressedDispatcher`
+         * without a key event, or arrive from the virtual keyboard device (`deviceId == -1`, `isVirtual == true`)
+         * or with `FLAG_VIRTUAL_HARD_KEY`. None of those may count towards a touch-lock exit streak, because
+         * water on the glass produces them.
+         */
+        fun isIdentifiedHardwareKey(deviceIsVirtual: Boolean?, flags: Int): Boolean {
+            if (deviceIsVirtual != false) return false
+            return (flags and KeyEvent.FLAG_VIRTUAL_HARD_KEY) == 0
+        }
+
+        /**
+         * S4930: true when the activity is stopping because a system-owned hardware button (Home, Recents,
+         * or an app shortcut button that the OS intercepts before any key event reaches the app) moved the
+         * task out of the foreground while the display stays interactive.
+         *
+         * On Wear OS watches such as Galaxy Watch 7, neither physical button delivers a `KeyEvent` to the
+         * app: the top button is Home/Power and the bottom button is Recents/Wallet. When the touch lock
+         * consumes every pointer event on the glass, no touch gesture can pause or stop the activity, so an
+         * `ON_STOP` while the screen is still interactive and not changing configuration can only come from a
+         * physical system button press. Treating that stop as the owner's exit closes the water flashlight
+         * or lifts the Tourist lock instead of leaving the screen touch-locked when the owner returns.
+         */
+        fun isSystemButtonLeave(isInteractive: Boolean, isChangingConfigurations: Boolean): Boolean =
+            isInteractive && !isChangingConfigurations
     }
 }

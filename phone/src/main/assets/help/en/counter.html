@@ -6,8 +6,10 @@
 <meta name="referrer" content="no-referrer">
 <title>Help - Counter</title>
 <script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../sza-kit.css">
 <link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
 </head>
 <body class="help">
 <main class="container">
@@ -16,12 +18,12 @@
 </nav>
 <header class="hero">
   <p class="kicker">Screen help</p>
-  <h1>Counter</h1>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="Tourist">Counter</h1>
   <p class="lead">The counter tallies anything you count by hand on the way. Each count is one tap on <b>+1</b>; the number is kept when you leave the screen or close the app. Open it from the dashboard: tap the <b>Counter</b> tile, then tap the big card.</p>
 </header>
 <figure class="shot">
   <div class="frame">
-    <img class="on-dark" src="img/counter-dark.jpg" width="540" height="768" alt="The Counter screen: the count in large figures with the starting number under it, the buttons -1 and +1, the More buttons: +3 to +1000 checkbox, the buttons Starting number and Reset, and the History list; the Help button is in the top-right corner.">
+    <img class="on-dark" src="img/counter-dark.jpg" width="540" height="768" alt="The Counter screen: the count in large figures with the starting number under it, the buttons -1 and +1, the More buttons: +3 to +1000 switch, the buttons Starting number and Reset, and the History list; the Help button is in the top-right corner.">
     <img class="on-light" src="img/counter-light.jpg" width="540" height="768" alt="">
       <a class="pin" style="--x:90.04%;--y:27.86%" href="#e-value" aria-label="1, The count">1</a>
       <a class="pin" style="--x:36.99%;--y:49.22%" href="#e-plus-one" aria-label="2, Add one">2</a>
@@ -83,10 +85,10 @@
   <details class="el" id="e-extra-steps">
     <summary><span class="mk">4</span><span><span class="name">More buttons: +3 to +1000</span><span class="one">Shows buttons for larger steps.</span></span></summary>
     <div class="full">
-      <p>A checkbox that shows or hides six more buttons - <b>+3</b>, <b>+5</b>, <b>+10</b>, <b>+50</b>, <b>+100</b> and <b>+1000</b> - each adding that many at once. They only add; there are no larger subtract buttons.</p>
+      <p>A switch that shows or hides six more buttons - <b>+3</b>, <b>+5</b>, <b>+10</b>, <b>+50</b>, <b>+100</b> and <b>+1000</b> - each adding that many at once. They only add; there are no larger subtract buttons.</p>
       <dl class="facts">
         <dt>Why</dt><dd>Use them when you count in groups or the number is large.</dd>
-        <dt>Next</dt><dd>The checkbox is remembered, so the buttons are still there the next time you open the counter.</dd>
+        <dt>Next</dt><dd>The switch is remembered, so the buttons are still there the next time you open the counter.</dd>
         <dt>Undo</dt><dd>Turning it off hides the buttons and changes no number.</dd>
       </dl>
     </div>
@@ -128,7 +130,7 @@
     </div>
   </details>
   <details class="el" id="e-help">
-    <summary><span class="mk">8</span><span><span class="name">Help (F1)</span><span class="one">Opens this page.</span></span></summary>
+    <summary><span class="mk">8</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">Help (F1)</span><span class="one">Opens this page.</span></span></summary>
     <div class="full">
       <p>The help button in the top-right corner of the top bar opens this page without leaving the app.</p>
       <dl class="facts">
@@ -141,10 +143,10 @@
   <details class="el" id="e-watch">
     <summary><span class="mk">9</span><span><span class="name">The watch</span> <span class="pill">On the watch</span><span class="one">The watch has its own counter, opened from the dashboard.</span></span></summary>
     <div class="full">
-      <p>On the watch the program <b>Counter</b> opens from the tile <b>Counter</b> of the watch dashboard. It shows the count in large type, a big <b>Add one</b> button with a small <b>Subtract one</b> button beside it, the checkbox <b>More steps</b> for larger steps, the chips <b>Starting number</b> and <b>Reset</b>, and below them the <b>History</b> of finished counts. The watch keeps its own count; it is not shared with the counter of the phone.</p>
+      <p>On the watch the program <b>Counter</b> opens from the tile <b>Counter</b> of the watch dashboard. It shows the count in large type, a big <b>Add one</b> button with a small <b>Subtract one</b> button beside it, the switch <b>More steps</b> for larger steps, the chips <b>Starting number</b> and <b>Reset</b>, and below them the <b>History</b> of finished counts. The watch keeps its own count; it is not shared with the counter of the phone.</p>
       <dl class="facts">
         <dt>Why</dt><dd>Tally people, laps or anything else from the wrist, without taking the phone out.</dd>
-        <dt>Next</dt><dd>The count changes at once and is kept after the program closes. <b>Reset</b> and <b>Clear history</b> ask for confirmation first. The arrow <b>Go back</b> at the left edge returns to the dashboard.</dd>
+        <dt>Next</dt><dd>The count changes at once and is kept after the program closes. <b>Reset</b> and <b>Clear history</b> ask for confirmation first. The arrow <b>Go back</b> at the left edge returns to the dashboard, and the moon button <b>Screen off</b> at the right edge blanks the screen until a double tap, long press or watch button wakes it.</dd>
         <dt>Undo</dt><dd><b>Subtract one</b> takes one off. A reset saves the current count to the <b>History</b>; <b>Clear history</b> deletes that list for good.</dd>
       </dl>
       <div class="note"><span class="tag">Tip</span><p>The counter is on the watch only in the edition installed outside the store, because the dashboard tile is what opens it.</p></div>
@@ -153,8 +155,7 @@
 </div>
 <h2>Related</h2>
 <ul class="related">
-  <li><a href="dashboard.html"><b>Tourist dashboard</b><span class="pill">Screen</span><small>Its <b>Counter</b> tile shows the same count and leads here.</small></a></li>
-  <li><a href="home.html"><b>Tourist</b><span class="pill">Screen</span><small>The start screen.</small></a></li>
+  <li><a href="dashboard.html"><b>Tourist dashboard</b><span class="pill">Screen</span><small>The start screen; its <b>Counter</b> tile shows the same count and leads here.</small></a></li>
   <li><a href="index.html"><b>Help index</b><small>Back returns to the screen you came from.</small></a></li>
 </ul>
 <footer class="help-foot">

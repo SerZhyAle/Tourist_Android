@@ -2,24 +2,26 @@
   "help": "settings",
   "locales": {
     "en": {
-      "summary": "Choose theme, language and units.",
-      "lead": "Changes apply immediately and remain after you leave. Use {ui:settings_pages} to switch between {ui:settings_main} and {ui:settings_about}.",
-      "alt": "Settings with the page menu, theme, language, units and screen-awake option.",
+      "summary": "Choose color theme, language and units.",
+      "lead": "Language, units and screen-awake changes apply immediately; changing {ui:color_theme} prompts to restart the app and returns here. Switch between {ui:settings_tab_general} and {ui:settings_tab_operations} tabs.",
+      "alt": "Settings with the General and Management tabs, color theme, language, animations, power saving, units and collapsible cards.",
       "order": [
-        "Open {ui:settings_pages} {e-pages} to select a page.",
-        "Choose theme {e-theme}, language {e-language} and units {e-units}.",
-        "Set {ui:settings_awake} {e-awake} for instrument screens.",
-        "Open {ui:settings_about} {e-about} for resources and diagnostic export.",
-        "On {ui:settings_about}, {ui:wear_watchface_button} {e-watch-face} sends the Tourist watch face to a paired watch."
+        "Switch between {ui:settings_tab_general} and {ui:settings_tab_operations} {e-pages} tabs.",
+        "On {ui:settings_tab_general}, choose {ui:color_theme} {e-theme}, {ui:settings_language} {e-language}, {ui:pref_disable_animations_title} {e-disable-animations}, {ui:pref_power_saving_title} {e-power-saving} and {ui:settings_units} {e-units}.",
+        "On {ui:settings_tab_operations}, open {ui:stopwatch_settings_title} {e-stopwatch-settings} or tap {ui:settings_add_home_widget_title} {e-add-widget} to pin one of the four kit widgets.",
+        "Set {ui:settings_awake} {e-awake} under {ui:setting_group_system_apps_title} and tap its help icon for inline guidance.",
+        "Open {ui:settings_category_permissions} {e-permissions} in {ui:settings_category_about_app} to review or grant every permission Tourist uses.",
+        "Expand {ui:settings_category_about_app} {e-about} at the foot of {ui:settings_tab_general} for resources and diagnostic export.",
+        "In {ui:settings_category_about_app}, {ui:wear_watchface_button} {e-watch-face} sends the Tourist watch face to a paired watch."
       ],
       "elements": {
         "e-pages": {
-          "one": "Page menu",
-          "what": "Selects Main or About in the same window. On wide screens the menu stays visible."
+          "one": "Settings tabs",
+          "what": "Switches between {ui:settings_tab_general} (interface and about cards) and {ui:settings_tab_operations} (additional programs and operating system interaction) in the same window, remembering the active tab and scroll position."
         },
         "e-theme": {
-          "one": "Theme",
-          "what": "System default follows the device; Light and Dark select a fixed appearance."
+          "one": "Color theme",
+          "what": "Choose from nine themes: Auto (follow device), Light, Dark, and green, blue or red accent variants of Dark and Light. Selecting a different theme asks to restart the app and reopens Settings; Cancel keeps the current theme."
         },
         "e-language": {
           "one": "Language",
@@ -31,47 +33,75 @@
         },
         "e-awake": {
           "one": "Keep screen awake",
-          "what": "Enabled keeps instrument screens awake. Disabled uses the system timeout. Touch-lock behavior of the water flashlight is unchanged."
+          "what": "Enabled keeps instrument screens awake until power-saving mode activates. Disabled uses the system timeout. Touch-lock behavior of the water flashlight is unchanged. Tap the inline help icon beside the title to open an explanation dialog."
+        },
+        "e-disable-animations": {
+          "one": "Disable animations",
+          "what": "Turns off decorative motion and screen transitions while keeping functional progress indicators active."
+        },
+        "e-power-saving": {
+          "one": "Power saving mode",
+          "what": "Choose Off, Always on, or a battery threshold (below 10%, 15%, 20% or 30%). Below the threshold or when Android battery saver is on, continuous animations stop and keep-awake pauses while your Disable animations setting stays unchanged; the threshold also syncs to the paired watch. If the device reports no battery level, the subtitle explains why thresholds do nothing."
+        },
+        "e-stopwatch-settings": {
+          "one": "Stopwatch settings",
+          "what": "Opens the stopwatch settings dialog directly from {ui:settings_tab_operations} to configure participant count, alarm music, track and volume keys."
+        },
+        "e-add-widget": {
+          "one": "Add widget to the home screen",
+          "what": "Opens a list of Tourist's four home-screen widgets (Tourist dashboard, Front flashlight, Water flashlight, Stopwatch) and asks the launcher to pin the chosen widget. If the launcher does not support programmatic pinning, a short notice appears instead."
+        },
+        "e-permissions": {
+          "one": "Permissions & Access",
+          "what": "Lists every runtime permission this build uses - precise and approximate location, camera for the torch, notifications, physical activity and stopwatch music access - with each permission's current state, one wording shared across the app, {ui:perm_btn_grant_all} and {ui:perm_btn_open_system_settings}."
         },
         "e-about": {
-          "one": "About",
-          "what": "Shows the running build, license, privacy, offline help and related products. Export diagnostics opens the system file destination picker and saves a ZIP containing build and platform values. It excludes coordinates, history, music paths and user text. Nothing is uploaded."
+          "one": "All about this application",
+          "what": "Collapsible card at the bottom of {ui:settings_tab_general} showing permissions, running build, author and author website, official product website, license, privacy, offline help, online guide, watch companions and related products. Export diagnostics opens the system file picker and saves a ZIP containing build and platform values. It excludes coordinates, history, music paths and user text. Nothing is uploaded."
         },
         "e-watch-face": {
           "one": "Get the watch face",
-          "what": "The Watch group of the About page has the button {ui:wear_watchface_button}. It opens the Google Play page of the Tourist watch face on the paired watch - tap Install there - and opens the page on the phone when no watch or no store answers. The face needs Wear OS 6 or newer."
+          "what": "The Watch group of the About page describes the Wear OS watch app and the Tourist watch face, links their Google Play listings or online guide section, and provides the button {ui:wear_watchface_button}. That button opens the Google Play page of the Tourist watch face on the paired watch - tap Install there - and opens the page on the phone when no watch or no store answers. The face needs Wear OS 6 or newer."
         },
         "e-help": {
           "one": "Help",
           "what": "Opens this page. F1 on a connected keyboard does the same."
+        },
+        "e-watch": {
+          "name": "Watch settings",
+          "one": "Independent settings on the Wear OS watch: Screen, Other, Permissions and About.",
+          "what": "On the watch, tapping the {wear:settings} button at the foot of the program list opens {wear:settings} with four pages: {wear:screen_settings_title} ({wear:screen_settings_keep_awake} across every watch screen, {wear:screen_settings_view_mode} for list or grid, {wear:wear_setting_background_mode} and {wear:wear_setting_color_scheme} with eight dark and light palettes applied immediately), {wear:settings_group_other} ({wear:pref_disable_animations}, {wear:wear_power_saving_title} threshold judged on the watch's own battery, and {wear:wear_auto_rotation} when the watch has an accelerometer), {wear:wear_settings_permissions_title} (review or grant location, sensors and notifications, or open system App Info), and {wear:wear_about_title} (build version, author and companion addresses).",
+          "why": "Adjust display, power saving, animations, rotation, permissions and view layout directly on the wrist without needing the phone."
         }
       },
       "related": [
         {
-          "help": "home",
-          "note": "Choose theme, language and units."
+          "help": "dashboard",
+          "note": "The start screen; Back returns there."
         }
       ]
     },
     "ru": {
-      "summary": "Выберите тему, язык и единицы.",
-      "lead": "Изменения применяются сразу и сохраняются после выхода. Кнопка {ui:settings_pages} переключает {ui:settings_main} и {ui:settings_about}.",
-      "alt": "Настройки с меню разделов, темой, языком, единицами и параметром экрана.",
+      "summary": "Выберите цветовую тему, язык и единицы.",
+      "lead": "Язык, единицы и параметр экрана применяются сразу; смена пункта {ui:color_theme} предлагает перезапустить приложение и возвращает сюда. Переключайте вкладки {ui:settings_tab_general} и {ui:settings_tab_operations}.",
+      "alt": "Настройки со вкладками «Общие» и «Управление», цветовой темой, языком, анимацией, энергосбережением, единицами и сворачиваемыми карточками.",
       "order": [
-        "Откройте {ui:settings_pages} {e-pages} и выберите раздел.",
-        "Выберите тему {e-theme}, язык {e-language} и единицы {e-units}.",
-        "Настройте {ui:settings_awake} {e-awake} для экранов приборов.",
-        "Откройте {ui:settings_about} {e-about} для ресурсов и экспорта диагностики.",
-        "На странице {ui:settings_about} кнопка {ui:wear_watchface_button} {e-watch-face} отправляет циферблат «Турист» на сопряжённые часы."
+        "Переключайтесь между вкладками {ui:settings_tab_general} и {ui:settings_tab_operations} {e-pages}.",
+        "На вкладке {ui:settings_tab_general} выберите {ui:color_theme} {e-theme}, {ui:settings_language} {e-language}, {ui:pref_disable_animations_title} {e-disable-animations}, {ui:pref_power_saving_title} {e-power-saving} и {ui:settings_units} {e-units}.",
+        "На вкладке {ui:settings_tab_operations} откройте {ui:stopwatch_settings_title} {e-stopwatch-settings} или нажмите {ui:settings_add_home_widget_title} {e-add-widget}, чтобы закрепить виджет.",
+        "Настройте {ui:settings_awake} {e-awake} в карточке {ui:setting_group_system_apps_title} (значок справки рядом с названием открывает подсказку).",
+        "Откройте {ui:settings_category_permissions} {e-permissions} в карточке {ui:settings_category_about_app}, чтобы проверить или выдать все разрешения «Туриста».",
+        "Раскройте {ui:settings_category_about_app} {e-about} внизу вкладки {ui:settings_tab_general} для ресурсов и экспорта диагностики.",
+        "В карточке {ui:settings_category_about_app} кнопка {ui:wear_watchface_button} {e-watch-face} отправляет циферблат «Турист» на сопряжённые часы."
       ],
       "elements": {
         "e-pages": {
-          "one": "Меню разделов",
-          "what": "Переключает основные настройки и сведения о программе в том же окне. На широком экране меню видно постоянно."
+          "one": "Вкладки настроек",
+          "what": "Переключает {ui:settings_tab_general} (интерфейс и сведения о программе) и {ui:settings_tab_operations} (дополнительные программы и взаимодействие с ОС) в том же окне, сохраняя активную вкладку и прокрутку."
         },
         "e-theme": {
-          "one": "Тема",
-          "what": "Системная тема следует настройкам устройства; светлая и тёмная задают постоянный вид."
+          "one": "Цветовая тема",
+          "what": "Девять вариантов оформления: «Авто (за устройством)», «Светлая», «Тёмная», а также зелёный, синий и красный оттенки для тёмной и светлой темы. Выбор другой темы предлагает перезапустить приложение и снова открывает настройки; «Отмена» оставляет текущую тему."
         },
         "e-language": {
           "one": "Язык",
@@ -83,47 +113,75 @@
         },
         "e-awake": {
           "one": "Не выключать экран",
-          "what": "Если включено, экраны приборов не гаснут. Если отключено, действует системное время ожидания. Блокировка касаний водного фонаря сохраняется."
+          "what": "Если включено, экраны приборов не гаснут, пока не сработает режим энергосбережения. Если отключено, действует системное время ожидания. Блокировка касаний водного фонаря сохраняется. Нажатие на значок вопроса рядом с названием открывает окно подсказки."
+        },
+        "e-disable-animations": {
+          "one": "Отключить анимацию",
+          "what": "Отключает декоративные переходы и анимации, сохраняя функциональные индикаторы состояния."
+        },
+        "e-power-saving": {
+          "one": "Режим энергосбережения",
+          "what": "Выберите «Выкл», «Всегда» или порог заряда (ниже 10%, 15%, 20% или 30%). Ниже порога или при системной экономии заряда непрерывные анимации останавливаются и удержание экрана приостанавливается, а ваш переключатель анимации сохраняется; порог передаётся на сопряжённые часы. Если устройство не сообщает уровень заряда, в подписи указано, почему пороги не срабатывают."
+        },
+        "e-stopwatch-settings": {
+          "one": "Настройки секундомера",
+          "what": "Открывает диалог настроек секундомера прямо с вкладки {ui:settings_tab_operations} для выбора числа участников, музыки сигнала, трека и кнопок громкости."
+        },
+        "e-add-widget": {
+          "one": "Добавить виджет на домашний экран",
+          "what": "Открывает список четырёх виджетов набора («Турист», фронтальный фонарь, водный фонарь, секундомер) и предлагает лаунчеру закрепить выбранный виджет. Если лаунчер не поддерживает закрепление виджетов, появляется короткое уведомление."
+        },
+        "e-permissions": {
+          "one": "Разрешения и доступ",
+          "what": "Показывает список всех разрешений этой сборки - точное и приблизительное местоположение, камеру для фонаря, уведомления, физическую активность и доступ к музыке для секундомера - с текущим статусом, едиными пояснениями во всём приложении, кнопками {ui:perm_btn_grant_all} и {ui:perm_btn_open_system_settings}."
         },
         "e-about": {
-          "one": "О программе",
-          "what": "Показывает сборку, лицензию, сведения о конфиденциальности, автономную справку и другие продукты. Экспорт диагностики открывает системный выбор файла и сохраняет ZIP со сведениями о сборке и платформе. Координаты, история, пути к музыке и пользовательский текст исключены. Данные никуда не отправляются."
+          "one": "Всё об этом приложении",
+          "what": "Сворачиваемая карточка внизу вкладки {ui:settings_tab_general}: разрешения, сборка, автор и его сайт, официальный сайт продукта, лицензия, конфиденциальность, автономная справка, руководство онлайн, сопутствующие программы для часов и другие продукты. Экспорт диагностики сохраняет ZIP со сведениями о сборке и платформе без координат, истории, путей к музыке и пользовательского текста. Данные никуда не отправляются."
         },
         "e-watch-face": {
           "one": "Получить циферблат",
-          "what": "В группе «Часы» страницы {ui:settings_about} есть кнопка {ui:wear_watchface_button}. Она открывает страницу циферблата «Турист» в Google Play на сопряжённых часах - нажмите там «Установить» - а если часов или магазина на них нет, открывает страницу на телефоне. Циферблату нужна Wear OS 6 или новее."
+          "what": "В группе «Часы» страницы {ui:settings_category_about_app} описаны приложение для часов Wear OS и циферблат «Турист», даны ссылки на их страницы в Google Play или раздел руководства и есть кнопка {ui:wear_watchface_button}. Она открывает страницу циферблата «Турист» в Google Play на сопряжённых часах - нажмите там «Установить» - а если часов или магазина на них нет, открывает страницу на телефоне. Циферблату нужна Wear OS 6 или новее."
         },
         "e-help": {
           "one": "Справка",
           "what": "Открывает эту страницу. F1 на подключённой клавиатуре делает то же самое."
+        },
+        "e-watch": {
+          "name": "Настройки на часах",
+          "one": "Собственные настройки на часах Wear OS: экран, другие параметры, разрешения и сведения о программе.",
+          "what": "На часах кнопка {wear:settings} под списком программ открывает раздел {wear:settings} с четырьмя страницами: {wear:screen_settings_title} ({wear:screen_settings_keep_awake} на всех экранах часов, {wear:screen_settings_view_mode} списком или сеткой, {wear:wear_setting_background_mode} и {wear:wear_setting_color_scheme} с восемью тёмными и светлыми палитрами, применяемыми сразу), {wear:settings_group_other} ({wear:pref_disable_animations}, порог {wear:wear_power_saving_title} по собственному заряду часов и {wear:wear_auto_rotation}, если в часах есть акселерометр), {wear:wear_settings_permissions_title} (просмотр и выдача доступа к геолокации, датчикам и уведомлениям или переход в системные настройки) и {wear:wear_about_title} (версия сборки, автор и адреса сопутствующих программ).",
+          "why": "Настраивайте экран, энергосбережение, анимации, автоповорот, разрешения и вид списка прямо на запястье без телефона."
         }
       },
       "related": [
         {
-          "help": "home",
-          "note": "Выберите тему, язык и единицы."
+          "help": "dashboard",
+          "note": "Стартовый экран; «Назад» возвращает туда."
         }
       ]
     },
     "uk": {
-      "summary": "Виберіть тему, мову й одиниці.",
-      "lead": "Зміни застосовуються одразу й зберігаються після виходу. Кнопка {ui:settings_pages} перемикає {ui:settings_main} і {ui:settings_about}.",
-      "alt": "Налаштування з меню розділів, темою, мовою, одиницями й параметром екрана.",
+      "summary": "Виберіть колірну тему, мову й одиниці.",
+      "lead": "Мова, одиниці й параметр екрана застосовуються одразу; зміна пункту {ui:color_theme} пропонує перезапустити застосунок і повертає сюди. Перемикайте вкладки {ui:settings_tab_general} і {ui:settings_tab_operations}.",
+      "alt": "Налаштування з вкладками «Загальні» та «Управління», колірною темою, мовою, анімацією, енергозбереженням, одиницями й згортаними картками.",
       "order": [
-        "Відкрийте {ui:settings_pages} {e-pages} і виберіть розділ.",
-        "Виберіть тему {e-theme}, мову {e-language} й одиниці {e-units}.",
-        "Налаштуйте {ui:settings_awake} {e-awake} для екранів приладів.",
-        "Відкрийте {ui:settings_about} {e-about} для ресурсів та експорту діагностики.",
-        "На сторінці {ui:settings_about} кнопка {ui:wear_watchface_button} {e-watch-face} надсилає циферблат «Турист» на сполучений годинник."
+        "Перемикайтеся між вкладками {ui:settings_tab_general} і {ui:settings_tab_operations} {e-pages}.",
+        "На вкладці {ui:settings_tab_general} виберіть {ui:color_theme} {e-theme}, {ui:settings_language} {e-language}, {ui:pref_disable_animations_title} {e-disable-animations}, {ui:pref_power_saving_title} {e-power-saving} і {ui:settings_units} {e-units}.",
+        "На вкладці {ui:settings_tab_operations} відкрийте {ui:stopwatch_settings_title} {e-stopwatch-settings} або натисніть {ui:settings_add_home_widget_title} {e-add-widget}, щоб закріпити віджет.",
+        "Налаштуйте {ui:settings_awake} {e-awake} у картці {ui:setting_group_system_apps_title} (значок довідки поруч із назвою відкриває підказку).",
+        "Відкрийте {ui:settings_category_permissions} {e-permissions} у картці {ui:settings_category_about_app}, щоб перевірити або надати всі дозволи «Туриста».",
+        "Розгорніть {ui:settings_category_about_app} {e-about} унизу вкладки {ui:settings_tab_general} для ресурсів та експорту діагностики.",
+        "У картці {ui:settings_category_about_app} кнопка {ui:wear_watchface_button} {e-watch-face} надсилає циферблат «Турист» на сполучений годинник."
       ],
       "elements": {
         "e-pages": {
-          "one": "Меню розділів",
-          "what": "Перемикає основні налаштування й відомості про програму в тому самому вікні. На широкому екрані меню видно постійно."
+          "one": "Вкладки налаштувань",
+          "what": "Перемикає {ui:settings_tab_general} (інтерфейс і відомості про програму) та {ui:settings_tab_operations} (додаткові програми й взаємодія з ОС) у тому самому вікні, зберігаючи активну вкладку та прокрутку."
         },
         "e-theme": {
-          "one": "Тема",
-          "what": "Системна тема відповідає налаштуванням пристрою; світла й темна задають постійний вигляд."
+          "one": "Колірна тема",
+          "what": "Дев'ять варіантів оформлення: «Авто (за пристроєм)», «Світла», «Темна», а також зелений, синій і червоний відтінки для темної та світлої теми. Вибір іншої теми пропонує перезапустити застосунок і знову відкриває налаштування; «Скасувати» залишає поточну тему."
         },
         "e-language": {
           "one": "Мова",
@@ -135,25 +193,851 @@
         },
         "e-awake": {
           "one": "Не вимикати екран",
-          "what": "Якщо ввімкнено, екрани приладів не гаснуть. Якщо вимкнено, діє системний час очікування. Блокування дотиків водного ліхтаря зберігається."
+          "what": "Якщо ввімкнено, екрани приладів не гаснуть, доки не спрацює режим енергозбереження. Якщо вимкнено, діє системний час очікування. Блокування дотиків водного ліхтаря зберігається. Натискання значка питання поруч із назвою відкриває вікно підказки."
+        },
+        "e-disable-animations": {
+          "one": "Вимкнути анімацію",
+          "what": "Вимикає декоративні переходи та анімації, зберігаючи функціональні індикатори стану."
+        },
+        "e-power-saving": {
+          "one": "Режим енергозбереження",
+          "what": "Виберіть «Вимк.», «Завжди» або поріг заряду (нижче 10%, 15%, 20% чи 30%). Нижче порога або за системного енергозбереження безперервні анімації зупиняються й утримання екрана призупиняється, а ваш перемикач анімації зберігається; поріг передається на сполучений годинник. Якщо пристрій не повідомляє рівень заряду, у підписі зазначено, чому пороги не діють."
+        },
+        "e-stopwatch-settings": {
+          "one": "Налаштування секундоміра",
+          "what": "Відкриває діалог налаштувань секундоміра просто з вкладки {ui:settings_tab_operations} для вибору кількості учасників, музики сигналу, треку й кнопок гучності."
+        },
+        "e-add-widget": {
+          "one": "Додати віджет на домашній екран",
+          "what": "Відкриває список чотирьох віджетів набору («Турист», фронтальний ліхтар, водний ліхтар, секундомір) і пропонує лаунчеру закріпити вибраний віджет. Якщо лаунчер не підтримує закріплення віджетів, зʼявляється коротке сповіщення."
+        },
+        "e-permissions": {
+          "one": "Дозволи та доступ",
+          "what": "Показує список усіх дозволів цієї збірки - точне й приблизне місцезнаходження, камеру для ліхтаря, сповіщення, фізичну активність і доступ до музики для секундоміра - з поточним станом, єдиними поясненнями в усьому застосунку, кнопками {ui:perm_btn_grant_all} і {ui:perm_btn_open_system_settings}."
         },
         "e-about": {
-          "one": "Про програму",
-          "what": "Показує збірку, ліцензію, відомості про конфіденційність, автономну довідку й інші продукти. Експорт діагностики відкриває системний вибір файла й зберігає ZIP із даними збірки та платформи. Координати, історія, шляхи до музики й користувацький текст виключено. Дані нікуди не надсилаються."
+          "one": "Усе про цей застосунок",
+          "what": "Згортана картка внизу вкладки {ui:settings_tab_general}: дозволи, збірка, автор і його сайт, офіційний сайт продукту, ліцензія, конфіденційність, автономна довідка, посібник онлайн, супутні програми для годинника й інші продукти. Експорт діагностики зберігає ZIP із даними збірки й платформи без координат, історії, шляхів до музики та користувацького тексту. Дані нікуди не надсилаються."
         },
         "e-watch-face": {
           "one": "Отримати циферблат",
-          "what": "У групі «Годинник» сторінки {ui:settings_about} є кнопка {ui:wear_watchface_button}. Вона відкриває сторінку циферблата «Турист» у Google Play на сполученому годиннику - торкніться там «Установити» - а якщо годинника чи магазину на ньому немає, відкриває сторінку на телефоні. Циферблату потрібна Wear OS 6 або новіша."
+          "what": "У групі «Годинник» сторінки {ui:settings_category_about_app} описано застосунок для годинника Wear OS і циферблат «Турист», подано посилання на їхні сторінки в Google Play або розділ посібника та є кнопка {ui:wear_watchface_button}. Вона відкриває сторінку циферблата «Турист» у Google Play на сполученому годиннику - торкніться там «Установити» - а якщо годинника чи магазину на ньому немає, відкриває сторінку на телефоні. Циферблату потрібна Wear OS 6 або новіша."
         },
         "e-help": {
           "one": "Довідка",
           "what": "Відкриває цю сторінку. F1 на підключеній клавіатурі робить те саме."
+        },
+        "e-watch": {
+          "name": "Налаштування на годиннику",
+          "one": "Власні налаштування на годиннику Wear OS: екран, інші параметри, дозволи та відомості про програму.",
+          "what": "На годиннику кнопка {wear:settings} під списком програм відкриває розділ {wear:settings} із чотирма сторінками: {wear:screen_settings_title} ({wear:screen_settings_keep_awake} на всіх екранах годинника, {wear:screen_settings_view_mode} списком або сіткою, {wear:wear_setting_background_mode} та {wear:wear_setting_color_scheme} із вісьмома темними й світлими палітрами, що застосовуються одразу), {wear:settings_group_other} ({wear:pref_disable_animations}, поріг {wear:wear_power_saving_title} за власним зарядом годинника й {wear:wear_auto_rotation}, якщо в годиннику є акселерометр), {wear:wear_settings_permissions_title} (перегляд і надання доступу до геолокації, датчиків і сповіщень або перехід до системних налаштувань) і {wear:wear_about_title} (версія збірки, автор і адреси супутніх програм).",
+          "why": "Налаштовуйте екран, енергозбереження, анімацію, автоповорот, дозволи й вигляд списку просто на запʼясті без телефона."
         }
       },
       "related": [
         {
-          "help": "home",
-          "note": "Виберіть тему, мову й одиниці."
+          "help": "dashboard",
+          "note": "Стартовий екран; «Назад» повертає туди."
+        }
+      ]
+    },
+    "ar": {
+      "summary": "اختر سمة الألوان واللغة والوحدات.",
+      "lead": "تغييرات اللغة والوحدات وإبقاء الشاشة مضاءة تسري فوراً؛ أما تغيير {ui:color_theme} فيطلب إعادة تشغيل التطبيق ويعود إلى هنا. بدّل بين علامتي التبويب {ui:settings_tab_general} و{ui:settings_tab_operations}.",
+      "alt": "الإعدادات مع علامتي تبويب عام والإدارة وسمة الألوان واللغة والحركات وتوفير الطاقة والوحدات والبطاقات القابلة للطي.",
+      "order": [
+        "بدّل بين علامتي التبويب {ui:settings_tab_general} و{ui:settings_tab_operations} {e-pages}.",
+        "في {ui:settings_tab_general}، اختر {ui:color_theme} {e-theme} و{ui:settings_language} {e-language} و{ui:pref_disable_animations_title} {e-disable-animations} و{ui:pref_power_saving_title} {e-power-saving} و{ui:settings_units} {e-units}.",
+        "في {ui:settings_tab_operations}، افتح {ui:stopwatch_settings_title} {e-stopwatch-settings} أو استخدم {ui:settings_add_home_widget_title} {e-add-widget} لتثبيت إحدى الأدوات الأربع.",
+        "اضبط {ui:settings_awake} {e-awake} ضمن {ui:setting_group_system_apps_title} وانقر أيقونة المساعدة بجانب العنوان لعرض التلميح.",
+        "افتح {ui:settings_category_permissions} {e-permissions} داخل {ui:settings_category_about_app} لمراجعة أو منح كل إذن يستخدمه Tourist.",
+        "وسّع {ui:settings_category_about_app} {e-about} أسفل {ui:settings_tab_general} للموارد وتصدير التشخيص.",
+        "في {ui:settings_category_about_app}، يرسل {ui:wear_watchface_button} {e-watch-face} واجهة ساعة Tourist إلى الساعة المقترنة."
+      ],
+      "elements": {
+        "e-pages": {
+          "one": "علامات تبويب الإعدادات",
+          "what": "تبدّل بين {ui:settings_tab_general} (الواجهة وحول التطبيق) و{ui:settings_tab_operations} (البرامج الإضافية والتفاعل مع النظام) في النافذة نفسها مع حفظ التبويب وموضع التمرير."
+        },
+        "e-theme": {
+          "one": "سمة الألوان",
+          "what": "اختر من تسع سمات: تلقائي (يتبع الجهاز)، فاتح، داكن، وتدرجات الأخضر أو الأزرق أو الأحمر لكل من الداكن والفاتح. اختيار سمة أخرى يطلب إعادة تشغيل التطبيق ويعيد فتح الإعدادات؛ إلغاء يبقي السمة الحالية."
+        },
+        "e-language": {
+          "one": "اللغة",
+          "what": "اختر اسماً لغوياً بلغته الأصلية أو اتبع لغة النظام. يحدّث التطبيق لغته فوراً."
+        },
+        "e-units": {
+          "one": "نظام القياس",
+          "what": "تنطبق الوحدات المترية أو الإمبراطورية على القراءات في الهاتف والساعة المقترنة."
+        },
+        "e-awake": {
+          "one": "إبقاء الشاشة مضاءة",
+          "what": "عند التفعيل تبقى شاشات الأدوات مضاءة حتى ينشط وضع توفير الطاقة. وعند التعطيل تسري مهلة النظام. ولا يتغير سلوك قفل اللمس في المصباح المائي. انقر أيقونة المساعدة بجانب العنوان لفتح نافذة الشرح."
+        },
+        "e-disable-animations": {
+          "one": "تعطيل الحركات",
+          "what": "يوقف الحركات التزيينية وانتقالات الشاشة مع الإبقاء على مؤشرات التقدم الوظيفية نشطة."
+        },
+        "e-power-saving": {
+          "one": "وضع توفير الطاقة",
+          "what": "اختر إيقاف أو دائماً أو حد بطارية (أقل من 10% أو 15% أو 20% أو 30%). دون هذا الحد أو عند تفعيل موفر بطارية Android تتوقف الحركات المستمرة ويتوقف إبقاء الشاشة مضاءة مؤقتاً مع بقاء إعداد تعطيل الحركات كما اخترته؛ كما يتزامن الحد مع الساعة المقترنة. وإذا لم يبلّغ الجهاز عن مستوى البطارية فسيوضح الوصف الفرعي سبب عدم عمل الحدود."
+        },
+        "e-stopwatch-settings": {
+          "one": "إعدادات ساعة الإيقاف",
+          "what": "يفتح مربع حوار إعدادات ساعة الإيقاف مباشرة من {ui:settings_tab_operations} لضبط عدد المشاركين وموسيقى المنبّه والمقطع وأزرار الصوت."
+        },
+        "e-add-widget": {
+          "one": "إضافة أداة إلى الشاشة الرئيسية",
+          "what": "يفتح قائمة بأدوات Tourist الأربع للشاشة الرئيسية (لوحة Tourist، المصباح الأمامي، المصباح المائي، ساعة الإيقاف) ويطلب من المشغّل تثبيت الأداة المختارة. وإذا لم يدعم المشغّل التثبيت البرمجي يظهر تنبيه قصير."
+        },
+        "e-permissions": {
+          "one": "الأذونات والوصول",
+          "what": "يسرد كل إذن وقت التشغيل يستخدمه هذا الإصدار - الموقع الدقيق والتقريبي، الكاميرا للمصباح، الإشعارات، النشاط البدني والوصول إلى موسيقى ساعة الإيقاف - مع الحالة الحالية لكل إذن، وصياغة موحدة في التطبيق كله، و{ui:perm_btn_grant_all} و{ui:perm_btn_open_system_settings}."
+        },
+        "e-about": {
+          "one": "كل شيء عن هذا التطبيق",
+          "what": "بطاقة قابلة للطي أسفل {ui:settings_tab_general} تعرض الأذونات ورقم الإصدار والمؤلف وموقعه والموقع الرسمي للمنتج والترخيص والخصوصية والمساعدة دون إنترنت والدليل عبر الإنترنت وتطبيقات الساعة المرافقة والمنتجات ذات الصلة. يفتح تصدير التشخيص منتقي الملفات لحفظ ZIP بقيم البناء والمنصة دون إحداثيات أو سجل أو مسارات موسيقى أو نصوص مدخلة. ولا يُرفع أي شيء."
+        },
+        "e-watch-face": {
+          "one": "الحصول على واجهة الساعة",
+          "what": "تشرح مجموعة الساعة في صفحة حول تطبيق Wear OS وواجهة ساعة Tourist، وتربط بصفحاتهما في Google Play أو قسم الدليل عبر الإنترنت، وتوفر الزر {ui:wear_watchface_button}. يفتح هذا الزر صفحة واجهة ساعة Tourist على Google Play في الساعة المقترنة - اضغط تثبيت هناك - ويفتح الصفحة على الهاتف عند عدم وجود ساعة أو متجر عليها. وتتطلب الواجهة Wear OS 6 أو أحدث."
+        },
+        "e-help": {
+          "one": "المساعدة",
+          "what": "يفتح هذه الصفحة. ومفتاح F1 على لوحة مفاتيح متصلة يؤدي المهمة نفسها."
+        },
+        "e-watch": {
+          "name": "إعدادات الساعة",
+          "one": "إعدادات مستقلة على ساعة Wear OS: الشاشة، أخرى، الأذونات وحول.",
+          "what": "على الساعة يؤدي لمس زر {wear:settings} أسفل قائمة البرامج إلى فتح {wear:settings} بأربع صفحات: {wear:screen_settings_title} ({wear:screen_settings_keep_awake} في كل شاشات الساعة و{wear:screen_settings_view_mode} للقائمة أو الشبكة و{wear:wear_setting_background_mode} و{wear:wear_setting_color_scheme} بثماني لوحات داكنة وفاتحة تُطبّق فوراً)، و{wear:settings_group_other} ({wear:pref_disable_animations} وحد {wear:wear_power_saving_title} المقيّم حسب بطارية الساعة نفسها و{wear:wear_auto_rotation} عند توفر مقياس تسارع)، و{wear:wear_settings_permissions_title} (مراجعة أو منح الموقع والمستشعرات والإشعارات أو فتح معلومات التطبيق بالنظام)، و{wear:wear_about_title} (إصدار البناء والمؤلف وعناوين التطبيقات المرافقة).",
+          "why": "اضبط العرض وتوفير الطاقة والحركات والتدوير والأذونات وتخطيط العرض مباشرة من المعصم دون الحاجة إلى الهاتف."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "شاشة البداية؛ وزر الرجوع يعيدك إليها."
+        }
+      ]
+    },
+    "bn": {
+      "summary": "রঙের থিম, ভাষা এবং একক বেছে নিন।",
+      "lead": "ভাষা, একক ও স্ক্রিন জাগ্রত রাখার পরিবর্তন সাথে সাথে কার্যকর হয়; {ui:color_theme} পরিবর্তন করলে অ্যাপ পুনরায় চালু করতে বলা হয় এবং এখানেই ফিরে আসে। {ui:settings_tab_general} এবং {ui:settings_tab_operations} ট্যাবের মধ্যে বদলান।",
+      "alt": "সাধারণ ও ব্যবস্থাপনা ট্যাব, রঙের থিম, ভাষা, অ্যানিমেশন, পাওয়ার সেভিং, একক এবং ভাঁজযোগ্য কার্ডসহ সেটিংস।",
+      "order": [
+        "{ui:settings_tab_general} এবং {ui:settings_tab_operations} {e-pages} ট্যাবের মধ্যে বদলান।",
+        "{ui:settings_tab_general}-এ {ui:color_theme} {e-theme}, {ui:settings_language} {e-language}, {ui:pref_disable_animations_title} {e-disable-animations}, {ui:pref_power_saving_title} {e-power-saving} এবং {ui:settings_units} {e-units} বেছে নিন।",
+        "{ui:settings_tab_operations}-এ {ui:stopwatch_settings_title} {e-stopwatch-settings} খুলুন অথবা চারটি উইজেটের একটি পিন করতে {ui:settings_add_home_widget_title} {e-add-widget} ট্যাপ করুন।",
+        "{ui:setting_group_system_apps_title}-এর অধীনে {ui:settings_awake} {e-awake} সেট করুন এবং নির্দেশনার জন্য শিরোনামের পাশের সাহায্য আইকনে ট্যাপ করুন।",
+        "Tourist-এর ব্যবহৃত প্রতিটি অনুমতি দেখতে বা দিতে {ui:settings_category_about_app}-এ {ui:settings_category_permissions} {e-permissions} খুলুন।",
+        "রিসোর্স ও ডায়াগনস্টিক রপ্তানির জন্য {ui:settings_tab_general}-এর নিচে {ui:settings_category_about_app} {e-about} প্রসারিত করুন।",
+        "{ui:settings_category_about_app}-এ {ui:wear_watchface_button} {e-watch-face} যুক্ত ঘড়িতে Tourist ওয়াচ ফেস পাঠায়।"
+      ],
+      "elements": {
+        "e-pages": {
+          "one": "সেটিংস ট্যাব",
+          "what": "একই উইন্ডোতে {ui:settings_tab_general} (ইন্টারফেস ও পরিচিতি কার্ড) এবং {ui:settings_tab_operations} (অতিরিক্ত প্রোগ্রাম ও সিস্টেম সংযোগ)-এর মধ্যে বদলায় এবং সক্রিয় ট্যাব ও স্ক্রল অবস্থান মনে রাখে।"
+        },
+        "e-theme": {
+          "one": "রঙের থিম",
+          "what": "নয়টি থিম থেকে বেছে নিন: স্বয়ংক্রিয় (ডিভাইস অনুসরণ), লাইট, ডার্ক এবং ডার্ক ও লাইটের সবুজ, নীল বা লাল রূপ। অন্য থিম বেছে নিলে অ্যাপ পুনরায় চালু করতে বলে এবং আবার সেটিংস খোলে; বাতিল করলে বর্তমান থিম থাকে।"
+        },
+        "e-language": {
+          "one": "ভাষা",
+          "what": "নিজ ভাষার নাম বা সিস্টেম অনুসরণ বেছে নিন। অ্যাপ সাথে সাথে তার ভাষা হালনাগাদ করে।"
+        },
+        "e-units": {
+          "one": "পরিমাপ ব্যবস্থা",
+          "what": "মেট্রিক বা ইম্পেরিয়াল একক ফোন ও যুক্ত ঘড়ির পাঠগুলোতে প্রয়োগ হয়।"
+        },
+        "e-awake": {
+          "one": "স্ক্রিন জাগ্রত রাখুন",
+          "what": "চালু থাকলে পাওয়ার-সেভিং মোড সক্রিয় না হওয়া পর্যন্ত যন্ত্রের স্ক্রিন জাগ্রত থাকে। বন্ধ থাকলে সিস্টেমের সময়সীমা কাজ করে। ওয়াটার ফ্ল্যাশলাইটের স্পর্শ-লক আচরণ অপরিবর্তিত থাকে। ব্যাখ্যার ডায়ালগ খুলতে শিরোনামের পাশের সাহায্য আইকনে ট্যাপ করুন।"
+        },
+        "e-disable-animations": {
+          "one": "অ্যানিমেশন বন্ধ করুন",
+          "what": "কার্যকর অগ্রগতি নির্দেশকগুলো সক্রিয় রেখে আলংকারিক গতি ও স্ক্রিন রূপান্তর বন্ধ করে।"
+        },
+        "e-power-saving": {
+          "one": "পাওয়ার সেভিং মোড",
+          "what": "বন্ধ, সর্বদা চালু অথবা ব্যাটারি সীমা (10%, 15%, 20% বা 30%-এর নিচে) বেছে নিন। সীমার নিচে বা Android ব্যাটারি সেভার চালু থাকলে চলমান অ্যানিমেশন থেমে যায় এবং স্ক্রিন জাগ্রত থাকা বিরতি নেয়, তবে আপনার অ্যানিমেশন বন্ধ সেটিং অপরিবর্তিত থাকে; সীমাটি যুক্ত ঘড়ির সাথেও সিঙ্ক হয়। ডিভাইস ব্যাটারি স্তর না জানালে উপশিরোনাম জানায় কেন সীমা কাজ করে না।"
+        },
+        "e-stopwatch-settings": {
+          "one": "স্টপওয়াচ সেটিংস",
+          "what": "{ui:settings_tab_operations} থেকে সরাসরি স্টপওয়াচ সেটিংস ডায়ালগ খুলে অংশগ্রহণকারীর সংখ্যা, অ্যালার্ম মিউজিক, ট্র্যাক ও ভলিউম বোতাম ঠিক করে।"
+        },
+        "e-add-widget": {
+          "one": "হোম স্ক্রিনে উইজেট যোগ করুন",
+          "what": "Tourist-এর চারটি হোম-স্ক্রিন উইজেটের তালিকা (Tourist ড্যাশবোর্ড, ফ্রন্ট ফ্ল্যাশলাইট, ওয়াটার ফ্ল্যাশলাইট, স্টপওয়াচ) খোলে এবং বাছাই করা উইজেট পিন করতে লঞ্চারকে অনুরোধ করে। লঞ্চার প্রোগ্রামগত পিনিং সমর্থন না করলে একটি সংক্ষিপ্ত বার্তা দেখায়।"
+        },
+        "e-permissions": {
+          "one": "অনুমতি ও প্রবেশাধিকার",
+          "what": "এই বিল্ডের ব্যবহৃত প্রতিটি রানটাইম অনুমতি - সুনির্দিষ্ট ও আনুমানিক অবস্থান, টর্চের জন্য ক্যামেরা, নোটিফিকেশন, শারীরিক কার্যকলাপ এবং স্টপওয়াচ মিউজিক প্রবেশাধিকার - প্রতিটি অনুমতির বর্তমান অবস্থা, পুরো অ্যাপে অভিন্ন ব্যাখ্যা, {ui:perm_btn_grant_all} এবং {ui:perm_btn_open_system_settings}-সহ দেখায়।"
+        },
+        "e-about": {
+          "one": "এই অ্যাপ্লিকেশন সম্পর্কে সবকিছু",
+          "what": "{ui:settings_tab_general}-এর নিচে ভাঁজযোগ্য কার্ড যাতে অনুমতি, চলমান বিল্ড, লেখক ও ওয়েবসাইট, অফিসিয়াল পণ্যের ওয়েবসাইট, লাইসেন্স, গোপনীয়তা, অফলাইন সহায়িকা, অনলাইন নির্দেশিকা, ঘড়ির সহচর ও সংশ্লিষ্ট পণ্য থাকে। ডায়াগনস্টিক রপ্তানি সিস্টেম ফাইল বাছাইকারক খুলে স্থানাঙ্ক, ইতিহাস, মিউজিক পাথ ও ব্যবহারকারীর লেখা বাদে বিল্ড ও প্ল্যাটফর্ম মানসহ ZIP সংরক্ষণ করে। কিছুই আপলোড করা হয় না।"
+        },
+        "e-watch-face": {
+          "one": "ওয়াচ ফেস নিন",
+          "what": "পরিচিতি পাতার ঘড়ি অংশে Wear OS ঘড়ির অ্যাপ ও Tourist ওয়াচ ফেসের বিবরণ, তাদের Google Play পাতা বা অনলাইন নির্দেশিকার লিংক এবং {ui:wear_watchface_button} বোতাম থাকে। এই বোতাম যুক্ত ঘড়িতে Tourist ওয়াচ ফেসের Google Play পাতা খোলে - সেখানে ইনস্টল চাপুন - আর ঘড়ি বা স্টোর না থাকলে ফোনে পাতাটি খোলে। ফেসটির জন্য Wear OS 6 বা নতুনতর সংস্করণ প্রয়োজন।"
+        },
+        "e-help": {
+          "one": "সহায়িকা",
+          "what": "এই পাতাটি খোলে। সংযুক্ত কিবোর্ডে F1 চাপলেও একই কাজ হয়।"
+        },
+        "e-watch": {
+          "name": "ঘড়ির সেটিংস",
+          "one": "Wear OS ঘড়িতে স্বতন্ত্র সেটিংস: স্ক্রিন, অন্যান্য, অনুমতি এবং পরিচিতি।",
+          "what": "ঘড়িতে প্রোগ্রাম তালিকার নিচে {wear:settings} বোতামে ট্যাপ করলে চারটি পাতাসহ {wear:settings} খোলে: {wear:screen_settings_title} (ঘড়ির প্রতিটি স্ক্রিনে {wear:screen_settings_keep_awake}, তালিকা বা গ্রিডের জন্য {wear:screen_settings_view_mode}, {wear:wear_setting_background_mode} এবং তাৎক্ষণিক প্রয়োগযোগ্য আটটি ডার্ক ও লাইট প্যালেটসহ {wear:wear_setting_color_scheme}), {wear:settings_group_other} ({wear:pref_disable_animations}, ঘড়ির নিজস্ব ব্যাটারির উপর ভিত্তি করে {wear:wear_power_saving_title} সীমা এবং ঘড়িতে অ্যাক্সিলোমিটার থাকলে {wear:wear_auto_rotation}), {wear:wear_settings_permissions_title} (অবস্থান, সেন্সর ও নোটিফিকেশন পর্যালোচনা বা প্রদান, অথবা সিস্টেম অ্যাপ তথ্য খোলা), এবং {wear:wear_about_title} (বিল্ড সংস্করণ, লেখক এবং সহচর ঠিকানা)।",
+          "why": "ফোন ছাড়াই সরাসরি কব্জি থেকে প্রদর্শন, পাওয়ার সেভিং, অ্যানিমেশন, ঘূর্ণন, অনুমতি ও দেখার বিন্যাস ঠিক করুন।"
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "শুরুর স্ক্রিন; ব্যাক সেখানে ফিরিয়ে নিয়ে যায়।"
+        }
+      ]
+    },
+    "de": {
+      "summary": "Farbthema, Sprache und Einheiten wählen.",
+      "lead": "Änderungen an Sprache, Einheiten und Wachhalten des Bildschirms greifen sofort; das Wechseln von {ui:color_theme} bittet um einen Neustart der App und kehrt hierher zurück. Wechseln Sie zwischen den Reitern {ui:settings_tab_general} und {ui:settings_tab_operations}.",
+      "alt": "Einstellungen mit den Reitern Allgemein und Verwaltung, Farbthema, Sprache, Animationen, Energiesparmodus, Einheiten und einklappbaren Karten.",
+      "order": [
+        "Wechseln Sie zwischen den Reitern {ui:settings_tab_general} und {ui:settings_tab_operations} {e-pages}.",
+        "Wählen Sie unter {ui:settings_tab_general} {ui:color_theme} {e-theme}, {ui:settings_language} {e-language}, {ui:pref_disable_animations_title} {e-disable-animations}, {ui:pref_power_saving_title} {e-power-saving} und {ui:settings_units} {e-units}.",
+        "Öffnen Sie unter {ui:settings_tab_operations} {ui:stopwatch_settings_title} {e-stopwatch-settings} oder tippen Sie auf {ui:settings_add_home_widget_title} {e-add-widget}, um ein Widget anzuheften.",
+        "Stellen Sie {ui:settings_awake} {e-awake} unter {ui:setting_group_system_apps_title} ein; das Hilfesymbol neben dem Titel öffnet die Erläuterung.",
+        "Öffnen Sie {ui:settings_category_permissions} {e-permissions} in {ui:settings_category_about_app}, um jede Berechtigung zu prüfen oder zu erteilen.",
+        "Klappen Sie {ui:settings_category_about_app} {e-about} unten unter {ui:settings_tab_general} für Quellen und Diagnoseexport auf.",
+        "In {ui:settings_category_about_app} sendet {ui:wear_watchface_button} {e-watch-face} das Tourist-Zifferblatt an eine gekoppelte Uhr."
+      ],
+      "elements": {
+        "e-pages": {
+          "one": "Einstellungsreiter",
+          "what": "Wechselt im selben Fenster zwischen {ui:settings_tab_general} (Oberfläche und Über-Karte) und {ui:settings_tab_operations} (Zusatzprogramme und Systeminteraktion) und merkt sich aktiven Reiter sowie Scrollposition."
+        },
+        "e-theme": {
+          "one": "Farbthema",
+          "what": "Neun Themen stehen bereit: Auto (System folgen), Hell, Dunkel sowie grüne, blaue oder rote Akzentvarianten von Dunkel und Hell. Ein anderes Thema fragt nach einem App-Neustart und öffnet wieder die Einstellungen; Abbrechen behält das aktuelle Thema."
+        },
+        "e-language": {
+          "one": "Sprache",
+          "what": "Wählen Sie ein Endonym oder folgen Sie dem System. Die App stellt ihre Sprache sofort um."
+        },
+        "e-units": {
+          "one": "Maßsystem",
+          "what": "Metrische oder imperiale Einheiten gelten für die Anzeigen auf Telefon und gekoppelter Uhr."
+        },
+        "e-awake": {
+          "one": "Bildschirm wach halten",
+          "what": "Aktiviert hält Instrumentenbildschirme wach, bis der Energiesparmodus eingreift. Deaktiviert gilt die System-Abschaltzeit. Die Berührungssperre der Wassertaschenlampe bleibt unverändert. Tippen Sie auf das Hilfesymbol neben dem Titel, um die Erläuterung zu öffnen."
+        },
+        "e-disable-animations": {
+          "one": "Animationen deaktivieren",
+          "what": "Schaltet dekorative Bewegungen und Bildschirmübergänge ab und hält funktionale Fortschrittsanzeigen aktiv."
+        },
+        "e-power-saving": {
+          "one": "Energiesparmodus",
+          "what": "Wählen Sie Aus, Immer an oder einen Akkuschwellenwert (unter 10 %, 15 %, 20 % oder 30 %). Unter dem Schwellenwert oder bei aktivem Android-Energiesparmodus stoppen laufende Animationen und das Wachhalten pausiert, während Ihre Einstellung für Animationen erhalten bleibt; der Schwellenwert wird auch zur gekoppelten Uhr synchronisiert. Meldet das Gerät keinen Akkustand, erklärt der Untertitel, warum Schwellenwerte nichts bewirken."
+        },
+        "e-stopwatch-settings": {
+          "one": "Stoppuhr-Einstellungen",
+          "what": "Öffnet den Stoppuhr-Einstellungsdialog direkt aus {ui:settings_tab_operations} für Teilnehmerzahl, Alarmmusik, Titel und Lautstärketasten."
+        },
+        "e-add-widget": {
+          "one": "Widget zum Startbildschirm hinzufügen",
+          "what": "Öffnet die Liste der vier Tourist-Widgets (Tourist-Dashboard, Fronttaschenlampe, Wassertaschenlampe, Stoppuhr) und bittet den Launcher, das gewählte Widget anzuheften. Unterstützt der Launcher dies nicht direkt, erscheint ein kurzer Hinweis."
+        },
+        "e-permissions": {
+          "one": "Berechtigungen & Zugriff",
+          "what": "Listet jede Laufzeitberechtigung dieser Version auf - genauer und ungefährer Standort, Kamera für das Licht, Benachrichtigungen, körperliche Aktivität und Musikzugriff für die Stoppuhr - mit aktuellem Status, einheitlicher Erklärung, {ui:perm_btn_grant_all} und {ui:perm_btn_open_system_settings}."
+        },
+        "e-about": {
+          "one": "Alles über diese App",
+          "what": "Einklappbare Karte unten unter {ui:settings_tab_general} mit Berechtigungen, laufender Version, Autor und Website, offizieller Produktseite, Lizenz, Datenschutz, Offline-Hilfe, Online-Leitfaden, Uhr-Begleitern und verwandten Produkten. Diagnose exportieren speichert über die Dateiauswahl eine ZIP-Datei mit Build- und Plattformwerten ohne Koordinaten, Verlauf, Musikpfade oder Nutzereingaben. Nichts wird hochgeladen."
+        },
+        "e-watch-face": {
+          "one": "Zifferblatt holen",
+          "what": "Die Gruppe Uhr auf der Seite Über beschreibt die Wear-OS-App und das Tourist-Zifferblatt, verlinkt auf Google Play oder den Online-Leitfaden und bietet {ui:wear_watchface_button}. Die Schaltfläche öffnet die Google-Play-Seite des Tourist-Zifferblatts auf der gekoppelten Uhr - tippen Sie dort auf Installieren - oder auf dem Telefon, wenn keine Uhr bzw. kein Store antwortet. Das Zifferblatt erfordert Wear OS 6 oder neuer."
+        },
+        "e-help": {
+          "one": "Hilfe",
+          "what": "Öffnet diese Seite. F1 auf einer angeschlossenen Tastatur bewirkt dasselbe."
+        },
+        "e-watch": {
+          "name": "Uhr-Einstellungen",
+          "one": "Eigenständige Einstellungen auf der Wear-OS-Uhr: Bildschirm, Sonstiges, Berechtigungen und Über.",
+          "what": "Auf der Uhr öffnet ein Tipp auf {wear:settings} am Ende der Programmliste {wear:settings} mit vier Seiten: {wear:screen_settings_title} ({wear:screen_settings_keep_awake} auf jedem Uhrbildschirm, {wear:screen_settings_view_mode} für Liste oder Raster, {wear:wear_setting_background_mode} und {wear:wear_setting_color_scheme} mit acht sofort wirksamen dunklen und hellen Paletten), {wear:settings_group_other} ({wear:pref_disable_animations}, dem am eigenen Akku der Uhr geprüften Schwellenwert {wear:wear_power_saving_title} und {wear:wear_auto_rotation} bei vorhandenem Beschleunigungssensor), {wear:wear_settings_permissions_title} (Standort, Sensoren und Benachrichtigungen prüfen/erteilen oder System-App-Info öffnen) und {wear:wear_about_title} (Build-Version, Autor und Begleitadressen).",
+          "why": "Passen Sie Anzeige, Energiesparen, Animationen, Drehung, Berechtigungen und Ansicht direkt am Handgelenk ohne Telefon an."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "Der Startbildschirm; Zurück führt dorthin zurück."
+        }
+      ]
+    },
+    "es": {
+      "summary": "Elige tema de color, idioma y unidades.",
+      "lead": "Los cambios de idioma, unidades y pantalla activa se aplican de inmediato; cambiar {ui:color_theme} pide reiniciar la aplicación y vuelve aquí. Cambia entre las pestañas {ui:settings_tab_general} y {ui:settings_tab_operations}.",
+      "alt": "Ajustes con las pestañas General y Gestión, tema de color, idioma, animaciones, ahorro de energía, unidades y tarjetas plegables.",
+      "order": [
+        "Cambia entre las pestañas {ui:settings_tab_general} y {ui:settings_tab_operations} {e-pages}.",
+        "En {ui:settings_tab_general}, elige {ui:color_theme} {e-theme}, {ui:settings_language} {e-language}, {ui:pref_disable_animations_title} {e-disable-animations}, {ui:pref_power_saving_title} {e-power-saving} y {ui:settings_units} {e-units}.",
+        "En {ui:settings_tab_operations}, abre {ui:stopwatch_settings_title} {e-stopwatch-settings} o toca {ui:settings_add_home_widget_title} {e-add-widget} para fijar un widget.",
+        "Configura {ui:settings_awake} {e-awake} en {ui:setting_group_system_apps_title} y toca el icono de ayuda junto al título para ver la explicación.",
+        "Abre {ui:settings_category_permissions} {e-permissions} dentro de {ui:settings_category_about_app} para revisar o conceder todos los permisos.",
+        "Despliega {ui:settings_category_about_app} {e-about} al final de {ui:settings_tab_general} para recursos y exportación de diagnóstico.",
+        "En {ui:settings_category_about_app}, {ui:wear_watchface_button} {e-watch-face} envía la esfera Tourist a un reloj emparejado."
+      ],
+      "elements": {
+        "e-pages": {
+          "one": "Pestañas de ajustes",
+          "what": "Alterna entre {ui:settings_tab_general} (interfaz y tarjeta Acerca de) y {ui:settings_tab_operations} (programas adicionales e interacción con el sistema) en la misma ventana, recordando la pestaña y el desplazamiento."
+        },
+        "e-theme": {
+          "one": "Tema de color",
+          "what": "Elige entre nueve temas: Automático (según el dispositivo), Claro, Oscuro y variantes con acento verde, azul o rojo para Oscuro y Claro. Elegir otro tema pide reiniciar la app y vuelve a abrir Ajustes; Cancelar mantiene el tema actual."
+        },
+        "e-language": {
+          "one": "Idioma",
+          "what": "Elige un endónimo o sigue el sistema. La aplicación actualiza su idioma al instante."
+        },
+        "e-units": {
+          "one": "Sistema de medidas",
+          "what": "Las unidades métricas o imperiales se aplican a las lecturas en el teléfono y el reloj emparejado."
+        },
+        "e-awake": {
+          "one": "Mantener pantalla activa",
+          "what": "Activado mantiene encendidas las pantallas de instrumentos hasta que actúe el modo ahorro de energía. Desactivado usa el tiempo de espera del sistema. El bloqueo táctil de la linterna de agua no cambia. Toca el icono de ayuda junto al título para abrir el diálogo explicativo."
+        },
+        "e-disable-animations": {
+          "one": "Desactivar animaciones",
+          "what": "Desactiva los movimientos decorativos y transiciones de pantalla manteniendo activos los indicadores funcionales de progreso."
+        },
+        "e-power-saving": {
+          "one": "Modo de ahorro de energía",
+          "what": "Elige Desactivado, Siempre activo o un umbral de batería (por debajo del 10 %, 15 %, 20 % o 30 %). Por debajo del umbral o con el ahorro de batería de Android activo, las animaciones continuas se detienen y mantener pantalla activa se pausa sin cambiar tu ajuste de Desactivar animaciones; el umbral también se sincroniza con el reloj emparejado. Si el dispositivo no informa nivel de batería, el subtítulo explica por qué los umbrales no actúan."
+        },
+        "e-stopwatch-settings": {
+          "one": "Ajustes del cronómetro",
+          "what": "Abre el diálogo de ajustes del cronómetro directamente desde {ui:settings_tab_operations} para configurar participantes, música de alarma, pista y teclas de volumen."
+        },
+        "e-add-widget": {
+          "one": "Añadir widget a la pantalla de inicio",
+          "what": "Abre una lista con los cuatro widgets de inicio de Tourist (panel Tourist, linterna frontal, linterna de agua y cronómetro) y pide al lanzador fijar el elegido. Si el lanzador no admite fijado programático, aparece un breve aviso."
+        },
+        "e-permissions": {
+          "one": "Permisos y acceso",
+          "what": "Lista cada permiso en tiempo de ejecución de esta compilación - ubicación precisa y aproximada, cámara para la linterna, notificaciones, actividad física y acceso a música del cronómetro - con el estado actual de cada uno, texto unificado, {ui:perm_btn_grant_all} y {ui:perm_btn_open_system_settings}."
+        },
+        "e-about": {
+          "one": "Todo sobre esta aplicación",
+          "what": "Tarjeta plegable al final de {ui:settings_tab_general} con permisos, compilación actual, autor y su web, web oficial del producto, licencia, privacidad, ayuda sin conexión, guía en línea, complementos del reloj y productos relacionados. Exportar diagnóstico guarda un ZIP con valores de compilación y plataforma sin coordenadas, historial, rutas de música ni texto del usuario. No se sube nada."
+        },
+        "e-watch-face": {
+          "one": "Obtener esfera",
+          "what": "El grupo Reloj de la página Acerca de describe la app de reloj Wear OS y la esfera Tourist, enlaza a sus fichas de Google Play o sección de la guía en línea y ofrece el botón {ui:wear_watchface_button}. Ese botón abre la ficha de Google Play de la esfera Tourist en el reloj emparejado - toca Instalar allí - o en el teléfono si no responde ningún reloj o tienda. La esfera requiere Wear OS 6 o posterior."
+        },
+        "e-help": {
+          "one": "Ayuda",
+          "what": "Abre esta página. F1 en un teclado conectado hace lo mismo."
+        },
+        "e-watch": {
+          "name": "Ajustes del reloj",
+          "one": "Ajustes independientes en el reloj Wear OS: Pantalla, Otros, Permisos y Acerca de.",
+          "what": "En el reloj, al tocar el botón {wear:settings} al final de la lista de programas se abre {wear:settings} con cuatro páginas: {wear:screen_settings_title} ({wear:screen_settings_keep_awake} en todas las pantallas del reloj, {wear:screen_settings_view_mode} para lista o cuadrícula, {wear:wear_setting_background_mode} y {wear:wear_setting_color_scheme} con ocho paletas oscuras y claras aplicadas al instante), {wear:settings_group_other} ({wear:pref_disable_animations}, umbral de {wear:wear_power_saving_title} evaluado con la batería del reloj y {wear:wear_auto_rotation} si el reloj tiene acelerómetro), {wear:wear_settings_permissions_title} (revisar o conceder ubicación, sensores y notificaciones, o abrir Información de la app del sistema) y {wear:wear_about_title} (versión de compilación, autor y direcciones de complementos).",
+          "why": "Ajusta pantalla, ahorro de energía, animaciones, rotación, permisos y vista directamente desde la muñeca sin necesitar el teléfono."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "La pantalla inicial; Atrás vuelve allí."
+        }
+      ]
+    },
+    "fr": {
+      "summary": "Choisir le thème de couleur, la langue et les unités.",
+      "lead": "Les changements de langue, d'unités et d'écran actif s'appliquent aussitôt ; changer {ui:color_theme} propose de redémarrer l'application et revient ici. Basculez entre les onglets {ui:settings_tab_general} et {ui:settings_tab_operations}.",
+      "alt": "Paramètres avec onglets Général et Gestion, thème de couleur, langue, animations, économie d'énergie, unités et cartes repliables.",
+      "order": [
+        "Basculez entre les onglets {ui:settings_tab_general} et {ui:settings_tab_operations} {e-pages}.",
+        "Sous {ui:settings_tab_general}, choisissez {ui:color_theme} {e-theme}, {ui:settings_language} {e-language}, {ui:pref_disable_animations_title} {e-disable-animations}, {ui:pref_power_saving_title} {e-power-saving} et {ui:settings_units} {e-units}.",
+        "Sous {ui:settings_tab_operations}, ouvrez {ui:stopwatch_settings_title} {e-stopwatch-settings} ou touchez {ui:settings_add_home_widget_title} {e-add-widget} pour épingler un widget.",
+        "Réglez {ui:settings_awake} {e-awake} sous {ui:setting_group_system_apps_title} et touchez l'icône d'aide à côté du titre pour afficher l'explication.",
+        "Ouvrez {ui:settings_category_permissions} {e-permissions} dans {ui:settings_category_about_app} pour vérifier ou accorder chaque autorisation.",
+        "Dépliez {ui:settings_category_about_app} {e-about} en bas de {ui:settings_tab_general} pour les ressources et l'export de diagnostic.",
+        "Dans {ui:settings_category_about_app}, {ui:wear_watchface_button} {e-watch-face} envoie le cadran Tourist vers une montre associée."
+      ],
+      "elements": {
+        "e-pages": {
+          "one": "Onglets des paramètres",
+          "what": "Bascule entre {ui:settings_tab_general} (interface et carte À propos) et {ui:settings_tab_operations} (programmes supplémentaires et interaction système) dans la même fenêtre en mémorisant l'onglet et le défilement."
+        },
+        "e-theme": {
+          "one": "Thème de couleur",
+          "what": "Choisissez parmi neuf thèmes : Auto (selon l'appareil), Clair, Sombre et variantes verte, bleue ou rouge en Sombre et en Clair. Changer de thème propose de redémarrer l'app puis rouvre les paramètres ; Annuler garde le thème actuel."
+        },
+        "e-language": {
+          "one": "Langue",
+          "what": "Choisissez un endonyme ou suivez le système. L'application change de langue immédiatement."
+        },
+        "e-units": {
+          "one": "Système de mesure",
+          "what": "Les unités métriques ou impériales s'appliquent aux mesures sur le téléphone et la montre associée."
+        },
+        "e-awake": {
+          "one": "Garder l'écran allumé",
+          "what": "Activé, garde les écrans d'instruments allumés jusqu'à l'activation de l'économie d'énergie. Désactivé, applique le délai du système. Le verrouillage tactile de la lampe d'eau reste inchangé. Touchez l'icône d'aide à côté du titre pour ouvrir l'infobulle d'explication."
+        },
+        "e-disable-animations": {
+          "one": "Désactiver les animations",
+          "what": "Coupe les mouvements décoratifs et transitions d'écran tout en gardant actifs les indicateurs de progression fonctionnels."
+        },
+        "e-power-saving": {
+          "one": "Mode économie d'énergie",
+          "what": "Choisissez Désactivé, Toujours actif ou un seuil de batterie (sous 10 %, 15 %, 20 % ou 30 %). Sous le seuil ou lorsque l'économiseur Android est actif, les animations continues s'arrêtent et le maintien allumé se met en pause tout en gardant votre réglage d'animations ; le seuil est aussi synchronisé avec la montre associée. Si l'appareil ne signale aucun niveau de batterie, le sous-titre explique pourquoi les seuils sont sans effet."
+        },
+        "e-stopwatch-settings": {
+          "one": "Paramètres du chronomètre",
+          "what": "Ouvre la boîte de dialogue des paramètres du chronomètre directement depuis {ui:settings_tab_operations} pour régler le nombre de participants, la musique, la piste et les touches de volume."
+        },
+        "e-add-widget": {
+          "one": "Ajouter un widget à l'écran d'accueil",
+          "what": "Ouvre la liste des quatre widgets d'accueil Tourist (tableau de bord Tourist, lampe frontale, lampe d'eau, chronomètre) et demande au lanceur d'épingler le widget choisi. Si le lanceur ne prend pas en charge l'épinglage programmatique, un bref avis s'affiche."
+        },
+        "e-permissions": {
+          "one": "Autorisations et accès",
+          "what": "Liste chaque autorisation d'exécution utilisée par cette version - position précise et approximative, appareil photo pour la torche, notifications, activité physique et accès musique du chronomètre - avec l'état courant de chacune, un libellé unique, {ui:perm_btn_grant_all} et {ui:perm_btn_open_system_settings}."
+        },
+        "e-about": {
+          "one": "Tout sur cette application",
+          "what": "Carte repliable en bas de {ui:settings_tab_general} affichant autorisations, version active, auteur et son site, site officiel du produit, licence, confidentialité, aide hors ligne, guide en ligne, compagnons montre et produits liés. Exporter le diagnostic enregistre un ZIP contenant les valeurs de version et de plateforme sans coordonnées, historique, chemins audio ni texte saisi. Rien n'est téléversé."
+        },
+        "e-watch-face": {
+          "one": "Obtenir le cadran",
+          "what": "Le groupe Montre de la page À propos présente l'application montre Wear OS et le cadran Tourist, renvoie vers leurs fiches Google Play ou la section du guide en ligne et propose le bouton {ui:wear_watchface_button}. Ce bouton ouvre la fiche Google Play du cadran Tourist sur la montre associée - appuyez sur Installer là-bas - ou sur le téléphone si aucune montre ni boutique ne répond. Le cadran requiert Wear OS 6 ou plus récent."
+        },
+        "e-help": {
+          "one": "Aide",
+          "what": "Ouvre cette page. F1 sur un clavier connecté fait de même."
+        },
+        "e-watch": {
+          "name": "Paramètres de la montre",
+          "one": "Paramètres indépendants sur la montre Wear OS : Écran, Autres, Autorisations et À propos.",
+          "what": "Sur la montre, toucher le bouton {wear:settings} en bas de la liste des programmes ouvre {wear:settings} avec quatre pages : {wear:screen_settings_title} ({wear:screen_settings_keep_awake} sur chaque écran de la montre, {wear:screen_settings_view_mode} en liste ou grille, {wear:wear_setting_background_mode} et {wear:wear_setting_color_scheme} avec huit palettes sombres et claires appliquées aussitôt), {wear:settings_group_other} ({wear:pref_disable_animations}, seuil {wear:wear_power_saving_title} jugé sur la batterie propre de la montre et {wear:wear_auto_rotation} lorsque la montre possède un accéléromètre), {wear:wear_settings_permissions_title} (vérifier ou accorder position, capteurs et notifications, ou ouvrir les infos d'application système) et {wear:wear_about_title} (version de build, auteur et adresses associées).",
+          "why": "Réglez affichage, économie d'énergie, animations, rotation, autorisations et disposition directement au poignet sans avoir besoin du téléphone."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "L'écran d'accueil ; Retour y ramène."
+        }
+      ]
+    },
+    "hi": {
+      "summary": "रंग थीम, भाषा और इकाइयां चुनें।",
+      "lead": "भाषा, इकाइयों और स्क्रीन जागृत रखने के बदलाव तुरंत लागू होते हैं; {ui:color_theme} बदलने पर ऐप को रीस्टार्ट करने के लिए कहा जाता है और यह यहीं लौटता है। {ui:settings_tab_general} और {ui:settings_tab_operations} टैब के बीच बदलें।",
+      "alt": "सामान्य और प्रबंधन टैब, रंग थीम, भाषा, एनिमेशन, पावर सेविंग, इकाइयों और समेटे जाने वाले कार्ड वाली सेटिंग्स।",
+      "order": [
+        "{ui:settings_tab_general} और {ui:settings_tab_operations} {e-pages} टैब के बीच बदलें।",
+        "{ui:settings_tab_general} में {ui:color_theme} {e-theme}, {ui:settings_language} {e-language}, {ui:pref_disable_animations_title} {e-disable-animations}, {ui:pref_power_saving_title} {e-power-saving} और {ui:settings_units} {e-units} चुनें।",
+        "{ui:settings_tab_operations} में {ui:stopwatch_settings_title} {e-stopwatch-settings} खोलें या विजेट पिन करने के लिए {ui:settings_add_home_widget_title} {e-add-widget} टैप करें।",
+        "{ui:setting_group_system_apps_title} में {ui:settings_awake} {e-awake} सेट करें और विवरण के लिए शीर्षक के पास सहायता आइकन टैप करें।",
+        "Tourist की हर अनुमति देखने या देने के लिए {ui:settings_category_about_app} में {ui:settings_category_permissions} {e-permissions} खोलें।",
+        "संसाधनों और डायग्नोस्टिक निर्यात के लिए {ui:settings_tab_general} के नीचे {ui:settings_category_about_app} {e-about} खोलें।",
+        "{ui:settings_category_about_app} में {ui:wear_watchface_button} {e-watch-face} पेयर की गई घड़ी पर Tourist वॉच फ़ेस भेजता है।"
+      ],
+      "elements": {
+        "e-pages": {
+          "one": "सेटिंग्स टैब",
+          "what": "एक ही विंडो में {ui:settings_tab_general} (इंटरफ़ेस और परिचय कार्ड) और {ui:settings_tab_operations} (अतिरिक्त प्रोग्राम और सिस्टम इंटरैक्शन) के बीच बदलता है, और सक्रिय टैब व स्क्रॉल स्थिति याद रखता है।"
+        },
+        "e-theme": {
+          "one": "रंग थीम",
+          "what": "नौ थीम में से चुनें: ऑटो (डिवाइस का अनुसरण), लाइट, डार्क, और डार्क व लाइट के हरे, नीले या लाल एक्सेंट रूप। दूसरी थीम चुनने पर ऐप को रीस्टार्ट करने को कहा जाता है और सेटिंग्स फिर खुलती है; रद्द करने पर वर्तमान थीम बनी रहती है।"
+        },
+        "e-language": {
+          "one": "भाषा",
+          "what": "मूल भाषा नाम चुनें या सिस्टम का अनुसरण करें। एप्लिकेशन तुरंत अपनी भाषा बदल देता है।"
+        },
+        "e-units": {
+          "one": "माप प्रणाली",
+          "what": "मीट्रिक या इंपीरियल इकाइयां फ़ोन और पेयर की गई घड़ी की रीडिंग पर लागू होती हैं।"
+        },
+        "e-awake": {
+          "one": "स्क्रीन जागृत रखें",
+          "what": "सक्रिय रहने पर पावर-सेविंग मोड शुरू होने तक उपकरण स्क्रीन जागृत रहती हैं। अक्षम करने पर सिस्टम टाइमआउट लागू होता है। वॉटर फ्लैशलाइट का टच-लॉक व्यवहार अपरिवर्तित रहता है। विवरण संवाद खोलने के लिए शीर्षक के पास सहायता आइकन टैप करें।"
+        },
+        "e-disable-animations": {
+          "one": "एनिमेशन अक्षम करें",
+          "what": "कार्यात्मक प्रगति संकेतकों को सक्रिय रखते हुए सजावटी गति और स्क्रीन संक्रमण बंद करता है।"
+        },
+        "e-power-saving": {
+          "one": "पावर सेविंग मोड",
+          "what": "बंद, हमेशा चालू, या बैटरी सीमा (10%, 15%, 20% या 30% से कम) चुनें। सीमा से नीचे होने या Android बैटरी सेवर चालू होने पर निरंतर एनिमेशन रुक जाते हैं और स्क्रीन जागृत रखना रुक जाता है जबकि आपकी एनिमेशन बंद करने की सेटिंग बनी रहती है; सीमा पेयर की गई घड़ी से भी सिंक होती है। यदि डिवाइस बैटरी स्तर नहीं बताता, तो उपशीर्षक बताता है कि सीमाएं क्यों काम नहीं करतीं।"
+        },
+        "e-stopwatch-settings": {
+          "one": "स्टॉपवॉच सेटिंग्स",
+          "what": "{ui:settings_tab_operations} से सीधे स्टॉपवॉच सेटिंग्स संवाद खोलकर प्रतिभागी संख्या, अलार्म संगीत, ट्रैक और वॉल्यूम कुंजियां सेट करता है।"
+        },
+        "e-add-widget": {
+          "one": "होम स्क्रीन पर विजेट जोड़ें",
+          "what": "Tourist के चार होम-स्क्रीन विजेट (Tourist डैशबोर्ड, फ्रंट फ्लैशलाइट, वॉटर फ्लैशलाइट, स्टॉपवॉच) की सूची खोलता है और लॉन्चर से चुने गए विजेट को पिन करने को कहता है। यदि लॉन्चर प्रोग्राम द्वारा पिनिंग समर्थित नहीं करता, तो एक छोटा संदेश दिखता है।"
+        },
+        "e-permissions": {
+          "one": "अनुमतियां और पहुंच",
+          "what": "इस बिल्ड द्वारा उपयोग की जाने वाली हर रनटाइम अनुमति - सटीक और अनुमानित स्थान, टॉर्च के लिए कैमरा, नोटिफिकेशन, शारीरिक गतिविधि और स्टॉपवॉच संगीत पहुंच - प्रत्येक की वर्तमान स्थिति, पूरे ऐप में एक समान विवरण, {ui:perm_btn_grant_all} और {ui:perm_btn_open_system_settings} के साथ दिखाता है।"
+        },
+        "e-about": {
+          "one": "इस एप्लिकेशन के बारे में सब कुछ",
+          "what": "{ui:settings_tab_general} के नीचे समेटने योग्य कार्ड जिसमें अनुमतियां, चल रहा बिल्ड, लेखक व वेबसाइट, आधिकारिक उत्पाद वेबसाइट, लाइसेंस, गोपनीयता, ऑफ़लाइन सहायता, ऑनलाइन गाइड, घड़ी साथी और संबंधित उत्पाद दिखते हैं। डायग्नोस्टिक निर्यात निर्देशांक, इतिहास, संगीत पथ और उपयोगकर्ता पाठ छोड़कर बिल्ड व प्लेटफ़ॉर्म मानों वाली ZIP सहेजता है। कुछ भी अपलोड नहीं होता।"
+        },
+        "e-watch-face": {
+          "one": "वॉच फ़ेस पाएं",
+          "what": "परिचय पृष्ठ का घड़ी समूह Wear OS घड़ी ऐप और Tourist वॉच फ़ेस का वर्णन करता है, उनके Google Play पृष्ठों या ऑनलाइन गाइड अनुभाग से जोड़ता है और {ui:wear_watchface_button} बटन देता है। यह बटन पेयर की गई घड़ी पर Tourist वॉच फ़ेस का Google Play पृष्ठ खोलता है - वहां इंस्टॉल दबाएं - और घड़ी या स्टोर न मिलने पर फ़ोन पर पृष्ठ खोलता है। फ़ेस के लिए Wear OS 6 या नया संस्करण आवश्यक है।"
+        },
+        "e-help": {
+          "one": "सहायता",
+          "what": "यह पृष्ठ खोलता है। जुड़े कीबोर्ड पर F1 भी यही काम करता है।"
+        },
+        "e-watch": {
+          "name": "घड़ी की सेटिंग्स",
+          "one": "Wear OS घड़ी पर स्वतंत्र सेटिंग्स: स्क्रीन, अन्य, अनुमतियां और परिचय।",
+          "what": "घड़ी पर, प्रोग्राम सूची के नीचे {wear:settings} बटन पर टैप करने से चार पृष्ठों के साथ {wear:settings} खुलती है: {wear:screen_settings_title} (घड़ी की हर स्क्रीन पर {wear:screen_settings_keep_awake}, सूची या ग्रिड के लिए {wear:screen_settings_view_mode}, {wear:wear_setting_background_mode} और तुरंत लागू होने वाले आठ डार्क व लाइट पैलेट के साथ {wear:wear_setting_color_scheme}), {wear:settings_group_other} ({wear:pref_disable_animations}, घड़ी की अपनी बैटरी से आंकी जाने वाली {wear:wear_power_saving_title} सीमा और घड़ी में एक्सेलेरोमीटर होने पर {wear:wear_auto_rotation}), {wear:wear_settings_permissions_title} (स्थान, सेंसर व नोटिफिकेशन की समीक्षा या अनुमति, या सिस्टम ऐप जानकारी खोलना) और {wear:wear_about_title} (बिल्ड संस्करण, लेखक और साथी पते)।",
+          "why": "फ़ोन की आवश्यकता के बिना सीधे कलाई से डिस्प्ले, पावर सेविंग, एनिमेशन, रोटेशन, अनुमतियां और व्यू लेआउट समायोजित करें।"
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "प्रारंभ स्क्रीन; बैक वहीं वापस ले जाता है।"
+        }
+      ]
+    },
+    "it": {
+      "summary": "Scegli tema colore, lingua e unità.",
+      "lead": "Le modifiche a lingua, unità e schermo sempre attivo si applicano subito; cambiare {ui:color_theme} chiede di riavviare l'app e riporta qui. Passa tra le schede {ui:settings_tab_general} e {ui:settings_tab_operations}.",
+      "alt": "Impostazioni con schede Generali e Gestione, tema colore, lingua, animazioni, risparmio energetico, unità e schede comprimibili.",
+      "order": [
+        "Passa tra le schede {ui:settings_tab_general} e {ui:settings_tab_operations} {e-pages}.",
+        "In {ui:settings_tab_general}, scegli {ui:color_theme} {e-theme}, {ui:settings_language} {e-language}, {ui:pref_disable_animations_title} {e-disable-animations}, {ui:pref_power_saving_title} {e-power-saving} e {ui:settings_units} {e-units}.",
+        "In {ui:settings_tab_operations}, apri {ui:stopwatch_settings_title} {e-stopwatch-settings} o tocca {ui:settings_add_home_widget_title} {e-add-widget} per fissare un widget.",
+        "Imposta {ui:settings_awake} {e-awake} sotto {ui:setting_group_system_apps_title} e tocca l'icona di guida accanto al titolo per aprire il suggerimento.",
+        "Apri {ui:settings_category_permissions} {e-permissions} in {ui:settings_category_about_app} per rivedere o concedere ogni permesso.",
+        "Espandi {ui:settings_category_about_app} {e-about} in fondo a {ui:settings_tab_general} per risorse ed esportazione diagnostica.",
+        "In {ui:settings_category_about_app}, {ui:wear_watchface_button} {e-watch-face} invia il quadrante Tourist all'orologio associato."
+      ],
+      "elements": {
+        "e-pages": {
+          "one": "Schede impostazioni",
+          "what": "Passa tra {ui:settings_tab_general} (interfaccia e scheda Informazioni) e {ui:settings_tab_operations} (programmi aggiuntivi e interazione con il sistema) nella stessa finestra, ricordando scheda attiva e scorrimento."
+        },
+        "e-theme": {
+          "one": "Tema colore",
+          "what": "Scegli fra nove temi: Auto (segue il dispositivo), Chiaro, Scuro e varianti con accento verde, blu o rosso per Scuro e Chiaro. Scegliere un altro tema chiede di riavviare l'app e riapre le Impostazioni; Annulla mantiene il tema attuale."
+        },
+        "e-language": {
+          "one": "Lingua",
+          "what": "Scegli un endonimo o segui il sistema. L'app aggiorna subito la lingua."
+        },
+        "e-units": {
+          "one": "Sistema di misura",
+          "what": "Le unità metriche o imperiali valgono per le letture su telefono e orologio associato."
+        },
+        "e-awake": {
+          "one": "Tieni schermo acceso",
+          "what": "Attivo mantiene sveglie le schermate degli strumenti finché non interviene il risparmio energetico. Disattivato usa il timeout di sistema. Il blocco del tocco della torcia subacquea non cambia. Tocca l'icona di guida accanto al titolo per aprire la finestra esplicativa."
+        },
+        "e-disable-animations": {
+          "one": "Disattiva animazioni",
+          "what": "Disattiva i movimenti decorativi e le transizioni di schermata mantenendo attivi gli indicatori funzionali di avanzamento."
+        },
+        "e-power-saving": {
+          "one": "Modalità risparmio energetico",
+          "what": "Scegli Disattivata, Sempre attiva o una soglia batteria (sotto 10%, 15%, 20% o 30%). Sotto la soglia o quando è attivo il risparmio batteria di Android, le animazioni continue si fermano e il mantenimento schermo attivo si sospende mentre la tua impostazione Disattiva animazioni resta invariata; la soglia si sincronizza anche con l'orologio associato. Se il dispositivo non comunica il livello batteria, il sottotitolo spiega perché le soglie non agiscono."
+        },
+        "e-stopwatch-settings": {
+          "one": "Impostazioni cronometro",
+          "what": "Apre la finestra delle impostazioni del cronometro direttamente da {ui:settings_tab_operations} per configurare partecipanti, musica sveglia, traccia e tasti volume."
+        },
+        "e-add-widget": {
+          "one": "Aggiungi widget alla schermata home",
+          "what": "Apre l'elenco dei quattro widget home di Tourist (pannello Tourist, torcia schermo, torcia subacquea, cronometro) e chiede al launcher di fissare il widget scelto. Se il launcher non supporta il fissaggio da app, appare un breve avviso."
+        },
+        "e-permissions": {
+          "one": "Permessi e accessi",
+          "what": "Elenca ogni permesso di esecuzione usato da questa build - posizione precisa e approssimata, fotocamera per la torcia, notifiche, attività fisica e accesso alla musica del cronometro - con lo stato attuale di ognuno, una sola dicitura in tutta l'app, {ui:perm_btn_grant_all} e {ui:perm_btn_open_system_settings}."
+        },
+        "e-about": {
+          "one": "Tutto su questa applicazione",
+          "what": "Scheda comprimibile in fondo a {ui:settings_tab_general} con permessi, build in esecuzione, autore e sito, sito ufficiale del prodotto, licenza, privacy, guida offline, guida online, app companion dell'orologio e prodotti correlati. Esporta diagnostica salva uno ZIP con valori di build e piattaforma senza coordinate, cronologia, percorsi musicali o testo inserito. Nulla viene caricato in rete."
+        },
+        "e-watch-face": {
+          "one": "Ottieni il quadrante",
+          "what": "Il gruppo Orologio della pagina Informazioni descrive l'app Wear OS e il quadrante Tourist, rimanda alle pagine Google Play o alla guida online e offre il pulsante {ui:wear_watchface_button}. Quel pulsante apre la pagina Google Play del quadrante Tourist sull'orologio associato - tocca Installa lì - oppure sul telefono quando non risponde alcun orologio o store. Il quadrante richiede Wear OS 6 o successivo."
+        },
+        "e-help": {
+          "one": "Guida",
+          "what": "Apre questa pagina. F1 su una tastiera collegata fa lo stesso."
+        },
+        "e-watch": {
+          "name": "Impostazioni orologio",
+          "one": "Impostazioni indipendenti sull'orologio Wear OS: Schermo, Altro, Permessi e Informazioni.",
+          "what": "Sull'orologio, toccando il pulsante {wear:settings} in fondo all'elenco programmi si apre {wear:settings} con quattro pagine: {wear:screen_settings_title} ({wear:screen_settings_keep_awake} su ogni schermata dell'orologio, {wear:screen_settings_view_mode} per elenco o griglia, {wear:wear_setting_background_mode} e {wear:wear_setting_color_scheme} con otto palette scure e chiare applicate subito), {wear:settings_group_other} ({wear:pref_disable_animations}, soglia {wear:wear_power_saving_title} valutata sulla batteria dell'orologio e {wear:wear_auto_rotation} se l'orologio dispone di accelerometro), {wear:wear_settings_permissions_title} (rivedere o concedere posizione, sensori e notifiche, oppure aprire Info app di sistema) e {wear:wear_about_title} (versione build, autore e indirizzi companion).",
+          "why": "Regola schermo, risparmio energetico, animazioni, rotazione, permessi e vista direttamente al polso senza usare il telefono."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "La schermata iniziale; Indietro riporta lì."
+        }
+      ]
+    },
+    "pt": {
+      "summary": "Escolha o tema de cores, o idioma e as unidades.",
+      "lead": "Alterações de idioma, unidades e tela sempre ativa entram em vigor na hora; mudar {ui:color_theme} pede para reiniciar o aplicativo e retorna para cá. Alterne entre as guias {ui:settings_tab_general} e {ui:settings_tab_operations}.",
+      "alt": "Configurações com as guias Geral e Gestão, tema de cores, idioma, animações, economia de energia, unidades e cartões recolhíveis.",
+      "order": [
+        "Alterne entre as guias {ui:settings_tab_general} e {ui:settings_tab_operations} {e-pages}.",
+        "Em {ui:settings_tab_general}, escolha {ui:color_theme} {e-theme}, {ui:settings_language} {e-language}, {ui:pref_disable_animations_title} {e-disable-animations}, {ui:pref_power_saving_title} {e-power-saving} e {ui:settings_units} {e-units}.",
+        "Em {ui:settings_tab_operations}, abra {ui:stopwatch_settings_title} {e-stopwatch-settings} ou toque em {ui:settings_add_home_widget_title} {e-add-widget} para fixar um widget.",
+        "Defina {ui:settings_awake} {e-awake} em {ui:setting_group_system_apps_title} e toque no ícone de ajuda ao lado do título para ver a explicação.",
+        "Abra {ui:settings_category_permissions} {e-permissions} em {ui:settings_category_about_app} para revisar ou conceder todas as permissões.",
+        "Expanda {ui:settings_category_about_app} {e-about} no fim de {ui:settings_tab_general} para recursos e exportação de diagnóstico.",
+        "Em {ui:settings_category_about_app}, {ui:wear_watchface_button} {e-watch-face} envia o mostrador Tourist para um relógio pareado."
+      ],
+      "elements": {
+        "e-pages": {
+          "one": "Guias de configurações",
+          "what": "Alterna entre {ui:settings_tab_general} (interface e cartão Sobre) e {ui:settings_tab_operations} (programas adicionais e interação com o sistema) na mesma janela, lembrando a guia e a rolagem."
+        },
+        "e-theme": {
+          "one": "Tema de cores",
+          "what": "Escolha entre nove temas: Automático (seguir o dispositivo), Claro, Escuro e variantes em verde, azul ou vermelho de Escuro e Claro. Escolher outro tema pede para reiniciar o app e reabre as Configurações; Cancelar mantém o tema atual."
+        },
+        "e-language": {
+          "one": "Idioma",
+          "what": "Escolha um endônimo ou siga o sistema. O aplicativo atualiza o idioma imediatamente."
+        },
+        "e-units": {
+          "one": "Sistema de medidas",
+          "what": "Unidades métricas ou imperiais aplicam-se às leituras no telefone e no relógio pareado."
+        },
+        "e-awake": {
+          "one": "Manter tela ligada",
+          "what": "Ativado mantém as telas de instrumentos acesas até o modo economia de energia entrar em ação. Desativado usa o tempo limite do sistema. O bloqueio de toque da lanterna de água não muda. Toque no ícone de ajuda ao lado do título para abrir a caixa explicativa."
+        },
+        "e-disable-animations": {
+          "one": "Desativar animações",
+          "what": "Desliga movimentos decorativos e transições de tela mantendo ativos os indicadores funcionais de progresso."
+        },
+        "e-power-saving": {
+          "one": "Modo economia de energia",
+          "what": "Escolha Desativado, Sempre ativo ou um limite de bateria (abaixo de 10%, 15%, 20% ou 30%). Abaixo do limite ou quando a economia de bateria do Android está ativa, animações contínuas param e manter tela ligada pausa enquanto sua configuração Desativar animações permanece inalterada; o limite também sincroniza com o relógio pareado. Se o dispositivo não informar o nível de bateria, o subtítulo explica por que os limites não atuam."
+        },
+        "e-stopwatch-settings": {
+          "one": "Configurações do cronômetro",
+          "what": "Abre o diálogo de configurações do cronômetro diretamente de {ui:settings_tab_operations} para ajustar participantes, música de alarme, faixa e teclas de volume."
+        },
+        "e-add-widget": {
+          "one": "Adicionar widget à tela inicial",
+          "what": "Abre uma lista com os quatro widgets iniciais do Tourist (painel Tourist, lanterna frontal, lanterna de água, cronômetro) e pede ao iniciador para fixar o widget escolhido. Se o iniciador não aceitar fixação programática, aparece um breve aviso."
+        },
+        "e-permissions": {
+          "one": "Permissões e acesso",
+          "what": "Lista cada permissão de execução que esta compilação usa - localização precisa e aproximada, câmera para a lanterna, notificações, atividade física e acesso à música do cronômetro - com o estado atual de cada uma, um texto único no app inteiro, {ui:perm_btn_grant_all} e {ui:perm_btn_open_system_settings}."
+        },
+        "e-about": {
+          "one": "Tudo sobre este aplicativo",
+          "what": "Cartão recolhível no fim de {ui:settings_tab_general} com permissões, compilação em execução, autor e site, site oficial do produto, licença, privacidade, ajuda offline, guia online, apps complementares do relógio e produtos relacionados. Exportar diagnóstico salva um ZIP com valores de compilação e plataforma sem coordenadas, histórico, caminhos de música nem texto digitado. Nada é enviado."
+        },
+        "e-watch-face": {
+          "one": "Obter o mostrador",
+          "what": "O grupo Relógio da página Sobre descreve o app para Wear OS e o mostrador Tourist, traz links para as páginas do Google Play ou seção do guia online e oferece o botão {ui:wear_watchface_button}. Esse botão abre a página do Google Play do mostrador Tourist no relógio pareado - toque em Instalar lá - ou abre a página no telefone quando nenhum relógio ou loja responde. O mostrador exige Wear OS 6 ou mais recente."
+        },
+        "e-help": {
+          "one": "Ajuda",
+          "what": "Abre esta página. F1 em um teclado conectado faz o mesmo."
+        },
+        "e-watch": {
+          "name": "Configurações do relógio",
+          "one": "Configurações independentes no relógio Wear OS: Tela, Outros, Permissões e Sobre.",
+          "what": "No relógio, tocar no botão {wear:settings} ao final da lista de programas abre {wear:settings} com quatro páginas: {wear:screen_settings_title} ({wear:screen_settings_keep_awake} em cada tela do relógio, {wear:screen_settings_view_mode} para lista ou grade, {wear:wear_setting_background_mode} e {wear:wear_setting_color_scheme} com oito paletas escuras e claras aplicadas na hora), {wear:settings_group_other} ({wear:pref_disable_animations}, limite de {wear:wear_power_saving_title} avaliado pela bateria do próprio relógio e {wear:wear_auto_rotation} quando o relógio tem acelerômetro), {wear:wear_settings_permissions_title} (revisar ou conceder localização, sensores e notificações, ou abrir Info do app do sistema) e {wear:wear_about_title} (versão da compilação, autor e endereços complementares).",
+          "why": "Ajuste tela, economia de energia, animações, rotação, permissões e formato de visualização direto no pulso sem precisar do telefone."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "A tela inicial; Voltar retorna para lá."
+        }
+      ]
+    },
+    "ur": {
+      "summary": "رنگین تھیم، زبان اور اکائیاں منتخب کریں۔",
+      "lead": "زبان، اکائیوں اور اسکرین جاگتی رکھنے کی تبدیلیاں فوراً لاگو ہوتی ہیں؛ {ui:color_theme} بدلنے پر ایپ کو دوبارہ شروع کرنے کا کہا جاتا ہے اور یہ یہیں واپس آتی ہے۔ {ui:settings_tab_general} اور {ui:settings_tab_operations} ٹیبز کے درمیان بدلیں۔",
+      "alt": "عمومی اور انتظام ٹیبز، رنگین تھیم، زبان، اینیمیشنز، پاور سیونگ، اکائیوں اور سمٹنے والے کارڈز کے ساتھ ترتیبات۔",
+      "order": [
+        "{ui:settings_tab_general} اور {ui:settings_tab_operations} {e-pages} ٹیبز کے درمیان بدلیں۔",
+        "{ui:settings_tab_general} میں {ui:color_theme} {e-theme}، {ui:settings_language} {e-language}، {ui:pref_disable_animations_title} {e-disable-animations}، {ui:pref_power_saving_title} {e-power-saving} اور {ui:settings_units} {e-units} منتخب کریں۔",
+        "{ui:settings_tab_operations} میں {ui:stopwatch_settings_title} {e-stopwatch-settings} کھولیں یا وجٹ پن کرنے کے لیے {ui:settings_add_home_widget_title} {e-add-widget} پر ٹیپ کریں۔",
+        "{ui:setting_group_system_apps_title} کے تحت {ui:settings_awake} {e-awake} سیٹ کریں اور وضاحت کے لیے عنوان کے ساتھ مدد آئیکن پر ٹیپ کریں۔",
+        "Tourist کی ہر اجازت کا جائزہ لینے یا دینے کے لیے {ui:settings_category_about_app} میں {ui:settings_category_permissions} {e-permissions} کھولیں۔",
+        "وسائل اور تشخیصی برآمد کے لیے {ui:settings_tab_general} کے آخر میں {ui:settings_category_about_app} {e-about} پھیلائیں۔",
+        "{ui:settings_category_about_app} میں {ui:wear_watchface_button} {e-watch-face} جوڑی گئی گھڑی پر Tourist واچ فیس بھیجتا ہے۔"
+      ],
+      "elements": {
+        "e-pages": {
+          "one": "ترتیبات ٹیبز",
+          "what": "اسی ونڈو میں {ui:settings_tab_general} (انٹرفیس اور تعارف کارڈ) اور {ui:settings_tab_operations} (اضافی پروگرام اور سسٹم تعامل) کے درمیان بدلتا ہے اور فعال ٹیب و اسکرول مقام یاد رکھتا ہے۔"
+        },
+        "e-theme": {
+          "one": "رنگین تھیم",
+          "what": "نو تھیمز میں سے منتخب کریں: آٹو (آلے کے مطابق)، لائٹ، ڈارک اور ڈارک و لائٹ کے سبز، نیلے یا سرخ رنگ کی قسمیں۔ دوسری تھیم منتخب کرنے پر ایپ دوبارہ شروع کرنے کو کہا جاتا ہے اور ترتیبات پھر کھلتی ہیں؛ منسوخ کرنے پر موجودہ تھیم رہتی ہے۔"
+        },
+        "e-language": {
+          "one": "زبان",
+          "what": "زبان کا مقامی نام منتخب کریں یا سسٹم کی پیروی کریں۔ ایپ فوراً اپنی زبان اپ ڈیٹ کر لیتی ہے۔"
+        },
+        "e-units": {
+          "one": "پیمائش کا نظام",
+          "what": "میٹرک یا امپیریل اکائیاں فون اور جوڑی گئی گھڑی کی ریڈنگز پر لاگو ہوتی ہیں۔"
+        },
+        "e-awake": {
+          "one": "اسکرین جاگتی رکھیں",
+          "what": "فعال رہنے پر پاور سیونگ موڈ فعال ہونے تک آلات کی اسکرینیں جاگتی رہتی ہیں۔ غیر فعال ہونے پر سسٹم کا ٹائم آؤٹ لاگو ہوتا ہے۔ واٹر فلیش لائٹ کا ٹچ لاک برقرار رہتا ہے۔ وضاحتی مکالمہ کھولنے کے لیے عنوان کے ساتھ مدد آئیکن پر ٹیپ کریں۔"
+        },
+        "e-disable-animations": {
+          "one": "اینیمیشنز بند کریں",
+          "what": "فعال پیش رفت کے اشاریوں کو چالو رکھتے ہوئے آرائشی حرکت اور اسکرین کی منتقلی بند کر دیتا ہے۔"
+        },
+        "e-power-saving": {
+          "one": "پاور سیونگ موڈ",
+          "what": "آف، ہمیشہ آن یا بیٹری کی حد (10%، 15%، 20% یا 30% سے نیچے) منتخب کریں۔ حد سے نیچے یا Android بیٹری سیور آن ہونے پر مسلسل اینیمیشنز رک جاتی ہیں اور اسکرین جاگتی رکھنا موقوف ہو جاتا ہے جبکہ آپ کی اینیمیشنز بند رکھنے کی ترتیب برقرار رہتی ہے؛ حد جوڑی گئی گھڑی سے بھی ہم آہنگ ہوتی ہے۔ اگر آلہ بیٹری کی سطح نہ بتائے تو ذیلی عنوان بتاتا ہے کہ حدود کیوں کچھ نہیں کرتیں۔"
+        },
+        "e-stopwatch-settings": {
+          "one": "اسٹاپ واچ کی ترتیبات",
+          "what": "{ui:settings_tab_operations} سے براہِ راست اسٹاپ واچ ترتیبات کا مکالمہ کھول کر شرکاء کی تعداد، الارم موسیقی، ٹریک اور والیوم بٹن سیٹ کرتا ہے۔"
+        },
+        "e-add-widget": {
+          "one": "ہوم اسکرین پر وجٹ شامل کریں",
+          "what": "Tourist کے چار ہوم اسکرین وجٹس (Tourist ڈیش بورڈ، فرنٹ فلیش لائٹ، واٹر فلیش لائٹ، اسٹاپ واچ) کی فہرست کھولتا ہے اور لانچر سے منتخب وجٹ پن کرنے کو کہتا ہے۔ اگر لانچر پروگرامی پننگ کی سہولت نہ دے تو مختصر اطلاع ظاہر ہوتی ہے۔"
+        },
+        "e-permissions": {
+          "one": "اجازتیں اور رسائی",
+          "what": "اس بلڈ کے استعمال کردہ ہر رن ٹائم اجازت نامے کی فہرست دیتا ہے - درست اور تقریباً مقام، ٹارچ کے لیے کیمرہ، اطلاعات، جسمانی سرگرمی اور اسٹاپ واچ موسیقی تک رسائی - ہر اجازت کی موجودہ حالت، پوری ایپ میں یکساں عبارت، {ui:perm_btn_grant_all} اور {ui:perm_btn_open_system_settings} کے ساتھ۔"
+        },
+        "e-about": {
+          "one": "اس ایپلیکیشن کے بارے میں سب کچھ",
+          "what": "{ui:settings_tab_general} کے نیچے سمٹنے والا کارڈ جو اجازتیں، چلتی بلڈ، مصنف اور ویب سائٹ، سرکاری ویب سائٹ، لائسنس، رازداری، آف لائن مدد، آن لائن گائیڈ، گھڑی کے ساتھی اور متعلقہ مصنوعات دکھاتا ہے۔ تشخیص برآمد کریں نقاط، تاریخ، موسیقی کے راستے اور صارف کا متن نکال کر بلڈ و پلیٹ فارم قدروں کی ZIP محفوظ کرتا ہے۔ کچھ بھی اپ لوڈ نہیں ہوتا۔"
+        },
+        "e-watch-face": {
+          "one": "واچ فیس حاصل کریں",
+          "what": "تعارف کے صفحے کا گھڑی گروپ Wear OS گھڑی ایپ اور Tourist واچ فیس بیان کرتا ہے، ان کے Google Play صفحات یا آن لائن گائیڈ سیکشن کا ربط دیتا ہے اور {ui:wear_watchface_button} بٹن فراہم کرتا ہے۔ یہ بٹن جوڑی گئی گھڑی پر Tourist واچ فیس کا Google Play صفحہ کھولتا ہے - وہاں انسٹال پر ٹیپ کریں - اور جب کوئی گھڑی یا اسٹور جواب نہ دے تو فون پر صفحہ کھولتا ہے۔ فیس کے لیے Wear OS 6 یا جدید تر درکار ہے۔"
+        },
+        "e-help": {
+          "one": "مدد",
+          "what": "یہ صفحہ کھولتا ہے۔ منسلک کی بورڈ پر F1 بھی یہی کام کرتا ہے۔"
+        },
+        "e-watch": {
+          "name": "گھڑی کی ترتیبات",
+          "one": "Wear OS گھڑی پر آزاد ترتیبات: اسکرین، دیگر، اجازتیں اور تعارف۔",
+          "what": "گھڑی پر، پروگراموں کی فہرست کے آخر میں {wear:settings} بٹن پر ٹیپ کرنے سے چار صفحات کے ساتھ {wear:settings} کھلتی ہے: {wear:screen_settings_title} (گھڑی کی ہر اسکرین پر {wear:screen_settings_keep_awake}، فہرست یا گرڈ کے لیے {wear:screen_settings_view_mode}، {wear:wear_setting_background_mode} اور فوراً لاگو ہونے والے آٹھ ڈارک و لائٹ پیلیٹس کے ساتھ {wear:wear_setting_color_scheme})، {wear:settings_group_other} ({wear:pref_disable_animations}، گھڑی کی اپنی بیٹری پر جانچی جانے والی {wear:wear_power_saving_title} حد اور اگر گھڑی میں ایکسیلیرومیٹر ہو تو {wear:wear_auto_rotation})، {wear:wear_settings_permissions_title} (مقام، سینسرز اور اطلاعات کا جائزہ لیں یا اجازت دیں، یا سسٹم ایپ کی معلومات کھولیں) اور {wear:wear_about_title} (بلڈ ورژن، مصنف اور ساتھی پتے)۔",
+          "why": "فون کی ضرورت کے بغیر براہ راست کلائی سے ڈسپلے، پاور سیونگ، اینیمیشنز، گھماؤ، اجازتیں اور ویو لے آؤٹ ترتیب دیں۔"
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "ابتدائی اسکرین؛ بیک وہیں واپس لے جاتا ہے۔"
+        }
+      ]
+    },
+    "zh-Hans": {
+      "summary": "选择颜色主题、语言与单位。",
+      "lead": "语言、单位与保持屏幕常亮的更改会立即生效；更改 {ui:color_theme} 会提示重启应用并回到此处。可在 {ui:settings_tab_general} 与 {ui:settings_tab_operations} 选项卡之间切换。",
+      "alt": "设置界面，包含常规与管理选项卡、颜色主题、语言、动画、省电模式、单位与可折叠卡片。",
+      "order": [
+        "在 {ui:settings_tab_general} 与 {ui:settings_tab_operations} {e-pages} 选项卡之间切换。",
+        "在 {ui:settings_tab_general} 中选择 {ui:color_theme} {e-theme}、{ui:settings_language} {e-language}、{ui:pref_disable_animations_title} {e-disable-animations}、{ui:pref_power_saving_title} {e-power-saving} 和 {ui:settings_units} {e-units}。",
+        "在 {ui:settings_tab_operations} 中打开 {ui:stopwatch_settings_title} {e-stopwatch-settings}，或点击 {ui:settings_add_home_widget_title} {e-add-widget} 固定小组件。",
+        "在 {ui:setting_group_system_apps_title} 中设置 {ui:settings_awake} {e-awake}，点击标题旁的帮助图标可查看说明。",
+        "在 {ui:settings_category_about_app} 中打开 {ui:settings_category_permissions} {e-permissions} 查看或授予权限。",
+        "在 {ui:settings_tab_general} 底部展开 {ui:settings_category_about_app} {e-about} 查看相关资源和导出诊断信息。",
+        "在 {ui:settings_category_about_app} 中，{ui:wear_watchface_button} {e-watch-face} 可将 Tourist 表盘发送到已配对的手表。"
+      ],
+      "elements": {
+        "e-pages": {
+          "one": "设置选项卡",
+          "what": "在同一窗口中切换 {ui:settings_tab_general}（界面与关于卡片）和 {ui:settings_tab_operations}（附加程序与系统交互），并记住当前选项卡与滚动位置。"
+        },
+        "e-theme": {
+          "one": "颜色主题",
+          "what": "提供九种主题可选：自动（跟随系统）、浅色、深色，以及深色与浅色各自的绿、蓝、红配色。选择其他主题会提示重启应用并重新打开设置；取消则保留当前主题。"
+        },
+        "e-language": {
+          "one": "语言",
+          "what": "选择以本语言文字显示的名称或跟随系统。应用会立即切换语言。"
+        },
+        "e-units": {
+          "one": "计量单位制",
+          "what": "公制或英制单位将同时应用于手机和已配对手表上的读数。"
+        },
+        "e-awake": {
+          "one": "保持屏幕常亮",
+          "what": "开启后，仪表屏幕会保持常亮直至触发省电模式；关闭则遵循系统休眠时间。防水误触手电的防误触锁定行为不受影响。 点击标题旁的行内帮助图标可打开说明弹窗。"
+        },
+        "e-disable-animations": {
+          "one": "禁用动画",
+          "what": "关闭装饰性动效和界面过渡，同时保留功能性进度指示器的显示。"
+        },
+        "e-power-saving": {
+          "one": "省电模式",
+          "what": "可选关闭、始终开启或电量阈值（低于 10%、15%、20% 或 30%）。低于阈值或开启 Android 省电模式时，持续动画停止且暂停屏幕常亮，但您的“禁用动画”开关设置保持不变；阈值也会同步至已配对的手表。若设备未报告电量，副标题会说明阈值不起作用的原因。"
+        },
+        "e-stopwatch-settings": {
+          "one": "秒表设置",
+          "what": "直接从 {ui:settings_tab_operations} 打开秒表设置对话框，配置参与人数、闹铃音乐、曲目和音量键行为。"
+        },
+        "e-add-widget": {
+          "one": "添加小组件到主屏幕",
+          "what": "打开 Tourist 四个主屏幕小组件（Tourist 仪表盘、屏幕灯、防水误触手电、秒表）的列表，并请求桌面启动器固定所选小组件。若启动器不支持代码固定，会显示简短提示。"
+        },
+        "e-permissions": {
+          "one": "权限与访问",
+          "what": "列出本版本使用的所有运行时权限（精确与粗略位置、手电使用的相机、通知、健身运动以及秒表音乐访问），附带各自当前状态、全应用统一的说明文案，以及 {ui:perm_btn_grant_all} 与 {ui:perm_btn_open_system_settings}。"
+        },
+        "e-about": {
+          "one": "关于此应用的全部信息",
+          "what": "位于 {ui:settings_tab_general} 底部的可折叠卡片，包含权限、当前版本、作者及主页、官方网站、许可证、隐私政策、离线帮助、在线指南、手表配套应用及相关产品。导出诊断信息会保存含构建与平台参数的 ZIP，不包含坐标、历史记录、音乐路径和用户输入文本。不会上传任何数据。"
+        },
+        "e-watch-face": {
+          "one": "获取表盘",
+          "what": "关于页面中的“手表”分组介绍了 Wear OS 手表应用和 Tourist 表盘，提供其 Google Play 页面或在线指南章节链接以及 {ui:wear_watchface_button} 按钮。该按钮会在已配对的手表上打开 Tourist 表盘的 Google Play 页面（点击其中的“安装”即可），若无手表或无商店响应则在手机上打开该页面。该表盘需要 Wear OS 6 或更高版本。"
+        },
+        "e-help": {
+          "one": "帮助",
+          "what": "打开本页。在外接键盘上按 F1 效果相同。"
+        },
+        "e-watch": {
+          "name": "手表设置",
+          "one": "Wear OS 手表上的独立设置：屏幕、其他、权限与关于。",
+          "what": "在手表上，点击程序列表底部的 {wear:settings} 按钮会打开包含四个页面的 {wear:settings}：{wear:screen_settings_title}（适用于手表每个屏幕的 {wear:screen_settings_keep_awake}、切换列表或网格的 {wear:screen_settings_view_mode}、{wear:wear_setting_background_mode} 以及立即生效的八种深浅配色 {wear:wear_setting_color_scheme}）、{wear:settings_group_other}（{wear:pref_disable_animations}、按手表自身电量判断的 {wear:wear_power_saving_title} 阈值以及手表带加速度计时可用的 {wear:wear_auto_rotation}）、{wear:wear_settings_permissions_title}（查看或授予位置、传感器和通知权限，或打开系统应用信息）以及 {wear:wear_about_title}（构建版本、作者与配套地址）。",
+          "why": "无需手机，直接抬腕即可调整显示、省电、动画、旋转、权限与视图布局。"
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "起始屏幕；按返回键回到那里。"
         }
       ]
     }

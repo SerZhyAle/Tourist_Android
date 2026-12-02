@@ -9,17 +9,20 @@
     docs/github/social-preview-1280x640.png   1280 x 640 repository social preview (uploaded in the repository settings
                                               by the owner)
     site/assets/icon-512.png                  the same listing icon, the Open Graph image of the privacy pages
+    site/assets/social-1280x640.png           the same social preview, the Open Graph image of the deck pages
     docs/play/watchface/icon-512.png                       512 x 512 listing icon of the watch face
     docs/play/watchface/feature-graphic-1024x500.png       its 1024 x 500 feature graphic, the captured face beside the
                                                            product name
     watchface/src/main/res/mipmap-mdpi..xxxhdpi/ic_watch_face_launcher.png
                                                            its launcher icon, 48 to 192 px
 
-    The geometry of the first four is the one of phone/src/main/res/drawable/ic_launcher_foreground.xml: the block
-    glyph FastMediaSorter marks Tourist with (its ic_tourist, inherited by order S0082) - the mountain
-    M14,6l-3.75,5L8,8.5 2,16.5h20L14,6z with its inner cut M14,9.67L17.75,14.5H6.25l2.25,-3 2.25,2.67L14,9.67z and
-    the sun disc of the second path, in the drawing's 24-unit grid, all white, centred on the 108-unit canvas at
-    half size (the source's S3433 fit included), over the background colour launcher_background #0B3D2E. The listing
+    The geometry of the first four is the one of phone/src/main/res/drawable/ic_launcher_foreground.xml: the mark of
+    assets/identity/master/tourist-mark.svg (the ICON-SET glyph feature.tourist, FastMediaSorter's ic_tourist inherited by
+    order S0082 - the mountain with its inner cut and the sun), its path data read from the master and drawn through
+    tools/identity/svg-path.ps1 (PRODUCT-IDENTITY 0.6 rule 33, TOURST-0097), all white, centred on the 108-unit canvas
+    with the grid spanning 44 units (the master's fit included; the decorated look of ICON-RENDER 0.10 section 10 item E,
+    the proportion of FastMediaSorter's ic_shortcut_* icons, S0096), over the plate colour launcher_background #2E7D32,
+    the day tone of FastMediaSorter's color_program_accent_green that its Tourist sub-program wears. The listing
     icon shows the whole canvas instead of the 72-unit visible circle of a launcher, so the glyph is drawn 1.5 times
     larger. The pictures carry the product name only, so one file serves every listing language (Play falls back
     to the default language's graphics).
@@ -40,8 +43,10 @@
     watchface/src/main/res/drawable/preview.png (the picker preview is the capture itself), then this script is re-run.
     FastMediaSorter's recipe, read-only (its play/watchface/README.md); Tourist's pass of 2026-11-15 (S0080).
 
-    Needs Windows (System.Drawing). Re-run it after changing the glyph or the face; the PNGs are render targets, never
-    edited. Owner decision of 2026-11-13 (store graphics rendered by a script); the shape of StreamsPlayer's renderer.
+    Needs Windows (System.Drawing). Run through tools/identity/build-identity.ps1, the one generator of the mark, which
+    writes the master first and lists every PNG here in assets/identity/identity-manifest.json; re-run it after changing
+    the glyph or the face. The PNGs are render targets, never edited. Owner decision of 2026-11-13 (store graphics
+    rendered by a script); the shape of StreamsPlayer's renderer.
 
 .PARAMETER Root
     Repository root. Defaults to two levels above this script.
@@ -54,61 +59,61 @@ param(
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 
-$background = [System.Drawing.ColorTranslator]::FromHtml('#0B3D2E')
+$background = [System.Drawing.ColorTranslator]::FromHtml('#2E7D32')
+# The face's own dial colour (watchface colors.xml dial_background, FastMediaSorter's palette, S0096) behind its captures.
+$faceBackground = [System.Drawing.ColorTranslator]::FromHtml('#05070C')
 $name = 'Tourist'
 $playDir = Join-Path $Root 'docs\play'
 $githubDir = Join-Path $Root 'docs\github'
 $siteAssetsDir = Join-Path $Root 'site\assets'
 New-Item -ItemType Directory -Force $playDir, $githubDir, $siteAssetsDir | Out-Null
 
-# The inherited block glyph (S0082): the mountain and the sun of FastMediaSorter's Tourist block (its ic_tourist),
-# in that drawing's 24-unit grid, the path data untouched. The two mountain subpaths wind oppositely, so the second
-# is the cut of the first; the sun is the disc of the glyph's second path.
-$mountain = @(14, 6, 10.25, 11, 8, 8.5, 2, 16.5, 22, 16.5)
-$mountainCut = @(14, 9.67, 17.75, 14.5, 6.25, 14.5, 8.5, 11.5, 10.75, 14.17)
-$sunCentreX = 19.0
-$sunCentreY = 6.0
-$sunRadius = 3.0
+# The mark is read from the master (PRODUCT-IDENTITY 0.6 rule 33, TOURST-0097): the path data and fit of
+# assets/identity/master/tourist-mark.svg, which tools/identity/build-identity.ps1 writes from the vendored ICON-SET glyph
+# feature.tourist. No copy of the drawing lives here.
+. (Join-Path $Root 'tools\identity\svg-path.ps1')
+$mark = Read-MarkSvg -Path (Join-Path $Root 'assets\identity\master\tourist-mark.svg')
 
-# A 24-grid point of the glyph, mapped the way phone and wear ic_launcher_foreground.xml draw it: centred on the
-# 108-unit canvas at half size, the source's S3433 translateY of 2 folded in. $x/$y place the canvas centre
-# (54, 54); $unit is the size in pixels of one canvas unit.
-function ConvertTo-Points {
-    param([double[]]$Coords, [double]$cx, [double]$cy, [double]$unit)
-    $points = New-Object 'System.Collections.Generic.List[System.Drawing.PointF]'
-    for ($i = 0; $i -lt $Coords.Count; $i += 2) {
-        $x = $cx + ((2.25 * $Coords[$i]) - 27.0) * $unit
-        $y = $cy + ((2.25 * ($Coords[$i + 1] + 2.0)) - 26.4375) * $unit
-        $points.Add((New-Object System.Drawing.PointF([single]$x, [single]$y)))
-    }
-    , $points.ToArray()
-}
-
-# Draws the block glyph with the canvas centre (54, 54) at ($cx, $cy); $unit is the size in pixels of one canvas unit.
+# Draws the mark the way phone and wear ic_launcher_foreground.xml draw it: centred on the 108-unit canvas, the 24 grid
+# spanning 44 units, the master's fit folded in, with the canvas centre (54, 54) at ($cx, $cy); $unit is the size in
+# pixels of one canvas unit. Each path of the rich master is painted in its declared fill colour and opacity over a
+# subtle ambient radial glow on the #2E7D32 plate (TOURST-0112).
 function Draw-Glyph {
     param([System.Drawing.Graphics]$G, [double]$cx, [double]$cy, [double]$unit)
-    $path = New-Object System.Drawing.Drawing2D.GraphicsPath
-    $path.FillMode = [System.Drawing.Drawing2D.FillMode]::Alternate
-    $path.AddPolygon((ConvertTo-Points -Coords $mountain -cx $cx -cy $cy -unit $unit))
-    $path.AddPolygon((ConvertTo-Points -Coords $mountainCut -cx $cx -cy $cy -unit $unit))
-    $G.FillPath([System.Drawing.Brushes]::White, $path)
-    $path.Dispose()
-    $sun = New-Object 'System.Collections.Generic.List[System.Drawing.PointF]'
-    for ($i = 0; $i -lt 48; $i++) {
-        $angle = (2.0 * [Math]::PI * $i) / 48.0
-        $point24 = @(($sunCentreX + ($sunRadius * [Math]::Cos($angle))), ($sunCentreY + ($sunRadius * [Math]::Sin($angle))))
-        $sun.Add((ConvertTo-Points -Coords $point24 -cx $cx -cy $cy -unit $unit)[0])
+    $k = (44.0 / 24.0) * $unit
+    $glowR = [single](14.5 * $k)
+    $glowPath = New-Object System.Drawing.Drawing2D.GraphicsPath
+    $glowPath.AddEllipse([single]($cx - $glowR), [single]($cy - $glowR), [single]($glowR * 2.0), [single]($glowR * 2.0))
+    $pgb = New-Object System.Drawing.Drawing2D.PathGradientBrush($glowPath)
+    $pgb.CenterColor = [System.Drawing.Color]::FromArgb(75, 102, 187, 106)
+    $pgb.SurroundColors = @([System.Drawing.Color]::FromArgb(0, 46, 125, 50))
+    $G.FillPath($pgb, $glowPath)
+    $pgb.Dispose()
+    $glowPath.Dispose()
+
+    foreach ($shape in $mark.Shapes) {
+        $path = New-MarkGraphicsPath -PathData @($shape.Data) -Scale $k -OffsetX ($cx + $k * ($mark.FitX - 12.0)) -OffsetY ($cy + $k * ($mark.FitY - 12.0))
+        $baseCol = [System.Drawing.ColorTranslator]::FromHtml($shape.Fill)
+        $alphaByte = [int][Math]::Round($shape.Opacity * 255.0)
+        $col = [System.Drawing.Color]::FromArgb($alphaByte, $baseCol.R, $baseCol.G, $baseCol.B)
+        $brush = New-Object System.Drawing.SolidBrush($col)
+        try {
+            $G.FillPath($brush, $path)
+        }
+        finally {
+            $brush.Dispose()
+            $path.Dispose()
+        }
     }
-    $G.FillPolygon([System.Drawing.Brushes]::White, $sun.ToArray())
 }
 
 function New-Canvas {
-    param([int]$Width, [int]$Height)
+    param([int]$Width, [int]$Height, [System.Drawing.Color]$Background = $background)
     $bmp = New-Object System.Drawing.Bitmap($Width, $Height, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
     $g = [System.Drawing.Graphics]::FromImage($bmp)
     $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
     $g.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
-    $g.Clear($background)
+    $g.Clear($Background)
     [pscustomobject]@{ Bitmap = $bmp; Graphics = $g }
 }
 
@@ -147,10 +152,13 @@ $siteIconPath = Join-Path $siteAssetsDir 'icon-512.png'
 Copy-Item -LiteralPath $iconPath -Destination $siteIconPath -Force
 
 $featurePath = Join-Path $playDir 'feature-graphic-1024x500.png'
-Save-Banner -Width 1024 -Height 500 -GlyphX 220 -Unit 6.4 -TextX 420 -MaxFont 120 -Path $featurePath
+Save-Banner -Width 1024 -Height 500 -GlyphX 220 -Unit 7.85 -TextX 420 -MaxFont 120 -Path $featurePath
 
 $socialPath = Join-Path $githubDir 'social-preview-1280x640.png'
-Save-Banner -Width 1280 -Height 640 -GlyphX 275 -Unit 8.2 -TextX 525 -MaxFont 150 -Path $socialPath
+Save-Banner -Width 1280 -Height 640 -GlyphX 275 -Unit 10.06 -TextX 525 -MaxFont 150 -Path $socialPath
+# The share image of the deck pages (web.og-image), the same file; tools/site/build-site.ps1 copies it there as well.
+$siteSocialPath = Join-Path $siteAssetsDir 'social-1280x640.png'
+Copy-Item -LiteralPath $socialPath -Destination $siteSocialPath -Force
 
 # The watch-face half (GOOGLE-PLAY 0.1 rule 25, S0080): every icon of the face is one capture of the face itself,
 # read from watchface/src/main/res/drawable/preview.png, never a drawing of it. Every target is the capture's inscribed
@@ -217,7 +225,7 @@ $watchfaceIconPath = Join-Path $watchfacePlayDir 'icon-512.png'
 Save-FaceIcon -Master $faceMaster -Size 512 -Path $watchfaceIconPath
 
 $watchfaceFeaturePath = Join-Path $watchfacePlayDir 'feature-graphic-1024x500.png'
-$banner = New-Canvas -Width 1024 -Height 500
+$banner = New-Canvas -Width 1024 -Height 500 -Background $faceBackground
 $banner.Graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
 $banner.Graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
 $banner.Graphics.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
@@ -253,7 +261,7 @@ foreach ($entry in $mipmapSizes.GetEnumerator()) {
 }
 $faceMaster.Dispose()
 
-foreach ($path in @($iconPath, $featurePath, $socialPath, $siteIconPath, $watchfaceIconPath, $watchfaceFeaturePath) + $launcherPaths) {
+foreach ($path in @($iconPath, $featurePath, $socialPath, $siteIconPath, $siteSocialPath, $watchfaceIconPath, $watchfaceFeaturePath) + $launcherPaths) {
     $img = [System.Drawing.Image]::FromFile($path)
     Write-Host ("{0}: {1} x {2}, {3} bytes" -f $path.Substring($Root.Length + 1), $img.Width, $img.Height, (Get-Item $path).Length)
     $img.Dispose()

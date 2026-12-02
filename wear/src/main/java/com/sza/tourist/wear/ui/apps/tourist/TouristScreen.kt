@@ -26,7 +26,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.wear.compose.foundation.lazy.ScalingLazyListState
 import androidx.wear.compose.material.ChipDefaults
-import com.sza.tourist.wear.ui.common.WearCommandChip as CompactChip
+import androidx.wear.compose.material.CompactChip
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.PositionIndicator
 import androidx.wear.compose.material.Text
@@ -81,9 +81,17 @@ fun TouristScreen(
     )
 
     // Asked once when the screen opens, not on every recomposition and not again after a refusal.
+    // S4724: if the owner has already granted approximate (coarse) location, do not auto-relaunch the
+    // permission prompt on open just because fine location is still ungranted; the Grant access chip
+    // stays hidden and approximate-location tiles explain what needs precise location.
+    val hasAnyLocationGrant = permissionsState.permissions.any {
+        (it.permission == Manifest.permission.ACCESS_FINE_LOCATION ||
+            it.permission == Manifest.permission.ACCESS_COARSE_LOCATION) &&
+            it !in permissionsState.revokedPermissions
+    }
     var askedOnOpen by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) {
-        if (!askedOnOpen && !permissionsState.allPermissionsGranted) {
+        if (!askedOnOpen && !hasAnyLocationGrant) {
             askedOnOpen = true
             permissionsState.launchMultiplePermissionRequest()
         }

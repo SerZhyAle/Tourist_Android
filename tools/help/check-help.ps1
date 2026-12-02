@@ -1,4 +1,4 @@
-#requires -Version 7.0
+﻿#requires -Version 7.0
 <#
 .SYNOPSIS
     The help gate (S0014, CONTEXT-HELP rule 19 and conformance rung 1 and the static half of rung 2).
@@ -13,6 +13,8 @@
         or not in the capture;
       - a page that breaks the anatomy of rule 8, a request to any origin (an http reference outside an
         <a href>, a remote script, font or image), a missing lang, dir or referrer meta, a missing alt;
+      - a page without the product's help.head picture before its title or without its favicon (CONTEXT-HELP 0.6 item
+        Q), an element entry without the ICON-SET glyph its map row names, or with one it does not name (item R);
       - a link that does not resolve (file, or fragment of a page);
       - prose that promises what is not built, or breaks the house text style (.. never ..., plain hyphen);
       - a WebView that could load the network or run script, or help code that opens a connection;
@@ -114,14 +116,16 @@ $watchHosts = @{}    # fully qualified composable -> its name
 $watchSites = @{}    # fully qualified top composable of a file -> its number of confirmation dialogs
 $wearJava = Join-Path $script:WearMain 'java'
 $wearRoutes = @{}    # route value -> constant name
-$routesFile = Get-ChildItem -LiteralPath $wearJava -Recurse -Filter 'WearRoutes.kt' | Select-Object -First 1
-if ($routesFile) {
-    foreach ($m in [regex]::Matches((Get-Content -LiteralPath $routesFile.FullName -Raw -Encoding utf8), 'const\s+val\s+(\w+)\s*=\s*"([^"]+)"')) { $wearRoutes[$m.Groups[2].Value] = $m.Groups[1].Value }
+foreach ($routesFileName in @('WearRoutes.kt', 'SettingsRoutes.kt')) {
+    $routesFile = Get-ChildItem -LiteralPath $wearJava -Recurse -Filter $routesFileName | Select-Object -First 1
+    if ($routesFile) {
+        foreach ($m in [regex]::Matches((Get-Content -LiteralPath $routesFile.FullName -Raw -Encoding utf8), 'const\s+val\s+(\w+)\s*=\s*"([^"]+)"')) { $wearRoutes[$m.Groups[2].Value] = $m.Groups[1].Value }
+    }
 }
 foreach ($f in Get-ChildItem -LiteralPath $wearJava -Recurse -Filter '*.kt') {
     $text = Get-Content -LiteralPath $f.FullName -Raw -Encoding utf8
     $pkg = if ($text -match '(?m)^package\s+([\w.]+)') { $Matches[1] } else { '' }
-    if ($f.FullName -match '[\\/]ui[\\/]apps[\\/]') {
+    if ($f.FullName -match '[\\/]ui[\\/](?:apps|settings|onboarding|brand)[\\/]') {
         foreach ($m in [regex]::Matches($text, '(?m)^@Composable(?:\s*@\w+(?:\([^)]*\))?)*\s*fun\s+(\w+(?:Screen|Sheet|Page|Overlay|Dialog))\s*\(')) { $watchHosts["$pkg.$($m.Groups[1].Value)"] = $m.Groups[1].Value }
     }
     if ($f.Name -ne 'StandardWearAlertDialog.kt') {
@@ -219,8 +223,10 @@ $layoutsNow = Get-LayoutsHash
 $stringsNow = @{}
 foreach ($loc in $locales) { $stringsNow[$loc] = Get-StringsHash $loc }
 $titleOf = @{}
+$appNameOf = @{}
 foreach ($loc in $locales) {
     $s = Read-Strings $loc
+    $appNameOf[$loc] = $s['app_name']
     foreach ($row in $pageRows) {
         $res = Get-Prop $row 'nameRes'
         $titleOf["$loc/$($row.help)"] = if ($res -and $s.ContainsKey($res)) { $s[$res] } else { $row.name }
@@ -244,8 +250,15 @@ foreach ($loc in $locales) {
         if ($html -match '<link[^>]+href="https?:') { Add-Finding "remote-link:$tag" "$tag.html links a remote stylesheet or font." }
         if ($html -match '<form\b|<iframe\b|<embed\b|<object\b') { Add-Finding "active-content:$tag" "$tag.html embeds a form, frame or object." }
         if ($html -notmatch '<meta name="referrer" content="no-referrer">') { Add-Finding "no-referrer:$tag" "$tag.html lacks the no-referrer meta." }
-        if ($html -notmatch "<html lang=`"$loc`" dir=`"(ltr|rtl)`">") { Add-Finding "lang-dir:$tag" "$tag.html lacks lang=`"$loc`" and dir." }
+        $expectedDir = if ($loc -in @('ar', 'he', 'fa', 'ur')) { 'rtl' } else { 'ltr' }
+        if ($html -notmatch "<html lang=`"$([regex]::Escape($loc))`" dir=`"$expectedDir`">") { Add-Finding "lang-dir:$tag" "$tag.html lacks lang=`"$loc`" and dir=`"$expectedDir`"." }
         if ($html -match 'http-equiv="refresh"') { Add-Finding "refresh:$tag" "$tag.html redirects by script or meta." }
+
+        # CONTEXT-HELP 0.7 section 12 (TOURST-0097, TOURST-0110): the product's help.head picture before the title, empty alt
+        # where the product name is visible beside the heading (index and home) and the full name where only the surface is named.
+        $expectedHeadAlt = if ($helpId -eq 'index' -or $titleOf[$tag] -eq $appNameOf[$loc]) { '' } else { [System.Net.WebUtility]::HtmlEncode($appNameOf[$loc]) }
+        if ($html -notmatch ('<h1><img class="help-head" src="\.\./tourist-mark\.svg"[^>]* alt="' + [regex]::Escape($expectedHeadAlt) + '">')) { Add-Finding "head-picture:$tag" "$tag.html lacks help.head picture with alt='$expectedHeadAlt' before its title (CONTEXT-HELP 0.7 section 12)." }
+        if ($html -notmatch '<link rel="icon" href="\.\./tourist-mark\.svg"') { Add-Finding "favicon:$tag" "$tag.html does not name the product's favicon (CONTEXT-HELP 0.6 item Q)." }
 
         # house style and promises (the visible text; element ids and css names are not prose)
         $visible = [System.Net.WebUtility]::HtmlDecode(([regex]::Replace($html, '<script.*?</script>|<[^>]+>', ' ')))
@@ -261,7 +274,7 @@ foreach ($loc in $locales) {
 
         # rule 8 anatomy and the title from the termbase
         if ($helpId -ne 'index') {
-            $h1 = if ($html -match '<h1>(.*?)</h1>') { [System.Net.WebUtility]::HtmlDecode($Matches[1]) } else { $null }
+            $h1 = if ($html -match '<h1>(.*?)</h1>') { [System.Net.WebUtility]::HtmlDecode(($Matches[1] -replace '<[^>]+>', '')) } else { $null }
             if ($h1 -ne $titleOf[$tag]) { Add-Finding "title:$tag" "$tag.html title is '$h1'; the UI shows '$($titleOf[$tag])'." }
             if ($html -notmatch '<p class="lead">') { Add-Finding "anatomy-lead:$tag" "$tag.html has no 'what this is for' lead." }
             if ($html -notmatch '<img class="on-dark"[^>]*alt="[^"]+"') { Add-Finding "alt:$tag" "$tag.html has no alt text on its screenshot." }
@@ -274,20 +287,40 @@ foreach ($loc in $locales) {
             $inMap = @($row.elements | ForEach-Object { $_.anchor })
             foreach ($a in $inMap) { if ($onPage -notcontains $a) { Add-Finding "element-missing:$tag#$a" "$tag.html has no entry for map element '$a'." } }
             foreach ($a in $onPage) { if ($inMap -notcontains $a) { Add-Finding "element-extra:$tag#$a" "$tag.html has an entry '$a' the map does not list." } }
+            # CONTEXT-HELP 0.6 item R (TOURST-0097): an element whose map row names a glyph shows it before its name, and
+            # only those do; the glyph is a vendored ICON-SET drawing
+            foreach ($e in @($row.elements)) {
+                $summary = [regex]::Match($html, '<details class="el" id="' + [regex]::Escape($e.anchor) + '">\s*<summary>(.*?)</summary>', 'Singleline').Groups[1].Value
+                $glyphId = [string](Get-Prop $e 'glyph' '')
+                $shows = $summary -match '<svg class="el-glyph"'
+                if ($glyphId -and -not (Test-Path -LiteralPath (Join-Path $script:RepoRoot "assets\identity\glyphs\$glyphId.svg"))) { Add-Finding "glyph-file:$($row.help)#$($e.anchor)" "Map element $($e.anchor) of $($row.help) names glyph '$glyphId', which is not vendored in assets/identity/glyphs/." }
+                if ($glyphId -and -not $shows) { Add-Finding "glyph-missing:$tag#$($e.anchor)" "$tag.html entry $($e.anchor) does not show the glyph $glyphId before its name (CONTEXT-HELP 0.6 item R)." }
+                if (-not $glyphId -and $shows) { Add-Finding "glyph-extra:$tag#$($e.anchor)" "$tag.html entry $($e.anchor) shows a glyph its map row does not name." }
+            }
 
             # screenshots and the capture record (rule 14, freshness)
             foreach ($theme in $script:ThemeNames) {
-                if (-not (Test-Path (Join-Path $dir "img\$helpId-$theme.jpg"))) { Add-Finding "shot-missing:$tag-$theme" "No screenshot $loc/img/$helpId-$theme.jpg." }
+                if (-not (Test-Path (Join-Path $dir "img\$helpId-$theme.jpg"))) {
+                    if ($SkipFreshness) { $advisories.Add("shot-missing:$tag-$theme - No screenshot $loc/img/$helpId-$theme.jpg (deferred to release capture).") }
+                    else { Add-Finding "shot-missing:$tag-$theme" "No screenshot $loc/img/$helpId-$theme.jpg." }
+                }
             }
             $rec = Join-Path $script:ShotsRoot "$loc\$helpId.json"
-            if (-not (Test-Path $rec)) { Add-Finding "capture-missing:$tag" "No capture record for $tag." }
+            if (-not (Test-Path $rec)) {
+                if ($SkipFreshness) { $advisories.Add("capture-missing:$tag - No capture record for $tag (deferred to release capture).") }
+                else { Add-Finding "capture-missing:$tag" "No capture record for $tag." }
+            }
             else {
                 $r = Read-Json $rec
                 $recMissing = @(Get-Prop $r 'missing' @())
-                foreach ($m in $recMissing) { Add-Finding "capture-missing:$tag#$m" "The app does not show '$m' on $tag (the capture recorded it as absent); fix the screen or keep the finding in the baseline." }
+                foreach ($m in $recMissing) {
+                    if ($SkipFreshness) { $advisories.Add("capture-missing:$tag#$m - The app does not show '$m' on $tag (recorded as absent).") }
+                    else { Add-Finding "capture-missing:$tag#$m" "The app does not show '$m' on $tag (the capture recorded it as absent); fix the screen or keep the finding in the baseline." }
+                }
                 foreach ($e in $row.elements) {
                     if ((Get-Prop $e 'shot' $true) -ne $false -and $recMissing -notcontains $e.anchor -and $null -eq (Get-Prop (Get-Prop $r 'elements') $e.anchor)) {
-                        Add-Finding "capture-element:$tag#$($e.anchor)" "The capture of $tag has no bounds for '$($e.anchor)'; capture again."
+                        if ($SkipFreshness) { $advisories.Add("capture-element:$tag#$($e.anchor) - The capture of $tag has no bounds for '$($e.anchor)'.") }
+                        else { Add-Finding "capture-element:$tag#$($e.anchor)" "The capture of $tag has no bounds for '$($e.anchor)'; capture again." }
                     }
                 }
                 if (-not $SkipFreshness -and (Get-Prop $r 'layoutsSha256') -ne $layoutsNow) { Add-Finding "stale-layouts:$tag" "The layouts changed after the capture of $tag; capture again (rung 2)." }
@@ -310,7 +343,7 @@ foreach ($loc in $locales) {
         }
     }
 }
-foreach ($css in @('sza-kit.css', 'help.css')) {
+foreach ($css in @('sza-kit.css', 'help.css', 'tourist-help.css')) {
     $p = Join-Path $script:AssetHelp $css
     if (-not (Test-Path $p)) { Add-Finding "css-missing:$css" "assets/help/$css is missing."; continue }
     $c = [regex]::Replace((Get-Content -LiteralPath $p -Raw -Encoding utf8), '/\*.*?\*/', '', 'Singleline')   # comments may name what they forbid

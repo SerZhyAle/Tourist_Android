@@ -99,7 +99,13 @@ function Get-JournalTicketIds {
     # 'TicketIds' because it is null" instead of judging the rows.
     $ids = [System.Collections.Generic.HashSet[string]]::new()
     if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { return , $ids }
-    foreach ($m in [regex]::Matches((Get-Content -LiteralPath $file -Raw -Encoding UTF8), '"id"\s*:\s*"(S\d{4})"')) { [void]$ids.Add($m.Groups[1].Value) }
+    # Two id shapes name a ticket since the prefix migration (S0095): TOURST-nnnn, and the Snnnn it was called before,
+    # kept in the row's formerIds; a closed ticket keeps its Snnnn as its id.
+    $text = Get-Content -LiteralPath $file -Raw -Encoding UTF8
+    foreach ($m in [regex]::Matches($text, '"id"\s*:\s*"((?:TOURST-|S)\d{4})"')) { [void]$ids.Add($m.Groups[1].Value) }
+    foreach ($list in [regex]::Matches($text, '"formerIds"\s*:\s*\[([^\]]*)\]')) {
+        foreach ($m in [regex]::Matches($list.Groups[1].Value, '(?:TOURST-|S)\d{4}')) { [void]$ids.Add($m.Value) }
+    }
     return , $ids
 }
 
@@ -153,7 +159,7 @@ function Test-ParityRow {
         'gap' {
             $ticket = [string](Get-Prop $Row 'ticket')
             if (-not $ticket) { $p.Add('gap row names no ticket') }
-            elseif ($ticket -notmatch '^S\d{4}$') { $p.Add("ticket '$ticket' is not an Sxxxx id") }
+            elseif ($ticket -notmatch '^(?:TOURST-|S)\d{4}$') { $p.Add("ticket '$ticket' is not a TOURST-nnnn or Snnnn id") }
             elseif (-not $TicketIds.Contains($ticket)) { $p.Add("ticket '$ticket' is not in the journal") }
         }
     }

@@ -31,7 +31,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.sza.tourist.wear.ui.common.WearCommandChip as Chip
+import androidx.wear.compose.material.Chip
 import androidx.wear.compose.material.ChipDefaults
 import androidx.wear.compose.material.Text
 import com.sza.tourist.wear.R
@@ -59,7 +59,7 @@ fun WearActionButton(
     modifier: Modifier = Modifier
 ) {
     val textAlign = if (action.icon == null) TextAlign.Center else TextAlign.Start
-    val textModifier = Modifier
+    val textModifier = if (action.icon == null) Modifier.fillMaxWidth() else Modifier
     Chip(
         onClick = action.onClick,
         enabled = action.enabled,
@@ -186,7 +186,25 @@ fun WearActionColumn(
     onDismiss: (() -> Unit)? = null,
     scrollState: ScrollState = rememberScrollState()
 ) {
-    WearActionCloud(actions, modifier, header, onDismiss, scrollState)
+    WearActionSquare(
+        modifier = modifier,
+        header = header,
+        onDismiss = onDismiss,
+        scrollState = scrollState
+    ) {
+        Column(
+            modifier = Modifier.width(IntrinsicSize.Min),
+            verticalArrangement = Arrangement.spacedBy(BUTTON_GAP),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            actions.forEach { action ->
+                WearActionButton(
+                    action = action,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
+    }
 }
 
 /**
@@ -219,4 +237,4 @@ fun WearActionCloud(
     }
 }
 
-private val BUTTON_GAP = 8.dp
+private val BUTTON_GAP = 6.dp

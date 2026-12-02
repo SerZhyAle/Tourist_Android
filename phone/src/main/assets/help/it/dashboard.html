@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="it" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Guida - Pannello Turista</title>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sza-kit.css">
+<link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
+</head>
+<body class="help">
+<main class="container">
+<nav class="help-crumbs" aria-label="Indice della guida">
+  <a href="index.html">Indice della guida</a><span class="sep" aria-hidden="true">/</span><span>Pannello Turista</span>
+</nav>
+<header class="hero">
+  <p class="kicker">Guida alla schermata</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="Turista">Pannello Turista</h1>
+  <p class="lead">Tourist si apre sul pannello principale con accesso rapido a <b>Torce</b>, <b>Segnale SOS</b>, <b>Cronometro</b> e <b>Impostazioni</b>. Una lettura appare in grande sulla scheda grande e le altre stanno sotto come riquadri. Sono letture dei sensori del telefono, non uno strumento certificato. Indietro da qualsiasi programma riporta qui.</p>
+</header>
+<figure class="shot">
+  <div class="frame">
+    <img class="on-dark" src="../en/img/dashboard-dark.jpg" width="540" height="1200" alt="La schermata Pannello Turista: la riga delle scorciatoie con Torce, Cronometro e Impostazioni, la scheda grande con Velocit&#224; e il suo pulsante di azzeramento, la griglia di riquadri pi&#249; piccoli sotto, i pulsanti Mappa, Condividi, Azzera percorso e Segnale SOS in basso e il pulsante di guida in alto a destra.">
+    <img class="on-light" src="../en/img/dashboard-light.jpg" width="540" height="1200" alt="">
+      <a class="pin" style="--x:91.06%;--y:22.12%" href="#e-hero" aria-label="4, La scheda grande">4</a>
+      <a class="pin" style="--x:91.2%;--y:15.88%" href="#e-hero-reset" aria-label="5, Ripristina">5</a>
+      <a class="pin" style="--x:93%;--y:37.29%" href="#e-tiles" aria-label="6, La griglia dei riquadri">6</a>
+      <a class="pin" style="--x:10.79%;--y:94.08%" href="#e-map" aria-label="7, Mappa">7</a>
+      <a class="pin" style="--x:31.3%;--y:94.08%" href="#e-share" aria-label="8, Condividi">8</a>
+      <a class="pin" style="--x:55.6%;--y:94.08%" href="#e-reset-trip" aria-label="9, Azzera percorso">9</a>
+      <a class="pin" style="--x:83.19%;--y:94.08%" href="#e-sos" aria-label="10, Segnale SOS">10</a>
+      <a class="pin" style="--x:94.12%;--y:8.79%" href="#e-help" aria-label="11, Guida (F1)">11</a>
+  </div>
+  <figcaption>Contenuto dimostrativo. Seleziona un numero per leggere la descrizione di quella parte della schermata.</figcaption>
+</figure>
+<h2>In questo ordine</h2>
+<ol class="order">
+  <li>Se in cima compare la scheda <a class="ref" href="#e-permission">12</a>, premi <b>Consenti</b> (o <b>Apri impostazioni</b>) al suo interno: senza questo accesso il pannello non pu&#242; leggere posizione n&#233; passi.</li>
+  <li>Leggi la scheda grande <a class="ref" href="#e-hero">4</a>: mostra una lettura in grande, all&#39;inizio <b>Velocit&#224;</b>; toccala su <b>Coordinate</b> per copiare la posizione o su <b>Contatore</b> per aprire il contatore.</li>
+  <li>Scorri la griglia <a class="ref" href="#e-tiles">6</a> e tocca il riquadro che vuoi leggere in grande: prender&#224; il posto della scheda grande.</li>
+  <li>Usa <a class="ref" href="#e-lights">1</a>, <a class="ref" href="#e-stopwatch">2</a> e <a class="ref" href="#e-settings">3</a> sopra la scheda grande per aprire <b>Torce</b>, <b>Cronometro</b> o <b>Impostazioni</b>; Indietro riporta qui.</li>
+  <li>Il pulsante <b>Mappa</b> <a class="ref" href="#e-map">7</a> ti mostra in un&#39;app di mappe, <b>Condividi</b> <a class="ref" href="#e-share">8</a> passa la posizione come testo; entrambi escono dall&#39;app.</li>
+  <li>All&#39;inizio di una nuova tratta premi <b>Azzera percorso</b> <a class="ref" href="#e-reset-trip">9</a>, o il pulsante di azzeramento <a class="ref" href="#e-hero-reset">5</a> sulla scheda grande, cos&#236; il percorso riparte da zero.</li>
+  <li>Premi <b>Segnale SOS</b> <a class="ref" href="#e-sos">10</a> quando devi farti notare; premi <a class="ref" href="#e-help">11</a> per rileggere questa pagina.</li>
+</ol>
+<h2>Gli elementi</h2>
+<div class="elements">
+  <details class="el" id="e-lights">
+    <summary><span class="mk">1</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7,2v11h3v9l7,-12h-4l4,-8z" fill="currentColor"/></svg><span class="name">Torce</span><span class="one">Torce subacquea tattile, schermo e fotocamera.</span></span></summary>
+    <div class="full">
+      <p>Apre le luci: la torcia subacquea che i tocchi bagnati non spengono, la torcia frontale che trasforma lo schermo in lampada e la torcia della fotocamera.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Scegli la luce adatta al momento: la torcia subacquea per pioggia e fiumi, la frontale per leggere una mappa, la fotocamera per il fascio pi&#249; intenso.</dd>
+        <dt>Avanti</dt><dd>Ogni luce si apre nella propria schermata; la pagina <b>Torce</b> spiega come uscire da ciascuna.</dd>
+        <dt>Annulla</dt><dd>Aprire l&#39;elenco non accende alcuna luce; Indietro riporta qui.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-stopwatch">
+    <summary><span class="mk">2</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15,1H9v2h6V1zM11,14h2V8h-2V14zM19.03,7.39l1.42,-1.42c-0.43,-0.51 -0.9,-0.99 -1.41,-1.41l-1.42,1.42C16.07,4.74 14.12,4 12,4c-4.97,0 -9,4.03 -9,9s4.02,9 9,9 9,-4.03 9,-9c0,-2.12 -0.74,-4.07 -1.97,-5.61zM12,20c-3.87,0 -7,-3.13 -7,-7s3.13,-7 7,-7 7,3.13 7,7 -3.13,7 -7,7z" fill="currentColor"/></svg><span class="name">Cronometro</span><span class="one">Un cronometro per pi&#249; persone contemporaneamente.</span></span></summary>
+    <div class="full">
+      <p>Apre il cronometro, che misura pi&#249; partecipanti fianco a fianco, con giri, risultati e musica facoltativa.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>&#200; adatto a una corsa, una staffetta o qualsiasi caso in cui pi&#249; persone abbiano bisogno del tempo.</dd>
+        <dt>Avanti</dt><dd>Il conteggio inizia per tutti appena si apre la schermata; ciascun partecipante ha i propri pulsanti giro e stop, e il gruppo pu&#242; essere fermato o azzerato insieme.</dd>
+        <dt>Annulla</dt><dd>Uscire con Indietro riporta qui e cancella i tempi; <b>Azzera tutto</b> riparte subito da capo.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-settings">
+    <summary><span class="mk">3</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94c0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35C8.66,5.59 8.12,5.92 7.63,6.29L5.24,5.33c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6s3.6,1.62 3.6,3.6S13.98,15.6 12,15.6z" fill="currentColor"/></svg><span class="name">Impostazioni</span><span class="one">Impostazioni dell&#39;applicazione.</span></span></summary>
+    <div class="full">
+      <p>Apre tema colore, lingua, unit&#224;, schermo acceso e Informazioni. Lingua, unit&#224; e schermo acceso si applicano subito; cambiare il tema colore chiede di riavviare l&#39;app.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Regola aspetto, lingua e unit&#224; di misura oppure apri Informazioni ed esporta la diagnostica.</dd>
+        <dt>Annulla</dt><dd>Indietro riporta al pannello.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-hero">
+    <summary><span class="mk">4</span><span><span class="name">La scheda grande</span><span class="one">Il riquadro scelto, in caratteri grandi.</span></span></summary>
+    <div class="full">
+      <p>Mostra un riquadro in grande, all&#39;inizio <b>Velocit&#224;</b>. Su <b>Bussola</b> la scheda disegna una rosa dei venti che ruota mentre ruoti il telefono, con rotta in gradi, punto cardinale e una riga con la precisione del sensore e <b>Nord magnetico</b>; appena il telefono ottiene la posizione, la riga aggiunge la rotta vera. Il riquadro <b>Campo magnetico</b> mostra anche la pressione atmosferica in millibar accanto allo stato del sensore se il telefono ha il barometro. Il riquadro <b>Giroscopio</b> disegna un telefono 3D che ruota insieme al tuo, con la velocit&#224; di rotazione in gradi al secondo; legge i sensori di movimento solo mentre &#232; sulla scheda grande.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Metti qui la lettura che controlli spesso, cos&#236; basta un colpo d&#39;occhio.</dd>
+        <dt>Avanti</dt><dd>Toccare la scheda copia le coordinate negli appunti quando mostra <b>Coordinate</b> e c&#39;&#232; una posizione, e apre il contatore quando mostra <b>Contatore</b>; su ogni altro riquadro il tocco non fa nulla.</dd>
+        <dt>Annulla</dt><dd>Un tocco non modifica alcun dato. La scelta non resta salvata: il pannello si apre ogni volta con <b>Velocit&#224;</b>.</dd>
+      </dl>
+      <div class="note"><span class="tag">Suggerimento</span><p>Su <b>Cronometro</b> la scheda ha i propri pulsanti: <b>Avvia</b> (diventa <b>Ferma</b> mentre scorre il tempo), <b>Azzera</b> e <b>Apri cronometro</b>. I primi due misurano una persona; l&#39;ultimo apre il cronometro completo per pi&#249; persone.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-hero-reset">
+    <summary><span class="mk">5</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(12 12) translate(-10.55 -12)"><path d="M14,12c0,-1.1 -0.9,-2 -2,-2s-2,0.9 -2,2 0.9,2 2,2 2,-0.9 2,-2zM12,3c-4.97,0 -9,4.03 -9,9L0,12l4,4 4,-4L5,12c0,-3.87 3.13,-7 7,-7s7,3.13 7,7 -3.13,7 -7,7c-1.51,0 -2.91,-0.49 -4.06,-1.3l-1.42,1.44C8.04,20.3 9.94,21 12,21c4.97,0 9,-4.03 9,-9s-4.03,-9 -9,-9z" fill="currentColor"/></g></svg><span class="name">Ripristina</span><span class="one">Ricomincia il percorso o il conteggio passi.</span></span></summary>
+    <div class="full">
+      <p>Compare solo quando la scheda grande mostra un riquadro del percorso: <b>Velocit&#224;</b>, <b>Distanza del percorso</b>, <b>Tempo sul percorso</b>, <b>Tempo in movimento</b>, <b>Salita</b>, <b>Velocit&#224; media</b> o <b>Passi</b>. Su <b>Passi</b> azzera solo i passi; sugli altri azzera l&#39;intero percorso: distanza, tempo totale e in movimento, salita e discesa, velocit&#224; media e massima.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Usalo all&#39;inizio di una nuova tratta affinch&#233; i dati descrivano solo quella tratta.</dd>
+        <dt>Avanti</dt><dd>I valori del percorso tornano a zero e ripartono dalla lettura successiva; i passi ripartono da zero al prossimo passo rilevato dal telefono.</dd>
+        <dt>Annulla</dt><dd>No. Non chiede conferma e l&#39;azzeramento non si pu&#242; annullare.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-tiles">
+    <summary><span class="mk">6</span><span><span class="name">La griglia dei riquadri</span><span class="one">Tutte le altre letture, un riquadro ciascuna.</span></span></summary>
+    <div class="full">
+      <p>Una griglia di riquadri pi&#249; piccoli, due per riga, uno per ogni lettura non sulla scheda grande: per esempio altitudine, bussola, coordinate, satelliti, passi, dati del percorso, orari solari e meteo. Toccare un riquadro lo sposta sulla scheda grande.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Tutto ci&#242; che il pannello legge sta in un&#39;unica pagina scorrevole, senza menu da aprire per cercare un dato.</dd>
+        <dt>Avanti</dt><dd>Il riquadro toccato prende il posto della scheda grande e il precedente torna nella griglia.</dd>
+        <dt>Annulla</dt><dd>Nulla cambia n&#233; va perso; tocca il riquadro precedente per riportarlo su.</dd>
+      </dl>
+      <div class="note"><span class="tag">Suggerimento</span><p>I riquadri di cui il telefono non possiede il sensore sono omessi. I riquadri meteo - come <b>Meteo</b>, <b>Vento</b> e <b>Umidit&#224;</b> - richiedono Internet e posizione: l&#39;app invia le tue coordinate al servizio Open-Meteo per ottenerli.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-map">
+    <summary><span class="mk">7</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5,3l-0.16,0.03L15,5.1 9,3 3.36,4.9c-0.21,0.07 -0.36,0.25 -0.36,0.48V20.5c0,0.28 0.22,0.5 0.5,0.5l0.16,-0.03L9,18.9l6,2.1 5.64,-1.9c0.21,-0.07 0.36,-0.25 0.36,-0.48V3.5c0,-0.28 -0.22,-0.5 -0.5,-0.5zM15,19l-6,-2.11V5l6,2.11V19z" fill="currentColor"/></svg><span class="name">Mappa</span><span class="one">Ti mostra su una mappa.</span></span></summary>
+    <div class="full">
+      <p>Passa la tua posizione a un&#39;app di mappe sul telefono; se nessuna pu&#242; aprirla, apre un link cartografico web nel browser. Entrambi escono da questa app, e finch&#233; non c&#39;&#232; una posizione l&#39;app di mappe si apre senza il tuo punto.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Usalo per vedere dove sei su una mappa.</dd>
+        <dt>Avanti</dt><dd>L&#39;app di mappe (o il browser) si apre davanti a questa app, che resta aperta dietro.</dd>
+        <dt>Annulla</dt><dd>Aprire una mappa non modifica nulla in questa app.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-share">
+    <summary><span class="mk">8</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18,16.08c-0.76,0 -1.44,0.3 -1.96,0.77L8.91,12.7c0.05,-0.23 0.09,-0.46 0.09,-0.7s-0.04,-0.47 -0.09,-0.7l7.05,-4.11c0.54,0.5 1.25,0.81 2.04,0.81 1.66,0 3,-1.34 3,-3s-1.34,-3 -3,-3 -3,1.34 -3,3c0,0.24 0.04,0.47 0.09,0.7L8.04,9.81C7.5,9.31 6.79,9 6,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3c0.79,0 1.5,-0.31 2.04,-0.81l7.12,4.16c-0.05,0.21 -0.08,0.43 -0.08,0.65 0,1.61 1.31,2.92 2.92,2.92 1.61,0 2.92,-1.31 2.92,-2.92s-1.31,-2.92 -2.92,-2.92z" fill="currentColor"/></svg><span class="name">Condividi</span><span class="one">Passa la tua posizione come testo.</span></span></summary>
+    <div class="full">
+      <p>Inserisce le coordinate e un link di mappa web nella scheda di condivisione del sistema, dove scegli la destinazione. Finch&#233; non c&#39;&#232; una posizione il pulsante mostra solo un breve messaggio e non condivide nulla.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Usalo per far sapere a qualcuno dove sei.</dd>
+        <dt>Avanti</dt><dd>Scegli un destinatario nella condivisione: l&#39;app di per s&#233; non invia nulla.</dd>
+        <dt>Annulla</dt><dd>Indietro chiude la scheda e nulla esce; ci&#242; che hai gi&#224; inviato da un&#39;altra app non pu&#242; essere richiamato da qui.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-reset-trip">
+    <summary><span class="mk">9</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(12 12) translate(-10.55 -12)"><path d="M14,12c0,-1.1 -0.9,-2 -2,-2s-2,0.9 -2,2 0.9,2 2,2 2,-0.9 2,-2zM12,3c-4.97,0 -9,4.03 -9,9L0,12l4,4 4,-4L5,12c0,-3.87 3.13,-7 7,-7s7,3.13 7,7 -3.13,7 -7,7c-1.51,0 -2.91,-0.49 -4.06,-1.3l-1.42,1.44C8.04,20.3 9.94,21 12,21c4.97,0 9,-4.03 9,-9s-4.03,-9 -9,-9z" fill="currentColor"/></g></svg><span class="name">Azzera percorso</span><span class="one">Ricomincia il percorso da zero.</span></span></summary>
+    <div class="full">
+      <p>Azzera l&#39;intero percorso, non solo la distanza - tempo totale e in movimento, salita e discesa, velocit&#224; media e massima - qualunque cosa mostri la scheda grande. L&#39;unica eccezione &#232; <b>Passi</b>: quando la scheda grande lo mostra, questo pulsante azzera solo i passi.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Premilo quando parti per una nuova tratta, cos&#236; i dati contano solo quella tratta.</dd>
+        <dt>Avanti</dt><dd>I valori del percorso tornano a zero e riprendono dalla lettura successiva; i passi ripartono da zero appena il telefono rileva un nuovo passo.</dd>
+        <dt>Annulla</dt><dd>No. Non chiede conferma e l&#39;azzeramento non si pu&#242; annullare.</dd>
+      </dl>
+      <div class="note"><span class="tag">Suggerimento</span><p>Il percorso si conserva tra le visite e dopo i riavvii dell&#39;app, e cresce solo finch&#233; il pannello &#232; aperto. Questo pulsante e l&#39;azzeramento sulla scheda grande sono i modi per ricominciarlo.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-sos">
+    <summary><span class="mk">10</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4,5h16c1.1,0 2,0.9 2,2v10c0,1.1 -0.9,2 -2,2H4c-1.1,0 -2,-0.9 -2,-2V7c0,-1.1 0.9,-2 2,-2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8,9.6c-0.3,-0.6 -0.9,-1 -1.7,-1 -1,0 -1.7,0.6 -1.7,1.4 0,1.9 3.5,1.2 3.5,3.2 0,0.9 -0.8,1.5 -1.8,1.5 -0.8,0 -1.5,-0.4 -1.8,-1.1M12,8.6c1.1,0 1.8,1.2 1.8,2.9s-0.7,2.9 -1.8,2.9 -1.8,-1.2 -1.8,-2.9 0.7,-2.9 1.8,-2.9zM19.4,9.6c-0.3,-0.6 -0.9,-1 -1.7,-1 -1,0 -1.7,0.6 -1.7,1.4 0,1.9 3.5,1.2 3.5,3.2 0,0.9 -0.8,1.5 -1.8,1.5 -0.8,0 -1.5,-0.4 -1.8,-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="name">Segnale SOS</span><span class="one">Apre la schermata SOS.</span></span></summary>
+    <div class="full">
+      <p>Apre la schermata SOS. Il segnale <b>si avvia appena si apre quella schermata</b>: sirena e strobo ripetono il segnale Morse SOS, e un orologio associato segnala anche se a portata. Suona e lampeggia; non chiama nessuno e non invia messaggi.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Usalo quando devi farti notare. Il pulsante resta fissato in basso nella schermata iniziale cos&#236; il segnale &#232; sempre a un tocco.</dd>
+        <dt>Avanti</dt><dd>Il segnale continua finch&#233; non premi <b>Ferma il segnale</b> o esci con Indietro; la pagina <b>Segnale di emergenza SOS</b> lo spiega.</dd>
+        <dt>Annulla</dt><dd><b>Ferma il segnale</b> ferma subito il segnale.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-help">
+    <summary><span class="mk">11</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">Guida (F1)</span><span class="one">Apre questa pagina.</span></span></summary>
+    <div class="full">
+      <p>Il pulsante di guida nell&#39;angolo in alto a destra apre questa pagina senza uscire dall&#39;app.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Spiega il pannello con un&#39;immagine, senza rete.</dd>
+        <dt>Annulla</dt><dd>Aprirla non cambia nulla; Indietro la chiude.</dd>
+        <dt>Scorciatoia</dt><dd><kbd>F1</kbd> su una tastiera collegata fa lo stesso.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-permission">
+    <summary><span class="mk">12</span><span><span class="name">Permesso richiesto</span> <span class="pill">Mostrato solo quando serve</span><span class="one">Chiede l&#39;accesso mancante al pannello.</span></span></summary>
+    <div class="full">
+      <p>Una scheda in cima allo schermo che appare solo se manca un accesso: prima la posizione, poi l&#39;attivit&#224; fisica per il conteggio passi (solo sui telefoni che contano i passi). Spiega cosa resta non disponibile e propone <b>Consenti</b>; quando il sistema non mostra pi&#249; la richiesta, il pulsante indica <b>Apri impostazioni</b>.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Senza posizione il pannello non pu&#242; mostrare velocit&#224;, altitudine, coordinate e orari solari, e senza attivit&#224; fisica non conta i passi; la scheda indica quale accesso manca.</dd>
+        <dt>Avanti</dt><dd><b>Consenti</b> apre la finestra di sistema; <b>Apri impostazioni</b> apre la pagina dell&#39;app nelle impostazioni di sistema uscendo da questa app. Concesso l&#39;accesso e tornato sul pannello, la scheda scompare.</dd>
+        <dt>Annulla</dt><dd>Puoi revocare l&#39;accesso pi&#249; tardi nelle impostazioni di sistema; la scheda allora ritorna.</dd>
+      </dl>
+      <div class="note"><span class="tag">Suggerimento</span><p>Il pannello funziona anche con posizione approssimativa: le letture sono meno precise, e satelliti e orari solari appaiono solo con posizione precisa. La posizione viene letta solo mentre questa schermata &#232; aperta, mai in background.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-watch">
+    <summary><span class="mk">13</span><span><span class="name">L&#39;orologio</span> <span class="pill">Sull&#39;orologio</span><span class="one">L&#39;orologio si apre sull&#39;elenco programmi e integra pannello proprio, impostazioni, guida iniziale, riquadro Programmi, complicazioni di avvio sul quadrante e blocco schermo.</span></span></summary>
+    <div class="full">
+      <p>All&#39;avvio a freddo l&#39;orologio mostra brevemente la prima schermata con il marchio e al primo avvio dopo una nuova installazione esegue il percorso <b>Benvenuto</b>, spiegando e chiedendo passo passo posizione, sensori corporei (nelle edizioni fuori dal Play Store), attivit&#224; fisica e notifiche, con <b>Salta tutto</b> e Indietro per tornare indietro di una pagina; gli avvii successivi lo saltano. L&#39;app si apre poi su un elenco intitolato <b>App</b> con una riga per ogni programma - <b>Turista</b>, <b>Torcia d&#39;acqua</b>, <b>SOS</b> e <b>Cronometro</b> - seguita da <b>Impostazioni</b> per Schermo, Altro, Permessi e <b>Informazioni</b>. L&#39;ultimo programma aperto sale in cima all&#39;elenco per riaprirlo in un tocco. Nel carosello dei riquadri dell&#39;orologio, <b>Programmi</b> mostra ogni programma disponibile su una piastra colorata abbinata all&#39;elenco e aggiunge una barra per riaprire il cronometro mentre &#232; attivo. Su qualsiasi quadrante che accetti complicazioni (inclusi gli slot di Tourist Watch Face), quattro sorgenti di avvio - <b>Turista</b>, <b>Torcia d&#39;acqua</b>, <b>SOS</b> e <b>Cronometro</b> - compaiono nel selettore di sistema per aprire quel programma in un tocco. L&#39;app dell&#39;orologio funziona senza il telefono. La prima volta che l&#39;app del telefono parte dal launcher con un orologio collegato, un dialogo propone di installare Tourist sull&#39;orologio e ottenere il quadrante Tourist (aprendo la pagina dello store sull&#39;orologio, o sul telefono se nessun orologio o store risponde); il dialogo appare una sola volta, e <b>Scarica il quadrante</b> nella pagina <b>Informazioni</b> delle Impostazioni riapre la scheda del quadrante. Sull&#39;orologio, <b>Turista</b> &#232; il pannello in piccolo: una scheda grande con la lettura scelta, i chip <b>Azzera percorso</b>, <b>Azzera passi</b>, <b>Atleta</b> e <b>SOS</b>, poi riquadri per le altre letture fino a <b>Cronometro</b> e <b>Contatore</b>. Toccare un riquadro lo porta nella scheda grande e <b>Atleta</b> passa a una scheda ad alto contrasto con cifre grandi per leggere in movimento. Le letture provengono dai sensori e dal GPS dell&#39;orologio; il meteo arriva tramite il telefono associato. All&#39;apertura l&#39;orologio chiede posizione e attivit&#224;, e frequenza cardiaca nell&#39;edizione fuori dallo store; finch&#233; la posizione non &#232; concessa resta in cima il chip <b>Concedi accesso</b>. La posizione &#232; letta solo mentre la schermata &#232; aperta.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Avviare un programma o leggere velocit&#224;, direzione e percorso al polso con il telefono nello zaino o fuori portata, mantenendo stabile la lettura con polso bagnato o in movimento.</dd>
+        <dt>Avanti</dt><dd><b>SOS</b> apre la schermata SOS dell&#39;orologio e i riquadri <b>Cronometro</b> e <b>Contatore</b> aprono quei programmi; le pagine SOS, cronometro e contatore li descrivono.</dd>
+        <dt>Annulla</dt><dd>La freccia <b>Indietro</b> sul bordo sinistro di pannello, contatore e <b>Informazioni</b>, o lo scorrimento Indietro dell&#39;orologio, riporta a <b>App</b>; il pulsante luna <b>Schermo spento</b> sul bordo destro spegne lo schermo per risparmiare batteria (un solo tocco sullo schermo scuro mostra brevemente ora, data e un anello bussola a piena luminosit&#224;; <b>Tocca due volte, tieni premuto o usa il tasto dell&#39;orologio per riattivare lo schermo</b>). Su <b>App</b>, il controllo sinistro <b>Esci dall&#39;app</b> chiude l&#39;app - o diventa <b>Riduci a icona in background</b> mentre il cronometro scorre - e la luna a destra manda l&#39;app in background. Con il blocco attivo non &#232; disegnato alcun controllo laterale, e il blocco si toglie solo tenendo premuto un tasto dell&#39;orologio, premendolo tre volte in rapida successione o lasciando la schermata con un tasto dell&#39;orologio; uno scorrimento Indietro o una singola pressione breve non cambiano nulla. <b>Azzera percorso</b> e <b>Azzera passi</b> non chiedono conferma e non si possono annullare, come sul telefono.</dd>
+      </dl>
+      <div class="note"><span class="tag">Suggerimento</span><p>Il controllo <b>Blocca</b> sulla scheda grande blocca lo schermo: ogni tocco e ogni rotazione di ghiera o corona &#232; ignorato cos&#236; che un polso bagnato o sudato non cambi nulla mentre le letture restano vive, e il suggerimento <b>Bloccato. Scorri indietro 3 volte in fretta per sbloccare</b> spiega come uscire. I riquadri battito cardiaco e temperatura corporea sono sull&#39;orologio solo nell&#39;edizione installata fuori dallo store; l&#39;edizione da Google Play mostra tutte le altre letture.</p></div>
+    </div>
+  </details>
+</div>
+<h2>Correlati</h2>
+<ul class="related">
+  <li><a href="lights.html"><b>Torce</b><span class="pill">Schermata</span><small>Le tre luci e come uscire da ciascuna.</small></a></li>
+  <li><a href="sos.html"><b>Segnale di emergenza SOS</b><span class="pill">Schermata</span><small>Cosa fa il segnale e come fermarlo.</small></a></li>
+  <li><a href="stopwatch.html"><b>Cronometro</b><span class="pill">Schermata</span><small>Il cronometro per pi&#249; persone, aperto dalla scorciatoia o dal riquadro <b>Cronometro</b>.</small></a></li>
+  <li><a href="counter.html"><b>Contatore</b><span class="pill">Schermata</span><small>Il contatore aperto dal riquadro <b>Contatore</b>.</small></a></li>
+  <li><a href="settings.html"><b>Impostazioni</b><span class="pill">Schermata</span><small>Tema, lingua, unit&#224;, schermo acceso e Informazioni.</small></a></li>
+  <li><a href="index.html"><b>Indice della guida</b><small>Indietro riporta alla schermata precedente.</small></a></li>
+</ul>
+<footer class="help-foot">
+  <span>Acquisito con Turista 2.61.1171.551, 2026-11-17.</span>
+  <a href="index.html">Indice della guida</a>
+</footer>
+</main>
+</body>
+</html>

@@ -58,16 +58,32 @@
                     android:textColor="?attr/colorOnSurfaceVariant"
                     tools:text="@string/tourist_counter_start_label" />
 
-                <com.sza.tourist.ui.common.widget.CommandFlowLayout
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/margin_normal">
 
+                    <androidx.constraintlayout.helper.widget.Flow
+                        android:id="@+id/flowCounterSteps"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        app:constraint_referenced_ids="btnMinusOne,btnPlusOne"
+                        app:flow_wrapMode="chain"
+                        app:flow_horizontalStyle="packed"
+                        app:flow_horizontalBias="0"
+                        app:flow_verticalAlign="top"
+                        app:flow_horizontalGap="@dimen/token_spacing_8"
+                        app:flow_verticalGap="@dimen/token_spacing_8"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnMinusOne"
-                        style="@style/Widget.Tourist.Button.Tonal"
+                        style="@style/Widget.Tourist.Button.Command.Tonal"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_height="@dimen/tourist_counter_plus_height"
                         android:contentDescription="@string/tourist_counter_minus_one_description"
                         android:focusable="true"
                         android:nextFocusRight="@id/btnPlusOne"
@@ -77,8 +93,7 @@
                         android:id="@+id/btnPlusOne"
                         style="@style/Widget.Tourist.Button.Filled"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/margin_normal"
+                        android:layout_height="@dimen/tourist_counter_plus_height"
                         android:contentDescription="@string/tourist_counter_plus_one_description"
                         android:focusable="true"
                         android:nextFocusLeft="@id/btnMinusOne"
@@ -87,16 +102,16 @@
 
                         <requestFocus />
                     </com.google.android.material.button.MaterialButton>
-                </com.sza.tourist.ui.common.widget.CommandFlowLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.sza.tourist.ui.common.widget.SettingsCheckboxRow
+                <com.sza.tourist.ui.common.widget.SettingsToggleRow
                     android:id="@+id/switchExtraSteps"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/margin_normal"
                     android:focusable="true"
-                    app:scr_icon="@drawable/ic_add"
-                    app:scr_title="@string/tourist_counter_extra_steps" />
+                    app:str_icon="@drawable/ic_add"
+                    app:str_title="@string/tourist_counter_extra_steps" />
 
                 <include
                     android:id="@+id/extraSteps"
@@ -114,9 +129,25 @@
                 android:layout_weight="1"
                 android:orientation="vertical">
 
-                <com.sza.tourist.ui.common.widget.CommandFlowLayout
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
+
+                    <androidx.constraintlayout.helper.widget.Flow
+                        android:id="@+id/flowCounterValueActions"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        app:constraint_referenced_ids="btnStartValue,btnReset"
+                        app:flow_wrapMode="chain"
+                        app:flow_horizontalStyle="packed"
+                        app:flow_horizontalBias="0"
+                        app:flow_verticalAlign="top"
+                        app:flow_horizontalGap="@dimen/token_spacing_8"
+                        app:flow_verticalGap="@dimen/token_spacing_8"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnStartValue"
@@ -131,10 +162,9 @@
                         style="@style/Widget.Tourist.Button.Command"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/margin_normal"
                         android:focusable="true"
                         android:text="@string/tourist_counter_reset" />
-                </com.sza.tourist.ui.common.widget.CommandFlowLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <include
                     android:id="@+id/history"

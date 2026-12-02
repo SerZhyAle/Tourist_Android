@@ -69,12 +69,31 @@ object HelpResolver {
 
     /**
      * Rule 13: a page exists in every shipped locale and is chosen by the application's language, falling
-     * back to the source language and never to a missing page.
+     * back to the source language and never to a missing page. Matches exact BCP-47 tags (e.g. `zh-Hans`),
+     * script/region prefixes (`zh-Hans-CN` -> `zh-Hans`), base language (`ru-RU` -> `ru`), and simplified
+     * Chinese (`zh`, `zh-CN`, `zh-SG`) before falling back to [sourceLocale].
      */
     fun chooseLocale(available: Set<String>, languageTag: String, sourceLocale: String): String {
-        val language = languageTag.substringBefore('-').substringBefore('_').lowercase()
-        return if (language in available) language else sourceLocale
+        val normalized = languageTag.trim().replace('_', '-')
+        if (normalized.isEmpty()) return sourceLocale
+        val byLower = available.associateBy { it.lowercase() }
+        byLower[normalized.lowercase()]?.let { return it }
+        val parts = normalized.split('-').filter { it.isNotEmpty() }
+        if (parts.size >= 2) {
+            byLower["${parts[0]}-${parts[1]}".lowercase()]?.let { return it }
+        }
+        val base = parts.firstOrNull()?.lowercase().orEmpty()
+        byLower[base]?.let { return it }
+        if (base == "zh") {
+            val subtags = parts.drop(1).map { it.lowercase() }
+            if (subtags.none { it in ZH_TRADITIONAL_SUBTAGS }) {
+                byLower["zh-hans"]?.let { return it }
+            }
+        }
+        return sourceLocale
     }
+
+    private val ZH_TRADITIONAL_SUBTAGS = setOf("hant", "tw", "hk", "mo")
 
     /** The asset path of a page: `help/<locale>/<helpId>.html`, from the map's template. */
     fun pagePath(map: HelpMap, locale: String, helpId: String): String =

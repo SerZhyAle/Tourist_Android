@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="it" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Guida - Impostazioni del cronometro</title>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sza-kit.css">
+<link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
+</head>
+<body class="help">
+<main class="container">
+<nav class="help-crumbs" aria-label="Indice della guida">
+  <a href="index.html">Indice della guida</a><span class="sep" aria-hidden="true">/</span><span>Impostazioni del cronometro</span>
+</nav>
+<header class="hero">
+  <p class="kicker">Guida alla finestra</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="Turista">Impostazioni del cronometro</h1>
+  <p class="lead">Questa finestra si apre dalla schermata del cronometro con il pulsante a ingranaggio (<b>Impostazioni del cronometro</b>). Scegli quante persone cronometrare, se riprodurre musica e cosa fanno i tasti volume; <b>Applica</b> salva le scelte, mentre <b>Annulla</b> o Indietro riporta al cronometro senza modifiche.</p>
+</header>
+<figure class="shot">
+  <div class="frame">
+    <img class="on-dark" src="../en/img/stopwatch-settings-dark.jpg" width="540" height="1200" alt="La finestra Impostazioni del cronometro sopra il cronometro: le righe Partecipanti, Riproduci musica durante la corsa, Pista e I tasti del volume avviano e fermano, i pulsanti Annulla e Applica e il pulsante di guida nel titolo.">
+    <img class="on-light" src="../en/img/stopwatch-settings-light.jpg" width="540" height="1200" alt="">
+      <a class="pin" style="--x:81.61%;--y:36.77%" href="#e-participants" aria-label="1, Partecipanti">1</a>
+      <a class="pin" style="--x:81.61%;--y:45.31%" href="#e-music" aria-label="2, Riproduci musica durante la corsa">2</a>
+      <a class="pin" style="--x:81.61%;--y:53.25%" href="#e-track" aria-label="3, Pista">3</a>
+      <a class="pin" style="--x:81.61%;--y:62.06%" href="#e-volume-keys" aria-label="4, I tasti del volume avviano e fermano">4</a>
+      <a class="pin" style="--x:84.72%;--y:29.58%" href="#e-help" aria-label="5, Guida (F1)">5</a>
+  </div>
+  <figcaption>Contenuto dimostrativo. Seleziona un numero per leggere la descrizione di quella parte della finestra.</figcaption>
+</figure>
+<h2>In questo ordine</h2>
+<ol class="order">
+  <li>Scegli il numero di partecipanti <a class="ref" href="#e-participants">1</a>: 1, 2 o 4. Fallo per primo, perch&#233; decide come viene divisa la schermata del cronometro.</li>
+  <li>Attiva <a class="ref" href="#e-music">2</a> se vuoi una traccia durante la prova, poi apri <a class="ref" href="#e-track">3</a> e tocca un brano; scegliere un brano attiva da s&#233; la musica.</li>
+  <li>Decidi cosa fanno i tasti volume <a class="ref" href="#e-volume-keys">4</a>: lascia attivo per avviare, segnare giri e fermare con i tasti volume, o disattiva per mantenerli per il volume.</li>
+  <li>Premi <b>Applica</b> per salvare le scelte. <b>Annulla</b>, Indietro o <kbd>Esc</kbd> chiudono la finestra lasciando tutto com&#39;era.</li>
+</ol>
+<h2>Gli elementi</h2>
+<div class="elements">
+  <details class="el" id="e-participants">
+    <summary><span class="mk">1</span><span><span class="name">Partecipanti</span><span class="one">Quante persone vengono cronometrate: 1, 2 o 4.</span></span></summary>
+    <div class="full">
+      <p>Un elenco a discesa con tre opzioni: 1, 2 o 4. La schermata del cronometro si divide tra altrettanti partecipanti, ciascuno con il proprio tempo e i propri giri.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Scegli tanti partecipanti quante sono le persone da misurare; con uno, l&#39;intero schermo mostra un solo tempo.</dd>
+        <dt>Avanti</dt><dd>Dopo <b>Applica</b> la schermata del cronometro mostra altrettante aree, e con due o quattro compare il pulsante per tutti insieme.</dd>
+        <dt>Annulla</dt><dd>S&#236;, scegli un altro numero. Ridurlo nasconde soltanto i partecipanti, e i loro tempi tornano se lo aumenti di nuovo.</dd>
+      </dl>
+      <div class="note"><span class="tag">Suggerimento</span><p>Un partecipante nascosto non si ferma: chi stava contando continua fuori vista, e solo i partecipanti sullo schermo entrano nel risultato.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-music">
+    <summary><span class="mk">2</span><span><span class="name">Riproduci musica durante la corsa</span><span class="one">Riproduce una traccia mentre la misurazione &#232; attiva.</span></span></summary>
+    <div class="full">
+      <p>Quando &#232; attiva, la traccia scelta suona in loop finch&#233; almeno un partecipante sta contando, e tace quando tutti sono fermi.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Attivala per una sessione con musica, disattivala per restare in silenzio.</dd>
+        <dt>Avanti</dt><dd>Scegli il brano nella riga <b>Pista</b>; senza brano il cronometro resta silenzioso.</dd>
+        <dt>Annulla</dt><dd>S&#236;, disattivala di nuovo.</dd>
+      </dl>
+      <div class="note"><span class="tag">Suggerimento</span><p>La musica suona solo mentre la schermata del cronometro &#232; in primo piano: si ferma quando passi a un&#39;altra app o blocchi il telefono, e riprende al ritorno se la misurazione &#232; in corso. Una modifica fatta durante la prova si sente dal prossimo avvio.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-track">
+    <summary><span class="mk">3</span><span><span class="name">Pista</span><span class="one">Sceglie la musica dal telefono.</span></span></summary>
+    <div class="full">
+      <p>Apre l&#39;elenco <b>Scegli musica</b> dei file audio sul telefono: titolo, con artista e durata sotto se noti; tocca un brano per sceglierlo. La riga mostra il brano scelto oppure <b>Non scelto</b>.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Scegli la musica che vuoi ascoltare durante la sessione.</dd>
+        <dt>Avanti</dt><dd>Toccando un brano si torna qui, il suo nome appare nella riga e <b>Riproduci musica durante la corsa</b> si attiva; la scelta &#232; salvata premendo <b>Applica</b>.</dd>
+        <dt>Annulla</dt><dd>S&#236;, scegli un altro brano o disattiva la musica; Indietro chiude l&#39;elenco senza scegliere.</dd>
+      </dl>
+      <div class="note"><span class="tag">Suggerimento</span><p>L&#39;elenco chiede l&#39;accesso ai tuoi file audio e pu&#242; mostrare i brani solo dopo l&#39;autorizzazione. Se segnala che non &#232; stata trovata musica, copia file audio sul telefono e riapri l&#39;elenco.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-volume-keys">
+    <summary><span class="mk">4</span><span><span class="name">I tasti del volume avviano e fermano</span><span class="one">Permette ai tasti del volume di comandare il cronometro.</span></span></summary>
+    <div class="full">
+      <p>Attivo per impostazione predefinita. Mentre il cronometro &#232; aperto, volume su avvia o segna il giro e volume gi&#249; ferma; disattivato, i tasti tornano al sistema e regolano il volume come di consueto.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Usalo quando premere un tasto &#232; pi&#249; comodo che toccare lo schermo; disattivalo se preferisci tenere i tasti per il volume.</dd>
+        <dt>Avanti</dt><dd>Con pi&#249; partecipanti i tasti agiscono sul primo o su quello selezionato con la tastiera. Finch&#233; &#232; attivo, il volume della musica si regola col cursore sullo schermo del cronometro.</dd>
+        <dt>Annulla</dt><dd>S&#236;, disattivalo e premi <b>Applica</b>; i tasti tornano al sistema.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-help">
+    <summary><span class="mk">5</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">Guida (F1)</span><span class="one">Apre questa pagina.</span></span></summary>
+    <div class="full">
+      <p>Il punto interrogativo nel titolo della finestra apre questa pagina.</p>
+      <dl class="facts">
+        <dt>Perch&#233;</dt><dd>Spiega la finestra con un&#39;immagine, senza uscire dall&#39;app e senza rete.</dd>
+        <dt>Avanti</dt><dd>Indietro chiude la guida e riporta a questa finestra.</dd>
+        <dt>Scorciatoia</dt><dd><kbd>F1</kbd> su una tastiera collegata fa lo stesso.</dd>
+      </dl>
+    </div>
+  </details>
+</div>
+<h2>Correlati</h2>
+<ul class="related">
+  <li><a href="stopwatch.html#e-settings"><b>Cronometro</b><span class="pill">Schermata</span><small>La schermata del cronometro e il pulsante a ingranaggio che apre questa finestra.</small></a></li>
+  <li><a href="index.html"><b>Indice della guida</b><small>Indietro riporta alla schermata precedente.</small></a></li>
+</ul>
+<footer class="help-foot">
+  <span>Acquisito con Turista 2.61.1171.551, 2026-11-17.</span>
+  <a href="index.html">Indice della guida</a>
+</footer>
+</main>
+</body>
+</html>

@@ -9,6 +9,7 @@
     <dimen name="margin_medium">12dp</dimen>
     <dimen name="margin_normal">8dp</dimen>
     <dimen name="margin_large">16dp</dimen>
+    <dimen name="toolbar_title_icon_gap">8dp</dimen>
     <dimen name="stroke_width_normal">2dp</dimen>
     <dimen name="button_height">48dp</dimen>
     <dimen name="control_button_size_compact">32dp</dimen>
@@ -29,18 +30,10 @@
     <dimen name="token_pointer_target_min">32dp</dimen>
     <dimen name="token_touch_target_min">48dp</dimen>
     <!-- BOOLEAN-OPTION 2.0 ordinary touch tokens (S0015): visible square, gaps, heading sizes. -->
-    <dimen name="boolean_checkbox_size">24dp</dimen>
-    <dimen name="boolean_checkbox_gap">8dp</dimen>
-    <dimen name="boolean_heading_explanation_gap">4dp</dimen>
-    <dimen name="boolean_glyph_gap">8dp</dimen>
-    <dimen name="boolean_glyph_size">20dp</dimen>
-    <dimen name="boolean_explanation_text_size">12sp</dimen>
-    <!-- COLLAPSIBLE-GROUP 1.1 ordinary tokens (S0015). -->
-    <dimen name="group_marker_size">16dp</dimen>
-    <dimen name="group_marker_gap">8dp</dimen>
-    <dimen name="group_body_inset">12dp</dimen>
-    <dimen name="group_sibling_gap">8dp</dimen>
+    <dimen name="card_corner_radius">8dp</dimen>
+    <dimen name="card_elevation">2dp</dimen>
     <dimen name="icon_tier_20">20dp</dimen>
+    <dimen name="icon_size_button">@dimen/icon_tier_20</dimen>
     <dimen name="icon_tier_24">24dp</dimen>
     <dimen name="icon_tier_32">32dp</dimen>
     <dimen name="icon_tier_40">40dp</dimen>
@@ -50,6 +43,8 @@
     <dimen name="settings_switch_margin_end">10dp</dimen>
     <dimen name="settings_help_icon_size">@dimen/icon_tier_24</dimen>
     <dimen name="settings_help_icon_margin">4dp</dimen>
+    <dimen name="collapsible_section_title_text_size">16sp</dimen>
+    <dimen name="settings_padding_vertical">12dp</dimen>
     <dimen name="tourist_card_corner_radius">16dp</dimen>
     <dimen name="tourist_secondary_card_corner_radius">12dp</dimen>
     <dimen name="tourist_card_elevation">4dp</dimen>
@@ -87,8 +82,12 @@
     <dimen name="dialog_action_button_gap">16dp</dimen>
     <dimen name="dialog_color_item_size">32dp</dimen>
     <dimen name="dialog_landscape_list_max_height">240dp</dimen>
+    <!-- The alert dialog's side inset: Material's short-screen value, used in every orientation
+         (FastMediaSorter S4835, restored with the dialog theme by TOURST-0121). -->
+    <dimen name="dialog_background_inset_horizontal">10dp</dimen>
     <dimen name="item_icon_size_medium">@dimen/icon_tier_32</dimen>
     <dimen name="item_status_badge_size">24dp</dimen>
+    <dimen name="item_divider_height">1dp</dimen>
     <dimen name="resource_card_desc_text_size">14sp</dimen>
     <dimen name="text_size_large">18sp</dimen>
     <dimen name="text_size_11sp">11sp</dimen>

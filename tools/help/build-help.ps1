@@ -11,6 +11,10 @@
       phone/src/main/res/values*/strings.xml     the names the UI shows (rule 13: one string source)
       docs/help/shots/<locale>/<help>.json       the capture record written by capture-help.ps1:
                                                  element bounds, screenshot size, product version, date
+      phone/src/main/assets/help/tourist-mark.svg  the product's help.head picture and favicon (CONTEXT-HELP 0.6
+                                                 item Q), written by tools/identity/build-identity.ps1
+      assets/identity/glyphs/<id>.svg            the ICON-SET glyph an element's "glyph" names (item R), the
+                                                 vendored catalog copy pinned by build-identity.ps1
     Outputs, render targets that are never edited by hand (canon invariant 16):
       phone/src/main/assets/help/<locale>/<help>.html and index.html
 
@@ -95,6 +99,36 @@ foreach ($locale in $Locales) {
     if ($shipped -notcontains $locale) { throw "Locale '$locale' is not a shipped locale ($($shipped -join ', '))." }
 }
 
+# The product's picture before every title (CONTEXT-HELP 0.7 section 12, PRODUCT-IDENTITY rule 8, TOURST-0097, TOURST-0110):
+# the help.head rendition tourist-mark.svg, the mark on its round plate, written by tools/identity/build-identity.ps1 beside
+# the pages; it is also the page's favicon. Empty alt where the product's full name is visible beside the heading (the help
+# index and the home page); the product's full name on a surface page whose heading names only the surface.
+$headMark = 'tourist-mark.svg'
+if (-not (Test-Path -LiteralPath (Join-Path $script:AssetHelp $headMark))) { throw "Missing $headMark in phone/src/main/assets/help: run tools/identity/build-identity.ps1" }
+$headImg = '<img class="help-head" src="../' + $headMark + '" width="48" height="48" alt="">'
+$headLinks = @(
+    "<link rel=`"icon`" href=`"../$headMark`" type=`"image/svg+xml`">",
+    '<link rel="stylesheet" href="../sza-kit.css">',
+    '<link rel="stylesheet" href="../help.css">',
+    '<link rel="stylesheet" href="../tourist-help.css">'
+)
+
+# The glyph an element entry shows before its name (CONTEXT-HELP 0.6 item R): the ICON-SET drawing of the vocabulary id the
+# map's element names in "glyph", read from the vendored catalog copy in assets/identity/glyphs/ (pinned by
+# build-identity.ps1) and drawn inline in currentColor, so it takes the page's text colour in either theme.
+$script:GlyphCache = @{}
+function Get-GlyphSvg([string]$Id) {
+    if ($script:GlyphCache.ContainsKey($Id)) { return $script:GlyphCache[$Id] }
+    $file = Join-Path $script:RepoRoot "assets\identity\glyphs\$Id.svg"
+    if (-not (Test-Path -LiteralPath $file)) { Add-Problem "$($script:Where) : glyph '$Id' has no vendored file assets/identity/glyphs/$Id.svg"; return '' }
+    $svg = [System.IO.File]::ReadAllText($file)
+    $m = [regex]::Match($svg, '<svg\b[^>]*viewBox="0 0 24 24"[^>]*>(.*)</svg>', 'Singleline')
+    if (-not $m.Success) { Add-Problem "$($script:Where) : glyph '$Id' is not a 24-unit SVG"; return '' }
+    $inner = [regex]::Replace($m.Groups[1].Value.Trim(), '>\s+<', '><')
+    $html = '<svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + $inner + '</svg>'
+    $script:GlyphCache[$Id] = $html
+    return $html
+}
 # page title (as the UI shows it) of a help id, per locale
 function Get-HelpTitle($HelpId, $Strings) {
     $s = @($map.surfaces | Where-Object { (Get-Prop $_ 'help') -eq $HelpId })[0]
@@ -126,7 +160,13 @@ foreach ($locale in $Locales) {
         $block = Get-Prop (Get-Prop $content 'locales') $locale
         if ($null -eq $block) { Add-Problem "$helpId : no '$locale' prose"; continue }
         $shotFile = Join-Path $script:ShotsRoot "$locale\$helpId.json"
-        if (-not (Test-Path $shotFile)) { Add-Problem "$helpId/$locale : no capture record (run capture-help.ps1)"; continue }
+        $imgPrefix = 'img/'
+        if (-not (Test-Path $shotFile)) {
+            $fallbackShot = Join-Path $script:ShotsRoot "$($map.sourceLocale)\$helpId.json"
+            if (-not (Test-Path $fallbackShot)) { Add-Problem "$helpId/$locale : no capture record (run capture-help.ps1)"; continue }
+            $shotFile = $fallbackShot
+            $imgPrefix = "../$($map.sourceLocale)/img/"
+        }
         $shot = Read-Json $shotFile
         if (-not $version) { $version = $shot.version; $captured = $shot.capturedOn }
         $shotW = [double]$shot.width; $shotH = [double]$shot.height
@@ -147,17 +187,18 @@ foreach ($locale in $Locales) {
         $null = $sb.AppendLine('<meta name="referrer" content="no-referrer">')
         $null = $sb.AppendLine("<title>$(ConvertTo-HtmlText ($chrome.pageTitle + ' - ' + $title))</title>")
         $null = $sb.AppendLine('<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>')
-        $null = $sb.AppendLine('<link rel="stylesheet" href="../sza-kit.css">')
-        $null = $sb.AppendLine('<link rel="stylesheet" href="../help.css">')
+        foreach ($link in $headLinks) { $null = $sb.AppendLine($link) }
         $null = $sb.AppendLine('</head>')
         $null = $sb.AppendLine('<body class="help">')
         $null = $sb.AppendLine('<main class="container">')
         $null = $sb.AppendLine('<nav class="help-crumbs" aria-label="' + (ConvertTo-HtmlText $chrome.indexLink) + '">')
         $null = $sb.AppendLine('  <a href="index.html">' + (ConvertTo-HtmlText $chrome.indexLink) + '</a><span class="sep" aria-hidden="true">/</span><span>' + (ConvertTo-HtmlText $title) + '</span>')
         $null = $sb.AppendLine('</nav>')
+        $headAlt = if ($title -eq $product) { '' } else { ConvertTo-HtmlText $product }
+        $surfaceHeadImg = '<img class="help-head" src="../' + $headMark + '" width="48" height="48" alt="' + $headAlt + '">'
         $null = $sb.AppendLine('<header class="hero">')
         $null = $sb.AppendLine('  <p class="kicker">' + (ConvertTo-HtmlText $kicker) + '</p>')
-        $null = $sb.AppendLine('  <h1>' + (ConvertTo-HtmlText $title) + '</h1>')
+        $null = $sb.AppendLine('  <h1>' + $surfaceHeadImg + (ConvertTo-HtmlText $title) + '</h1>')
         $null = $sb.AppendLine('  <p class="lead">' + (Convert-Prose $block.lead) + '</p>')
         $null = $sb.AppendLine('</header>')
 
@@ -178,8 +219,8 @@ foreach ($locale in $Locales) {
         $alt = Convert-Plain ([string](Get-Prop $block 'alt' $title))
         $null = $sb.AppendLine('<figure class="shot">')
         $null = $sb.AppendLine('  <div class="frame">')
-        $null = $sb.AppendLine("    <img class=`"on-dark`" src=`"img/$helpId-dark.jpg`" width=`"$imgW`" height=`"$imgH`" alt=`"$alt`">")
-        $null = $sb.AppendLine("    <img class=`"on-light`" src=`"img/$helpId-light.jpg`" width=`"$imgW`" height=`"$imgH`" alt=`"`">")
+        $null = $sb.AppendLine("    <img class=`"on-dark`" src=`"$imgPrefix$helpId-dark.jpg`" width=`"$imgW`" height=`"$imgH`" alt=`"$alt`">")
+        $null = $sb.AppendLine("    <img class=`"on-light`" src=`"$imgPrefix$helpId-light.jpg`" width=`"$imgW`" height=`"$imgH`" alt=`"`">")
         $null = $sb.Append($pins.ToString())
         $null = $sb.AppendLine('  </div>')
         $null = $sb.AppendLine('  <figcaption>' + (ConvertTo-HtmlText $caption) + '</figcaption>')
@@ -221,7 +262,9 @@ foreach ($locale in $Locales) {
             elseif ($sometimes) { ' <span class="pill">' + (ConvertTo-HtmlText $chrome.sometimes) + '</span>' }
             elseif ($notShown) { ' <span class="pill">' + (ConvertTo-HtmlText $chrome.notShown) + '</span>' }
             else { '' }
-            $null = $sb.AppendLine("    <summary><span class=`"mk`">$n</span><span><span class=`"name`">$(ConvertTo-HtmlText $ename)</span>$pill<span class=`"one`">$(Convert-Prose $prose.one)</span></span></summary>")
+            $glyphId = [string](Get-Prop $e 'glyph' '')
+            $glyphHtml = if ($glyphId) { Get-GlyphSvg $glyphId } else { '' }
+            $null = $sb.AppendLine("    <summary><span class=`"mk`">$n</span><span>$glyphHtml<span class=`"name`">$(ConvertTo-HtmlText $ename)</span>$pill<span class=`"one`">$(Convert-Prose $prose.one)</span></span></summary>")
             $null = $sb.AppendLine('    <div class="full">')
             $null = $sb.AppendLine('      <p>' + (Convert-Prose $prose.what) + '</p>')
             $null = $sb.AppendLine('      <dl class="facts">')
@@ -284,14 +327,13 @@ foreach ($locale in $Locales) {
         $null = $sb.AppendLine('<meta name="referrer" content="no-referrer">')
         $null = $sb.AppendLine("<title>$(ConvertTo-HtmlText $chrome.pageTitle)</title>")
         $null = $sb.AppendLine('<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>')
-        $null = $sb.AppendLine('<link rel="stylesheet" href="../sza-kit.css">')
-        $null = $sb.AppendLine('<link rel="stylesheet" href="../help.css">')
+        foreach ($link in $headLinks) { $null = $sb.AppendLine($link) }
         $null = $sb.AppendLine('</head>')
         $null = $sb.AppendLine('<body class="help">')
         $null = $sb.AppendLine('<main class="container">')
         $null = $sb.AppendLine('<header class="hero">')
         $null = $sb.AppendLine('  <p class="kicker">' + (ConvertTo-HtmlText ($product + ' - ' + $chrome.indexKicker)) + '</p>')
-        $null = $sb.AppendLine('  <h1>' + (ConvertTo-HtmlText $chrome.pageTitle) + '</h1>')
+        $null = $sb.AppendLine('  <h1>' + $headImg + (ConvertTo-HtmlText $chrome.pageTitle) + '</h1>')
         $null = $sb.AppendLine('  <p class="lead">' + (Convert-Prose $iblock.lead) + '</p>')
         $null = $sb.AppendLine('</header>')
         foreach ($group in @(@('screen', $chrome.indexScreens), @('dialog', $chrome.indexWindows))) {

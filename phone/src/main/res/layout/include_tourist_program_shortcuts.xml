@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quick shortcuts to the other phone programs and settings; shared so portrait and landscape cannot drift apart. -->
+<com.sza.tourist.ui.common.widget.CommandFlowLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnProgramLights"
+        style="@style/Widget.Tourist.Button.Tonal.Compact"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:focusable="true"
+        android:text="@string/program_lights"
+        app:icon="@drawable/ic_camera_flash_on" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnProgramStopwatch"
+        style="@style/Widget.Tourist.Button.Tonal.Compact"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:focusable="true"
+        android:text="@string/program_stopwatch"
+        app:icon="@drawable/ic_stopwatch" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnProgramSettings"
+        style="@style/Widget.Tourist.Button.Outlined.Compact"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:focusable="true"
+        android:text="@string/settings_title"
+        app:icon="@drawable/ic_settings" />
+</com.sza.tourist.ui.common.widget.CommandFlowLayout>

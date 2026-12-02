@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Only the permissions the shipped surfaces use; each arrives with the phase that first uses it
          (handoff section 5). -->
@@ -45,31 +46,33 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Tourist">
+        android:theme="@style/Theme.Tourist"
+        tools:targetApi="33">
 
-        <!-- The program home: the start screen the launcher opens (owner decision, S0004 3.3). -->
-        <activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:launchMode="singleTop">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-
-        <service android:name="androidx.appcompat.app.AppLocalesMetadataHolderService" android:enabled="false" android:exported="false">
-            <meta-data android:name="autoStoreLocales" android:value="true" />
-        </service>
-        <activity android:name=".ui.settings.SettingsActivity" android:exported="false" android:label="@string/settings_title" android:parentActivityName=".MainActivity" />
-
+        <!-- The dashboard is the phone start screen; the launcher alias keeps .MainActivity for existing icons and updates. -->
         <activity
             android:name=".ui.tourist.TouristInfoActivity"
             android:exported="false"
             android:label="@string/tourist_info_title"
             android:configChanges="keyboardHidden"
-            android:parentActivityName=".MainActivity" />
+            android:launchMode="singleTop" />
+
+        <activity-alias
+            android:name=".MainActivity"
+            android:exported="true"
+            android:targetActivity=".ui.tourist.TouristInfoActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <service android:name="androidx.appcompat.app.AppLocalesMetadataHolderService" android:enabled="false" android:exported="false">
+            <meta-data android:name="autoStoreLocales" android:value="true" />
+        </service>
+        <activity android:name=".ui.settings.SettingsActivity" android:exported="false" android:label="@string/settings_title" android:parentActivityName=".ui.tourist.TouristInfoActivity" />
 
         <!-- The tally counter, opened from its dashboard tile; rotation inflates layout-land. -->
         <activity
@@ -85,21 +88,21 @@
             android:exported="false"
             android:label="@string/program_lights"
             android:configChanges="keyboardHidden"
-            android:parentActivityName=".MainActivity" />
+            android:parentActivityName=".ui.tourist.TouristInfoActivity" />
 
         <activity
             android:name=".ui.flashlight.FrontFlashlightActivity"
             android:exported="false"
             android:label="@string/front_flashlight_title"
             android:configChanges="keyboardHidden"
-            android:parentActivityName=".MainActivity" />
+            android:parentActivityName=".ui.tourist.TouristInfoActivity" />
 
         <activity
             android:name=".ui.flashlight.WaterFlashlightActivity"
             android:exported="false"
             android:label="@string/water_flashlight_title"
             android:configChanges="keyboardHidden"
-            android:parentActivityName=".MainActivity" />
+            android:parentActivityName=".ui.tourist.TouristInfoActivity" />
 
         <!-- The torch trampoline: toggles and vanishes, so it never occupies Recents. -->
         <activity
@@ -116,7 +119,7 @@
             android:exported="false"
             android:label="@string/sos_title"
             android:configChanges="keyboardHidden"
-            android:parentActivityName=".MainActivity" />
+            android:parentActivityName=".ui.tourist.TouristInfoActivity" />
 
         <!-- The multi-participant stopwatch, its music picker and result export (S0007). -->
         <activity
@@ -124,7 +127,7 @@
             android:exported="false"
             android:label="@string/stopwatch_title"
             android:configChanges="keyboardHidden"
-            android:parentActivityName=".MainActivity" />
+            android:parentActivityName=".ui.tourist.TouristInfoActivity" />
 
         <!-- The signal itself, so it survives the window being destroyed; mediaPlayback matches the alarm-channel siren. -->
         <service

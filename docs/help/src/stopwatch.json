@@ -76,10 +76,18 @@
         }
       },
       "related": [
-        { "help": "home", "note": "The start screen; Back returns there." },
-        { "help": "dashboard", "note": "Its stopwatch tile has an {ui:tourist_stopwatch_action_open_full} button that opens this screen." },
-        { "help": "stopwatch-settings", "note": "Participants, music and volume keys." },
-        { "help": "stopwatch-result", "note": "Save or share the times as text." }
+        {
+          "help": "dashboard",
+          "note": "The start screen; open this screen from its {ui:program_stopwatch} button or the {ui:tourist_stopwatch_action_open_full} button on the {ui:tourist_tile_stopwatch} tile, and Back returns there."
+        },
+        {
+          "help": "stopwatch-settings",
+          "note": "Participants, music and volume keys."
+        },
+        {
+          "help": "stopwatch-result",
+          "note": "Save or share the times as text."
+        }
       ]
     },
     "ru": {
@@ -157,10 +165,18 @@
         }
       },
       "related": [
-        { "help": "home", "note": "Стартовый экран; «Назад» возвращает на него." },
-        { "help": "dashboard", "note": "На его плитке секундомера есть кнопка {ui:tourist_stopwatch_action_open_full}, которая открывает этот экран." },
-        { "help": "stopwatch-settings", "note": "Участники, музыка и кнопки громкости." },
-        { "help": "stopwatch-result", "note": "Сохранить или отправить времена текстом." }
+        {
+          "help": "dashboard",
+          "note": "Стартовый экран; этот экран открывается кнопкой {ui:program_stopwatch} или кнопкой {ui:tourist_stopwatch_action_open_full} на плитке {ui:tourist_tile_stopwatch}, а «Назад» возвращает туда."
+        },
+        {
+          "help": "stopwatch-settings",
+          "note": "Участники, музыка и кнопки громкости."
+        },
+        {
+          "help": "stopwatch-result",
+          "note": "Сохранить или отправить времена текстом."
+        }
       ]
     },
     "uk": {
@@ -238,10 +254,908 @@
         }
       },
       "related": [
-        { "help": "home", "note": "Стартовий екран; «Назад» повертає на нього." },
-        { "help": "dashboard", "note": "На його плитці секундоміра є кнопка {ui:tourist_stopwatch_action_open_full}, що відкриває цей екран." },
-        { "help": "stopwatch-settings", "note": "Учасники, музика й кнопки гучності." },
-        { "help": "stopwatch-result", "note": "Зберегти або надіслати часи текстом." }
+        {
+          "help": "dashboard",
+          "note": "Стартовий екран; цей екран відкривається кнопкою {ui:program_stopwatch} або кнопкою {ui:tourist_stopwatch_action_open_full} на плитці {ui:tourist_tile_stopwatch}, а «Назад» повертає туди."
+        },
+        {
+          "help": "stopwatch-settings",
+          "note": "Учасники, музика й кнопки гучності."
+        },
+        {
+          "help": "stopwatch-result",
+          "note": "Зберегти або надіслати часи текстом."
+        }
+      ]
+    },
+    "ar": {
+      "summary": "توقيت شخص واحد أو اثنين أو أربعة في وقت واحد، مع اللفات.",
+      "lead": "تقيس ساعة الإيقاف وقت شخص واحد أو اثنين أو أربعة جنباً إلى جنب، ولكل منهم وقته ولفاته. يبدأ العد للجميع فور فتح الشاشة ويستمر أثناء قفل الهاتف أو وجود تطبيق آخر في المقدمة، لكن الأوقات تضيع عند الخروج من الشاشة بزر الرجوع. وهي مخصصة للتوقيت اليومي وليست جهاز توقيت رسمياً.",
+      "alt": "شاشة {ui:stopwatch_title}: مساحة لكل مشارك بوقت كبير واللفات وزرين؛ وتحتها شريط تمرير {ui:stopwatch_volume_label} وصف أزرار - بدء أو إيقاف الكل و{ui:stopwatch_action_reset_all} و{ui:stopwatch_action_result} وترس الإعدادات. وزر المساعدة في الزاوية العليا.",
+      "order": [
+        "إذا كنت تقيس وقت أكثر من شخص، افتح الإعدادات {e-settings} أولاً واختر مشاركين اثنين أو أربعة لتكون لكل شخص مساحته قبل البدء.",
+        "يبدأ العد تلقائياً عند فتح الشاشة. للبدء من الصفر اضغط {e-reset-all}، ثم ابدأ كل مشارك من مساحته {e-participants}، أو ابدأ الجميع معاً عبر {e-start-all} عندما يكون هناك عدة مشاركين.",
+        "اضغط الزر الأول في مساحة المشارك {e-participants} لتسجيل لفة دون إيقاف العد.",
+        "اضغط الزر الثاني عندما ينهي المشارك؛ ولإيقاف الجميع معاً اضغط {e-start-all} الذي يعرض الآن {ui:stopwatch_action_stop_all}.",
+        "اضغط {e-result} لتحويل الأوقات إلى نص يمكنك حفظه أو مشاركته.",
+        "اضغط {e-reset-all} بعد انتهاء السباق وحفظ النتيجة. الأوقات لا تُحفظ: مغادرة الشاشة بزر الرجوع تمسحها."
+      ],
+      "elements": {
+        "e-participants": {
+          "name": "المشاركون",
+          "one": "مساحة مستقلة لكل شخص تقيس وقته.",
+          "what": "لكل مشارك مساحة فيها وقت كبير (دقائق وثوانٍ وأجزاء من المئة، مع ساعات بعد الساعة الأولى) وقائمة لفات، الأحدث في الأعلى. يقرأ الزر الأول {ui:stopwatch_action_start} أثناء التوقف و{ui:stopwatch_action_lap} أثناء العد؛ ويقرأ الثاني {ui:stopwatch_action_stop} أثناء العد و{ui:stopwatch_action_reset} عند التوقف.",
+          "why": "يعدّ كل مشارك بمفرده، فلا يؤثر بدء واحد أو تسجيل لفته أو إيقافه على الآخرين.",
+          "next": "{ui:stopwatch_action_lap} يضيف سطراً بالوقت الظاهر في تلك اللحظة ويستمر العد؛ و{ui:stopwatch_action_start} بعد التوقف يتابع من الوقت المتوقف.",
+          "undo": "بعد {ui:stopwatch_action_stop} يمكنك الضغط على {ui:stopwatch_action_start} مجدداً، لكن {ui:stopwatch_action_reset} يمسح وقت المشارك ولفاته نهائياً دون تأكيد.",
+          "shortcut": "على لوحة مفاتيح متصلة: [[1]]-[[4]] تختار مشاركاً، [[Space]] أو [[Enter]] تبدأ أو تسجل لفة، [[S]] توقف، [[R]] تمسح الوقت (حتى أثناء العد). مع مشارك واحد تعمل المفاتيح عليه فوراً؛ ومع عدة مشاركين اختر المطلوب أولاً.",
+          "tip": "لمس الوقت الكبير يعمل مثل الزر الأول. وعند تفعيل {ui:stopwatch_settings_volume_keys} في الإعدادات، رفع الصوت يبدأ أو يسجل لفة وخفضه يوقف - للمشارك الأول أو لمن اخترته بلوحة المفاتيح."
+        },
+        "e-start-all": {
+          "one": "يبدأ أو يوقف جميع المشاركين معاً.",
+          "what": "عندما يكون كل المشاركين متوقفين يعرض {ui:stopwatch_action_start_all} ويبدأهم جميعاً معاً؛ وعندما يعدّ مشارك واحد على الأقل يعرض {ui:stopwatch_action_stop_all} ويوقفهم جميعاً معاً. ويظهر عند وجود مشاركين اثنين أو أربعة.",
+          "why": "استخدمه لبداية مشتركة أو نهاية مشتركة: يبدأ الجميع أو يتوقفون في اللحظة نفسها.",
+          "next": "يحتفظ المشاركون المتوقفون بأوقاتهم ولفاتهم، والبدء مجدداً يتابع منها.",
+          "undo": "لا يمسح شيئاً: {ui:stopwatch_action_stop_all} يحتفظ بكل وقت، والبدء التالي يكمل منه."
+        },
+        "e-reset-all": {
+          "one": "يوقف الجميع ويمسح كل الأوقات واللفات.",
+          "what": "يوقف كل مشارك ويعيد وقته وقائمة لفاته إلى الصفر، بمن فيهم المشاركون المخفيون عند تقليل عدد المشاركين.",
+          "why": "استخدمه لتجهيز جولة جديدة، أو بعد حفظ النتيجة أو مشاركتها.",
+          "next": "تعرض كل مساحة صفراً وتنتظر {ui:stopwatch_action_start}.",
+          "undo": "لا. تُفقد الأوقات واللفات نهائياً دون تأكيد، لذا احفظ النتيجة أو شاركها أولاً."
+        },
+        "e-result": {
+          "one": "يحوّل الأوقات إلى نص للحفظ أو المشاركة.",
+          "what": "يفتح نافذة {ui:stopwatch_result_title} مع أوقات المشاركين الظاهرين ولفاتهم. وإذا لم يُقَس شيء، تظهر رسالة قصيرة {ui:stopwatch_result_empty} بدلاً من ذلك.",
+          "why": "استخدمه للاحتفاظ بسجل للسباق أو تمرير الأوقات.",
+          "next": "تعرض النافذة الأوقات كما كانت لحظة ضغط الزر؛ وتواصل ساعة الإيقاف خلفها العد إذا كانت تعدّ.",
+          "undo": "فتحها لا يغير شيئاً؛ {ui:cancel} يعود إلى ساعة الإيقاف."
+        },
+        "e-settings": {
+          "one": "المشاركون والموسيقى ومفاتيح الصوت.",
+          "what": "زر الترس يفتح نافذة {ui:stopwatch_settings_title}، حيث تختار عدد المشاركين وهل تعمل الموسيقى وماذا تفعل مفاتيح الصوت.",
+          "why": "استخدمه قبل السباق لضبط الشاشة لمجموعتك أو لإضافة موسيقى.",
+          "next": "تسري الاختيارات عند الضغط على {ui:apply}؛ وتستمر ساعة الإيقاف في العد ولا يُمسح أي وقت.",
+          "undo": "فتحها لا يغير شيئاً؛ {ui:cancel} يغلق النافذة دون حفظ."
+        },
+        "e-help": {
+          "one": "يفتح هذه الصفحة.",
+          "what": "علامة الاستفهام في الزاوية العليا للشاشة تفتح هذه الصفحة.",
+          "why": "تشرح الشاشة مع صورة، دون مغادرة التطبيق ودون شبكة.",
+          "next": "تستمر ساعة الإيقاف في العد أثناء فتح المساعدة؛ وزر الرجوع يعيدك إليها.",
+          "shortcut": "[[F1]] على لوحة مفاتيح متصلة يؤدي المهمة نفسها."
+        },
+        "e-volume": {
+          "one": "يضبط مستوى الصوت الذي تُعزف به الموسيقى.",
+          "what": "يحدد شريط التمرير فوق الأزرار مستوى صوت الوسائط في الهاتف، وهو المستوى الذي تُشغّل به الموسيقى. ويظهر سواء كانت الموسيقى مفعلة أم لا.",
+          "why": "أثناء تفعيل {ui:stopwatch_settings_volume_keys} تدير مفاتيح الصوت ساعة الإيقاف بدلاً من تغيير الصوت، لذا فهذا الشريط هو وسيلة تغيير مستوى الصوت.",
+          "next": "يسري المستوى الجديد فوراً.",
+          "undo": "نعم، أعد شريط التمرير إلى الخلف."
+        },
+        "e-watch": {
+          "name": "الساعة",
+          "one": "للساعة ساعة إيقاف خاصة بها مع قائمة وصفحة نتيجة.",
+          "what": "على الساعة يقيس برنامج {wear:wear_app_stopwatch} وقت شخص واحد أو اثنين أو أربعة جنباً إلى جنب. لكل منهم مساحة بوقت وزرين: {wear:wear_stopwatch_start} (يصبح {wear:wear_stopwatch_lap} أثناء العد) و{wear:wear_stopwatch_stop} (يصبح {wear:wear_stopwatch_reset} عند التوقف). وتحت المساحات يفتح عنصر {wear:wear_stopwatch_menu} لوحة تضم {wear:wear_stopwatch_start_all} و{wear:wear_stopwatch_stop_all} و{wear:wear_stopwatch_reset_all} وعدد {wear:wear_stopwatch_participants} (1 أو 2 أو 4) و{wear:wear_stopwatch_result} و{wear:wear_state_back}. يعرض {wear:wear_stopwatch_result} القياس المنتهي كنص على الساعة نفسها، لأن الساعة لا تملك ملفات ولا نافذة مشاركة. وتبقى الشاشة مضاءة أثناء القياس.",
+          "why": "قياس وقت عدة أشخاص أو مراحل من المعصم؛ فالإجراءات على كامل القياس موضوعة خلف قائمة واحدة حتى لا يوقف لمس عابر الجميع معاً.",
+          "next": "لمس {wear:wear_stopwatch_menu} يفتح اللوحة؛ واللمس خارج أزرارها أو {wear:wear_state_back} يغلقها. والضغط المطول على {wear:wear_stopwatch_menu} يغادر ساعة الإيقاف.",
+          "undo": "{wear:wear_stopwatch_reset} و{wear:wear_stopwatch_reset_all} يمسحان الوقت واللفات نهائياً دون طلب تأكيد."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "شاشة البداية؛ افتح هذه الشاشة من زر {ui:program_stopwatch} أو من زر {ui:tourist_stopwatch_action_open_full} على بطاقة {ui:tourist_tile_stopwatch}، وزر الرجوع يعيدك إليها."
+        },
+        {
+          "help": "stopwatch-settings",
+          "note": "المشاركون والموسيقى ومفاتيح الصوت."
+        },
+        {
+          "help": "stopwatch-result",
+          "note": "حفظ الأوقات أو مشاركتها كنص."
+        }
+      ]
+    },
+    "bn": {
+      "summary": "ল্যাপসহ একসাথে এক, দুই বা চারজনের সময় মাপা।",
+      "lead": "স্টপওয়াচ পাশাপাশি এক, দুই বা চারজনের সময় মাপে, প্রত্যেকের নিজস্ব সময় ও ল্যাপসহ। স্ক্রিন খোলার সাথে সাথেই সবার গণনা শুরু হয় এবং ফোন লক থাকলেও বা সামনে অন্য অ্যাপ থাকলেও চলতে থাকে, তবে ব্যাক দিয়ে স্ক্রিন ছাড়লে সময়গুলো মুছে যায়। এটি দৈনন্দিন সময় মাপার জন্য, কোনো আনুষ্ঠানিক টাইমিং যন্ত্র নয়।",
+      "alt": "{ui:stopwatch_title} স্ক্রিন: বড় সময়, ল্যাপ ও দুটি বোতামসহ প্রতিটি অংশগ্রহণকারীর জায়গা; নিচে {ui:stopwatch_volume_label} স্লাইডার এবং এক সারি বোতাম - সবাইকে শুরু বা থামানো, {ui:stopwatch_action_reset_all}, {ui:stopwatch_action_result} এবং সেটিংস গিয়ার। উপরের ডান কোণে সহায়তা বোতাম।",
+      "order": [
+        "একাধিক ব্যক্তির সময় মাপলে প্রথমে সেটিংস {e-settings} খুলে দুই বা চারজন অংশগ্রহণকারী বেছে নিন, যাতে শুরুর আগেই সবার আলাদা জায়গা থাকে।",
+        "স্ক্রিন খোলার সময় গণনা নিজেই শুরু হয়। শূন্য থেকে শুরু করতে {e-reset-all} চাপুন, তারপর নিজ নিজ জায়গায় {e-participants} প্রতিটি অংশগ্রহণকারীকে শুরু করুন, অথবা একাধিক জন থাকলে {e-start-all} দিয়ে সবাইকে একসাথে শুরু করুন।",
+        "গণনা না থামিয়ে ল্যাপ চিহ্নিত করতে অংশগ্রহণকারীর জায়গার {e-participants} প্রথম বোতাম চাপুন।",
+        "কোনো অংশগ্রহণকারী শেষ করলে দ্বিতীয় বোতাম চাপুন; সবাইকে একসাথে থামাতে {e-start-all} চাপুন, যেখানে এখন {ui:stopwatch_action_stop_all} লেখা থাকে।",
+        "সংরক্ষণ বা শেয়ার করা যায় এমন টেক্সটে সময়গুলো রূপান্তর করতে {e-result} চাপুন।",
+        "দৌড় শেষ হয়ে ফলাফল সংরক্ষিত হলে {e-reset-all} চাপুন। সময়গুলো রাখা হয় না: ব্যাক দিয়ে স্ক্রিন ছাড়লে সব মুছে যায়।"
+      ],
+      "elements": {
+        "e-participants": {
+          "name": "অংশগ্রহণকারী",
+          "one": "আপনি যাদের সময় মাপছেন প্রত্যেকের জন্য আলাদা জায়গা।",
+          "what": "প্রতিটি অংশগ্রহণকারীর জন্য বড় সময় (মিনিট, সেকেন্ড ও শতভাগ, প্রথম ঘণ্টার পর ঘণ্টাসহ) এবং ল্যাপের তালিকা থাকে, নতুনগুলো উপরে। থেমে থাকলে প্রথম বোতামে {ui:stopwatch_action_start} এবং গণনাকালে {ui:stopwatch_action_lap} লেখা থাকে; দ্বিতীয়টিতে গণনাকালে {ui:stopwatch_action_stop} এবং থেমে থাকলে {ui:stopwatch_action_reset} লেখা থাকে।",
+          "why": "প্রতিটি অংশগ্রহণকারী স্বাধীনভাবে গণনা করে, তাই একজনের শুরু, ল্যাপ বা থামানো অন্যজনকে প্রভাবিত করে না।",
+          "next": "{ui:stopwatch_action_lap} সেই মুহূর্তের সময়সহ একটি সারি যোগ করে এবং গণনা চলতে থাকে; থামার পর {ui:stopwatch_action_start} থেমে থাকা সময় থেকে এগিয়ে যায়।",
+          "undo": "{ui:stopwatch_action_stop}-এর পর আবার {ui:stopwatch_action_start} চাপতে পারেন, তবে {ui:stopwatch_action_reset} কোনো নিশ্চিতকরণ ছাড়াই সেই অংশগ্রহণকারীর সময় ও ল্যাপ স্থায়ীভাবে মুছে ফেলে।",
+          "shortcut": "সংযুক্ত কিবোর্ডে: [[1]]-[[4]] অংশগ্রহণকারী বাছাই করে, [[Space]] বা [[Enter]] শুরু বা ল্যাপ করে, [[S]] থামায়, [[R]] সময় মুছে ফেলে (গণনা চলাকালেও)। একজন থাকলে বোতামগুলো সরাসরি কাজ করে; একাধিক থাকলে আগে প্রয়োজনীয়জনকে নির্বাচন করুন।",
+          "tip": "বড় সময়ে ট্যাপ করা প্রথম বোতামের মতো কাজ করে। সেটিংসে {ui:stopwatch_settings_volume_keys} চালু থাকলে ভলিউম আপ শুরু বা ল্যাপ করে এবং ভলিউম ডাউন থামায় - প্রথম অংশগ্রহণকারীর জন্য বা কিবোর্ড দিয়ে নির্বাচিতজনের জন্য।"
+        },
+        "e-start-all": {
+          "one": "সব অংশগ্রহণকারীকে একসাথে শুরু বা থামায়।",
+          "what": "সবাই থেমে থাকলে এতে {ui:stopwatch_action_start_all} দেখায় এবং সবাইকে একসাথে শুরু করে; অন্তত একজন গণনা করলে এতে {ui:stopwatch_action_stop_all} দেখায় এবং সবাইকে একসাথে থামায়। দুই বা চারজন অংশগ্রহণকারী থাকলে এটি দেখা যায়।",
+          "why": "সম্মিলিত শুরু বা সম্মিলিত সমাপ্তির জন্য ব্যবহার করুন: সবাই ঠিক একই মুহূর্তে শুরু হয় বা থামে।",
+          "next": "থেমে থাকা অংশগ্রহণকারীরা তাদের সময় ও ল্যাপ ধরে রাখে এবং আবার শুরু করলে সেখান থেকেই এগিয়ে যায়।",
+          "undo": "এটি কিছু মোছে না: {ui:stopwatch_action_stop_all} সব সময় রেখে দেয় এবং পরের শুরু সেখান থেকেই চলে।"
+        },
+        "e-reset-all": {
+          "one": "সবাইকে থামায় এবং সব সময় ও ল্যাপ মুছে ফেলে।",
+          "what": "প্রতিটি অংশগ্রহণকারীকে থামায় এবং প্রত্যেকের সময় ও ল্যাপ তালিকা শূন্যে নামায়, কম অংশগ্রহণকারী সংখ্যার কারণে লুকানো থাকা অংশগ্রহণকারীদেরও।",
+          "why": "নতুন দৌড় প্রস্তুত করতে, অথবা ফলাফল সংরক্ষণ বা শেয়ার করার পর ব্যবহার করুন।",
+          "next": "প্রতিটি জায়গা শূন্য দেখায় এবং {ui:stopwatch_action_start}-এর অপেক্ষায় থাকে।",
+          "undo": "না। সময় ও ল্যাপ চিরতরে হারিয়ে যায় এবং কোনো নিশ্চিতকরণ নেই, তাই আগে ফলাফল সংরক্ষণ বা শেয়ার করুন।"
+        },
+        "e-result": {
+          "one": "সংরক্ষণ বা শেয়ার করার জন্য সময়গুলো টেক্সটে রূপান্তর করে।",
+          "what": "স্ক্রিনে থাকা অংশগ্রহণকারীদের সময় ও ল্যাপসহ {ui:stopwatch_result_title} উইন্ডো খোলে। কিছু মাপা না হয়ে থাকলে তার বদলে {ui:stopwatch_result_empty} সংক্ষিপ্ত বার্তা দেখায়।",
+          "why": "দৌড়ের রেকর্ড রাখতে বা সময়গুলো অন্যকে পাঠাতে ব্যবহার করুন।",
+          "next": "বোতাম চাপার মুহূর্তে সময় যেমন ছিল উইন্ডোতে তেমন দেখায়; পেছনের স্টপওয়াচ চালু থাকলে সেটি গণনা চালিয়ে যায়।",
+          "undo": "খুললে কিছু বদলায় না; {ui:cancel} স্টপওয়াচে ফিরিয়ে আনে।"
+        },
+        "e-settings": {
+          "one": "অংশগ্রহণকারী, মিউজিক এবং ভলিউম বোতাম।",
+          "what": "গিয়ার বোতামটি {ui:stopwatch_settings_title} উইন্ডো খোলে, যেখানে আপনি কতজনের সময় মাপবেন, মিউজিক বাজবে কি না এবং ভলিউম বোতাম কী করবে তা বেছে নেন।",
+          "why": "দৌড়ের আগে আপনার দলের জন্য স্ক্রিন সাজাতে বা মিউজিক যোগ করতে ব্যবহার করুন।",
+          "next": "{ui:apply} চাপলে পছন্দ কার্যকর হয়; স্টপওয়াচ গণনা চালিয়ে যায় এবং কোনো সময় মুছে যায় না।",
+          "undo": "খুললে কিছু বদলায় না; {ui:cancel} সংরক্ষণ না করেই উইন্ডো বন্ধ করে।"
+        },
+        "e-help": {
+          "one": "এই পাতাটি খোলে।",
+          "what": "স্ক্রিনের উপরের ডান কোণের প্রশ্নবোধক চিহ্ন এই পাতাটি খোলে।",
+          "why": "অ্যাপ না ছেড়ে এবং নেটওয়ার্ক ছাড়াই ছবিসহ স্ক্রিনটি ব্যাখ্যা করে।",
+          "next": "সহায়তা খোলা থাকাকালে স্টপওয়াচ গণনা চালিয়ে যায়; ব্যাক সেখানে ফিরিয়ে আনে।",
+          "shortcut": "সংযুক্ত কিবোর্ডে [[F1]] চাপলেও একই কাজ হয়।"
+        },
+        "e-volume": {
+          "one": "মিউজিক যে ভলিউমে বাজবে তা ঠিক করে।",
+          "what": "বোতামগুলোর উপরের স্লাইডারটি ফোনের মিডিয়া ভলিউম নির্ধারণ করে, যে স্তরে মিউজিক বাজে। মিউজিক চালু থাকুক বা না থাকুক এটি দেখা যায়।",
+          "why": "{ui:stopwatch_settings_volume_keys} চালু থাকাকালে ভলিউম বোতামগুলো শব্দ বদলানোর বদলে স্টপওয়াচ চালায়, তাই ভলিউম বদলানোর উপায় হলো এই স্লাইডার।",
+          "next": "নতুন স্তর সাথে সাথে কার্যকর হয়।",
+          "undo": "হ্যাঁ, স্লাইডারটি আবার পেছনে সরান।"
+        },
+        "e-watch": {
+          "name": "ঘড়ি",
+          "one": "মেনু ও ফলাফল পাতাসহ ঘড়ির নিজস্ব স্টপওয়াচ রয়েছে।",
+          "what": "ঘড়িতে {wear:wear_app_stopwatch} প্রোগ্রাম পাশাপাশি এক, দুই বা চারজনের সময় মাপে। প্রত্যেকের জন্য সময় ও দুটি বোতামসহ একটি জায়গা আছে: {wear:wear_stopwatch_start} (সময় চলার সময় {wear:wear_stopwatch_lap} হয়) এবং {wear:wear_stopwatch_stop} (থেমে থাকলে {wear:wear_stopwatch_reset} হয়)। জায়গাগুলোর নিচে {wear:wear_stopwatch_menu} নিয়ন্ত্রণ একটি শিট খোলে যেখানে {wear:wear_stopwatch_start_all}, {wear:wear_stopwatch_stop_all}, {wear:wear_stopwatch_reset_all}, {wear:wear_stopwatch_participants}-এর সংখ্যা (১, ২ বা ৪), {wear:wear_stopwatch_result} এবং {wear:wear_state_back} থাকে। ঘড়িতে কোনো ফাইল বা শেয়ার শিট না থাকায় {wear:wear_stopwatch_result} সমাপ্ত পরিমাপটি ঘড়িতেই টেক্সট হিসেবে দেখায়। মাপ চলাকালে ডিসপ্লে চালু থাকে।",
+          "why": "কব্জি থেকেই একাধিক মানুষ বা ধাপের সময় মাপতে; পুরো পরিমাপের কাজগুলো একটি মেনুর ভেতর রাখা হয়েছে যাতে অসাবধান স্পর্শে সবাই একসাথে থেমে না যায়।",
+          "next": "{wear:wear_stopwatch_menu}-এ ট্যাপ করলে শিট খোলে; বোতামগুলোর বাইরে ট্যাপ করলে বা {wear:wear_state_back} চাপলে তা বন্ধ হয়। {wear:wear_stopwatch_menu} ধরে রাখলে স্টপওয়াচ ছেড়ে বের হয়।",
+          "undo": "{wear:wear_stopwatch_reset} এবং {wear:wear_stopwatch_reset_all} স্থায়ীভাবে সময় ও ল্যাপ মুছে দেয় এবং কোনো নিশ্চিতকরণ চায় না।"
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "শুরুর স্ক্রিন; এর {ui:program_stopwatch} বোতাম বা {ui:tourist_tile_stopwatch} টাইলের {ui:tourist_stopwatch_action_open_full} বোতাম থেকে এই স্ক্রিন খুলুন, আর ব্যাক সেখানে ফিরিয়ে আনে।"
+        },
+        {
+          "help": "stopwatch-settings",
+          "note": "অংশগ্রহণকারী, মিউজিক এবং ভলিউম বোতাম।"
+        },
+        {
+          "help": "stopwatch-result",
+          "note": "সময়গুলো টেক্সট হিসেবে সংরক্ষণ বা শেয়ার করুন।"
+        }
+      ]
+    },
+    "de": {
+      "summary": "Zeitnahme für eine, zwei oder vier Personen zugleich, mit Runden.",
+      "lead": "Die Stoppuhr misst eine, zwei oder vier Personen nebeneinander, jede mit eigener Zeit und eigenen Runden. Sie startet für alle sofort beim Öffnen des Bildschirms und zählt bei gesperrtem Telefon oder anderer App im Vordergrund weiter, doch beim Verlassen mit Zurück gehen die Zeiten verloren. Sie dient der alltäglichen Zeitmessung und ist kein geeichtes Zeitmessgerät.",
+      "alt": "Der Bildschirm {ui:stopwatch_title}: ein Bereich pro Teilnehmer mit großer Zeit, Runden und zwei Schaltflächen; darunter der Regler {ui:stopwatch_volume_label} und eine Tastenreihe - alle starten oder stoppen, {ui:stopwatch_action_reset_all}, {ui:stopwatch_action_result} und das Einstellungszahnrad. Die Hilfe-Schaltfläche sitzt oben rechts.",
+      "order": [
+        "Wenn Sie mehr als eine Person messen, öffnen Sie zuerst die Einstellungen {e-settings} und wählen Sie zwei oder vier Teilnehmer, damit jeder vor dem Start seinen Bereich hat.",
+        "Die Zählung beginnt beim Öffnen von selbst. Um bei null neu zu starten, tippen Sie auf {e-reset-all}, dann starten Sie jeden Teilnehmer in seinem Bereich {e-participants}, oder alle zugleich über {e-start-all}, wenn mehrere gewählt sind.",
+        "Tippen Sie im Bereich eines Teilnehmers {e-participants} auf die erste Schaltfläche, um eine Runde zu nehmen, ohne die Zeit anzuhalten.",
+        "Tippen Sie auf die zweite Schaltfläche, wenn ein Teilnehmer fertig ist; um alle zugleich zu stoppen, tippen Sie auf {e-start-all}, das dann {ui:stopwatch_action_stop_all} zeigt.",
+        "Tippen Sie auf {e-result}, um die Zeiten in Text zum Speichern oder Teilen umzuwandeln.",
+        "Tippen Sie auf {e-reset-all}, sobald der Lauf vorbei und gespeichert ist. Zeiten werden nicht aufbewahrt: Verlassen mit Zurück löscht sie."
+      ],
+      "elements": {
+        "e-participants": {
+          "name": "Teilnehmer",
+          "one": "Ein eigener Bereich für jede Person, deren Zeit Sie stoppen.",
+          "what": "Jeder Teilnehmer hat einen Bereich mit großer Zeit (Minuten, Sekunden und Hundertstel, nach der ersten Stunde mit Stunden) und einer Rundenliste, neueste oben. Die erste Schaltfläche lautet im Stand {ui:stopwatch_action_start} und beim Laufen {ui:stopwatch_action_lap}; die zweite lautet beim Laufen {ui:stopwatch_action_stop} und im Stand {ui:stopwatch_action_reset}.",
+          "why": "Jeder Teilnehmer zählt eigenständig; Start, Runde oder Stopp eines Teilnehmers berührt die anderen nicht.",
+          "next": "{ui:stopwatch_action_lap} fügt eine Zeile mit der aktuellen Zeit hinzu und zählt weiter; {ui:stopwatch_action_start} nach einem Stopp läuft ab der gestoppten Zeit weiter.",
+          "undo": "Nach {ui:stopwatch_action_stop} können Sie wieder {ui:stopwatch_action_start} drücken, aber {ui:stopwatch_action_reset} löscht Zeit und Runden dieses Teilnehmers endgültig ohne Rückfrage.",
+          "shortcut": "Auf einer angeschlossenen Tastatur: [[1]]-[[4]] wählen einen Teilnehmer, [[Space]] oder [[Enter]] startet oder nimmt eine Runde, [[S]] stoppt, [[R]] löscht die Zeit (auch im Lauf). Bei einem Teilnehmer wirken die Tasten sofort; bei mehreren wählen Sie zuerst den gewünschten.",
+          "tip": "Tippen auf die große Zeit wirkt wie die erste Schaltfläche. Ist {ui:stopwatch_settings_volume_keys} in den Einstellungen aktiv, startet oder rundet Lauter und stoppt Leiser - für den ersten oder den per Tastatur gewählten Teilnehmer."
+        },
+        "e-start-all": {
+          "one": "Startet oder stoppt alle Teilnehmer gemeinsam.",
+          "what": "Sind alle Teilnehmer gestoppt, steht dort {ui:stopwatch_action_start_all} und startet alle zusammen; zählt mindestens ein Teilnehmer, steht dort {ui:stopwatch_action_stop_all} und stoppt alle zusammen. Sichtbar bei zwei oder vier Teilnehmern.",
+          "why": "Für einen gemeinsamen Start oder ein gemeinsames Ziel: Alle starten oder stoppen im selben Moment.",
+          "next": "Gestoppte Teilnehmer behalten ihre Zeiten und Runden, und ein erneuter Start zählt ab dort weiter.",
+          "undo": "Löscht nichts: {ui:stopwatch_action_stop_all} behält jede Zeit, und der nächste Start knüpft daran an."
+        },
+        "e-reset-all": {
+          "one": "Stoppt alle und löscht sämtliche Zeiten und Runden.",
+          "what": "Stoppt jeden Teilnehmer und setzt Zeit und Rundenliste aller auf null, einschließlich der durch eine kleinere Teilnehmerzahl ausgeblendeten Teilnehmer.",
+          "why": "Zur Vorbereitung eines neuen Laufs oder nachdem das Ergebnis gespeichert oder geteilt wurde.",
+          "next": "Jeder Bereich zeigt null und wartet auf {ui:stopwatch_action_start}.",
+          "undo": "Nein. Zeiten und Runden sind endgültig weg und es gibt keine Rückfrage; speichern oder teilen Sie das Ergebnis also vorher."
+        },
+        "e-result": {
+          "one": "Wandelt die Zeiten in Text zum Speichern oder Teilen um.",
+          "what": "Öffnet das Fenster {ui:stopwatch_result_title} mit den Zeiten und Runden der sichtbaren Teilnehmer. Wurde noch nichts gemessen, erscheint stattdessen die kurze Meldung {ui:stopwatch_result_empty}.",
+          "why": "Um einen Lauf festzuhalten oder Zeiten weiterzugeben.",
+          "next": "Das Fenster zeigt den Stand vom Augenblick des Tippens; die Stoppuhr dahinter zählt weiter, falls sie lief.",
+          "undo": "Das Öffnen ändert nichts; {ui:cancel} kehrt zur Stoppuhr zurück."
+        },
+        "e-settings": {
+          "one": "Teilnehmer, Musik und Lautstärketasten.",
+          "what": "Das Zahnrad öffnet das Fenster {ui:stopwatch_settings_title}, in dem Sie Teilnehmerzahl, Musik und Funktion der Lautstärketasten wählen.",
+          "why": "Vor einem Lauf, um den Bildschirm auf Ihre Gruppe abzustimmen oder Musik hinzuzufügen.",
+          "next": "Auswahlen greifen mit {ui:apply}; die Stoppuhr läuft weiter und keine Zeit wird gelöscht.",
+          "undo": "Das Öffnen ändert nichts; {ui:cancel} schließt das Fenster ohne Speichern."
+        },
+        "e-help": {
+          "one": "Öffnet diese Seite.",
+          "what": "Das Fragezeichen oben rechts öffnet diese Seite.",
+          "why": "Sie erklärt den Bildschirm mit Abbildung, innerhalb der App und ohne Netzwerk.",
+          "next": "Die Stoppuhr zählt weiter, während die Hilfe offen ist; Zurück kehrt zu ihr zurück.",
+          "shortcut": "[[F1]] auf einer angeschlossenen Tastatur bewirkt dasselbe."
+        },
+        "e-volume": {
+          "one": "Regelt die Lautstärke der Musik.",
+          "what": "Der Regler über den Schaltflächen stellt die Medienlautstärke des Telefons ein, mit der die Musik spielt. Er erscheint unabhängig davon, ob Musik eingeschaltet ist.",
+          "why": "Solange {ui:stopwatch_settings_volume_keys} aktiv ist, bedienen die Lautstärketasten die Stoppuhr statt der Lautstärke; dieser Regler ist dann der Weg für die Lautstärke.",
+          "next": "Die neue Lautstärke gilt sofort.",
+          "undo": "Ja, schieben Sie den Regler zurück."
+        },
+        "e-watch": {
+          "name": "Die Uhr",
+          "one": "Die Uhr hat eine eigene Stoppuhr mit Menü und Ergebnisseite.",
+          "what": "Auf der Uhr misst das Programm {wear:wear_app_stopwatch} eine, zwei oder vier Personen nebeneinander. Jede hat einen Bereich mit Zeit und zwei Schaltflächen: {wear:wear_stopwatch_start} (wird im Lauf zu {wear:wear_stopwatch_lap}) und {wear:wear_stopwatch_stop} (wird im Stand zu {wear:wear_stopwatch_reset}). Darunter öffnet {wear:wear_stopwatch_menu} ein Blatt mit {wear:wear_stopwatch_start_all}, {wear:wear_stopwatch_stop_all}, {wear:wear_stopwatch_reset_all}, der Zahl der {wear:wear_stopwatch_participants} (1, 2 oder 4), {wear:wear_stopwatch_result} und {wear:wear_state_back}. {wear:wear_stopwatch_result} zeigt die fertige Messung als Text direkt auf der Uhr, da die Uhr weder Dateien noch Teilen-Menü hat. Während einer Messung bleibt das Display an.",
+          "why": "Mehrere Personen oder Abschnitte direkt am Handgelenk stoppen; Aktionen für die gesamte Messung liegen hinter einem Menü, damit ein versehentlicher Tipp nicht alle zugleich anhält.",
+          "next": "Ein Tipp auf {wear:wear_stopwatch_menu} öffnet das Blatt; ein Tipp daneben oder {wear:wear_state_back} schließt es. Halten von {wear:wear_stopwatch_menu} verlässt die Stoppuhr.",
+          "undo": "{wear:wear_stopwatch_reset} und {wear:wear_stopwatch_reset_all} löschen Zeit und Runden endgültig ohne Rückfrage."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "Der Startbildschirm; öffnen Sie diesen Bildschirm über {ui:program_stopwatch} oder {ui:tourist_stopwatch_action_open_full} auf der Kachel {ui:tourist_tile_stopwatch}, Zurück führt dorthin zurück."
+        },
+        {
+          "help": "stopwatch-settings",
+          "note": "Teilnehmer, Musik und Lautstärketasten."
+        },
+        {
+          "help": "stopwatch-result",
+          "note": "Zeiten als Text speichern oder teilen."
+        }
+      ]
+    },
+    "es": {
+      "summary": "Cronometrar a una, dos o cuatro personas a la vez, con vueltas.",
+      "lead": "El cronómetro mide a una, dos o cuatro personas en paralelo, cada una con su propio tiempo y sus vueltas. Empieza a contar para todos en cuanto se abre la pantalla y sigue contando con el teléfono bloqueado o con otra app delante, pero los tiempos se pierden al salir con Atrás. Es para uso cotidiano, no un cronómetro oficial.",
+      "alt": "La pantalla {ui:stopwatch_title}: un área por participante con tiempo grande, vueltas y dos botones; debajo el deslizador {ui:stopwatch_volume_label} y una fila de botones - iniciar o parar todos, {ui:stopwatch_action_reset_all}, {ui:stopwatch_action_result} y el engranaje de ajustes. El botón de ayuda está arriba a la derecha.",
+      "order": [
+        "Si cronometras a más de una persona, abre primero los ajustes {e-settings} y elige dos o cuatro participantes para que cada uno tenga su área antes de empezar.",
+        "La cuenta empieza sola al abrir la pantalla. Para empezar de cero pulsa {e-reset-all}, luego inicia a cada participante en su área {e-participants}, o a todos a la vez con {e-start-all} cuando hay varios.",
+        "Pulsa el primer botón del área de un participante {e-participants} para marcar una vuelta sin parar la cuenta.",
+        "Pulsa el segundo botón cuando termine un participante; para detener a todos juntos pulsa {e-start-all}, que ahora indica {ui:stopwatch_action_stop_all}.",
+        "Pulsa {e-result} para convertir los tiempos en texto que puedas guardar o compartir.",
+        "Pulsa {e-reset-all} cuando acabe la serie y esté guardada. Los tiempos no se conservan: salir con Atrás los borra."
+      ],
+      "elements": {
+        "e-participants": {
+          "name": "Participantes",
+          "one": "Un área separada para cada persona cronometrada.",
+          "what": "Cada participante tiene un área con tiempo grande (minutos, segundos y centésimas, con horas tras la primera hora) y una lista de vueltas, la más reciente arriba. El primer botón indica {ui:stopwatch_action_start} en pausa y {ui:stopwatch_action_lap} contando; el segundo indica {ui:stopwatch_action_stop} contando y {ui:stopwatch_action_reset} en pausa.",
+          "why": "Cada participante cuenta por separado: iniciar, marcar vuelta o detener a uno nunca afecta a los demás.",
+          "next": "{ui:stopwatch_action_lap} añade una línea con el tiempo en ese instante y sigue contando; {ui:stopwatch_action_start} tras una pausa continúa desde el tiempo detenido.",
+          "undo": "Tras {ui:stopwatch_action_stop} puedes volver a pulsar {ui:stopwatch_action_start}, pero {ui:stopwatch_action_reset} borra definitivamente tiempo y vueltas de ese participante sin confirmación.",
+          "shortcut": "En teclado conectado: [[1]]-[[4]] eligen participante, [[Space]] o [[Enter]] inicia o marca vuelta, [[S]] detiene, [[R]] borra el tiempo (también contando). Con un participante las teclas actúan de inmediato; con varios elige primero el que necesites.",
+          "tip": "Tocar el tiempo grande equivale al primer botón. Con {ui:stopwatch_settings_volume_keys} activado en ajustes, subir volumen inicia o marca vuelta y bajar volumen detiene al primer participante o al elegido con teclado."
+        },
+        "e-start-all": {
+          "one": "Inicia o detiene a todos los participantes juntos.",
+          "what": "Cuando todos están detenidos muestra {ui:stopwatch_action_start_all} y los inicia juntos; cuando al menos uno cuenta muestra {ui:stopwatch_action_stop_all} y los detiene juntos. Se muestra con dos o cuatro participantes.",
+          "why": "Úsalo para una salida o una llegada conjunta: todos empiezan o paran al mismo instante.",
+          "next": "Los participantes detenidos conservan sus tiempos y vueltas, y volver a iniciar sigue desde ellos.",
+          "undo": "No borra nada: {ui:stopwatch_action_stop_all} mantiene todos los tiempos y el siguiente inicio continúa desde ahí."
+        },
+        "e-reset-all": {
+          "one": "Detiene a todos y borra todos los tiempos y vueltas.",
+          "what": "Detiene a cada participante y pone a cero su tiempo y su lista de vueltas, incluidos los ocultos por un menor número de participantes.",
+          "why": "Úsalo para preparar una nueva serie o una vez guardado o compartido el resultado.",
+          "next": "Cada área muestra cero y espera {ui:stopwatch_action_start}.",
+          "undo": "No. Tiempos y vueltas se pierden para siempre sin confirmación, así que guarda o comparte el resultado antes."
+        },
+        "e-result": {
+          "one": "Convierte los tiempos en texto para guardar o compartir.",
+          "what": "Abre la ventana {ui:stopwatch_result_title} con los tiempos y vueltas de los participantes en pantalla. Si no se ha medido nada, muestra el mensaje breve {ui:stopwatch_result_empty}.",
+          "why": "Úsalo para conservar un registro de la serie o pasar los tiempos.",
+          "next": "La ventana muestra los tiempos tal como estaban al pulsar el botón; detrás, el cronómetro sigue contando si estaba activo.",
+          "undo": "Abrirla no cambia nada; {ui:cancel} vuelve al cronómetro."
+        },
+        "e-settings": {
+          "one": "Participantes, música y teclas de volumen.",
+          "what": "El botón de engranaje abre la ventana {ui:stopwatch_settings_title}, donde eliges a cuántas personas cronometras, si suena música y qué hacen las teclas de volumen.",
+          "why": "Úsalo antes de empezar para adaptar la pantalla a tu grupo o añadir música.",
+          "next": "Las opciones se aplican al pulsar {ui:apply}; el cronómetro sigue contando y no se borra ningún tiempo.",
+          "undo": "Abrirla no cambia nada; {ui:cancel} cierra la ventana sin guardar."
+        },
+        "e-help": {
+          "one": "Abre esta página.",
+          "what": "Un signo de interrogación en la esquina superior derecha abre esta página.",
+          "why": "Explica la pantalla con una imagen, sin salir de la app y sin red.",
+          "next": "El cronómetro sigue contando mientras la ayuda está abierta; Atrás vuelve a él.",
+          "shortcut": "[[F1]] en un teclado conectado hace lo mismo."
+        },
+        "e-volume": {
+          "one": "Ajusta el volumen al que suena la música.",
+          "what": "El deslizador sobre los botones ajusta el volumen multimedia del teléfono, al que suena la música. Se muestra esté o no activada la música.",
+          "why": "Mientras {ui:stopwatch_settings_volume_keys} está activo, los botones de volumen manejan el cronómetro en vez de cambiar el sonido, así que este deslizador ajusta el volumen.",
+          "next": "El nuevo nivel se aplica al instante.",
+          "undo": "Sí, vuelve a mover el deslizador."
+        },
+        "e-watch": {
+          "name": "El reloj",
+          "one": "El reloj tiene su propio cronómetro, con menú y página de resultado.",
+          "what": "En el reloj, el programa {wear:wear_app_stopwatch} cronometra a una, dos o cuatro personas en paralelo. Cada una tiene un área con tiempo y dos botones: {wear:wear_stopwatch_start} (pasa a {wear:wear_stopwatch_lap} mientras cuenta) y {wear:wear_stopwatch_stop} (pasa a {wear:wear_stopwatch_reset} en pausa). Debajo, el control {wear:wear_stopwatch_menu} abre una hoja con {wear:wear_stopwatch_start_all}, {wear:wear_stopwatch_stop_all}, {wear:wear_stopwatch_reset_all}, el número de {wear:wear_stopwatch_participants} (1, 2 o 4), {wear:wear_stopwatch_result} y {wear:wear_state_back}. {wear:wear_stopwatch_result} muestra la medición terminada como texto en el propio reloj, porque el reloj no tiene archivos ni menú de compartir. La pantalla permanece encendida durante la medición.",
+          "why": "Cronometrar a varias personas o tramos desde la muñeca; las acciones globales están tras un menú para que un toque fortuito no detenga a todos a la vez.",
+          "next": "Un toque en {wear:wear_stopwatch_menu} abre la hoja; tocar fuera de sus botones o {wear:wear_state_back} la cierra. Mantener pulsado {wear:wear_stopwatch_menu} sale del cronómetro.",
+          "undo": "{wear:wear_stopwatch_reset} y {wear:wear_stopwatch_reset_all} borran el tiempo y las vueltas definitivamente sin pedir confirmación."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "La pantalla inicial; abre esta pantalla desde su botón {ui:program_stopwatch} o desde el botón {ui:tourist_stopwatch_action_open_full} del mosaico {ui:tourist_tile_stopwatch}, y Atrás vuelve allí."
+        },
+        {
+          "help": "stopwatch-settings",
+          "note": "Participantes, música y teclas de volumen."
+        },
+        {
+          "help": "stopwatch-result",
+          "note": "Guardar o compartir los tiempos como texto."
+        }
+      ]
+    },
+    "fr": {
+      "summary": "Chronométrer une, deux ou quatre personnes à la fois, avec tours.",
+      "lead": "Le chronomètre mesure une, deux ou quatre personnes côte à côte, chacune avec son temps et ses tours. Le décompte démarre pour tous dès l'ouverture de l'écran et continue téléphone verrouillé ou sous une autre application, mais quitter l'écran avec Retour efface les temps. Il est prévu pour un chronométrage courant, pas comme appareil officiel.",
+      "alt": "L'écran {ui:stopwatch_title} : une zone par participant avec un grand chrono, les tours et deux boutons ; dessous le curseur {ui:stopwatch_volume_label} et une rangée de boutons - tout démarrer ou tout arrêter, {ui:stopwatch_action_reset_all}, {ui:stopwatch_action_result} et l'engrenage des paramètres. Le bouton d'aide est en haut à droite.",
+      "order": [
+        "Si vous chronométrez plus d'une personne, ouvrez d'abord les paramètres {e-settings} et choisissez deux ou quatre participants afin que chacun ait sa zone avant le départ.",
+        "Le décompte commence tout seul à l'ouverture de l'écran. Pour repartir de zéro appuyez sur {e-reset-all}, puis lancez chaque participant dans sa zone {e-participants}, ou tous ensemble avec {e-start-all} s'il y en a plusieurs.",
+        "Appuyez sur le premier bouton dans la zone d'un participant {e-participants} pour noter un tour sans arrêter le décompte.",
+        "Appuyez sur le second bouton quand un participant termine ; pour arrêter tout le monde ensemble, appuyez sur {e-start-all}, qui affiche maintenant {ui:stopwatch_action_stop_all}.",
+        "Appuyez sur {e-result} pour transformer les temps en texte à enregistrer ou partager.",
+        "Appuyez sur {e-reset-all} une fois la course finie et enregistrée. Les temps ne sont pas conservés : quitter l'écran avec Retour les efface."
+      ],
+      "elements": {
+        "e-participants": {
+          "name": "Participants",
+          "one": "Une zone distincte pour chaque personne chronométrée.",
+          "what": "Chaque participant dispose d'une zone avec un grand chrono (minutes, secondes et centièmes, plus les heures après la première heure) et une liste de tours, les plus récents en haut. Le premier bouton affiche {ui:stopwatch_action_start} à l'arrêt et {ui:stopwatch_action_lap} en marche ; le second affiche {ui:stopwatch_action_stop} en marche et {ui:stopwatch_action_reset} à l'arrêt.",
+          "why": "Chaque participant compte indépendamment : démarrer, noter un tour ou arrêter l'un n'affecte jamais les autres.",
+          "next": "{ui:stopwatch_action_lap} ajoute une ligne avec le temps à cet instant et le chrono continue ; {ui:stopwatch_action_start} après arrêt repart du temps figé.",
+          "undo": "Après {ui:stopwatch_action_stop} vous pouvez réappuyer sur {ui:stopwatch_action_start}, mais {ui:stopwatch_action_reset} efface définitivement le temps et les tours de ce participant sans confirmation.",
+          "shortcut": "Sur un clavier connecté : [[1]]-[[4]] sélectionne un participant, [[Space]] ou [[Enter]] démarre ou note un tour, [[S]] arrête, [[R]] efface le temps (même en marche). Avec un seul participant les touches agissent aussitôt ; avec plusieurs, sélectionnez d'abord celui voulu.",
+          "tip": "Toucher le grand chrono agit comme le premier bouton. Avec {ui:stopwatch_settings_volume_keys} activé dans les paramètres, volume haut démarre ou note un tour et volume bas arrête pour le premier participant ou celui sélectionné au clavier."
+        },
+        "e-start-all": {
+          "one": "Démarre ou arrête tous les participants ensemble.",
+          "what": "Quand tous sont arrêtés il affiche {ui:stopwatch_action_start_all} et les démarre tous ; quand au moins un compte il affiche {ui:stopwatch_action_stop_all} et les arrête tous. Affiché avec deux ou quatre participants.",
+          "why": "Pour un départ groupé ou une arrivée commune : tout le monde démarre ou s'arrête au même instant.",
+          "next": "Les participants arrêtés gardent leurs temps et tours, et un nouveau départ reprend dessus.",
+          "undo": "N'efface rien : {ui:stopwatch_action_stop_all} conserve chaque temps et le démarrage suivant reprend à la suite."
+        },
+        "e-reset-all": {
+          "one": "Arrête tout le monde et efface tous les temps et tours.",
+          "what": "Arrête chaque participant et remet son temps et sa liste de tours à zéro, y compris les participants masqués par un nombre inférieur.",
+          "why": "Pour préparer une nouvelle manche ou une fois le résultat enregistré ou partagé.",
+          "next": "Chaque zone affiche zéro et attend {ui:stopwatch_action_start}.",
+          "undo": "Non. Les temps et tours sont perdus définitivement sans confirmation, enregistrez ou partagez d'abord le résultat."
+        },
+        "e-result": {
+          "one": "Transforme les temps en texte à enregistrer ou partager.",
+          "what": "Ouvre la fenêtre {ui:stopwatch_result_title} avec les temps et tours des participants affichés. Si rien n'a été mesuré, un bref message indique {ui:stopwatch_result_empty}.",
+          "why": "Pour garder trace d'une session ou transmettre les temps.",
+          "next": "La fenêtre montre les temps tels qu'ils étaient à l'appui sur le bouton ; derrière, le chronomètre continue s'il tournait.",
+          "undo": "L'ouverture ne change rien ; {ui:cancel} ramène au chronomètre."
+        },
+        "e-settings": {
+          "one": "Participants, musique et touches de volume.",
+          "what": "Le bouton engrenage ouvre la fenêtre {ui:stopwatch_settings_title}, où vous choisissez le nombre de personnes, la musique et l'action des touches de volume.",
+          "why": "Avant une manche, pour adapter l'écran au groupe ou ajouter de la musique.",
+          "next": "Les choix prennent effet avec {ui:apply} ; le chronomètre continue et aucun temps n'est effacé.",
+          "undo": "L'ouverture ne change rien ; {ui:cancel} ferme la fenêtre sans enregistrer."
+        },
+        "e-help": {
+          "one": "Ouvre cette page.",
+          "what": "Un point d'interrogation en haut à droite ouvre cette page.",
+          "why": "Elle explique l'écran avec une image, sans quitter l'application et sans réseau.",
+          "next": "Le chronomètre continue de compter tant que l'aide est ouverte ; Retour y ramène.",
+          "shortcut": "[[F1]] sur un clavier connecté fait de même."
+        },
+        "e-volume": {
+          "one": "Règle le volume de la musique.",
+          "what": "Le curseur au-dessus des boutons règle le volume multimédia du téléphone, auquel joue la musique. Il reste visible que la musique soit activée ou non.",
+          "why": "Tant que {ui:stopwatch_settings_volume_keys} est actif, les touches de volume pilotent le chronomètre au lieu du son ; ce curseur sert donc à régler le volume.",
+          "next": "Le nouveau niveau s'applique aussitôt.",
+          "undo": "Oui, déplacez le curseur en sens inverse."
+        },
+        "e-watch": {
+          "name": "La montre",
+          "one": "La montre dispose de son propre chronomètre, avec menu et page de résultat.",
+          "what": "Sur la montre, le programme {wear:wear_app_stopwatch} mesure une, deux ou quatre personnes côte à côte. Chacune a une zone avec temps et deux boutons : {wear:wear_stopwatch_start} (devient {wear:wear_stopwatch_lap} en marche) et {wear:wear_stopwatch_stop} (devient {wear:wear_stopwatch_reset} à l'arrêt). Dessous, {wear:wear_stopwatch_menu} ouvre un panneau avec {wear:wear_stopwatch_start_all}, {wear:wear_stopwatch_stop_all}, {wear:wear_stopwatch_reset_all}, le nombre de {wear:wear_stopwatch_participants} (1, 2 ou 4), {wear:wear_stopwatch_result} et {wear:wear_state_back}. {wear:wear_stopwatch_result} affiche la mesure achevée en texte sur la montre même, car la montre n'a ni fichier ni partage. L'écran reste allumé pendant la mesure.",
+          "why": "Chronométrer plusieurs personnes ou segments depuis le poignet ; les actions globales sont placées derrière un menu pour qu'un appui involontaire n'arrête pas tout le monde.",
+          "next": "Un appui sur {wear:wear_stopwatch_menu} ouvre le panneau ; toucher hors de ses boutons ou {wear:wear_state_back} le ferme. Maintenir {wear:wear_stopwatch_menu} quitte le chronomètre.",
+          "undo": "{wear:wear_stopwatch_reset} et {wear:wear_stopwatch_reset_all} effacent temps et tours définitivement sans demander confirmation."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "L'écran d'accueil ; ouvrez cet écran depuis son bouton {ui:program_stopwatch} ou {ui:tourist_stopwatch_action_open_full} sur la tuile {ui:tourist_tile_stopwatch}, et Retour y ramène."
+        },
+        {
+          "help": "stopwatch-settings",
+          "note": "Participants, musique et touches de volume."
+        },
+        {
+          "help": "stopwatch-result",
+          "note": "Enregistrer ou partager les temps en texte."
+        }
+      ]
+    },
+    "hi": {
+      "summary": "लैप के साथ एक, दो या चार लोगों का समय एक साथ मापना।",
+      "lead": "स्टॉपवॉच एक, दो या चार लोगों का समय साथ-साथ मापती है, प्रत्येक का अपना समय और लैप होते हैं। स्क्रीन खुलते ही सभी के लिए गिनती शुरू हो जाती है और फ़ोन लॉक रहने या सामने दूसरा ऐप होने पर भी चलती रहती है, लेकिन बैक से स्क्रीन छोड़ते ही समय मिट जाते हैं। यह रोज़मर्रा के समय मापने के लिए है, आधिकारिक समय उपकरण नहीं।",
+      "alt": "{ui:stopwatch_title} स्क्रीन: प्रत्येक प्रतिभागी के लिए बड़े समय, लैप और दो बटनों वाला क्षेत्र; नीचे {ui:stopwatch_volume_label} स्लाइडर और बटनों की पंक्ति - सबको शुरू या बंद करना, {ui:stopwatch_action_reset_all}, {ui:stopwatch_action_result} और सेटिंग्स गियर। ऊपरी-दाएं कोने में सहायता बटन।",
+      "order": [
+        "यदि आप एक से अधिक व्यक्तियों को मापते हैं, तो पहले सेटिंग्स {e-settings} खोलें और दो या चार प्रतिभागी चुनें ताकि शुरुआत से पहले सबके लिए अलग क्षेत्र हो।",
+        "स्क्रीन खुलते ही गिनती अपने आप शुरू होती है। शून्य से शुरू करने के लिए {e-reset-all} दबाएं, फिर प्रत्येक प्रतिभागी को उसके क्षेत्र {e-participants} में शुरू करें, या कई होने पर {e-start-all} से सभी को एक साथ शुरू करें।",
+        "गिनती रोके बिना लैप दर्ज करने के लिए प्रतिभागी के क्षेत्र {e-participants} में पहला बटन दबाएं।",
+        "जब कोई प्रतिभागी समाप्त करे तो दूसरा बटन दबाएं; सभी को एक साथ रोकने के लिए {e-start-all} दबाएं, जिस पर अब {ui:stopwatch_action_stop_all} लिखा होता है।",
+        "समय को सहेजे या साझा किए जा सकने वाले टेक्स्ट में बदलने के लिए {e-result} दबाएं।",
+        "दौड़ पूरी होकर परिणाम सहेजे जाने पर {e-reset-all} दबाएं। समय सहेजे नहीं जाते: बैक से स्क्रीन छोड़ने पर वे मिट जाते हैं।"
+      ],
+      "elements": {
+        "e-participants": {
+          "name": "प्रतिभागी",
+          "one": "आप जिस प्रत्येक व्यक्ति को मापते हैं उसके लिए अलग क्षेत्र।",
+          "what": "हर प्रतिभागी के पास बड़े समय (मिनट, सेकंड और सौवें हिस्से, पहले घंटे के बाद घंटों सहित) और लैप सूची वाला क्षेत्र होता है, सबसे नया ऊपर। रुके होने पर पहला बटन {ui:stopwatch_action_start} और गिनते समय {ui:stopwatch_action_lap} दिखाता है; दूसरा गिनते समय {ui:stopwatch_action_stop} और रुके होने पर {ui:stopwatch_action_reset} दिखाता है।",
+          "why": "प्रत्येक प्रतिभागी अलग से गिनता है, इसलिए एक को शुरू करने, लैप लगाने या रोकने का असर दूसरों पर नहीं पड़ता।",
+          "next": "{ui:stopwatch_action_lap} उस पल के समय की एक पंक्ति जोड़ता है और गिनती जारी रहती है; रुकने के बाद {ui:stopwatch_action_start} रुके हुए समय से आगे बढ़ाता है।",
+          "undo": "{ui:stopwatch_action_stop} के बाद आप फिर {ui:stopwatch_action_start} दबा सकते हैं, लेकिन {ui:stopwatch_action_reset} बिना पुष्टि के उस प्रतिभागी का समय और लैप हमेशा के लिए मिटा देता है।",
+          "shortcut": "जुड़े कीबोर्ड पर: [[1]]-[[4]] प्रतिभागी चुनते हैं, [[Space]] या [[Enter]] शुरू या लैप करता है, [[S]] रोकता है, [[R]] समय मिटाता है (गिनती के दौरान भी)। एक प्रतिभागी होने पर कुंजियां तुरंत उस पर काम करती हैं; कई होने पर पहले ज़रूरी को चुनें।",
+          "tip": "बड़े समय पर टैप करना पहले बटन की तरह काम करता है। सेटिंग्स में {ui:stopwatch_settings_volume_keys} चालू होने पर वॉल्यूम अप शुरू या लैप करता है और वॉल्यूम डाउन रोकता है - पहले प्रतिभागी या कीबोर्ड से चुने गए प्रतिभागी के लिए।"
+        },
+        "e-start-all": {
+          "one": "सभी प्रतिभागियों को एक साथ शुरू या बंद करता है।",
+          "what": "जब सभी रुके हों तो इस पर {ui:stopwatch_action_start_all} लिखा होता है और सबको साथ शुरू करता है; जब कम से कम एक गिन रहा हो तो {ui:stopwatch_action_stop_all} लिखा होता है और सबको साथ रोकता है। यह दो या चार प्रतिभागियों होने पर दिखता है।",
+          "why": "साझा शुरुआत या साझा समाप्ति के लिए उपयोग करें: हर कोई ठीक एक ही पल में शुरू या बंद होता है।",
+          "next": "रुके हुए प्रतिभागियों के समय और लैप बने रहते हैं, और दोबारा शुरू करने पर वहीं से गिनती चलती है।",
+          "undo": "यह कुछ नहीं मिटाता: {ui:stopwatch_action_stop_all} हर समय को बनाए रखता है, और अगली शुरुआत वहीं से जारी रहती है।"
+        },
+        "e-reset-all": {
+          "one": "सबको रोकता है और सभी समय व लैप मिटाता है।",
+          "what": "हर प्रतिभागी को रोकता है और प्रत्येक का समय व लैप सूची शून्य कर देता है, कम प्रतिभागी संख्या से छिपे हुए प्रतिभागी भी शामिल हैं।",
+          "why": "नई दौड़ की तैयारी के लिए, या परिणाम सहेजने अथवा साझा करने के बाद उपयोग करें।",
+          "next": "हर क्षेत्र शून्य दिखाता है और {ui:stopwatch_action_start} की प्रतीक्षा करता है।",
+          "undo": "नहीं। समय और लैप हमेशा के लिए खो जाते हैं और कोई पुष्टि नहीं होती, इसलिए पहले परिणाम सहेजें या साझा करें।"
+        },
+        "e-result": {
+          "one": "सहेजने या साझा करने के लिए समय को टेक्स्ट में बदलता है।",
+          "what": "स्क्रीन पर मौजूद प्रतिभागियों के समय और लैप के साथ {ui:stopwatch_result_title} विंडो खोलता है। यदि कुछ भी नहीं मापा गया है, तो इसकी जगह छोटा संदेश {ui:stopwatch_result_empty} दिखता है।",
+          "why": "दौड़ का रिकॉर्ड रखने या समय आगे भेजने के लिए उपयोग करें।",
+          "next": "विंडो बटन दबाते समय के आंकड़े दिखाती है; पीछे की स्टॉपवॉच यदि चल रही थी तो गिनती जारी रखती है।",
+          "undo": "खोलने से कुछ नहीं बदलता; {ui:cancel} स्टॉपवॉच पर लौटता है।"
+        },
+        "e-settings": {
+          "one": "प्रतिभागी, संगीत और वॉल्यूम कुंजियां।",
+          "what": "गियर बटन {ui:stopwatch_settings_title} विंडो खोलता है, जहां आप चुनते हैं कि कितने लोगों को मापना है, संगीत बजे या नहीं और वॉल्यूम कुंजियां क्या करें।",
+          "why": "दौड़ से पहले अपने समूह के अनुसार स्क्रीन सेट करने या संगीत जोड़ने के लिए उपयोग करें।",
+          "next": "{ui:apply} दबाने पर चुनाव लागू होते हैं; स्टॉपवॉच गिनती जारी रखती है और कोई समय नहीं मिटता।",
+          "undo": "खोलने से कुछ नहीं बदलता; {ui:cancel} बिना सहेजे विंडो बंद करता है।"
+        },
+        "e-help": {
+          "one": "यह पृष्ठ खोलता है।",
+          "what": "स्क्रीन के ऊपरी-दाएं कोने का प्रश्नचिह्न यह पृष्ठ खोलता है।",
+          "why": "यह ऐप छोड़े बिना और बिना नेटवर्क के चित्र के साथ स्क्रीन समझाता है।",
+          "next": "सहायता खुली रहते हुए स्टॉपवॉच गिनती जारी रखती है; बैक उस पर वापस ले जाता है।",
+          "shortcut": "जुड़े हुए कीबोर्ड पर [[F1]] भी यही काम करता है।"
+        },
+        "e-volume": {
+          "one": "संगीत बजने का वॉल्यूम सेट करता है।",
+          "what": "बटनों के ऊपर का स्लाइडर फ़ोन का मीडिया वॉल्यूम सेट करता है, जिस स्तर पर संगीत बजता है। यह संगीत चालू हो या न हो, हमेशा दिखता है।",
+          "why": "{ui:stopwatch_settings_volume_keys} चालू रहते हुए वॉल्यूम कुंजियां आवाज़ बदलने की बजाय स्टॉपवॉच चलाती हैं, इसलिए वॉल्यूम बदलने का तरीका यह स्लाइडर है।",
+          "next": "नया स्तर तुरंत लागू होता है।",
+          "undo": "हां, स्लाइडर को वापस ले जाएं।"
+        },
+        "e-watch": {
+          "name": "घड़ी",
+          "one": "मेनू और परिणाम पृष्ठ के साथ घड़ी की अपनी स्टॉपवॉच है।",
+          "what": "घड़ी पर {wear:wear_app_stopwatch} प्रोग्राम साथ-साथ एक, दो या चार लोगों का समय मापता है। प्रत्येक के क्षेत्र में समय और दो बटन होते हैं: {wear:wear_stopwatch_start} (चलते समय {wear:wear_stopwatch_lap} बन जाता है) और {wear:wear_stopwatch_stop} (रुकने पर {wear:wear_stopwatch_reset} बन जाता है)। क्षेत्रों के नीचे {wear:wear_stopwatch_menu} नियंत्रण एक शीट खोलता है जिसमें {wear:wear_stopwatch_start_all}, {wear:wear_stopwatch_stop_all}, {wear:wear_stopwatch_reset_all}, {wear:wear_stopwatch_participants} की संख्या (1, 2 या 4), {wear:wear_stopwatch_result} और {wear:wear_state_back} होते हैं। {wear:wear_stopwatch_result} समाप्त माप को घड़ी पर ही टेक्स्ट के रूप में दिखाता है, क्योंकि घड़ी में फ़ाइल या शेयर शीट नहीं होती। माप चलते समय डिस्प्ले चालू रहता है।",
+          "why": "कलाई से कई लोगों या चरणों का समय मापें; पूरे माप के काम एक मेनू के पीछे रखे गए हैं ताकि अनजाने स्पर्श से सब एक साथ न रुकें।",
+          "next": "{wear:wear_stopwatch_menu} पर टैप करने से शीट खुलती है; इसके बटनों से बाहर टैप या {wear:wear_state_back} इसे बंद करता है। {wear:wear_stopwatch_menu} दबाए रखने से स्टॉपवॉच से बाहर निकला जाता है।",
+          "undo": "{wear:wear_stopwatch_reset} और {wear:wear_stopwatch_reset_all} समय और लैप हमेशा के लिए मिटा देते हैं और कोई पुष्टि नहीं मांगते।"
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "प्रारंभ स्क्रीन; इसके {ui:program_stopwatch} बटन या {ui:tourist_tile_stopwatch} टाइल पर {ui:tourist_stopwatch_action_open_full} बटन से यह स्क्रीन खोलें, और बैक वहीं वापस ले जाता है।"
+        },
+        {
+          "help": "stopwatch-settings",
+          "note": "प्रतिभागी, संगीत और वॉल्यूम कुंजियां।"
+        },
+        {
+          "help": "stopwatch-result",
+          "note": "समय को टेक्स्ट के रूप में सहेजें या साझा करें।"
+        }
+      ]
+    },
+    "it": {
+      "summary": "Cronometrare una, due o quattro persone insieme, con i giri.",
+      "lead": "Il cronometro misura una, due o quattro persone affiancate, ciascuna con il proprio tempo e i propri giri. Inizia a contare per tutti appena la schermata si apre e continua a telefono bloccato o con un'altra app in primo piano, ma i tempi vanno persi uscendo con Indietro. È pensato per il cronometraggio quotidiano, non come strumento ufficiale.",
+      "alt": "La schermata {ui:stopwatch_title}: un'area per ciascun partecipante con tempo grande, giri e due pulsanti; sotto il cursore {ui:stopwatch_volume_label} e una fila di pulsanti - avvia o ferma tutti, {ui:stopwatch_action_reset_all}, {ui:stopwatch_action_result} e l'ingranaggio delle impostazioni. Il pulsante di guida è in alto a destra.",
+      "order": [
+        "Se cronometri più di una persona, apri prima le impostazioni {e-settings} e scegli due o quattro partecipanti così ognuno ha la sua area prima della partenza.",
+        "Il conteggio parte da solo all'apertura della schermata. Per partire da zero premi {e-reset-all}, poi avvia ciascun partecipante nella propria area {e-participants}, oppure tutti insieme con {e-start-all} quando ce n'è più di uno.",
+        "Premi il primo pulsante nell'area di un partecipante {e-participants} per segnare un giro senza fermare il conteggio.",
+        "Premi il secondo pulsante quando un partecipante finisce; per fermare tutti insieme premi {e-start-all}, che ora riporta {ui:stopwatch_action_stop_all}.",
+        "Premi {e-result} per trasformare i tempi in testo da salvare o condividere.",
+        "Premi {e-reset-all} quando la prova è finita e salvata. I tempi non vengono conservati: uscire con Indietro li cancella."
+      ],
+      "elements": {
+        "e-participants": {
+          "name": "Partecipanti",
+          "one": "Un'area separata per ogni persona che cronometri.",
+          "what": "Ogni partecipante ha un'area con tempo grande (minuti, secondi e centesimi, con le ore dopo la prima ora) e un elenco dei giri, i più recenti in cima. Il primo pulsante riporta {ui:stopwatch_action_start} da fermo e {ui:stopwatch_action_lap} durante il conteggio; il secondo riporta {ui:stopwatch_action_stop} durante il conteggio e {ui:stopwatch_action_reset} da fermo.",
+          "why": "Ogni partecipante conta da solo: avviare, segnare un giro o fermarne uno non tocca mai gli altri.",
+          "next": "{ui:stopwatch_action_lap} aggiunge una riga con il tempo di quel momento e il conteggio prosegue; {ui:stopwatch_action_start} dopo uno stop riprende dal tempo fermato.",
+          "undo": "Dopo {ui:stopwatch_action_stop} puoi premere di nuovo {ui:stopwatch_action_start}, ma {ui:stopwatch_action_reset} cancella per sempre tempo e giri di quel partecipante, senza conferma.",
+          "shortcut": "Su tastiera collegata: [[1]]-[[4]] selezionano un partecipante, [[Space]] o [[Enter]] avvia o segna giro, [[S]] ferma, [[R]] azzera il tempo (anche mentre conta). Con un partecipante i tasti agiscono subito su di esso; con più partecipanti scegli prima quello voluto.",
+          "tip": "Toccare il tempo grande funziona come il primo pulsante. Con {ui:stopwatch_settings_volume_keys} attivo nelle impostazioni, volume su avvia o segna giro e volume giù ferma - per il primo partecipante o quello scelto da tastiera."
+        },
+        "e-start-all": {
+          "one": "Avvia o ferma tutti i partecipanti insieme.",
+          "what": "Quando tutti sono fermi mostra {ui:stopwatch_action_start_all} e li avvia insieme; quando almeno uno sta contando mostra {ui:stopwatch_action_stop_all} e li ferma insieme. Compare con due o quattro partecipanti.",
+          "why": "Usalo per una partenza comune o un arrivo comune: tutti iniziano o si fermano nello stesso istante.",
+          "next": "I partecipanti fermi conservano tempi e giri, e riavviare riprende da lì.",
+          "undo": "Non cancella nulla: {ui:stopwatch_action_stop_all} mantiene ogni tempo e il prossimo avvio riparte da lì."
+        },
+        "e-reset-all": {
+          "one": "Ferma tutti e cancella tutti i tempi e i giri.",
+          "what": "Ferma ogni partecipante e azzera tempo e elenco giri di ciascuno, compresi quelli nascosti da un numero inferiore di partecipanti.",
+          "why": "Usalo per preparare una nuova prova o dopo aver salvato o condiviso il risultato.",
+          "next": "Ogni area mostra zero e attende {ui:stopwatch_action_start}.",
+          "undo": "No. Tempi e giri vanno persi definitivamente senza conferma, quindi salva o condividi prima il risultato."
+        },
+        "e-result": {
+          "one": "Trasforma i tempi in testo da salvare o condividere.",
+          "what": "Apre la finestra {ui:stopwatch_result_title} con tempi e giri dei partecipanti sullo schermo. Se non è stato misurato nulla, compare invece il breve messaggio {ui:stopwatch_result_empty}.",
+          "why": "Usalo per tenere traccia di una sessione o inoltrare i tempi.",
+          "next": "La finestra mostra i tempi al momento della pressione; dietro, il cronometro continua a contare se stava contando.",
+          "undo": "Aprirla non cambia nulla; {ui:cancel} riporta al cronometro."
+        },
+        "e-settings": {
+          "one": "Partecipanti, musica e tasti volume.",
+          "what": "Il pulsante a ingranaggio apre la finestra {ui:stopwatch_settings_title}, dove scegli quante persone cronometrare, se riprodurre musica e cosa fanno i tasti volume.",
+          "why": "Usalo prima di iniziare per preparare la schermata per il gruppo o aggiungere musica.",
+          "next": "Le scelte entrano in vigore premendo {ui:apply}; il cronometro continua a contare e nessun tempo viene perso.",
+          "undo": "Aprirla non cambia nulla; {ui:cancel} chiude la finestra senza salvare."
+        },
+        "e-help": {
+          "one": "Apre questa pagina.",
+          "what": "Un punto interrogativo nell'angolo superiore destro apre questa pagina.",
+          "why": "Spiega la schermata con un'immagine, senza uscire dall'app e senza rete.",
+          "next": "Il cronometro continua a contare mentre la guida è aperta; Indietro riporta lì.",
+          "shortcut": "[[F1]] su una tastiera collegata fa lo stesso."
+        },
+        "e-volume": {
+          "one": "Imposta il volume di riproduzione della musica.",
+          "what": "Il cursore sopra i pulsanti imposta il volume multimediale del telefono a cui suona la musica. È visibile indipendentemente dal fatto che la musica sia attiva.",
+          "why": "Finché {ui:stopwatch_settings_volume_keys} è attivo, i tasti volume comandano il cronometro anziché l'audio, quindi questo cursore serve per regolare il volume.",
+          "next": "Il nuovo livello si applica subito.",
+          "undo": "Sì, sposta indietro il cursore."
+        },
+        "e-watch": {
+          "name": "L'orologio",
+          "one": "L'orologio ha il proprio cronometro, con menu e pagina risultato.",
+          "what": "Sull'orologio il programma {wear:wear_app_stopwatch} cronometra una, due o quattro persone affiancate. Ciascuna ha un'area con tempo e due pulsanti: {wear:wear_stopwatch_start} (diventa {wear:wear_stopwatch_lap} durante il conteggio) e {wear:wear_stopwatch_stop} (diventa {wear:wear_stopwatch_reset} da fermo). Sotto alle aree, il controllo {wear:wear_stopwatch_menu} apre una scheda con {wear:wear_stopwatch_start_all}, {wear:wear_stopwatch_stop_all}, {wear:wear_stopwatch_reset_all}, il numero di {wear:wear_stopwatch_participants} (1, 2 o 4), {wear:wear_stopwatch_result} e {wear:wear_state_back}. {wear:wear_stopwatch_result} mostra la misurazione finita come testo sull'orologio stesso, perché l'orologio non ha file né condivisione. Lo schermo resta acceso durante la misurazione.",
+          "why": "Cronometrare più persone o tratte dal polso; le azioni sull'intera misurazione stanno dietro un menu così un tocco accidentale non ferma tutti insieme.",
+          "next": "Un tocco su {wear:wear_stopwatch_menu} apre la scheda; un tocco fuori dai pulsanti o {wear:wear_state_back} la chiude. Tenere premuto {wear:wear_stopwatch_menu} chiude il cronometro.",
+          "undo": "{wear:wear_stopwatch_reset} e {wear:wear_stopwatch_reset_all} cancellano tempo e giri per sempre senza chiedere conferma."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "La schermata iniziale; apri questa schermata dal suo pulsante {ui:program_stopwatch} o da {ui:tourist_stopwatch_action_open_full} sul riquadro {ui:tourist_tile_stopwatch}, e Indietro riporta lì."
+        },
+        {
+          "help": "stopwatch-settings",
+          "note": "Partecipanti, musica e tasti volume."
+        },
+        {
+          "help": "stopwatch-result",
+          "note": "Salva o condividi i tempi come testo."
+        }
+      ]
+    },
+    "pt": {
+      "summary": "Cronometrar uma, duas ou quatro pessoas ao mesmo tempo, com voltas.",
+      "lead": "O cronômetro marca o tempo de uma, duas ou quatro pessoas lado a lado, cada uma com seu próprio tempo e voltas. Ele começa a contar para todos assim que a tela abre e continua contando com o telefone bloqueado ou com outro app na frente, mas os tempos são apagados quando você sai com Voltar. Destina-se a medições do dia a dia, não como instrumento oficial.",
+      "alt": "A tela {ui:stopwatch_title}: uma área para cada participante com tempo grande, voltas e dois botões; abaixo o controle deslizante {ui:stopwatch_volume_label} e uma linha de botões - iniciar ou parar todos, {ui:stopwatch_action_reset_all}, {ui:stopwatch_action_result} e a engrenagem de configurações. O botão de ajuda fica no canto superior direito.",
+      "order": [
+        "Se for cronometrar mais de uma pessoa, abra primeiro as configurações {e-settings} e escolha dois ou quatro participantes para que cada um tenha sua área antes do início.",
+        "A contagem começa sozinha ao abrir a tela. Para começar do zero toque em {e-reset-all}, depois inicie cada participante na própria área {e-participants}, ou todos juntos com {e-start-all} quando houver vários.",
+        "Toque no primeiro botão da área do participante {e-participants} para marcar uma volta sem parar a contagem.",
+        "Toque no segundo botão quando um participante terminar; para parar todos juntos toque em {e-start-all}, que agora exibe {ui:stopwatch_action_stop_all}.",
+        "Toque em {e-result} para transformar os tempos em texto que você pode salvar ou compartilhar.",
+        "Toque em {e-reset-all} depois que a atividade acabar e estiver salva. Os tempos não são guardados: sair da tela com Voltar os apaga."
+      ],
+      "elements": {
+        "e-participants": {
+          "name": "Participantes",
+          "one": "Uma área separada para cada pessoa cronometrada.",
+          "what": "Cada participante tem uma área com tempo grande (minutos, segundos e centésimos, com horas após a primeira hora) e uma lista de voltas, mais recentes no topo. O primeiro botão mostra {ui:stopwatch_action_start} parado e {ui:stopwatch_action_lap} contando; o segundo mostra {ui:stopwatch_action_stop} contando e {ui:stopwatch_action_reset} parado.",
+          "why": "Cada participante conta por conta própria: iniciar, marcar volta ou parar um nunca afeta outro.",
+          "next": "{ui:stopwatch_action_lap} adiciona uma linha com o tempo daquele momento e a contagem segue; {ui:stopwatch_action_start} após parar continua do tempo parado.",
+          "undo": "Após {ui:stopwatch_action_stop} você pode tocar em {ui:stopwatch_action_start} novamente, mas {ui:stopwatch_action_reset} apaga tempo e voltas desse participante em definitivo, sem confirmação.",
+          "shortcut": "Em teclado conectado: [[1]]-[[4]] selecionam um participante, [[Space]] ou [[Enter]] inicia ou marca volta, [[S]] para, [[R]] zera o tempo (mesmo contando). Com um participante as teclas atuam nele na hora; com vários, escolha antes quem deseja.",
+          "tip": "Tocar no tempo grande funciona como o primeiro botão. Com {ui:stopwatch_settings_volume_keys} ligado nas configurações, aumentar volume inicia ou marca volta e diminuir volume para - para o primeiro participante ou o escolhido no teclado."
+        },
+        "e-start-all": {
+          "one": "Inicia ou para todos os participantes juntos.",
+          "what": "Enquanto todos estiverem parados exibe {ui:stopwatch_action_start_all} e inicia todos juntos; enquanto pelo menos um estiver contando exibe {ui:stopwatch_action_stop_all} e para todos juntos. É mostrado com dois ou quatro participantes.",
+          "why": "Use para largada ou chegada em conjunto: todos começam ou param no mesmo instante.",
+          "next": "Participantes parados mantêm tempos e voltas, e iniciar de novo continua deles.",
+          "undo": "Não apaga nada: {ui:stopwatch_action_stop_all} preserva cada tempo e o próximo início continua dele."
+        },
+        "e-reset-all": {
+          "one": "Para todos e apaga todos os tempos e voltas.",
+          "what": "Para cada participante e zera o tempo e a lista de voltas de cada um, incluindo os ocultos por uma contagem menor de participantes.",
+          "why": "Use para preparar uma nova atividade ou depois de salvar ou compartilhar o resultado.",
+          "next": "Cada área mostra zero e aguarda {ui:stopwatch_action_start}.",
+          "undo": "Não. Os tempos e voltas são perdidos em definitivo e não há confirmação, então salve ou compartilhe o resultado antes."
+        },
+        "e-result": {
+          "one": "Transforma os tempos em texto para salvar ou compartilhar.",
+          "what": "Abre a janela {ui:stopwatch_result_title} com os tempos e voltas dos participantes na tela. Se nada tiver sido medido, uma mensagem curta exibe {ui:stopwatch_result_empty}.",
+          "why": "Use para guardar um registro da atividade ou repassar os tempos.",
+          "next": "A janela mostra os tempos como estavam quando você tocou no botão; atrás dela o cronômetro segue contando se estava contando.",
+          "undo": "Abrir não altera nada; {ui:cancel} retorna ao cronômetro."
+        },
+        "e-settings": {
+          "one": "Participantes, música e teclas de volume.",
+          "what": "O botão de engrenagem abre a janela {ui:stopwatch_settings_title}, onde você escolhe quantas pessoas cronometrar, se há música e o que fazem as teclas de volume.",
+          "why": "Use antes da atividade para preparar a tela para seu grupo ou incluir música.",
+          "next": "As escolhas passam a valer ao pressionar {ui:apply}; o cronômetro segue contando e nenhum tempo é apagado.",
+          "undo": "Abrir não altera nada; {ui:cancel} fecha a janela sem salvar."
+        },
+        "e-help": {
+          "one": "Abre esta página.",
+          "what": "Um ponto de interrogação no canto superior direito abre esta página.",
+          "why": "Explica a tela com uma imagem, sem sair do aplicativo e sem rede.",
+          "next": "O cronômetro continua contando enquanto a ajuda está aberta; Voltar retorna a ele.",
+          "shortcut": "[[F1]] em um teclado conectado faz o mesmo."
+        },
+        "e-volume": {
+          "one": "Define o volume em que a música toca.",
+          "what": "O controle deslizante acima dos botões ajusta o volume de mídia do telefone, que é o nível em que a música toca. Ele aparece esteja a música ligada ou não.",
+          "why": "Enquanto {ui:stopwatch_settings_volume_keys} estiver ligado, as teclas de volume operam o cronômetro em vez de mudar o som, então este controle ajusta o volume.",
+          "next": "O novo nível se aplica na hora.",
+          "undo": "Sim, mova o controle deslizante de volta."
+        },
+        "e-watch": {
+          "name": "O relógio",
+          "one": "O relógio tem o próprio cronômetro, com menu e página de resultado.",
+          "what": "No relógio o programa {wear:wear_app_stopwatch} marca o tempo de uma, duas ou quatro pessoas lado a lado. Cada uma tem uma área com tempo e dois botões: {wear:wear_stopwatch_start} (vira {wear:wear_stopwatch_lap} contando) e {wear:wear_stopwatch_stop} (vira {wear:wear_stopwatch_reset} parado). Abaixo das áreas, o controle {wear:wear_stopwatch_menu} abre um painel com {wear:wear_stopwatch_start_all}, {wear:wear_stopwatch_stop_all}, {wear:wear_stopwatch_reset_all}, o número de {wear:wear_stopwatch_participants} (1, 2 ou 4), {wear:wear_stopwatch_result} e {wear:wear_state_back}. {wear:wear_stopwatch_result} mostra a medição concluída em texto no próprio relógio, pois o relógio não tem arquivo nem menu de compartilhamento. A tela fica ligada durante a medição.",
+          "why": "Cronometrar várias pessoas ou trechos pelo pulso; as ações sobre toda a medição ficam atrás de um menu para que um toque acidental não pare todos juntos.",
+          "next": "Um toque em {wear:wear_stopwatch_menu} abre o painel; um toque fora dos botões ou {wear:wear_state_back} o fecha. Segurar {wear:wear_stopwatch_menu} sai do cronômetro.",
+          "undo": "{wear:wear_stopwatch_reset} e {wear:wear_stopwatch_reset_all} apagam o tempo e as voltas em definitivo e não pedem confirmação."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "A tela inicial; abra esta tela pelo botão {ui:program_stopwatch} ou pelo botão {ui:tourist_stopwatch_action_open_full} no bloco {ui:tourist_tile_stopwatch}, e Voltar retorna para lá."
+        },
+        {
+          "help": "stopwatch-settings",
+          "note": "Participantes, música e teclas de volume."
+        },
+        {
+          "help": "stopwatch-result",
+          "note": "Salvar ou compartilhar os tempos como texto."
+        }
+      ]
+    },
+    "ur": {
+      "summary": "لیپس کے ساتھ ایک، دو یا چار افراد کا بیک وقت وقت ناپنا۔",
+      "lead": "اسٹاپ واچ ایک، دو یا چار افراد کا وقت ساتھ ساتھ ناپتی ہے، ہر ایک کا اپنا وقت اور لیپس ہوتے ہیں۔ اسکرین کھلتے ہی سب کے لیے گنتی شروع ہو جاتی ہے اور فون لاک رہنے یا سامنے کسی اور ایپ کے ہونے پر بھی چلتی رہتی ہے، لیکن بیک بٹن سے اسکرین چھوڑتے ہی اوقات مٹ جاتے ہیں۔ یہ روزمرہ وقت ناپنے کے لیے ہے، کوئی سرکاری ٹائمنگ آلہ نہیں۔",
+      "alt": "{ui:stopwatch_title} اسکرین: ہر شریک کے لیے بڑے وقت، لیپس اور دو بٹنوں والا حصہ؛ نیچے {ui:stopwatch_volume_label} سلائیڈر اور بٹنوں کی قطار - سب کو شروع یا بند کرنا، {ui:stopwatch_action_reset_all}، {ui:stopwatch_action_result} اور ترتیبات کا گیئر۔ مدد کا بٹن اوپری دائیں کونے میں ہے۔",
+      "order": [
+        "اگر آپ ایک سے زیادہ لوگوں کا وقت ناپتے ہیں تو پہلے ترتیبات {e-settings} کھول کر دو یا چار شرکاء منتخب کریں تاکہ آغاز سے پہلے ہر کسی کا اپنا حصہ موجود ہو۔",
+        "اسکرین کھلنے پر گنتی خود شروع ہو جاتی ہے۔ صفر سے شروع کرنے کے لیے {e-reset-all} دبائیں، پھر ہر شریک کو اس کے حصے {e-participants} میں شروع کریں، یا کئی شرکاء ہونے پر {e-start-all} سے سب کو ایک ساتھ شروع کریں۔",
+        "گنتی روکے بغیر لیپ لگانے کے لیے شریک کے حصے {e-participants} میں پہلا بٹن دبائیں۔",
+        "جب کوئی شریک مکمل کرے تو دوسرا بٹن دبائیں؛ سب کو ایک ساتھ روکنے کے لیے {e-start-all} دبائیں، جس پر اب {ui:stopwatch_action_stop_all} لکھا ہوتا ہے۔",
+        "اوقات کو ایسے متن میں بدلنے کے لیے {e-result} دبائیں جسے آپ محفوظ یا شیئر کر سکیں۔",
+        "سرگرمی ختم ہونے اور نتیجہ محفوظ کرنے کے بعد {e-reset-all} دبائیں۔ اوقات محفوظ نہیں رہتے: بیک بٹن سے اسکرین چھوڑنے پر وہ صاف ہو جاتے ہیں۔"
+      ],
+      "elements": {
+        "e-participants": {
+          "name": "شرکاء",
+          "one": "ہر اس شخص کے لیے الگ حصہ جس کا وقت آپ ناپتے ہیں۔",
+          "what": "ہر شریک کا اپنا حصہ ہے جس میں بڑا وقت (منٹ، سیکنڈ اور سوویں حصے، پہلے گھنٹے کے بعد گھنٹوں سمیت) اور لیپس کی فہرست، سب سے نئے اوپر ہوتے ہیں۔ رکے ہونے پر پہلے بٹن پر {ui:stopwatch_action_start} اور چلتے وقت {ui:stopwatch_action_lap} لکھا ہوتا ہے؛ دوسرے پر چلتے وقت {ui:stopwatch_action_stop} اور رکے ہونے پر {ui:stopwatch_action_reset} لکھا ہوتا ہے۔",
+          "why": "ہر شریک الگ گنتی کرتا ہے، اس لیے کسی ایک کو شروع کرنے، لیپ لگانے یا روکنے کا اثر دوسروں پر نہیں پڑتا۔",
+          "next": "{ui:stopwatch_action_lap} اس لمحے کے وقت کے ساتھ ایک سطر شامل کرتا ہے اور گنتی جاری رہتی ہے؛ رکنے کے بعد {ui:stopwatch_action_start} رکے ہوئے وقت سے آگے بڑھتا ہے۔",
+          "undo": "{ui:stopwatch_action_stop} کے بعد آپ دوبارہ {ui:stopwatch_action_start} دبا سکتے ہیں، لیکن {ui:stopwatch_action_reset} تصدیق کے بغیر اس شریک کا وقت اور لیپس ہمیشہ کے لیے مٹا دیتا ہے۔",
+          "shortcut": "منسلک کی بورڈ پر: [[1]]-[[4]] شریک منتخب کرتے ہیں، [[Space]] یا [[Enter]] شروع یا لیپ لگاتا ہے، [[S]] روکتا ہے، [[R]] وقت صاف کرتا ہے (چلتے وقت بھی)۔ ایک شریک ہونے پر بٹن فوراً اس پر کام کرتے ہیں؛ کئی ہونے پر پہلے مطلوبہ شریک منتخب کریں۔",
+          "tip": "بڑے وقت پر ٹیپ کرنا پہلے بٹن جیسا کام کرتا ہے۔ ترتیبات میں {ui:stopwatch_settings_volume_keys} آن ہونے پر والیوم اپ شروع یا لیپ لگاتا ہے اور والیوم ڈاؤن روکتا ہے - پہلے شریک یا کی بورڈ سے منتخب کردہ شریک کے لیے۔"
+        },
+        "e-start-all": {
+          "one": "تمام شرکاء کو ایک ساتھ شروع یا بند کرتا ہے۔",
+          "what": "جب تمام شرکاء رکے ہوں تو اس پر {ui:stopwatch_action_start_all} لکھا ہوتا ہے اور سب کو ایک ساتھ شروع کرتا ہے؛ جب کم از کم ایک گن رہا ہو تو {ui:stopwatch_action_stop_all} لکھا ہوتا ہے اور سب کو ایک ساتھ روکتا ہے۔ یہ دو یا چار شرکاء ہونے پر دکھائی دیتا ہے۔",
+          "why": "مشترکہ آغاز یا مشترکہ اختتام کے لیے استعمال کریں: سب ٹھیک ایک ہی لمحے میں شروع یا بند ہوتے ہیں۔",
+          "next": "رکے ہوئے شرکاء اپنے اوقات اور لیپس برقرار رکھتے ہیں، اور دوبارہ شروع کرنے پر وہیں سے آگے چلتے ہیں۔",
+          "undo": "یہ کچھ نہیں مٹاتا: {ui:stopwatch_action_stop_all} ہر وقت محفوظ رکھتا ہے اور اگلا آغاز وہیں سے جاری رہتا ہے۔"
+        },
+        "e-reset-all": {
+          "one": "سب کو روکتا ہے اور تمام اوقات و لیپس صاف کرتا ہے۔",
+          "what": "ہر شریک کو روکتا ہے اور سب کا وقت اور لیپس فہرست صفر کر دیتا ہے، ان شرکاء سمیت جو کم تعداد کی وجہ سے چھپے ہوئے ہیں۔",
+          "why": "نئی سرگرمی کی تیاری کے لیے، یا نتیجہ محفوظ یا شیئر کرنے کے بعد استعمال کریں۔",
+          "next": "ہر حصہ صفر دکھاتا ہے اور {ui:stopwatch_action_start} کا انتظار کرتا ہے۔",
+          "undo": "نہیں۔ اوقات اور لیپس ہمیشہ کے لیے کھو جاتے ہیں اور کوئی تصدیق نہیں ہوتی، اس لیے پہلے نتیجہ محفوظ یا شیئر کریں۔"
+        },
+        "e-result": {
+          "one": "محفوظ کرنے یا شیئر کرنے کے لیے اوقات کو متن میں بدلتا ہے۔",
+          "what": "اسکرین پر موجود شرکاء کے اوقات اور لیپس کے ساتھ {ui:stopwatch_result_title} ونڈو کھولتا ہے۔ اگر کچھ ناپا نہ گیا ہو تو اس کی جگہ مختصر پیغام {ui:stopwatch_result_empty} دکھائی دیتا ہے۔",
+          "why": "سرگرمی کا ریکارڈ رکھنے یا اوقات آگے بھیجنے کے لیے استعمال کریں۔",
+          "next": "ونڈو بٹن دبانے کے لمحے کے اوقات دکھاتی ہے؛ پیچھے اسٹاپ واچ اگر چل رہی تھی تو گنتی جاری رکھتی ہے۔",
+          "undo": "اسے کھولنے سے کچھ نہیں بدلتا؛ {ui:cancel} اسٹاپ واچ پر لوٹاتا ہے۔"
+        },
+        "e-settings": {
+          "one": "شرکاء، موسیقی اور والیوم بٹن۔",
+          "what": "گیئر بٹن {ui:stopwatch_settings_title} ونڈو کھولتا ہے، جہاں آپ منتخب کرتے ہیں کہ کتنے لوگوں کا وقت ناپنا ہے، موسیقی چلے یا نہیں اور والیوم بٹن کیا کریں۔",
+          "why": "دوڑ سے پہلے اپنے گروپ کے لیے اسکرین تیار کرنے یا موسیقی شامل کرنے کے لیے استعمال کریں۔",
+          "next": "{ui:apply} دبانے پر انتخاب نافذ ہوتے ہیں؛ اسٹاپ واچ گنتی جاری رکھتی ہے اور کوئی وقت صاف نہیں ہوتا۔",
+          "undo": "اسے کھولنے سے کچھ نہیں بدلتا؛ {ui:cancel} محفوظ کیے بغیر ونڈو بند کرتا ہے۔"
+        },
+        "e-help": {
+          "one": "یہ صفحہ کھولتا ہے۔",
+          "what": "اسکرین کے اوپری دائیں کونے میں سوالیہ نشان یہ صفحہ کھولتا ہے۔",
+          "why": "یہ ایپ چھوڑے بغیر اور نیٹ ورک کے بغیر تصویر کے ساتھ اسکرین کی وضاحت کرتا ہے۔",
+          "next": "مدد کھلی رہتے ہوئے اسٹاپ واچ گنتی جاری رکھتی ہے؛ بیک اس پر واپس لے آتا ہے۔",
+          "shortcut": "منسلک کی بورڈ پر [[F1]] بھی یہی کام کرتا ہے۔"
+        },
+        "e-volume": {
+          "one": "موسیقی چلنے کا والیوم طے کرتا ہے۔",
+          "what": "بٹنوں کے اوپر سلائیڈر فون کا میڈیا والیوم طے کرتا ہے جس سطح پر موسیقی چلتی ہے۔ یہ ظاہر ہوتا ہے چاہے موسیقی آن ہو یا نہ ہو۔",
+          "why": "{ui:stopwatch_settings_volume_keys} آن رہنے کے دوران والیوم بٹن آواز بدلنے کے بجائے اسٹاپ واچ چلاتے ہیں، اس لیے والیوم بدلنے کا راستہ یہی سلائیڈر ہے۔",
+          "next": "نئی سطح فوراً لاگو ہو جاتی ہے۔",
+          "undo": "ہاں، سلائیڈر کو واپس لے جائیں۔"
+        },
+        "e-watch": {
+          "name": "گھڑی",
+          "one": "مینو اور نتیجہ صفحہ کے ساتھ گھڑی کی اپنی اسٹاپ واچ ہے۔",
+          "what": "گھڑی پر {wear:wear_app_stopwatch} پروگرام ساتھ ساتھ ایک، دو یا چار افراد کا وقت ناپتا ہے۔ ہر ایک کا حصہ وقت اور دو بٹنوں کے ساتھ ہوتا ہے: {wear:wear_stopwatch_start} (چلتے وقت {wear:wear_stopwatch_lap} بن جاتا ہے) اور {wear:wear_stopwatch_stop} (رکنے پر {wear:wear_stopwatch_reset} بن جاتا ہے)۔ حصوں کے نیچے {wear:wear_stopwatch_menu} کنٹرول ایک شیٹ کھولتا ہے جس میں {wear:wear_stopwatch_start_all}، {wear:wear_stopwatch_stop_all}، {wear:wear_stopwatch_reset_all}، {wear:wear_stopwatch_participants} کی تعداد (1، 2 یا 4)، {wear:wear_stopwatch_result} اور {wear:wear_state_back} شامل ہیں۔ {wear:wear_stopwatch_result} مکمل شدہ پیمائش کو گھڑی پر ہی متن کے طور پر دکھاتا ہے کیونکہ گھڑی میں فائل یا شیئر شیٹ نہیں ہوتی۔ پیمائش چلتے وقت ڈسپلے آن رہتا ہے۔",
+          "why": "کلائی سے کئی افراد یا مراحل کا وقت ناپیں؛ پوری پیمائش کے عوامل ایک مینو کے پیچھے ہیں تاکہ غلطی سے چھونے پر سب ایک ساتھ نہ رک جائیں۔",
+          "next": "{wear:wear_stopwatch_menu} پر ٹیپ کرنے سے شیٹ کھلتی ہے؛ اس کے بٹنوں کے باہر ٹیپ یا {wear:wear_state_back} اسے بند کرتا ہے۔ {wear:wear_stopwatch_menu} دبائے رکھنے سے اسٹاپ واچ بند ہو جاتی ہے۔",
+          "undo": "{wear:wear_stopwatch_reset} اور {wear:wear_stopwatch_reset_all} وقت اور لیپس ہمیشہ کے لیے صاف کر دیتے ہیں اور تصدیق نہیں مانگتے۔"
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "ابتدائی اسکرین؛ اس کے {ui:program_stopwatch} بٹن یا {ui:tourist_tile_stopwatch} ٹائل پر {ui:tourist_stopwatch_action_open_full} بٹن سے یہ اسکرین کھولیں، اور بیک وہیں واپس لے جاتا ہے۔"
+        },
+        {
+          "help": "stopwatch-settings",
+          "note": "شرکاء، موسیقی اور والیوم بٹن۔"
+        },
+        {
+          "help": "stopwatch-result",
+          "note": "اوقات کو متن کے طور پر محفوظ یا شیئر کریں۔"
+        }
+      ]
+    },
+    "zh-Hans": {
+      "summary": "同时为一人、两人或四人计时，支持分圈。",
+      "lead": "秒表可同时为一人、两人或四人并排计时，每人拥有独立的时间与分圈记录。打开屏幕后所有分栏会立即开始计时，在锁屏或切换至其他应用时也会继续运行，但按返回键离开此屏幕后计时会被清空。它适用于日常计时，并非专业官方计时设备。",
+      "alt": "{ui:stopwatch_title} 屏幕：每位参与者各占一个显示大号时间、分圈与两个按钮的区域；下方是 {ui:stopwatch_volume_label} 滑块和一排按钮（全部开始或全部停止、{ui:stopwatch_action_reset_all}、{ui:stopwatch_action_result} 以及设置齿轮按钮）。右上角为帮助按钮。",
+      "order": [
+        "如果要为多人计时，请先打开设置 {e-settings} 并选择两人或四人，以便在开始前为每人分好区域。",
+        "打开屏幕时计时会自动开始。要从零重新开始，请按 {e-reset-all}，然后在各自区域 {e-participants} 启动每位参与者，或在人数较多时用 {e-start-all} 一起启动。",
+        "按下某位参与者区域 {e-participants} 中的第一个按钮，即可在不停止计时的情况下记录一圈。",
+        "某位参与者完成时按第二个按钮；要一起停止所有人，请按 {e-start-all}（此时按钮显示为 {ui:stopwatch_action_stop_all}）。",
+        "按 {e-result} 将计时结果整理为可保存或分享的文本。",
+        "结束并保存结果后按 {e-reset-all}。计时不会长期保留：按返回键离开此屏幕即会清除。"
+      ],
+      "elements": {
+        "e-participants": {
+          "name": "参与者",
+          "one": "每位计时对象的独立区域。",
+          "what": "每位参与者都有一个区域，显示大号时间（分、秒和百分之一秒，满一小时后显示小时）以及最新记录在最前的分圈列表。停止时第一个按钮显示 {ui:stopwatch_action_start}，计时中显示 {ui:stopwatch_action_lap}；第二个按钮在计时中显示 {ui:stopwatch_action_stop}，停止时显示 {ui:stopwatch_action_reset}。",
+          "why": "每位参与者独立计时，启动、计圈或停止其中一人绝不会影响其他人。",
+          "next": "{ui:stopwatch_action_lap} 会添一行当前时刻的时间并继续计时；停止后按 {ui:stopwatch_action_start} 会接着停止时的时间继续。",
+          "undo": "按下 {ui:stopwatch_action_stop} 后可以再次按 {ui:stopwatch_action_start}，但按下 {ui:stopwatch_action_reset} 会直接永久清除该参与者的时间和分圈，且无确认提示。",
+          "shortcut": "外接键盘快捷键：[[1]]-[[4]] 选择参与者，[[Space]] 或 [[Enter]] 开始或计圈，[[S]] 停止，[[R]] 清除时间（计时中也有效）。仅有一位参与者时按键立即对其生效；有多位时请先选中目标参与者。",
+          "tip": "点击大号时间与按第一个按钮效果相同。如果在设置中开启了 {ui:stopwatch_settings_volume_keys}，按音量加键开始或计圈、音量减键停止，作用于第一位参与者或通过键盘选中的那一位。"
+        },
+        "e-start-all": {
+          "one": "同时开始或停止所有参与者。",
+          "what": "当所有参与者都停止时显示 {ui:stopwatch_action_start_all} 并同时启动全部；只要至少有一位在计时就显示 {ui:stopwatch_action_stop_all} 并同时停止全部。仅在人数设为 2 或 4 时显示。",
+          "why": "适合统一起跑或同时结束：所有人在同一瞬间开始或停止。",
+          "next": "已停止的参与者会保留当前时间和分圈，再次启动会从该时刻接续计时。",
+          "undo": "不会清除任何记录：{ui:stopwatch_action_stop_all} 会保留全部时间，下次启动将接续运行。"
+        },
+        "e-reset-all": {
+          "one": "停止所有人并清空全部时间和分圈。",
+          "what": "停止每位参与者并将其时间与分圈列表归零，包括因人数调小而暂时隐藏的参与者。",
+          "why": "用于准备新一轮计时，或在保存、分享完结果之后使用。",
+          "next": "所有区域恢复为零并等待 {ui:stopwatch_action_start}。",
+          "undo": "无法撤销。时间和分圈会直接永久丢失且无确认框，请先保存或分享结果。"
+        },
+        "e-result": {
+          "one": "将时间整理为文本以保存或分享。",
+          "what": "打开 {ui:stopwatch_result_title} 窗口，列出当前屏幕上参与者的时间与分圈。如果尚未测量任何时间，则会显示简短提示 {ui:stopwatch_result_empty}。",
+          "why": "用于保存本次计时记录或将成绩发给他人。",
+          "next": "窗口显示的是按下按钮那一刻的时间；如果背后的秒表正在计时，它会继续运行。",
+          "undo": "打开窗口不会更改任何数据；按 {ui:cancel} 返回秒表。"
+        },
+        "e-settings": {
+          "one": "参与者人数、音乐与音量键设置。",
+          "what": "齿轮按钮会打开 {ui:stopwatch_settings_title} 窗口，可选择计时人数、是否播放音乐以及音量键的作用。",
+          "why": "适合在开始前按团队规模调整屏幕或添加音乐。",
+          "next": "点击 {ui:apply} 后设置生效；秒表继续运行且不会清空任何时间。",
+          "undo": "打开窗口不会更改任何数据；按 {ui:cancel} 不保存直接关闭。"
+        },
+        "e-help": {
+          "one": "打开本页。",
+          "what": "屏幕右上角的问号按钮会打开本页。",
+          "why": "无需离开应用或联网，即可配图说明此屏幕。",
+          "next": "查看帮助期间秒表继续计时；按返回键回到秒表。",
+          "shortcut": "在外接键盘上按 [[F1]] 效果相同。"
+        },
+        "e-volume": {
+          "one": "设置音乐播放音量。",
+          "what": "按钮上方的滑块用于调节手机的媒体音量，即播放音乐时的音量。无论音乐开关是否开启，该滑块都会显示。",
+          "why": "开启 {ui:stopwatch_settings_volume_keys} 时音量键用于控制秒表而非调节音量，因此需要通过此滑块调整音量。",
+          "next": "新音量立即生效。",
+          "undo": "可以，将滑块拖回即可。"
+        },
+        "e-watch": {
+          "name": "手表端",
+          "one": "手表有独立的秒表，带菜单与结果页。",
+          "what": "在手表上，{wear:wear_app_stopwatch} 程序可同时为一人、两人或四人计时。每人都有显示时间和两个按钮的区域：{wear:wear_stopwatch_start}（计时中变为 {wear:wear_stopwatch_lap}）与 {wear:wear_stopwatch_stop}（停止后变为 {wear:wear_stopwatch_reset}）。区域下方可通过 {wear:wear_stopwatch_menu} 打开操作面板，包含 {wear:wear_stopwatch_start_all}、{wear:wear_stopwatch_stop_all}、{wear:wear_stopwatch_reset_all}、{wear:wear_stopwatch_participants} 数量（1、2 或 4）、{wear:wear_stopwatch_result} 与 {wear:wear_state_back}。由于手表没有文件与系统分享面板，{wear:wear_stopwatch_result} 会直接在手表上以文本显示已完成的测量。计时期间屏幕保持常亮。",
+          "why": "抬腕即可为多人或分段计时；针对全局的操作收纳在一个菜单后，防止误触一次性停掉所有人。",
+          "next": "点击 {wear:wear_stopwatch_menu} 打开面板；点击按钮以外区域或 {wear:wear_state_back} 关闭面板。长按 {wear:wear_stopwatch_menu} 可退出秒表。",
+          "undo": "{wear:wear_stopwatch_reset} 与 {wear:wear_stopwatch_reset_all} 会直接永久清除时间与分圈，无确认提示。"
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "起始屏幕；通过其 {ui:program_stopwatch} 按钮或 {ui:tourist_tile_stopwatch} 磁贴上的 {ui:tourist_stopwatch_action_open_full} 按钮打开此屏幕，按返回键回到那里。"
+        },
+        {
+          "help": "stopwatch-settings",
+          "note": "参与者人数、音乐与音量键设置。"
+        },
+        {
+          "help": "stopwatch-result",
+          "note": "将计时保存或分享为文本。"
+        }
       ]
     }
   }

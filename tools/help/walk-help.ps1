@@ -19,7 +19,8 @@
 param(
     [Parameter(Mandatory)][string]$Serial,
     [string[]]$Locales,
-    [string[]]$Only
+    [string[]]$Only,
+    [string]$Package
 )
 
 $ErrorActionPreference = 'Stop'
@@ -34,7 +35,8 @@ if (-not (Test-Path $adb)) { Write-Host "help-walk: COULD NOT VERIFY (no adb at 
 
 $capture = Read-Json (Join-Path $script:SrcRoot 'capture.json')
 $walk = Read-Json (Join-Path $script:SrcRoot 'walk.json')
-$pkg = $capture.package
+$appNamespace = $capture.package
+$pkg = if ($Package) { $Package } else { "$appNamespace.debug" }
 $map = Read-HelpMap
 $shipped = Get-ShippedLocales
 if (-not $Locales) { $Locales = $shipped }
@@ -104,7 +106,8 @@ try {
                     Invoke-Adb shell pm grant $pkg android.permission.READ_MEDIA_AUDIO | Out-Null
                     if (Get-Prop $spec 'seed') { Seed-Prefs $spec.seed }
                     $script:DumpMode = 'hierarchy'
-                    Invoke-Adb shell am start -W -n "$pkg/$($spec.start)" | Out-Null
+                    $startComponent = if ($spec.start.StartsWith('.')) { "$pkg/$appNamespace$($spec.start)" } else { "$pkg/$($spec.start)" }
+                    Invoke-Adb shell am start -W -n $startComponent | Out-Null
                     Start-Sleep -Seconds 3
                     if (Get-Prop $spec 'steps') { Invoke-Steps $spec.steps @{} }
                     if (Get-Prop $spec 'dump') { $script:DumpMode = $spec.dump }

@@ -26,13 +26,13 @@
                 app:sdr_inline="true"
                 app:sdr_title="@string/stopwatch_settings_participants" />
 
-            <com.sza.tourist.ui.common.widget.SettingsCheckboxRow
+            <com.sza.tourist.ui.common.widget.SettingsToggleRow
                 android:id="@+id/rowStopwatchMusic"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/margin_small"
-                app:scr_subtitle="@string/stopwatch_settings_music_summary"
-                app:scr_title="@string/stopwatch_settings_music" />
+                app:str_subtitle="@string/stopwatch_settings_music_summary"
+                app:str_title="@string/stopwatch_settings_music" />
 
             <com.sza.tourist.ui.common.widget.SettingsSelectionRow
                 android:id="@+id/rowStopwatchTrack"
@@ -43,19 +43,21 @@
                 app:ssr_title="@string/stopwatch_settings_track"
                 app:ssr_value="@string/stopwatch_settings_track_none" />
 
-            <com.sza.tourist.ui.common.widget.SettingsCheckboxRow
+            <com.sza.tourist.ui.common.widget.SettingsToggleRow
                 android:id="@+id/rowStopwatchVolumeKeys"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:scr_subtitle="@string/stopwatch_settings_volume_keys_summary"
-                app:scr_title="@string/stopwatch_settings_volume_keys" />
+                app:str_subtitle="@string/stopwatch_settings_volume_keys_summary"
+                app:str_title="@string/stopwatch_settings_volume_keys" />
         </LinearLayout>
     </ScrollView>
 
-    <com.sza.tourist.ui.common.widget.CommandFlowLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/margin_medium">
+        android:layout_marginTop="@dimen/margin_medium"
+        android:gravity="end"
+        android:orientation="horizontal">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnStopwatchSettingsCancel"
@@ -71,5 +73,5 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/dialog_action_button_gap"
             android:text="@string/apply" />
-    </com.sza.tourist.ui.common.widget.CommandFlowLayout>
+    </LinearLayout>
 </LinearLayout>

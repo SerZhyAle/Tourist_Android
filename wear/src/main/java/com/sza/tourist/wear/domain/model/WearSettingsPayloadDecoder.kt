@@ -106,7 +106,8 @@ class WearSettingsPayloadDecoder(private val gson: Gson = Gson()) {
          * must gain the same row in the same change - the two modules share no artifact.
          */
         private val EXPECTED: Map<String, JsonKind> = linkedMapOf(
-            "unitSystem" to JsonKind.STRING
+            "unitSystem" to JsonKind.STRING,
+            "powerSavingTrigger" to JsonKind.STRING
         )
 
         /** Every contract key, for a caller that has no decode result and must assume the old behaviour. */

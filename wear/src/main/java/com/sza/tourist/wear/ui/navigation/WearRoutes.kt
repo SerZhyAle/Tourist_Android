@@ -43,4 +43,10 @@ object WearRoutes {
      * S3362: registered behind `offersScreenTakeoverPrograms`, beside the water flashlight.
      */
     const val SOS = "sos"
+
+    /**
+     * TOURST-0131: the watch Settings menu, opened from the command bar at the foot of [HOME].
+     * About moved inside the Settings subtree as `SettingsRoutes.ABOUT`.
+     */
+    const val SETTINGS = "settings"
 }

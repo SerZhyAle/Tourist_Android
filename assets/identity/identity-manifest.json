@@ -1,0 +1,661 @@
+{
+  "schemaVersion": 1,
+  "product": "Tourist",
+  "family": null,
+  "master": {
+    "svg": "assets/identity/master/tourist-mark.svg",
+    "small": "assets/identity/master/tourist-mark-small.svg",
+    "mono": "assets/identity/master/tourist-mark-small.svg",
+    "background": "#2E7D32",
+    "sha256": "8171b6962bf8239aa25aeeae92f9831109dbd5b24ce67a9916cc03c1ccd8a46b"
+  },
+  "generator": "pwsh -NoProfile -File tools/identity/build-identity.ps1",
+  "renditions": [
+    {
+      "surface": "app.launcher",
+      "path": "phone/src/main/res/drawable/ic_launcher_foreground.xml",
+      "format": "xml",
+      "sha256": "4228919bce62f4fbb8ca65db3dc5d87bd6e2c8e2e62e2c6e0a423e8c8e2dd1d2"
+    },
+    {
+      "surface": "app.launcher",
+      "path": "phone/src/main/res/drawable/ic_launcher_monochrome.xml",
+      "format": "xml",
+      "sha256": "ca2e91825783e74ebcd857885f7b8a2c8cdee725aab44ee8e5be50b73dc7d519"
+    },
+    {
+      "surface": "app.launcher",
+      "path": "phone/src/debug/res/drawable/ic_launcher_foreground.xml",
+      "format": "xml",
+      "sha256": "024c56389a031a2bf10f825a2f04a268270547a8f2e8d4184b3a99a8c66c2c94"
+    },
+    {
+      "surface": "app.launcher",
+      "path": "phone/src/debug/res/drawable/ic_launcher_monochrome.xml",
+      "format": "xml",
+      "sha256": "3bcdc25b7ba3818058a9b0291d7d19d9af77d17845914752ec1c206d6cf13f49"
+    },
+    {
+      "surface": "app.wear",
+      "path": "wear/src/main/res/drawable/ic_launcher_foreground.xml",
+      "format": "xml",
+      "sha256": "4228919bce62f4fbb8ca65db3dc5d87bd6e2c8e2e62e2c6e0a423e8c8e2dd1d2"
+    },
+    {
+      "surface": "app.wear",
+      "path": "wear/src/main/res/drawable/ic_launcher_monochrome.xml",
+      "format": "xml",
+      "sha256": "ca2e91825783e74ebcd857885f7b8a2c8cdee725aab44ee8e5be50b73dc7d519"
+    },
+    {
+      "surface": "app.wear",
+      "path": "wear/src/debug/res/drawable/ic_launcher_foreground.xml",
+      "format": "xml",
+      "sha256": "024c56389a031a2bf10f825a2f04a268270547a8f2e8d4184b3a99a8c66c2c94"
+    },
+    {
+      "surface": "app.wear",
+      "path": "wear/src/debug/res/drawable/ic_launcher_monochrome.xml",
+      "format": "xml",
+      "sha256": "3bcdc25b7ba3818058a9b0291d7d19d9af77d17845914752ec1c206d6cf13f49"
+    },
+    {
+      "surface": "app.notification",
+      "path": "phone/src/main/res/drawable/ic_notification.xml",
+      "format": "xml",
+      "sha256": "8a86078810c131783a09fda59ce3a2fd4257d09c2404234d209c7f071b34e88a"
+    },
+    {
+      "surface": "app.notification",
+      "path": "wear/src/main/res/drawable/ic_notification_app_logo.xml",
+      "format": "xml",
+      "sha256": "8a86078810c131783a09fda59ce3a2fd4257d09c2404234d209c7f071b34e88a"
+    },
+    {
+      "surface": "app.splash",
+      "path": "phone/src/main/res/drawable/ic_splash_app_brand.xml",
+      "format": "xml",
+      "sha256": "7ab833b24f12d0bb5dee626c6ff2e769d9c374372e66270d932c9ecac6f5ac3a"
+    },
+    {
+      "surface": "app.splash",
+      "path": "phone/src/main/res/drawable-ru/ic_splash_app_brand.xml",
+      "format": "xml",
+      "sha256": "5d3deff8d9c8791336526da7a0e81f3074e0c26bf002f55c4f1ccbf55f767020"
+    },
+    {
+      "surface": "app.splash",
+      "path": "phone/src/main/res/drawable-uk/ic_splash_app_brand.xml",
+      "format": "xml",
+      "sha256": "dc8e2a6b4dbe99acde65c1ab86a9605f3e4cd28f6e73dd579ee754c2a9d1d4dd"
+    },
+    {
+      "surface": "play.icon",
+      "path": "docs/play/icon-512.png",
+      "format": "png",
+      "width": 512,
+      "height": 512,
+      "sha256": "09c0ad03a0f288938f75dc09b902499a1eb860dafa5b987d61cc00041a5fad90"
+    },
+    {
+      "surface": "play.feature-graphic",
+      "path": "docs/play/feature-graphic-1024x500.png",
+      "format": "png",
+      "width": 1024,
+      "height": 500,
+      "sha256": "be6fd29b93da44a2555b0a071eabaab412afd5c0451b49749ae5d333fe4e89c7"
+    },
+    {
+      "surface": "github.social-preview",
+      "path": "docs/github/social-preview-1280x640.png",
+      "format": "png",
+      "width": 1280,
+      "height": 640,
+      "sha256": "8d3255a73ee3b921079feb89f163976d518087f54917db5408b873b22f33884a"
+    },
+    {
+      "surface": "web.og-image",
+      "path": "site/assets/social-1280x640.png",
+      "format": "png",
+      "width": 1280,
+      "height": 640,
+      "sha256": "8d3255a73ee3b921079feb89f163976d518087f54917db5408b873b22f33884a"
+    },
+    {
+      "surface": "site.identity",
+      "path": "site/assets/icon-512.png",
+      "format": "png",
+      "width": 512,
+      "height": 512,
+      "sha256": "09c0ad03a0f288938f75dc09b902499a1eb860dafa5b987d61cc00041a5fad90"
+    },
+    {
+      "surface": "web.favicon-svg",
+      "path": "site/assets/favicon.svg",
+      "format": "svg",
+      "sha256": "a4a15fc87fd0d39ea1c14c72c78ef3f2000aa73823e93e8443e21756a8e6ae2d"
+    },
+    {
+      "surface": "web.favicon-svg",
+      "path": "phone/src/main/assets/help/tourist-mark.svg",
+      "format": "svg",
+      "sha256": "a4a15fc87fd0d39ea1c14c72c78ef3f2000aa73823e93e8443e21756a8e6ae2d"
+    },
+    {
+      "surface": "web.favicon-svg",
+      "path": "site/help/tourist-mark.svg",
+      "format": "svg",
+      "sha256": "a4a15fc87fd0d39ea1c14c72c78ef3f2000aa73823e93e8443e21756a8e6ae2d"
+    },
+    {
+      "surface": "help.head",
+      "path": "phone/src/main/assets/help/tourist-mark.svg",
+      "format": "svg",
+      "sha256": "a4a15fc87fd0d39ea1c14c72c78ef3f2000aa73823e93e8443e21756a8e6ae2d"
+    },
+    {
+      "surface": "help.head",
+      "path": "site/help/tourist-mark.svg",
+      "format": "svg",
+      "sha256": "a4a15fc87fd0d39ea1c14c72c78ef3f2000aa73823e93e8443e21756a8e6ae2d"
+    },
+    {
+      "surface": "hub.card",
+      "path": "docs/play/icon-512.png",
+      "format": "png",
+      "width": 512,
+      "height": 512,
+      "sha256": "09c0ad03a0f288938f75dc09b902499a1eb860dafa5b987d61cc00041a5fad90"
+    },
+    {
+      "surface": "other.watchface-icon",
+      "path": "docs/play/watchface/icon-512.png",
+      "format": "png",
+      "width": 512,
+      "height": 512,
+      "sha256": "a67c953b8c78ebffd4b1f263399347a28aded88ec339365c3701f84e2bfdfb20",
+      "source": "a capture of the watch face itself (GOOGLE-PLAY rule 25, PRODUCT-IDENTITY rule 4): watchface/src/main/res/drawable/preview.png, cut by tools/store/render-store-assets.ps1",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.watchface-feature-graphic",
+      "path": "docs/play/watchface/feature-graphic-1024x500.png",
+      "format": "png",
+      "width": 1024,
+      "height": 500,
+      "sha256": "ac104e3b9d88980a26dfcfed23820b59d1e4e0e013b8d00f0869cd31ff2e4e91",
+      "source": "a capture of the watch face itself (GOOGLE-PLAY rule 25, PRODUCT-IDENTITY rule 4): watchface/src/main/res/drawable/preview.png, cut by tools/store/render-store-assets.ps1",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.watchface-launcher",
+      "path": "watchface/src/main/res/mipmap-mdpi/ic_watch_face_launcher.png",
+      "format": "png",
+      "width": 48,
+      "height": 48,
+      "sha256": "a502c6ea6613c97492b4f1a0315e8b1b369a5cd8725caa52b1d28ae0b5d986f0",
+      "source": "a capture of the watch face itself (GOOGLE-PLAY rule 25, PRODUCT-IDENTITY rule 4): watchface/src/main/res/drawable/preview.png, cut by tools/store/render-store-assets.ps1",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.watchface-launcher",
+      "path": "watchface/src/main/res/mipmap-hdpi/ic_watch_face_launcher.png",
+      "format": "png",
+      "width": 72,
+      "height": 72,
+      "sha256": "0a12e7aac776adc4016cb137ff12b3ec89672fc4cf0399278fd34aeb265d962b",
+      "source": "a capture of the watch face itself (GOOGLE-PLAY rule 25, PRODUCT-IDENTITY rule 4): watchface/src/main/res/drawable/preview.png, cut by tools/store/render-store-assets.ps1",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.watchface-launcher",
+      "path": "watchface/src/main/res/mipmap-xhdpi/ic_watch_face_launcher.png",
+      "format": "png",
+      "width": 96,
+      "height": 96,
+      "sha256": "a43ec8254a8ca75d713d4856c9460eb60874cd1fd030ae7cb9040f786ca8760d",
+      "source": "a capture of the watch face itself (GOOGLE-PLAY rule 25, PRODUCT-IDENTITY rule 4): watchface/src/main/res/drawable/preview.png, cut by tools/store/render-store-assets.ps1",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.watchface-launcher",
+      "path": "watchface/src/main/res/mipmap-xxhdpi/ic_watch_face_launcher.png",
+      "format": "png",
+      "width": 144,
+      "height": 144,
+      "sha256": "2d7c4541e5f3074404d62cf0a6419728a7323fe702215e628da784fdabad615d",
+      "source": "a capture of the watch face itself (GOOGLE-PLAY rule 25, PRODUCT-IDENTITY rule 4): watchface/src/main/res/drawable/preview.png, cut by tools/store/render-store-assets.ps1",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.watchface-launcher",
+      "path": "watchface/src/main/res/mipmap-xxxhdpi/ic_watch_face_launcher.png",
+      "format": "png",
+      "width": 192,
+      "height": 192,
+      "sha256": "0831d1625e89d2255c992a5a6289e28419257436a19f39ef39f7260b9c2cbf00",
+      "source": "a capture of the watch face itself (GOOGLE-PLAY rule 25, PRODUCT-IDENTITY rule 4): watchface/src/main/res/drawable/preview.png, cut by tools/store/render-store-assets.ps1",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.watchface-preview",
+      "path": "watchface/src/main/res/drawable/preview.png",
+      "format": "png",
+      "width": 480,
+      "height": 480,
+      "sha256": "755547eb1e025fe856b8d29d16f3bc8049a46c75a6d560bafd9f110573e025fc",
+      "source": "an emulator capture of the store variant of the face, the picker preview and the source of every face icon (render-store-assets.ps1, re-capture recipe)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.watchface-screenshot",
+      "path": "docs/play/screenshots/watchface/01_watch_face.png",
+      "format": "png",
+      "width": 454,
+      "height": 454,
+      "sha256": "16e1d2de4f7199e543bf0064d1239cfd9962b3372da6dd31e0c2645c6f44cc72",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.watchface-screenshot",
+      "path": "docs/play/screenshots/watchface/02_watch_face_ambient.png",
+      "format": "png",
+      "width": 454,
+      "height": 454,
+      "sha256": "640f1a5ece643b238d3efa26adbaa20ef66341fcff5e329dfe0f37af49713e00",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/phone/en/01_dashboard.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "9f828804a47648882c2c580e31b1ea42305caee45ec0b996f6e50585b155ec46",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/phone/en/03_lights.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "ecb88e3165607b168d73e6fb8f6a77d89cd52df9ea5620cf6ef69e04645a7951",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/phone/en/04_water_flashlight.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "6c8e49be3bfc2ec56ec77d009cd112315bc34ac3b38df661179d743a7641a4c0",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/phone/en/05_sos.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "dc4c614ce5441a6d2b6b1b24ad7de43d2eac7b74d26449fdb10c191e671453f3",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/phone/en/06_stopwatch.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "7088d048fdfdf9314120b8457ae153a9c0edf04f04fcfafc4fc27f43b7279574",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/phone/ru/01_dashboard.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "bdf3aac596674af4085e6ff1936151df4cad41d19455140a29a268fdab03f1e9",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/phone/ru/03_lights.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "f06dd87dbd30f0fa7ff10d0ef17de5a20fd1157cfcbd3c7348f05fe3761f90c4",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/phone/ru/04_water_flashlight.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "e9abe07c89d0d0b916bf23d277cb293bbf8711d6d358bb2019252df77df033ad",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/phone/ru/05_sos.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "6ae28898f469c6e1b246b14b16e96e2ac13f26632f12ef867e36d898da0c1dde",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/phone/ru/06_stopwatch.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "301f623ee5df624a14da9d5deaf328f570c23a9f28c780757bb49133aa41d74a",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/phone/uk/01_dashboard.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "80e322a4a5399afefff5606f88c99e3c03e2e9423a2adde9c5a33d816ba4cb4b",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/phone/uk/03_lights.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "3e64c56a4dcc0ca5621e267bf50cde0bd2afa0deba4c8821f9ae888858be3974",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/phone/uk/04_water_flashlight.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "f45868b764857613ef9dc661e6e2c9a35ee4dee80efc68b2550ca7a5d158b8fb",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/phone/uk/05_sos.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "1466be1071d05a2501842d35185f13c5299decb9dbae7bd500993939812d9621",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/phone/uk/06_stopwatch.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "d829e4531a1e36b45e891467c78946ae61c2638628a979b8ffc21a84d96612f1",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/wear/en/01_programs.png",
+      "format": "png",
+      "width": 454,
+      "height": 454,
+      "sha256": "ed6c5bdd5fc8ee1623fcbd5a4dbf35f9c410ce642dd4646d0ca85e229ac3a23e",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/wear/en/02_stopwatch.png",
+      "format": "png",
+      "width": 454,
+      "height": 454,
+      "sha256": "c3d73fd8ba0dab6129643f75e8b75fdd206481030d5902c55938f5c6d4dab20f",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/wear/en/03_water_flashlight.png",
+      "format": "png",
+      "width": 454,
+      "height": 454,
+      "sha256": "ead3a226a4f67d88c1b3c1944781503c14bf9e0a097727a4c51e7f1788a075d9",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/wear/en/04_sos_modes.png",
+      "format": "png",
+      "width": 454,
+      "height": 454,
+      "sha256": "57dc1bf39a08996de7d5449e4baefcd6275e678907815cbfff5c49c68f33d256",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/wear/ru/01_programs.png",
+      "format": "png",
+      "width": 454,
+      "height": 454,
+      "sha256": "dc89bc2b5c9e620e508e8a84f56af906a7a47ca66e8fcce12241e27d547f2dc7",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/wear/ru/02_stopwatch.png",
+      "format": "png",
+      "width": 454,
+      "height": 454,
+      "sha256": "6ee3d9dbbda1ed644874b84a7825401c18cfc021930b86a51291ed5283bf70c0",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/wear/ru/03_water_flashlight.png",
+      "format": "png",
+      "width": 454,
+      "height": 454,
+      "sha256": "18ad84699716db78d718dd37853409e655a24f56663dec6a7d6dc532cd6a1203",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/wear/ru/04_sos_modes.png",
+      "format": "png",
+      "width": 454,
+      "height": 454,
+      "sha256": "6d2bbed1ed5f2dea8bb8737cc26c7ddad9cc55194073229764a1071dc02aa291",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/wear/uk/01_programs.png",
+      "format": "png",
+      "width": 454,
+      "height": 454,
+      "sha256": "f8c363b8dc06d2805779011be8a306db67cf8bd0985daa1d918b3f783ed637f2",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/wear/uk/02_stopwatch.png",
+      "format": "png",
+      "width": 454,
+      "height": 454,
+      "sha256": "2ef6e814ffc92c2ea4ed046575143f5c0ae3fbbf07b2bc4530580dddf7308699",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/wear/uk/03_water_flashlight.png",
+      "format": "png",
+      "width": 454,
+      "height": 454,
+      "sha256": "9d7fd1b0655c2ee01508a58b31876e518ad0d4572617360423147cefa0571153",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.play-screenshot",
+      "path": "docs/play/screenshots/wear/uk/04_sos_modes.png",
+      "format": "png",
+      "width": 454,
+      "height": 454,
+      "sha256": "0fe9a9ef0906b9f26ce7d7dfe7227e83bb468b1fb78458b3a314f579af504ced",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md)",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.site-screenshot",
+      "path": "site/assets/shots/en/dashboard.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "9f828804a47648882c2c580e31b1ea42305caee45ec0b996f6e50585b155ec46",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md), copied from docs/play/screenshots by tools/site/build-site.ps1",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.site-screenshot",
+      "path": "site/assets/shots/en/sos.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "dc4c614ce5441a6d2b6b1b24ad7de43d2eac7b74d26449fdb10c191e671453f3",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md), copied from docs/play/screenshots by tools/site/build-site.ps1",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.site-screenshot",
+      "path": "site/assets/shots/en/stopwatch.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "7088d048fdfdf9314120b8457ae153a9c0edf04f04fcfafc4fc27f43b7279574",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md), copied from docs/play/screenshots by tools/site/build-site.ps1",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.site-screenshot",
+      "path": "site/assets/shots/en/watch.png",
+      "format": "png",
+      "width": 454,
+      "height": 454,
+      "sha256": "ed6c5bdd5fc8ee1623fcbd5a4dbf35f9c410ce642dd4646d0ca85e229ac3a23e",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md), copied from docs/play/screenshots by tools/site/build-site.ps1",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.site-screenshot",
+      "path": "site/assets/shots/ru/dashboard.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "bdf3aac596674af4085e6ff1936151df4cad41d19455140a29a268fdab03f1e9",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md), copied from docs/play/screenshots by tools/site/build-site.ps1",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.site-screenshot",
+      "path": "site/assets/shots/ru/sos.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "6ae28898f469c6e1b246b14b16e96e2ac13f26632f12ef867e36d898da0c1dde",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md), copied from docs/play/screenshots by tools/site/build-site.ps1",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.site-screenshot",
+      "path": "site/assets/shots/ru/stopwatch.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "301f623ee5df624a14da9d5deaf328f570c23a9f28c780757bb49133aa41d74a",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md), copied from docs/play/screenshots by tools/site/build-site.ps1",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.site-screenshot",
+      "path": "site/assets/shots/ru/watch.png",
+      "format": "png",
+      "width": 454,
+      "height": 454,
+      "sha256": "dc89bc2b5c9e620e508e8a84f56af906a7a47ca66e8fcce12241e27d547f2dc7",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md), copied from docs/play/screenshots by tools/site/build-site.ps1",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.site-screenshot",
+      "path": "site/assets/shots/uk/dashboard.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "80e322a4a5399afefff5606f88c99e3c03e2e9423a2adde9c5a33d816ba4cb4b",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md), copied from docs/play/screenshots by tools/site/build-site.ps1",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.site-screenshot",
+      "path": "site/assets/shots/uk/sos.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "1466be1071d05a2501842d35185f13c5299decb9dbae7bd500993939812d9621",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md), copied from docs/play/screenshots by tools/site/build-site.ps1",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.site-screenshot",
+      "path": "site/assets/shots/uk/stopwatch.png",
+      "format": "png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "d829e4531a1e36b45e891467c78946ae61c2638628a979b8ffc21a84d96612f1",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md), copied from docs/play/screenshots by tools/site/build-site.ps1",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    },
+    {
+      "surface": "other.site-screenshot",
+      "path": "site/assets/shots/uk/watch.png",
+      "format": "png",
+      "width": 454,
+      "height": 454,
+      "sha256": "f8c363b8dc06d2805779011be8a306db67cf8bd0985daa1d918b3f783ed637f2",
+      "source": "an emulator capture of the store variant, 2026-11-13, London geo fix, no account (docs/README.md), copied from docs/play/screenshots by tools/site/build-site.ps1",
+      "licence": "MIT, the owner's own work (LICENSE)"
+    }
+  ]
+}

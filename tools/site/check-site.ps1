@@ -1,4 +1,4 @@
-#requires -Version 7.0
+﻿#requires -Version 7.0
 <#
 .SYNOPSIS
     Checks the hosted pages under site/ before they are published (S0026 W1-W6, owner's order of 2026-11-13).
@@ -18,6 +18,9 @@
         family tool of the deck;
       - sitemap.xml lists every deck page and nothing else, and robots.txt names the sitemap;
       - site/assets/sza-kit.css has the sha256 that site/assets/PROVENANCE.txt records;
+      - every help page under help/<locale>/ (the in-app help, CONTEXT-HELP items F and G) carries noindex and its
+        folder's language, resolves its links and keeps the text rules; each locale has its index, none is in sitemap.xml,
+        and robots.txt does not block them;
       - tools/site/build-site.ps1 -Check finds no render target stale.
     Runs on the Windows runner of .github/workflows/pages.yml and locally between releases.
 .NOTES
@@ -35,7 +38,7 @@ if (-not (Test-Path -LiteralPath $site -PathType Container)) { Write-Host "site-
 if (-not (Test-Path -LiteralPath $deckPath)) { Write-Host 'site-check: COULD NOT VERIFY (no tools/site/deck.json)'; exit 2 }
 $deck = [IO.File]::ReadAllText($deckPath, $utf8) | ConvertFrom-Json
 $base = $deck.site.base
-$locKeys = @('en', 'ru', 'uk')
+$locKeys = @('en', 'ar', 'bn', 'de', 'es', 'fr', 'hi', 'it', 'pt', 'ru', 'uk', 'ur', 'zh-Hans')
 
 function Get-PageUrl([string]$Path) {
     if ($Path -eq 'index.html') { return $base }
@@ -51,14 +54,19 @@ $pages = @(Get-ChildItem -LiteralPath $site -Filter '*.html' -File -Recurse | So
 if ($pages.Count -eq 0) { Write-Host 'site-check: COULD NOT VERIFY (no pages)'; exit 2 }
 $onDisk = @{}
 foreach ($p in $pages) { $onDisk[[IO.Path]::GetRelativePath($site, $p.FullName).Replace('\', '/')] = $p }
-foreach ($rel in $onDisk.Keys) { if (-not $expected.ContainsKey($rel)) { $findings.Add("${rel}: a page that no deck group names") } }
+$helpPages = @($onDisk.Keys | Where-Object { $_.StartsWith('help/') } | Sort-Object)
+foreach ($rel in $onDisk.Keys) { if (-not $rel.StartsWith('help/') -and -not $expected.ContainsKey($rel)) { $findings.Add("${rel}: a page that no deck group names") } }
 foreach ($rel in $expected.Keys) { if (-not $onDisk.ContainsKey($rel)) { $findings.Add("${rel}: named by the deck, missing under site/") } }
 
 # Each hit of the canon grep is read: "as soon as" is a time word, not a promise, so it is the one exclusion; the
 # Cyrillic words are whole words (скорость is a speed, not a promise).
 # The control names a guide writes in bold are strings of the app in that locale (SITE-CHECKLIST section C; a renamed
 # button must be renamed here). Read from the phone and watch string tables.
-$resDir = @{ en = 'values'; ru = 'values-ru'; uk = 'values-uk' }
+$resDir = @{
+    en = 'values'; ar = 'values-ar'; bn = 'values-bn'; de = 'values-de'; es = 'values-es'
+    fr = 'values-fr'; hi = 'values-hi'; it = 'values-it'; pt = 'values-pt'
+    ru = 'values-ru'; uk = 'values-uk'; ur = 'values-ur'; 'zh-Hans' = 'values-b+zh+Hans'
+}
 $appStrings = @{}
 foreach ($k in $locKeys) {
     $set = New-Object System.Collections.Generic.HashSet[string] ([StringComparer]::OrdinalIgnoreCase)
@@ -66,7 +74,12 @@ foreach ($k in $locKeys) {
         $f = Join-Path $Root "$mod/src/main/res/$($resDir[$k])/strings.xml"
         if (Test-Path -LiteralPath $f) {
             [xml]$x = [IO.File]::ReadAllText($f, $utf8)
-            foreach ($s in $x.resources.string) { $v = ([string]$s.InnerText).Trim(); if ($v) { [void]$set.Add($v) } }
+            foreach ($s in $x.resources.string) {
+                $v = ([string]$s.InnerText).Trim()
+                if ($v.Length -ge 2 -and $v.StartsWith('"') -and $v.EndsWith('"')) { $v = $v.Substring(1, $v.Length - 2) }
+                $v = $v.Replace("\'", "'").Replace('\"', '"').Replace('\@', '@').Replace('\?', '?').Replace('\\', '\')
+                if ($v) { [void]$set.Add($v) }
+            }
         }
     }
     if ($set.Count -eq 0) { Write-Host "site-check: COULD NOT VERIFY (no app strings for $k)"; exit 2 }
@@ -84,7 +97,8 @@ foreach ($rel in ($onDisk.Keys | Sort-Object)) {
     if (([regex]::Matches($html, '<h1[\s>]')).Count -ne 1) { $findings.Add("${rel}: not exactly one <h1>") }
     if (-not $html.Contains("<link rel=`"canonical`" href=`"$url`">")) { $findings.Add("${rel}: canonical is not $url") }
     if (-not $html.Contains("<meta property=`"og:url`" content=`"$url`">")) { $findings.Add("${rel}: og:url is not $url") }
-    if ($html -notmatch "<html lang=`"$loc`"") { $findings.Add("${rel}: html lang is not $loc") }
+    $wantDir = if ($loc -in @('ar', 'he', 'fa', 'ur')) { 'rtl' } else { 'ltr' }
+    if ($html -notmatch "<html lang=`"$([regex]::Escape($loc))`"\s+dir=`"$wantDir`"") { $findings.Add("${rel}: html lang/dir is not $loc/$wantDir") }
     $gp = $deck.pages | Where-Object { $_.id -eq $group }
     foreach ($k in $locKeys) {
         if (-not $html.Contains("<link rel=`"alternate`" hreflang=`"$k`" href=`"$(Get-PageUrl ([string]$gp.$k))`">")) { $findings.Add("${rel}: missing hreflang $k") }
@@ -143,9 +157,40 @@ foreach ($rel in ($onDisk.Keys | Sort-Object)) {
     }
 }
 
+# The in-app help copied to help/<locale>/ (S0057, CONTEXT-HELP items F and G): not deck pages, so no canonical,
+# hreflang or JSON-LD is owed; each page carries noindex, matches its folder's language, resolves every link and keeps
+# the text rules, and every locale has its index.
+foreach ($k in $locKeys) { if (-not $onDisk.ContainsKey("help/$k/index.html")) { $findings.Add("help/${k}/index.html: missing help index") } }
+foreach ($rel in $helpPages) {
+    $parts = $rel.Split('/')
+    $html = [IO.File]::ReadAllText($onDisk[$rel].FullName, $utf8)
+    if ($parts.Count -ne 3 -or $parts[1] -notin $locKeys) { $findings.Add("${rel}: a help page outside help/<locale>/"); continue }
+    $hLoc = $parts[1]
+    $hDir = if ($hLoc -in @('ar', 'he', 'fa', 'ur')) { 'rtl' } else { 'ltr' }
+    if ($html -notmatch "<html lang=`"$([regex]::Escape($hLoc))`"\s+dir=`"$hDir`"") { $findings.Add("${rel}: html lang/dir is not $hLoc/$hDir") }
+    if (([regex]::Matches($html, '<h1[\s>]')).Count -ne 1) { $findings.Add("${rel}: not exactly one <h1>") }
+    if (([regex]::Matches($html, '<meta name="robots" content="noindex">')).Count -ne 1) { $findings.Add("${rel}: no single noindex tag (CONTEXT-HELP item G)") }
+    $dir = Split-Path -Parent $onDisk[$rel].FullName
+    foreach ($m in [regex]::Matches($html, '\s(?:href|src)="([^"]+)"')) {
+        $ref = $m.Groups[1].Value
+        if ($ref.StartsWith('#')) { continue }
+        if ($ref -match '^[a-z][a-z0-9+.-]*:') { $findings.Add("${rel}: a help page links out of the site: $ref"); continue }
+        $target = Join-Path $dir (($ref -split '[#?]')[0])
+        if (Test-Path -LiteralPath $target -PathType Container) { $target = Join-Path $target 'index.html' }
+        if (-not (Test-Path -LiteralPath $target)) { $findings.Add("${rel}: $ref does not resolve under site/") }
+    }
+    if ($html -match '<script[^>]+src=|google-analytics|googletagmanager|gtag\(|utm_') { $findings.Add("${rel}: a third-party script or tracking marker") }
+    $text = [regex]::Replace($html, '<script[\s\S]*?</script>|<style[\s\S]*?</style>|<!--[\s\S]*?-->|<[^>]+>', ' ')
+    $text = [System.Net.WebUtility]::HtmlDecode($text)
+    if ($text.Contains('...') -or $text.Contains([string][char]0x2026)) { $findings.Add("${rel}: three dots in the text (house style is ..)") }
+    if ($text.Contains([string][char]0x2014) -or $text.Contains([string][char]0x2013)) { $findings.Add("${rel}: a long dash in the text (house style is a plain hyphen)") }
+    foreach ($m in [regex]::Matches($text, $hedge)) { $findings.Add("${rel}: shipped-fact rule, hedge wording '$($m.Value)'") }
+}
+
 $sitemapPath = Join-Path $site 'sitemap.xml'
 if (Test-Path -LiteralPath $sitemapPath) {
     $listed = @([regex]::Matches([IO.File]::ReadAllText($sitemapPath, $utf8), '<loc>([^<]+)</loc>') | ForEach-Object { $_.Groups[1].Value })
+    foreach ($u in $listed) { if ($u.StartsWith("${base}help/")) { $findings.Add("sitemap.xml: $u is a help page (CONTEXT-HELP item G keeps it out)") } }
     $want = @($expected.Keys | ForEach-Object { Get-PageUrl $_ })
     foreach ($u in $want) { if ($listed -notcontains $u) { $findings.Add("sitemap.xml: $u is not listed") } }
     foreach ($u in $listed) { if ($want -notcontains $u) { $findings.Add("sitemap.xml: $u is not a page") } }
@@ -154,6 +199,12 @@ else { $findings.Add('sitemap.xml: missing') }
 $robotsPath = Join-Path $site 'robots.txt'
 if (-not (Test-Path -LiteralPath $robotsPath) -or -not ([IO.File]::ReadAllText($robotsPath, $utf8).Contains("Sitemap: ${base}sitemap.xml"))) {
     $findings.Add('robots.txt: missing or does not name the sitemap')
+}
+else {
+    foreach ($m in [regex]::Matches([IO.File]::ReadAllText($robotsPath, $utf8), '(?im)^\s*Disallow:\s*(\S+)')) {
+        $v = $m.Groups[1].Value
+        if ($v -eq '/' -or $v -match '(^|/)help(/|$)') { $findings.Add("robots.txt: 'Disallow: $v' blocks the help pages, which stay crawlable (CONTEXT-HELP item G)") }
+    }
 }
 
 $kit = Join-Path $site 'assets/sza-kit.css'
@@ -174,5 +225,5 @@ if ($genExit -ne 0) {
 
 foreach ($f in $findings) { Write-Host "FAIL: $f" }
 if ($findings.Count) { Write-Host "site-check: FAIL ($($findings.Count) finding(s) in $($pages.Count) page(s))"; exit 1 }
-Write-Host "site-check: PASS ($($pages.Count) pages, $($expected.Count) deck pages, sitemap, kit hash and generator staleness)"
+Write-Host "site-check: PASS ($($pages.Count) pages, $($expected.Count) deck pages, $($helpPages.Count) help pages, sitemap, kit hash and generator staleness)"
 exit 0

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Aide - Param&#232;tres du chronom&#232;tre</title>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sza-kit.css">
+<link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
+</head>
+<body class="help">
+<main class="container">
+<nav class="help-crumbs" aria-label="Index de l&#39;aide">
+  <a href="index.html">Index de l&#39;aide</a><span class="sep" aria-hidden="true">/</span><span>Param&#232;tres du chronom&#232;tre</span>
+</nav>
+<header class="hero">
+  <p class="kicker">Aide de la fen&#234;tre</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="Touriste">Param&#232;tres du chronom&#232;tre</h1>
+  <p class="lead">Cette fen&#234;tre s&#39;ouvre depuis l&#39;&#233;cran du chronom&#232;tre via le bouton engrenage (<b>Param&#232;tres du chronom&#232;tre</b>). Choisissez combien de personnes chronom&#233;trer, si la musique joue et le r&#244;le des touches de volume ; <b>Appliquer</b> conserve vos choix et <b>Annuler</b> ou Retour revient au chronom&#232;tre sans rien changer.</p>
+</header>
+<figure class="shot">
+  <div class="frame">
+    <img class="on-dark" src="../en/img/stopwatch-settings-dark.jpg" width="540" height="1200" alt="La fen&#234;tre Param&#232;tres du chronom&#232;tre au-dessus du chronom&#232;tre : les lignes Participants, Jouer de la musique pendant la course, Piste et Les touches de volume d&#233;marrent et arr&#234;tent, les boutons Annuler et Appliquer et le bouton d&#39;aide dans le titre.">
+    <img class="on-light" src="../en/img/stopwatch-settings-light.jpg" width="540" height="1200" alt="">
+      <a class="pin" style="--x:81.61%;--y:36.77%" href="#e-participants" aria-label="1, Participants">1</a>
+      <a class="pin" style="--x:81.61%;--y:45.31%" href="#e-music" aria-label="2, Jouer de la musique pendant la course">2</a>
+      <a class="pin" style="--x:81.61%;--y:53.25%" href="#e-track" aria-label="3, Piste">3</a>
+      <a class="pin" style="--x:81.61%;--y:62.06%" href="#e-volume-keys" aria-label="4, Les touches de volume d&#233;marrent et arr&#234;tent">4</a>
+      <a class="pin" style="--x:84.72%;--y:29.58%" href="#e-help" aria-label="5, Aide (F1)">5</a>
+  </div>
+  <figcaption>Contenu de d&#233;monstration. S&#233;lectionnez un num&#233;ro pour lire la description de cette partie de la fen&#234;tre.</figcaption>
+</figure>
+<h2>Dans cet ordre</h2>
+<ol class="order">
+  <li>Choisissez le nombre de participants <a class="ref" href="#e-participants">1</a> : 1, 2 ou 4. Faites-le d&#39;abord car cela d&#233;termine le d&#233;coupage de l&#39;&#233;cran du chronom&#232;tre.</li>
+  <li>Activez <a class="ref" href="#e-music">2</a> si vous voulez une piste pendant la course, puis ouvrez <a class="ref" href="#e-track">3</a> et touchez un morceau ; choisir un morceau active automatiquement la musique.</li>
+  <li>D&#233;cidez du r&#244;le des touches de volume <a class="ref" href="#e-volume-keys">4</a> : laissez activ&#233; pour d&#233;marrer, noter un tour et arr&#234;ter avec le volume, ou d&#233;sactivez pour garder les touches pour le volume.</li>
+  <li>Appuyez sur <b>Appliquer</b> pour valider. <b>Annuler</b>, Retour ou <kbd>Esc</kbd> ferment la fen&#234;tre et laissent tout en l&#39;&#233;tat.</li>
+</ol>
+<h2>Les &#233;l&#233;ments</h2>
+<div class="elements">
+  <details class="el" id="e-participants">
+    <summary><span class="mk">1</span><span><span class="name">Participants</span><span class="one">Nombre de personnes chronom&#233;tr&#233;es : 1, 2 ou 4.</span></span></summary>
+    <div class="full">
+      <p>Une liste d&#233;roulante &#224; trois choix : 1, 2 ou 4. L&#39;&#233;cran du chronom&#232;tre est partag&#233; entre ce nombre de participants, chacun avec son temps et ses tours.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Choisissez autant de participants que de personnes mesur&#233;es ; avec un seul, tout l&#39;&#233;cran affiche un unique chrono.</dd>
+        <dt>Ensuite</dt><dd>Apr&#232;s <b>Appliquer</b>, l&#39;&#233;cran du chronom&#232;tre affiche ce nombre de zones, et avec deux ou quatre appara&#238;t un bouton pour tout le monde.</dd>
+        <dt>Annuler</dt><dd>Oui, choisissez un autre nombre. Le r&#233;duire masque seulement les participants, et leurs temps reviennent si vous le r&#233;augmentez.</dd>
+      </dl>
+      <div class="note"><span class="tag">Astuce</span><p>Un participant masqu&#233; n&#39;est pas arr&#234;t&#233; : s&#39;il comptait, il continue hors &#233;cran, mais seuls les participants affich&#233;s entrent dans le r&#233;sultat.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-music">
+    <summary><span class="mk">2</span><span><span class="name">Jouer de la musique pendant la course</span><span class="one">Joue une piste tant qu&#39;une mesure est en cours.</span></span></summary>
+    <div class="full">
+      <p>Lorsque activ&#233;e, la piste choisie tourne en boucle tant qu&#39;au moins un participant compte, et s&#39;arr&#234;te quand tous sont arr&#234;t&#233;s.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Activez pour courir en musique, d&#233;sactivez pour rester en silence.</dd>
+        <dt>Ensuite</dt><dd>Choisissez la piste dans la ligne <b>Piste</b> ; sans piste le chronom&#232;tre reste silencieux.</dd>
+        <dt>Annuler</dt><dd>Oui, d&#233;sactivez-la de nouveau.</dd>
+      </dl>
+      <div class="note"><span class="tag">Astuce</span><p>La musique joue uniquement tant que l&#39;&#233;cran du chronom&#232;tre est au premier plan : elle s&#39;arr&#234;te si vous changez d&#39;app ou verrouillez le t&#233;l&#233;phone et reprend au retour si le chrono tourne. Un changement en cours de session s&#39;entend au d&#233;marrage suivant.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-track">
+    <summary><span class="mk">3</span><span><span class="name">Piste</span><span class="one">Choisit la musique sur le t&#233;l&#233;phone.</span></span></summary>
+    <div class="full">
+      <p>Ouvre la liste <b>Choisir la musique</b> des fichiers audio du t&#233;l&#233;phone : le titre, avec artiste et dur&#233;e dessous s&#39;ils sont connus ; touchez une piste pour la choisir. La ligne affiche la piste choisie ou <b>Non choisi</b>.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Choisissez la musique &#224; &#233;couter pendant la course.</dd>
+        <dt>Ensuite</dt><dd>Toucher une piste ram&#232;ne ici, affiche son nom dans la ligne et active <b>Jouer de la musique pendant la course</b> ; le choix est conserv&#233; quand vous appuyez sur <b>Appliquer</b>.</dd>
+        <dt>Annuler</dt><dd>Oui, choisissez une autre piste ou coupez la musique ; Retour ferme la liste sans choisir.</dd>
+      </dl>
+      <div class="note"><span class="tag">Astuce</span><p>La liste demande l&#39;acc&#232;s &#224; vos fichiers audio et ne peut afficher les pistes qu&#39;une fois l&#39;acc&#232;s accord&#233;. Si elle indique qu&#39;aucune musique n&#39;a &#233;t&#233; trouv&#233;e, copiez des fichiers audio sur le t&#233;l&#233;phone et rouvrez la liste.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-volume-keys">
+    <summary><span class="mk">4</span><span><span class="name">Les touches de volume d&#233;marrent et arr&#234;tent</span><span class="one">Permet aux touches de volume de piloter le chronom&#232;tre.</span></span></summary>
+    <div class="full">
+      <p>Activ&#233; par d&#233;faut. Tant que le chronom&#232;tre est ouvert, volume haut d&#233;marre ou marque un tour et volume bas arr&#234;te ; d&#233;sactiv&#233;, les touches reviennent au syst&#232;me pour r&#233;gler le volume normalement.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Pratique quand appuyer sur un bouton est plus simple que toucher l&#39;&#233;cran ; d&#233;sactivez si vous pr&#233;f&#233;rez garder ces touches pour le son.</dd>
+        <dt>Ensuite</dt><dd>Avec plusieurs participants, les touches agissent sur le premier ou sur celui s&#233;lectionn&#233; au clavier. Tant que cette option est active, le volume musical se r&#232;gle avec le curseur sur l&#39;&#233;cran du chronom&#232;tre.</dd>
+        <dt>Annuler</dt><dd>Oui, d&#233;sactivez et appuyez sur <b>Appliquer</b> ; les touches reviennent au syst&#232;me.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-help">
+    <summary><span class="mk">5</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">Aide (F1)</span><span class="one">Ouvre cette page.</span></span></summary>
+    <div class="full">
+      <p>Le point d&#39;interrogation dans le titre de la fen&#234;tre ouvre cette page.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Elle explique la fen&#234;tre avec une image, sans quitter l&#39;application et sans r&#233;seau.</dd>
+        <dt>Ensuite</dt><dd>Retour ferme l&#39;aide et revient &#224; cette fen&#234;tre.</dd>
+        <dt>Raccourci</dt><dd><kbd>F1</kbd> sur un clavier connect&#233; fait de m&#234;me.</dd>
+      </dl>
+    </div>
+  </details>
+</div>
+<h2>Pages li&#233;es</h2>
+<ul class="related">
+  <li><a href="stopwatch.html#e-settings"><b>Chronom&#232;tre</b><span class="pill">&#201;cran</span><small>L&#39;&#233;cran du chronom&#232;tre et le bouton engrenage qui ouvre cette fen&#234;tre.</small></a></li>
+  <li><a href="index.html"><b>Index de l&#39;aide</b><small>Retour ram&#232;ne &#224; l&#39;&#233;cran pr&#233;c&#233;dent.</small></a></li>
+</ul>
+<footer class="help-foot">
+  <span>Captur&#233; avec Touriste 2.61.1171.551, 2026-11-17.</span>
+  <a href="index.html">Index de l&#39;aide</a>
+</footer>
+</main>
+</body>
+</html>

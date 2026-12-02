@@ -11,7 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.sza.tourist.wear.ui.common.WearCommandChip as Chip
+import androidx.wear.compose.material.Chip
 import androidx.wear.compose.material.ChipDefaults
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.Text
@@ -41,7 +41,7 @@ fun StandardWearChip(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier
-
+            .fillMaxWidth()
             .heightIn(min = 52.dp),
         colors = if (primary) ChipDefaults.primaryChipColors() else ChipDefaults.secondaryChipColors(),
         icon = icon?.let { iconSlot ->
@@ -58,8 +58,8 @@ fun StandardWearChip(
             Text(
                 text = label,
                 style = MaterialTheme.typography.caption1,
-                maxLines = Int.MAX_VALUE,
-                overflow = TextOverflow.Clip
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
         },
         secondaryLabel = secondaryLabel?.let { secondary ->
@@ -67,8 +67,8 @@ fun StandardWearChip(
                 Text(
                     text = secondary,
                     style = MaterialTheme.typography.caption2,
-                    maxLines = Int.MAX_VALUE,
-                    overflow = TextOverflow.Clip
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }
@@ -98,11 +98,11 @@ fun StandardWearLongPressChip(
             Text(
                 text = label,
                 style = MaterialTheme.typography.caption1,
-                maxLines = Int.MAX_VALUE,
-                overflow = TextOverflow.Clip
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
         },
-        modifier = modifier,
+        modifier = modifier.fillMaxWidth(),
         icon = icon?.let { iconSlot ->
             {
                 Box(
@@ -118,8 +118,8 @@ fun StandardWearLongPressChip(
                 Text(
                     text = secondary,
                     style = MaterialTheme.typography.caption2,
-                    maxLines = Int.MAX_VALUE,
-                    overflow = TextOverflow.Clip
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         },

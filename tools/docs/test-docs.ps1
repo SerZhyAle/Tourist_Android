@@ -69,6 +69,8 @@ $cases = @(
     @{ Name = 'tracked-cites-ignored'; Check = 'assets'; Exit = 1; Word = 'FAIL'; Change = { param($r) Add-Content -LiteralPath (Join-Path $r 'docs/guide.md') '![Shot](../PLAN/S0001_demo/01_start.png)' } }
     @{ Name = 'aggregate-fail'; Check = 'all'; Exit = 1; Word = 'FAIL'; Change = { param($r) Add-Content -LiteralPath (Join-Path $r 'docs/README.md') '- [Gone](missing.md)' } }
     @{ Name = 'invalid-registry'; Check = 'registry'; Exit = 2; Word = 'COULD NOT VERIFY'; Change = { param($r) Add-Content -LiteralPath (Join-Path $r 'docs/DOCUMENT_REGISTRY.jsonl') "`n{not json" } }
+    @{ Name = 'absent-registry'; Check = 'registry'; Exit = 2; Word = 'COULD NOT VERIFY'; Change = { param($r) Remove-Item -LiteralPath (Join-Path $r 'docs/DOCUMENT_REGISTRY.jsonl') } }
+    @{ Name = 'absent-registry-links'; Check = 'links'; Exit = 0; Word = 'PASS'; Change = { param($r) Remove-Item -LiteralPath (Join-Path $r 'docs/DOCUMENT_REGISTRY.jsonl') } }
     @{ Name = 'no-git'; Check = 'links'; Exit = 2; Word = 'COULD NOT VERIFY'; Git = $false; Change = {} }
 )
 

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Aide - Chronom&#232;tre</title>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sza-kit.css">
+<link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
+</head>
+<body class="help">
+<main class="container">
+<nav class="help-crumbs" aria-label="Index de l&#39;aide">
+  <a href="index.html">Index de l&#39;aide</a><span class="sep" aria-hidden="true">/</span><span>Chronom&#232;tre</span>
+</nav>
+<header class="hero">
+  <p class="kicker">Aide de l&#39;&#233;cran</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="Touriste">Chronom&#232;tre</h1>
+  <p class="lead">Le chronom&#232;tre mesure une, deux ou quatre personnes c&#244;te &#224; c&#244;te, chacune avec son temps et ses tours. Le d&#233;compte d&#233;marre pour tous d&#232;s l&#39;ouverture de l&#39;&#233;cran et continue t&#233;l&#233;phone verrouill&#233; ou sous une autre application, mais quitter l&#39;&#233;cran avec Retour efface les temps. Il est pr&#233;vu pour un chronom&#233;trage courant, pas comme appareil officiel.</p>
+</header>
+<figure class="shot">
+  <div class="frame">
+    <img class="on-dark" src="../en/img/stopwatch-dark.jpg" width="540" height="1200" alt="L&#39;&#233;cran Chronom&#232;tre : une zone par participant avec un grand chrono, les tours et deux boutons ; dessous le curseur Volume de la musique et une rang&#233;e de boutons - tout d&#233;marrer ou tout arr&#234;ter, Tout r&#233;initialiser, R&#233;sultat et l&#39;engrenage des param&#232;tres. Le bouton d&#39;aide est en haut &#224; droite.">
+    <img class="on-light" src="../en/img/stopwatch-light.jpg" width="540" height="1200" alt="">
+      <a class="pin" style="--x:93%;--y:16.83%" href="#e-participants" aria-label="1, Participants">1</a>
+      <a class="pin" style="--x:91.98%;--y:88.58%" href="#e-volume" aria-label="2, Volume de la musique">2</a>
+      <a class="pin" style="--x:10.79%;--y:94.29%" href="#e-start-all" aria-label="3, Tout d&#233;marrer">3</a>
+      <a class="pin" style="--x:32.92%;--y:94.29%" href="#e-reset-all" aria-label="4, Tout r&#233;initialiser">4</a>
+      <a class="pin" style="--x:53.98%;--y:94.29%" href="#e-result" aria-label="5, R&#233;sultat">5</a>
+      <a class="pin" style="--x:70.97%;--y:94.29%" href="#e-settings" aria-label="6, Param&#232;tres du chronom&#232;tre">6</a>
+      <a class="pin" style="--x:94.12%;--y:8.79%" href="#e-help" aria-label="7, Aide (F1)">7</a>
+  </div>
+  <figcaption>Contenu de d&#233;monstration. S&#233;lectionnez un num&#233;ro pour lire la description de cette partie de l&#39;&#233;cran.</figcaption>
+</figure>
+<h2>Dans cet ordre</h2>
+<ol class="order">
+  <li>Si vous chronom&#233;trez plus d&#39;une personne, ouvrez d&#39;abord les param&#232;tres <a class="ref" href="#e-settings">6</a> et choisissez deux ou quatre participants afin que chacun ait sa zone avant le d&#233;part.</li>
+  <li>Le d&#233;compte commence tout seul &#224; l&#39;ouverture de l&#39;&#233;cran. Pour repartir de z&#233;ro appuyez sur <a class="ref" href="#e-reset-all">4</a>, puis lancez chaque participant dans sa zone <a class="ref" href="#e-participants">1</a>, ou tous ensemble avec <a class="ref" href="#e-start-all">3</a> s&#39;il y en a plusieurs.</li>
+  <li>Appuyez sur le premier bouton dans la zone d&#39;un participant <a class="ref" href="#e-participants">1</a> pour noter un tour sans arr&#234;ter le d&#233;compte.</li>
+  <li>Appuyez sur le second bouton quand un participant termine ; pour arr&#234;ter tout le monde ensemble, appuyez sur <a class="ref" href="#e-start-all">3</a>, qui affiche maintenant <b>Tout arr&#234;ter</b>.</li>
+  <li>Appuyez sur <a class="ref" href="#e-result">5</a> pour transformer les temps en texte &#224; enregistrer ou partager.</li>
+  <li>Appuyez sur <a class="ref" href="#e-reset-all">4</a> une fois la course finie et enregistr&#233;e. Les temps ne sont pas conserv&#233;s : quitter l&#39;&#233;cran avec Retour les efface.</li>
+</ol>
+<h2>Les &#233;l&#233;ments</h2>
+<div class="elements">
+  <details class="el" id="e-participants">
+    <summary><span class="mk">1</span><span><span class="name">Participants</span><span class="one">Une zone distincte pour chaque personne chronom&#233;tr&#233;e.</span></span></summary>
+    <div class="full">
+      <p>Chaque participant dispose d&#39;une zone avec un grand chrono (minutes, secondes et centi&#232;mes, plus les heures apr&#232;s la premi&#232;re heure) et une liste de tours, les plus r&#233;cents en haut. Le premier bouton affiche <b>D&#233;marrer</b> &#224; l&#39;arr&#234;t et <b>Tour</b> en marche ; le second affiche <b>Arr&#234;ter</b> en marche et <b>R&#233;initialiser</b> &#224; l&#39;arr&#234;t.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Chaque participant compte ind&#233;pendamment : d&#233;marrer, noter un tour ou arr&#234;ter l&#39;un n&#39;affecte jamais les autres.</dd>
+        <dt>Ensuite</dt><dd><b>Tour</b> ajoute une ligne avec le temps &#224; cet instant et le chrono continue ; <b>D&#233;marrer</b> apr&#232;s arr&#234;t repart du temps fig&#233;.</dd>
+        <dt>Annuler</dt><dd>Apr&#232;s <b>Arr&#234;ter</b> vous pouvez r&#233;appuyer sur <b>D&#233;marrer</b>, mais <b>R&#233;initialiser</b> efface d&#233;finitivement le temps et les tours de ce participant sans confirmation.</dd>
+        <dt>Raccourci</dt><dd>Sur un clavier connect&#233; : <kbd>1</kbd>-<kbd>4</kbd> s&#233;lectionne un participant, <kbd>Space</kbd> ou <kbd>Enter</kbd> d&#233;marre ou note un tour, <kbd>S</kbd> arr&#234;te, <kbd>R</kbd> efface le temps (m&#234;me en marche). Avec un seul participant les touches agissent aussit&#244;t ; avec plusieurs, s&#233;lectionnez d&#39;abord celui voulu.</dd>
+      </dl>
+      <div class="note"><span class="tag">Astuce</span><p>Toucher le grand chrono agit comme le premier bouton. Avec <b>Les touches de volume d&#233;marrent et arr&#234;tent</b> activ&#233; dans les param&#232;tres, volume haut d&#233;marre ou note un tour et volume bas arr&#234;te pour le premier participant ou celui s&#233;lectionn&#233; au clavier.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-volume">
+    <summary><span class="mk">2</span><span><span class="name">Volume de la musique</span><span class="one">R&#232;gle le volume de la musique.</span></span></summary>
+    <div class="full">
+      <p>Le curseur au-dessus des boutons r&#232;gle le volume multim&#233;dia du t&#233;l&#233;phone, auquel joue la musique. Il reste visible que la musique soit activ&#233;e ou non.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Tant que <b>Les touches de volume d&#233;marrent et arr&#234;tent</b> est actif, les touches de volume pilotent le chronom&#232;tre au lieu du son ; ce curseur sert donc &#224; r&#233;gler le volume.</dd>
+        <dt>Ensuite</dt><dd>Le nouveau niveau s&#39;applique aussit&#244;t.</dd>
+        <dt>Annuler</dt><dd>Oui, d&#233;placez le curseur en sens inverse.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-start-all">
+    <summary><span class="mk">3</span><span><span class="name">Tout d&#233;marrer</span><span class="one">D&#233;marre ou arr&#234;te tous les participants ensemble.</span></span></summary>
+    <div class="full">
+      <p>Quand tous sont arr&#234;t&#233;s il affiche <b>Tout d&#233;marrer</b> et les d&#233;marre tous ; quand au moins un compte il affiche <b>Tout arr&#234;ter</b> et les arr&#234;te tous. Affich&#233; avec deux ou quatre participants.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Pour un d&#233;part group&#233; ou une arriv&#233;e commune : tout le monde d&#233;marre ou s&#39;arr&#234;te au m&#234;me instant.</dd>
+        <dt>Ensuite</dt><dd>Les participants arr&#234;t&#233;s gardent leurs temps et tours, et un nouveau d&#233;part reprend dessus.</dd>
+        <dt>Annuler</dt><dd>N&#39;efface rien : <b>Tout arr&#234;ter</b> conserve chaque temps et le d&#233;marrage suivant reprend &#224; la suite.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-reset-all">
+    <summary><span class="mk">4</span><span><span class="name">Tout r&#233;initialiser</span><span class="one">Arr&#234;te tout le monde et efface tous les temps et tours.</span></span></summary>
+    <div class="full">
+      <p>Arr&#234;te chaque participant et remet son temps et sa liste de tours &#224; z&#233;ro, y compris les participants masqu&#233;s par un nombre inf&#233;rieur.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Pour pr&#233;parer une nouvelle manche ou une fois le r&#233;sultat enregistr&#233; ou partag&#233;.</dd>
+        <dt>Ensuite</dt><dd>Chaque zone affiche z&#233;ro et attend <b>D&#233;marrer</b>.</dd>
+        <dt>Annuler</dt><dd>Non. Les temps et tours sont perdus d&#233;finitivement sans confirmation, enregistrez ou partagez d&#39;abord le r&#233;sultat.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-result">
+    <summary><span class="mk">5</span><span><span class="name">R&#233;sultat</span><span class="one">Transforme les temps en texte &#224; enregistrer ou partager.</span></span></summary>
+    <div class="full">
+      <p>Ouvre la fen&#234;tre <b>R&#233;sultat du chronom&#232;tre</b> avec les temps et tours des participants affich&#233;s. Si rien n&#39;a &#233;t&#233; mesur&#233;, un bref message indique <b>Rien n&#39;a encore &#233;t&#233; mesur&#233;</b>.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Pour garder trace d&#39;une session ou transmettre les temps.</dd>
+        <dt>Ensuite</dt><dd>La fen&#234;tre montre les temps tels qu&#39;ils &#233;taient &#224; l&#39;appui sur le bouton ; derri&#232;re, le chronom&#232;tre continue s&#39;il tournait.</dd>
+        <dt>Annuler</dt><dd>L&#39;ouverture ne change rien ; <b>Annuler</b> ram&#232;ne au chronom&#232;tre.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-settings">
+    <summary><span class="mk">6</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94c0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35C8.66,5.59 8.12,5.92 7.63,6.29L5.24,5.33c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6s3.6,1.62 3.6,3.6S13.98,15.6 12,15.6z" fill="currentColor"/></svg><span class="name">Param&#232;tres du chronom&#232;tre</span><span class="one">Participants, musique et touches de volume.</span></span></summary>
+    <div class="full">
+      <p>Le bouton engrenage ouvre la fen&#234;tre <b>Param&#232;tres du chronom&#232;tre</b>, o&#249; vous choisissez le nombre de personnes, la musique et l&#39;action des touches de volume.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Avant une manche, pour adapter l&#39;&#233;cran au groupe ou ajouter de la musique.</dd>
+        <dt>Ensuite</dt><dd>Les choix prennent effet avec <b>Appliquer</b> ; le chronom&#232;tre continue et aucun temps n&#39;est effac&#233;.</dd>
+        <dt>Annuler</dt><dd>L&#39;ouverture ne change rien ; <b>Annuler</b> ferme la fen&#234;tre sans enregistrer.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-help">
+    <summary><span class="mk">7</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">Aide (F1)</span><span class="one">Ouvre cette page.</span></span></summary>
+    <div class="full">
+      <p>Un point d&#39;interrogation en haut &#224; droite ouvre cette page.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Elle explique l&#39;&#233;cran avec une image, sans quitter l&#39;application et sans r&#233;seau.</dd>
+        <dt>Ensuite</dt><dd>Le chronom&#232;tre continue de compter tant que l&#39;aide est ouverte ; Retour y ram&#232;ne.</dd>
+        <dt>Raccourci</dt><dd><kbd>F1</kbd> sur un clavier connect&#233; fait de m&#234;me.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-watch">
+    <summary><span class="mk">8</span><span><span class="name">La montre</span> <span class="pill">Sur la montre</span><span class="one">La montre dispose de son propre chronom&#232;tre, avec menu et page de r&#233;sultat.</span></span></summary>
+    <div class="full">
+      <p>Sur la montre, le programme <b>Chronom&#232;tre</b> mesure une, deux ou quatre personnes c&#244;te &#224; c&#244;te. Chacune a une zone avec temps et deux boutons : <b>D&#233;marrer</b> (devient <b>Tour</b> en marche) et <b>Arr&#234;ter</b> (devient <b>R&#233;initialiser</b> &#224; l&#39;arr&#234;t). Dessous, <b>Menu</b> ouvre un panneau avec <b>Tout d&#233;marrer</b>, <b>Tout arr&#234;ter</b>, <b>Tout r&#233;initialiser</b>, le nombre de <b>Participants</b> (1, 2 ou 4), <b>R&#233;sultat</b> et <b>Dos</b>. <b>R&#233;sultat</b> affiche la mesure achev&#233;e en texte sur la montre m&#234;me, car la montre n&#39;a ni fichier ni partage. L&#39;&#233;cran reste allum&#233; pendant la mesure.</p>
+      <dl class="facts">
+        <dt>Pourquoi</dt><dd>Chronom&#233;trer plusieurs personnes ou segments depuis le poignet ; les actions globales sont plac&#233;es derri&#232;re un menu pour qu&#39;un appui involontaire n&#39;arr&#234;te pas tout le monde.</dd>
+        <dt>Ensuite</dt><dd>Un appui sur <b>Menu</b> ouvre le panneau ; toucher hors de ses boutons ou <b>Dos</b> le ferme. Maintenir <b>Menu</b> quitte le chronom&#232;tre.</dd>
+        <dt>Annuler</dt><dd><b>R&#233;initialiser</b> et <b>Tout r&#233;initialiser</b> effacent temps et tours d&#233;finitivement sans demander confirmation.</dd>
+      </dl>
+    </div>
+  </details>
+</div>
+<h2>Pages li&#233;es</h2>
+<ul class="related">
+  <li><a href="dashboard.html"><b>Tableau de bord Touriste</b><span class="pill">&#201;cran</span><small>L&#39;&#233;cran d&#39;accueil ; ouvrez cet &#233;cran depuis son bouton <b>Chronom&#232;tre</b> ou <b>Ouvrir le chronom&#232;tre</b> sur la tuile <b>Chronom&#232;tre</b>, et Retour y ram&#232;ne.</small></a></li>
+  <li><a href="stopwatch-settings.html"><b>Param&#232;tres du chronom&#232;tre</b><span class="pill">Fen&#234;tre</span><small>Participants, musique et touches de volume.</small></a></li>
+  <li><a href="stopwatch-result.html"><b>R&#233;sultat du chronom&#232;tre</b><span class="pill">Fen&#234;tre</span><small>Enregistrer ou partager les temps en texte.</small></a></li>
+  <li><a href="index.html"><b>Index de l&#39;aide</b><small>Retour ram&#232;ne &#224; l&#39;&#233;cran pr&#233;c&#233;dent.</small></a></li>
+</ul>
+<footer class="help-foot">
+  <span>Captur&#233; avec Touriste 2.61.1171.551, 2026-11-17.</span>
+  <a href="index.html">Index de l&#39;aide</a>
+</footer>
+</main>
+</body>
+</html>

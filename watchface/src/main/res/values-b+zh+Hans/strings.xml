@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">游客</string>
+    <string name="slot_outer_left_label">左外侧</string>
+    <string name="slot_inner_left_label">左内侧</string>
+    <string name="slot_inner_right_label">右内侧</string>
+    <string name="slot_outer_right_label">右外侧</string>
+    <string name="slot_top_left_label">左上角</string>
+    <string name="slot_top_right_label">右上角</string>
+    <string name="slot_clock_style_label">时钟样式</string>
+    <string name="slot_face_photo_label">背景照片</string>
+    <string name="watch_battery_bar_reader">手表电量：百分之 %s</string>
+    <string name="phone_battery_bar_reader">已配对手机电量：百分之 %s</string>
+</resources>

@@ -21,7 +21,7 @@ Big digital time, waves that move with your wrist, six slots and a battery bar
 
 ## Full description
 
-Tourist Watch Face is a digital watch face for Wear OS 6 and newer, the companion of the Tourist hiking kit: a large time in the middle, the date beneath it, and a dark green sea of waves and drifting dots behind them.
+Tourist Watch Face is a digital watch face for Wear OS 6 and newer, the companion of the Tourist hiking kit: a large time in the middle, the date beneath it, and a dark blue sea of waves and drifting dots behind them.
 
 Time and date
 Big digits that fill the face, with the weekday, the day and the month beneath them.

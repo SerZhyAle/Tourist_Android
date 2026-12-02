@@ -27,15 +27,19 @@ $script:PromotionUtf8 = [Text.UTF8Encoding]::new($false)
 
 function Read-PromotionText([string]$Path) { [IO.File]::ReadAllText($Path, $script:PromotionUtf8) }
 
-# The six listing sources: the phone app's three, the watch face's three. Only the first three carry the positioning agreement.
+# The 26 listing sources across all 13 portfolio locales: 13 phone app + 13 watch face.
 function Get-PromotionListings {
-    @(
-        @{ Id = 'phone-en'; Locale = 'en'; Face = $false; Path = 'docs/play/PLAY_LISTING.md' },
-        @{ Id = 'phone-ru'; Locale = 'ru'; Face = $false; Path = 'docs/play/PLAY_LISTING-ru.md' },
-        @{ Id = 'phone-uk'; Locale = 'uk'; Face = $false; Path = 'docs/play/PLAY_LISTING-uk.md' },
-        @{ Id = 'face-en'; Locale = 'en'; Face = $true; Path = 'docs/play/PLAY_LISTING_WATCHFACE.md' },
-        @{ Id = 'face-ru'; Locale = 'ru'; Face = $true; Path = 'docs/play/PLAY_LISTING_WATCHFACE-ru.md' },
-        @{ Id = 'face-uk'; Locale = 'uk'; Face = $true; Path = 'docs/play/PLAY_LISTING_WATCHFACE-uk.md' })
+    $locs = @('en', 'ar', 'bn', 'de', 'es', 'fr', 'hi', 'it', 'pt', 'ru', 'uk', 'ur', 'zh-Hans')
+    $list = [Collections.Generic.List[hashtable]]::new()
+    foreach ($l in $locs) {
+        $pPath = if ($l -eq 'en') { 'docs/play/PLAY_LISTING.md' } else { "docs/play/PLAY_LISTING-$l.md" }
+        $list.Add(@{ Id = "phone-$l"; Locale = $l; Face = $false; Path = $pPath })
+    }
+    foreach ($l in $locs) {
+        $fPath = if ($l -eq 'en') { 'docs/play/PLAY_LISTING_WATCHFACE.md' } else { "docs/play/PLAY_LISTING_WATCHFACE-$l.md" }
+        $list.Add(@{ Id = "face-$l"; Locale = $l; Face = $true; Path = $fPath })
+    }
+    return $list.ToArray()
 }
 
 function Get-ListingField([string]$Text, [string]$Heading) {
@@ -111,6 +115,20 @@ function Get-PromotionPointers([string]$Text) {
 function Get-PromotionTableRows([string]$Text, [string]$Heading) {
     $rows = [ordered]@{}
     $m = [regex]::Match($Text, "(?ms)^## $([regex]::Escape($Heading))[ \t]*\r?\n(.*?)(?=^## |\z)")
+    if (-not $m.Success) { return $null }
+    foreach ($line in ($m.Groups[1].Value -split "\r?\n")) {
+        if ($line -notmatch '^\s*\|.*\|\s*$') { continue }
+        $cells = @($line.Trim().Trim('|').Split('|') | ForEach-Object { $_.Trim() })
+        if ($cells.Count -lt 2) { continue }
+        if (@($cells | Where-Object { $_ -notmatch '^:?-{3,}:?$' }).Count -eq 0) { continue }
+        $rows[$cells[0].ToLowerInvariant()] = @($cells | Select-Object -Skip 1)
+    }
+    return $rows
+}
+
+function Get-PromotionSubTableRows([string]$Text, [string]$Heading) {
+    $rows = [ordered]@{}
+    $m = [regex]::Match($Text, "(?ms)^### $([regex]::Escape($Heading))[ \t]*\r?\n(.*?)(?=^#{2,3} |\z)")
     if (-not $m.Success) { return $null }
     foreach ($line in ($m.Groups[1].Value -split "\r?\n")) {
         if ($line -notmatch '^\s*\|.*\|\s*$') { continue }
@@ -223,8 +241,9 @@ function Invoke-PromotionGate([string]$Root) {
     }
     foreach ($rel in $paths) {
         $text = Read-PromotionText (Join-Path $Root $rel)
+        $scanText = if ($rel.EndsWith('.html', [StringComparison]::OrdinalIgnoreCase)) { [Net.WebUtility]::HtmlDecode($text) } else { $text }
         $counts.Published++
-        Add-ScopedFindings $findings 'FORBIDDEN-TERM' $rel $text $published $true
+        Add-ScopedFindings $findings 'FORBIDDEN-TERM' $rel $scanText $published $true
         foreach ($m in $contactRx.Matches($text)) {
             if ($m.Value -ne $script:PromotionContact) { $findings.Add("CONTACT ${rel}:$(Get-PromotionLineNumber $text $m.Index): '$($m.Value)' is not the contact $($script:PromotionContact)") }
         }
@@ -287,6 +306,30 @@ function Invoke-PromotionGate([string]$Root) {
                 if ($null -ne $short -and $fields.ContainsKey('Short description') -and $short -ne $fields['Short description']) { $findings.Add("AGREE docs/POSITIONING.md Play short description ($loc) differs from the listing") }
                 if ($null -ne $line -and $line.Count -gt $i -and $fields.ContainsKey('Full description') -and -not $fields['Full description'].StartsWith($line[$i])) {
                     $findings.Add("AGREE the Play full description ($loc) does not open with the product sentence of docs/POSITIONING.md section 1")
+                }
+            }
+        }
+        $extraSentences = Get-PromotionSubTableRows $pos '1.1 Additional Play locales'
+        $extraDerived = Get-PromotionSubTableRows $pos '3.1 Additional Play locales'
+        foreach ($loc in @('ar', 'bn', 'de', 'es', 'fr', 'hi', 'it', 'pt', 'ur', 'zh-Hans')) {
+            $lk = $loc.ToLowerInvariant()
+            $sentence = if ($null -ne $extraSentences -and $extraSentences.Contains($lk)) { $extraSentences[$lk][0] } else { $null }
+            $row = if ($null -ne $extraDerived -and $extraDerived.Contains($lk) -and $extraDerived[$lk].Count -ge 3) { $extraDerived[$lk] } else { $null }
+            if ([string]::IsNullOrWhiteSpace($sentence)) { $findings.Add("MISSING docs/POSITIONING.md section 1.1 product sentence ($loc)") }
+            $title = if ($null -ne $row) { $row[0] } else { $null }
+            $short = if ($null -ne $row) { $row[1] } else { $null }
+            $phrases = if ($null -ne $row) { $row[2] } else { $null }
+            foreach ($pair in @(@('play title', $title), @('play short description', $short), @('search phrases', $phrases))) {
+                if ([string]::IsNullOrWhiteSpace($pair[1])) { $findings.Add("MISSING docs/POSITIONING.md section 3.1 derived field '$($pair[0])' ($loc)"); continue }
+                Add-ScopedFindings $findings 'FORBIDDEN-FIELD' "docs/POSITIONING.md ($($pair[0]), $loc)" $pair[1] $fieldTerms $false
+                $counts.Fields++
+            }
+            $fields = $listings["phone-$loc"]
+            if ($null -ne $fields) {
+                if ($null -ne $title -and $fields.ContainsKey('Title') -and $title -ne $fields['Title']) { $findings.Add("AGREE docs/POSITIONING.md Play title ($loc) '$title' differs from the listing '$($fields['Title'])'") }
+                if ($null -ne $short -and $fields.ContainsKey('Short description') -and $short -ne $fields['Short description']) { $findings.Add("AGREE docs/POSITIONING.md Play short description ($loc) differs from the listing") }
+                if (-not [string]::IsNullOrWhiteSpace($sentence) -and $fields.ContainsKey('Full description') -and -not $fields['Full description'].StartsWith($sentence)) {
+                    $findings.Add("AGREE the Play full description ($loc) does not open with the product sentence of docs/POSITIONING.md section 1.1")
                 }
             }
         }

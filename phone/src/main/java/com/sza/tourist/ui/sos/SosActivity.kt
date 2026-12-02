@@ -4,17 +4,9 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import android.text.Layout
 import android.view.View
-import android.view.ViewGroup
-import android.view.ViewGroup.LayoutParams.MATCH_PARENT
-import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.view.WindowManager
-import android.widget.LinearLayout
 import androidx.activity.viewModels
-import androidx.core.view.children
-import androidx.core.view.updateLayoutParams
-import com.google.android.material.button.MaterialButton
 import com.google.android.material.button.MaterialButtonToggleGroup
 import com.sza.tourist.R
 import com.sza.tourist.core.ui.BaseActivity
@@ -24,7 +16,6 @@ import com.sza.tourist.domain.model.sos.SosMode
 import com.sza.tourist.utils.collectOnLifecycle
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
-import kotlin.math.ceil
 
 /**
  * S3216: the phone's distress signal - the window that starts it, reshapes it and stops it.
@@ -80,22 +71,12 @@ class SosActivity : BaseActivity<ActivitySosBinding>() {
             }
         }
 
-    /**
-     * S0035: re-fits the mode row whenever the column it sits in changes width, the first layout included.
-     * Held as a field for the same add/remove symmetry as [modeCheckedListener].
-     */
-    private val modeRowFitListener =
-        View.OnLayoutChangeListener { column, left, _, right, _, oldLeft, _, oldRight, _ ->
-            if (right - left != oldRight - oldLeft) fitModeRow(column as ViewGroup)
-        }
-
     /** The stop button finishes the window, so onDestroy must not send a second stop behind it. */
     private var stopRequested = false
 
     override fun setupViews() {
         binding.btnSosStop.setOnClickListener { stopAndLeave() }
         binding.groupSosMode.addOnButtonCheckedListener(modeCheckedListener)
-        (binding.groupSosMode.parent as View).addOnLayoutChangeListener(modeRowFitListener)
         viewModel.resolveInitialMode(intent?.getStringExtra(EXTRA_MODE)?.let(SosMode::fromNameOrDefault))
     }
 
@@ -107,7 +88,6 @@ class SosActivity : BaseActivity<ActivitySosBinding>() {
     /** Leaving by the system back gesture must end the signal too - a hidden siren is not a paused one. */
     override fun onDestroy() {
         binding.groupSosMode.removeOnButtonCheckedListener(modeCheckedListener)
-        (binding.groupSosMode.parent as View).removeOnLayoutChangeListener(modeRowFitListener)
         binding.btnSosStop.setOnClickListener(null)
         applyWindowBrightness(WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE)
         if (isFinishing && !stopRequested) {
@@ -148,31 +128,6 @@ class SosActivity : BaseActivity<ActivitySosBinding>() {
     private fun applyWindowBrightness(value: Float) {
         window.attributes = window.attributes.apply { screenBrightness = value }
     }
-
-    /**
-     * S0035: the three modes share one line only while all three labels fit it on one line each. A
-     * horizontal LinearLayout hands its last child only what the others left, so at a large font the third
-     * mode was laid out a few pixels wide; past that point the modes stand in a column instead, each as wide
-     * as the widest, and no label is cut. The widths are read from the text, not from a measure pass, so the
-     * check is the same in either orientation and moves the row both ways.
-     */
-    private fun fitModeRow(column: ViewGroup) {
-        val group = binding.groupSosMode
-        val available = column.width - column.paddingLeft - column.paddingRight
-        val oneLine = group.children.sumOf { (it as MaterialButton).oneLineWidth() }
-        val orientation = if (oneLine > available) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
-        if (group.orientation == orientation) return
-        group.orientation = orientation
-        val buttonWidth = if (orientation == LinearLayout.VERTICAL) MATCH_PARENT else WRAP_CONTENT
-        group.children.forEach { button -> button.updateLayoutParams { width = buttonWidth } }
-    }
-
-    /** What TextView measures for an unbounded width: the label on one line, its paddings, its minimums. */
-    private fun MaterialButton.oneLineWidth(): Int = maxOf(
-        ceil(Layout.getDesiredWidth(text, paint)).toInt() + compoundPaddingLeft + compoundPaddingRight,
-        minWidth,
-        minimumWidth,
-    )
 
     private fun renderStrobe(lit: Boolean) {
         binding.viewSosFlash.visibility = if (lit) View.VISIBLE else View.GONE

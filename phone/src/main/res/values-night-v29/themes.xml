@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Night, API 29+: keep the contrast scrims of the transparent system bars (FastMediaSorter's
+         values-night-v29, restored with the system bars by TOURST-0121). Below API 29 and at API 31+
+         the plainer buckets apply, as in the source. -->
+    <style name="Theme.Tourist" parent="Theme.Tourist.Base">
+        <item name="android:enforceNavigationBarContrast">true</item>
+        <item name="android:enforceStatusBarContrast">true</item>
+    </style>
+</resources>

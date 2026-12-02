@@ -1,8 +1,44 @@
 {
   "$comment": "Prose of the help index; the list of pages is generated from the help map.",
   "locales": {
-    "en": { "lead": "How each screen works, with a picture and the usual order of use. Everything is in the app and needs no network." },
-    "ru": { "lead": "Как устроен каждый экран: с картинкой и обычным порядком действий. Всё внутри приложения и не требует сети." },
-    "uk": { "lead": "Як улаштований кожен екран: з малюнком і звичайним порядком дій. Усе всередині застосунку й не потребує мережі." }
+    "en": {
+      "lead": "How each screen works, with a picture and the usual order of use. Everything is in the app and needs no network."
+    },
+    "ru": {
+      "lead": "Как устроен каждый экран: с картинкой и обычным порядком действий. Всё внутри приложения и не требует сети."
+    },
+    "uk": {
+      "lead": "Як улаштований кожен екран: з малюнком і звичайним порядком дій. Усе всередині застосунку й не потребує мережі."
+    },
+    "ar": {
+      "lead": "كيف تعمل كل شاشة، مع صورة والترتيب المعتاد للاستخدام. كل شيء داخل التطبيق ولا يحتاج إلى شبكة."
+    },
+    "bn": {
+      "lead": "প্রতিটি স্ক্রিন কীভাবে কাজ করে, ছবি ও ব্যবহারের সাধারণ ক্রমসহ। সবকিছু অ্যাপের ভেতরেই রয়েছে এবং নেটওয়ার্কের প্রয়োজন নেই।"
+    },
+    "de": {
+      "lead": "Wie jeder Bildschirm funktioniert, mit Bild und der üblichen Reihenfolge. Alles steckt in der App und braucht kein Netzwerk."
+    },
+    "es": {
+      "lead": "Cómo funciona cada pantalla, con una imagen y el orden habitual de uso. Todo está dentro de la aplicación y no necesita red."
+    },
+    "fr": {
+      "lead": "Comment fonctionne chaque écran, avec une image et l'ordre d'utilisation habituel. Tout est intégré à l'application sans réseau."
+    },
+    "hi": {
+      "lead": "हर स्क्रीन कैसे काम करती है, चित्र और उपयोग के सामान्य क्रम के साथ। सब कुछ ऐप के अंदर है और इसके लिए नेटवर्क की आवश्यकता नहीं है।"
+    },
+    "it": {
+      "lead": "Come funziona ogni schermata, con un'immagine e il consueto ordine d'uso. Tutto è dentro l'app e non richiede rete."
+    },
+    "pt": {
+      "lead": "Como funciona cada tela, com imagem e a ordem comum de uso. Tudo está dentro do aplicativo e não precisa de rede."
+    },
+    "ur": {
+      "lead": "ہر اسکرین کیسے کام کرتی ہے، تصویر اور استعمال کی عام ترتیب کے ساتھ۔ سب کچھ ایپ کے اندر موجود ہے اور نیٹ ورک کی ضرورت نہیں ہے۔"
+    },
+    "zh-Hans": {
+      "lead": "各屏幕的功能说明，附带界面图示与常用操作顺序。所有内容均内置在应用中，无需联网。"
+    }
   }
 }

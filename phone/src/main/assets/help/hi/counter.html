@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="hi" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>सहायता - काउंटर</title>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sza-kit.css">
+<link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
+</head>
+<body class="help">
+<main class="container">
+<nav class="help-crumbs" aria-label="सहायता सूची">
+  <a href="index.html">सहायता सूची</a><span class="sep" aria-hidden="true">/</span><span>काउंटर</span>
+</nav>
+<header class="hero">
+  <p class="kicker">स्क्रीन सहायता</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="टूरिस्ट">काउंटर</h1>
+  <p class="lead">रास्ते में आप हाथ से जो कुछ भी गिनते हैं काउंटर उसका हिसाब रखता है। हर गिनती <b>+1</b> पर एक टैप है; स्क्रीन छोड़ने या ऐप बंद करने पर भी संख्या सुरक्षित रहती है। इसे डैशबोर्ड से खोलें: <b>काउंटर</b> टाइल पर टैप करें, फिर बड़े कार्ड पर टैप करें।</p>
+</header>
+<figure class="shot">
+  <div class="frame">
+    <img class="on-dark" src="../en/img/counter-dark.jpg" width="540" height="768" alt="काउंटर स्क्रीन: बड़े अंकों में गिनती और उसके नीचे शुरुआती संख्या, -1 और +1 बटन, और बटन: +3 से +1000 स्विच, शुरुआती संख्या और रीसेट बटन तथा इतिहास सूची; ऊपरी-दाएं कोने में सहायता बटन।">
+    <img class="on-light" src="../en/img/counter-light.jpg" width="540" height="768" alt="">
+      <a class="pin" style="--x:90.04%;--y:27.86%" href="#e-value" aria-label="1, गिनती">1</a>
+      <a class="pin" style="--x:36.99%;--y:49.22%" href="#e-plus-one" aria-label="2, एक जोड़ें">2</a>
+      <a class="pin" style="--x:13.66%;--y:49.22%" href="#e-minus-one" aria-label="3, एक घटाएं">3</a>
+      <a class="pin" style="--x:90.04%;--y:60.03%" href="#e-extra-steps" aria-label="4, और बटन: +3 से +1000">4</a>
+      <a class="pin" style="--x:19.26%;--y:69.6%" href="#e-start" aria-label="5, शुरुआती संख्या">5</a>
+      <a class="pin" style="--x:45.74%;--y:69.6%" href="#e-reset" aria-label="6, रीसेट">6</a>
+      <a class="pin" style="--x:90.04%;--y:82.55%" href="#e-history" aria-label="7, इतिहास">7</a>
+      <a class="pin" style="--x:94.12%;--y:13.74%" href="#e-help" aria-label="8, सहायता (F1)">8</a>
+  </div>
+  <figcaption>डेमो सामग्री। स्क्रीन के उस हिस्से के बारे में पढ़ने के लिए एक नंबर चुनें।</figcaption>
+</figure>
+<h2>इस क्रम में</h2>
+<ol class="order">
+  <li>गिनती <a class="ref" href="#e-value">1</a> पढ़ें: बड़ी संख्या वर्तमान गिनती है, और उसके नीचे शुरुआती संख्या है।</li>
+  <li>यदि गिनती 0 से शुरू नहीं होनी है, तो पहले <b>शुरुआती संख्या</b> <a class="ref" href="#e-start">5</a> दबाएं: जो संख्या आप डालेंगे वह तुरंत गिनती बन जाती है।</li>
+  <li>हर गिनी गई चीज़ के लिए <b>+1</b> बटन <a class="ref" href="#e-plus-one">2</a> टैप करें और गलत गिनती सुधारने के लिए <b>-1</b> बटन <a class="ref" href="#e-minus-one">3</a> टैप करें।</li>
+  <li>बड़े चरणों के लिए <b>और बटन: +3 से +1000</b> <a class="ref" href="#e-extra-steps">4</a> चालू करें और अतिरिक्त बटनों का उपयोग करें।</li>
+  <li>एक गिनती पूरी होने पर <b>रीसेट</b> <a class="ref" href="#e-reset">6</a> दबाएं और पुष्टि करें: परिणाम इतिहास में चला जाता है और गिनती शुरुआती संख्या पर लौट आती है।</li>
+  <li><b>इतिहास</b> <a class="ref" href="#e-history">7</a> में पिछले परिणाम देखें; वहां <b>साफ़ करें</b> बटन पुष्टि के बाद सूची खाली कर देता है।</li>
+  <li>यह पृष्ठ फिर से पढ़ने के लिए <a class="ref" href="#e-help">8</a> दबाएं।</li>
+</ol>
+<h2>तत्व</h2>
+<div class="elements">
+  <details class="el" id="e-value">
+    <summary><span class="mk">1</span><span><span class="name">गिनती</span><span class="one">बड़े अंकों में वर्तमान गिनती।</span></span></summary>
+    <div class="full">
+      <p>आपकी गिनी गई संख्या दिखाता है, नीचे शुरुआती संख्या और आखिरी रीसेट के बाद कुछ गिनने पर इस गिनती के शुरू होने का समय दिखाता है।</p>
+      <dl class="facts">
+        <dt>क्यों</dt><dd>पढ़ने की मुख्य संख्या यही है: डैशबोर्ड की <b>काउंटर</b> टाइल भी यही गिनती दिखाती है।</dd>
+        <dt>अगला</dt><dd>हर बटन के साथ तुरंत बदलती है और हर बदलाव सहेजा जाता है।</dd>
+        <dt>पूर्ववत करें</dt><dd>यह कभी 0 से नीचे नहीं जाती और 999999999 पर रुकती है; <b>-1</b> एक कम करता है और <b>रीसेट</b> इसे शुरुआती संख्या पर लौटाता है।</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-plus-one">
+    <summary><span class="mk">2</span><span><span class="name">एक जोड़ें</span><span class="one">गिनती में एक जोड़ता है।</span></span></summary>
+    <div class="full">
+      <p>दाईं ओर बड़ा बटन। हर टैप से गिनती में तुरंत 1 जुड़ जाता है।</p>
+      <dl class="facts">
+        <dt>क्यों</dt><dd>गिनने वाली हर चीज़ के लिए उपयोग करें।</dd>
+        <dt>अगला</dt><dd>संख्या अपडेट होकर सहेजी जाती है; रीसेट के बाद पहला टैप यह भी दर्ज करता है कि यह गिनती कब शुरू हुई।</dd>
+        <dt>पूर्ववत करें</dt><dd>एक वापस लेने के लिए <b>-1</b> टैप करें।</dd>
+      </dl>
+      <div class="note"><span class="tag">सुझाव</span><p>कीबोर्ड या डी-पैड से स्क्रीन खुलने पर फ़ोकस इसी बटन पर रहता है, इसलिए <kbd>Enter</kbd> एक जोड़ता है।</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-minus-one">
+    <summary><span class="mk">3</span><span><span class="name">एक घटाएं</span><span class="one">गिनती से एक घटाता है।</span></span></summary>
+    <div class="full">
+      <p>बाईं ओर छोटा बटन। हर टैप से 1 घटता है; 0 पर यह धुंधला रहता है और कुछ नहीं करता क्योंकि गिनती शून्य से नीचे नहीं जाती।</p>
+      <dl class="facts">
+        <dt>क्यों</dt><dd>गलत गिनती सुधारने या अतिरिक्त टैप वापस लेने के लिए उपयोग करें।</dd>
+        <dt>अगला</dt><dd>संख्या तुरंत अपडेट होकर सहेजी जाती है।</dd>
+        <dt>पूर्ववत करें</dt><dd>वापस जोड़ने के लिए <b>+1</b> टैप करें।</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-extra-steps">
+    <summary><span class="mk">4</span><span><span class="name">और बटन: +3 से +1000</span><span class="one">बड़े चरणों के बटन दिखाता है।</span></span></summary>
+    <div class="full">
+      <p>एक स्विच जो छह और बटन दिखाता या छिपाता है - <b>+3</b>, <b>+5</b>, <b>+10</b>, <b>+50</b>, <b>+100</b> और <b>+1000</b> - जिनमें से हर एक बार में उतना जोड़ता है। ये केवल जोड़ते हैं; बड़े घटाने वाले बटन नहीं हैं।</p>
+      <dl class="facts">
+        <dt>क्यों</dt><dd>जब आप समूहों में गिनते हैं या संख्या बड़ी हो तब उपयोग करें।</dd>
+        <dt>अगला</dt><dd>स्विच की स्थिति याद रखी जाती है, इसलिए अगली बार काउंटर खोलने पर भी बटन वहीं रहते हैं।</dd>
+        <dt>पूर्ववत करें</dt><dd>बंद करने पर बटन छिप जाते हैं और कोई संख्या नहीं बदलती।</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-start">
+    <summary><span class="mk">5</span><span><span class="name">शुरुआती संख्या</span><span class="one">वह संख्या सेट करता है जिससे गिनती शुरू होती है।</span></span></summary>
+    <div class="full">
+      <p>0 से शुरू करके अधिकतम नौ अंकों की पूर्ण संख्या के एक फ़ील्ड वाली छोटी विंडो खोलता है; <b>ठीक है</b> उसे स्वीकार करता है और <b>रद्द करें</b> बिना बदलाव बंद करता है। संख्या शुरुआती संख्या <b>और तुरंत वर्तमान गिनती</b> बन जाती है, और बदली गई गिनती इतिहास में सहेजी नहीं जाती।</p>
+      <dl class="facts">
+        <dt>क्यों</dt><dd>जब गिनती 0 से शुरू न करनी हो, जैसे पहले नोट की गई संख्या से आगे बढ़ने के लिए।</dd>
+        <dt>अगला</dt><dd>बड़ी संख्या उस पर पहुंच जाती है, और बाद में <b>रीसेट</b> उसी पर वापस लौटाएगा। खाली फ़ील्ड <b>0 या उससे बड़ी पूर्ण संख्या दर्ज करें</b> संदेश के साथ विंडो खुली रखता है।</dd>
+        <dt>पूर्ववत करें</dt><dd>कोई पूर्ववत नहीं है, और बदली गई गिनती इतिहास में नहीं जाती।</dd>
+      </dl>
+      <div class="note"><span class="tag">सुझाव</span><p>विंडो का अपना सहायता बटन है, और उसमें <kbd>F1</kbd> दबाने से भी यही प्रविष्टि खुलती है।</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-reset">
+    <summary><span class="mk">6</span><span><span class="name">रीसेट</span><span class="one">इस गिनती को समाप्त कर अगली शुरू करता है।</span></span></summary>
+    <div class="full">
+      <p>शुरुआती संख्या बताते हुए पुष्टि मांगता है; <b>रीसेट</b> पर वर्तमान गिनती को शुरू और समाप्ति समय के साथ इतिहास में सहेजता है और संख्या को शुरुआती संख्या पर लौटाता है। <b>रद्द करें</b> सब कुछ पहले जैसा रखता है।</p>
+      <dl class="facts">
+        <dt>क्यों</dt><dd>जब एक गिनती पूरी हो जाए, नई शुरू करनी हो और आप परिणाम रखना चाहें।</dd>
+        <dt>अगला</dt><dd>बड़ी संख्या फिर से शुरुआती संख्या दिखाती है, और समाप्त गिनती इतिहास में सबसे ऊपर रहती है।</dd>
+        <dt>पूर्ववत करें</dt><dd>रीसेट को पूर्ववत नहीं किया जा सकता, लेकिन समाप्त गिनती इतिहास में बनी रहती है।</dd>
+      </dl>
+      <div class="note"><span class="tag">सुझाव</span><p>पिछले रीसेट के बाद या शुरुआती संख्या सेट करने के बाद कुछ न गिनने पर रीसेट इतिहास में कुछ नहीं जोड़ता।</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-history">
+    <summary><span class="mk">7</span><span><span class="name">इतिहास</span><span class="one">समाप्त गिनतियां, सबसे नई पहले।</span></span></summary>
+    <div class="full">
+      <p><b>रीसेट</b> से समाप्त की गई हर गिनती को सूचीबद्ध करता है: पहुंची हुई संख्या और अवधि; जब तक कोई न हो, सूची में <b>अभी कोई पूरी गिनती नहीं</b> दिखता है।</p>
+      <dl class="facts">
+        <dt>क्यों</dt><dd>पिछली गिनतियां कहां समाप्त हुईं यह देखने के लिए उपयोग करें।</dd>
+        <dt>अगला</dt><dd><b>साफ़ करें</b> पूछता है <b>काउंटर का इतिहास साफ़ करें?</b> और पुष्टि करने पर हर पंक्ति हटा देता है; सूची खाली होने पर यह धुंधला रहता है।</dd>
+        <dt>पूर्ववत करें</dt><dd>साफ़ करने को पूर्ववत नहीं किया जा सकता और यह वर्तमान गिनती नहीं बदलता।</dd>
+      </dl>
+      <div class="note"><span class="tag">सुझाव</span><p>इतिहास में अंतिम 100 गिनतियां रहती हैं; पुरानी गिनतियां सूची के अंत से हट जाती हैं।</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-help">
+    <summary><span class="mk">8</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">सहायता (F1)</span><span class="one">यह पृष्ठ खोलता है।</span></span></summary>
+    <div class="full">
+      <p>ऊपरी बार के दाएं कोने का सहायता बटन ऐप छोड़े बिना यह पृष्ठ खोलता है।</p>
+      <dl class="facts">
+        <dt>क्यों</dt><dd>यह बिना नेटवर्क के चित्र के साथ काउंटर समझाता है।</dd>
+        <dt>पूर्ववत करें</dt><dd>खोलने से कुछ नहीं बदलता; बैक इसे बंद करता है।</dd>
+        <dt>शॉर्टकट</dt><dd>जुड़े हुए कीबोर्ड पर <kbd>F1</kbd> भी यही काम करता है।</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-watch">
+    <summary><span class="mk">9</span><span><span class="name">घड़ी</span> <span class="pill">घड़ी पर</span><span class="one">घड़ी का अपना काउंटर है, जो डैशबोर्ड से खुलता है।</span></span></summary>
+    <div class="full">
+      <p>घड़ी पर <b>काउंटर</b> प्रोग्राम घड़ी के डैशबोर्ड की <b>काउंटर</b> टाइल से खुलता है। यह बड़े अक्षरों में गिनती, बड़ा <b>एक जोड़ें</b> बटन और उसके पास छोटा <b>एक घटाएं</b> बटन, बड़े चरणों के लिए <b>और स्टेप</b> स्विच, <b>शुरुआती संख्या</b> व <b>रीसेट</b> चिप्स और उनके नीचे समाप्त गिनतियों का <b>इतिहास</b> दिखाता है। घड़ी अपनी अलग गिनती रखती है; यह फ़ोन के काउंटर से साझा नहीं होती।</p>
+      <dl class="facts">
+        <dt>क्यों</dt><dd>फ़ोन निकाले बिना कलाई से ही लोग, लैप या कुछ भी गिनने के लिए।</dd>
+        <dt>अगला</dt><dd>गिनती तुरंत बदलती है और प्रोग्राम बंद करने के बाद भी सुरक्षित रहती है। <b>रीसेट</b> और <b>इतिहास साफ़ करें</b> पहले पुष्टि मांगते हैं। बाएं किनारे का तीर <b>वापस जाएं</b> डैशबोर्ड पर लौटाता है, और दाएं किनारे का चांद बटन <b>स्क्रीन बंद</b> स्क्रीन को तब तक काला रखता है जब तक डबल टैप, लॉन्ग प्रेस या घड़ी का बटन उसे जगा न दे।</dd>
+        <dt>पूर्ववत करें</dt><dd><b>एक घटाएं</b> एक घटाता है। रीसेट वर्तमान गिनती को <b>इतिहास</b> में सहेजता है; <b>इतिहास साफ़ करें</b> उस सूची को हमेशा के लिए हटा देता है।</dd>
+      </dl>
+      <div class="note"><span class="tag">सुझाव</span><p>घड़ी पर काउंटर केवल स्टोर के बाहर इंस्टॉल किए गए संस्करण में ही है, क्योंकि इसे डैशबोर्ड टाइल ही खोलती है।</p></div>
+    </div>
+  </details>
+</div>
+<h2>संबंधित</h2>
+<ul class="related">
+  <li><a href="dashboard.html"><b>टूरिस्ट डैशबोर्ड</b><span class="pill">स्क्रीन</span><small>प्रारंभ स्क्रीन; इसकी <b>काउंटर</b> टाइल यही गिनती दिखाती है और यहां लाती है।</small></a></li>
+  <li><a href="index.html"><b>सहायता सूची</b><small>बैक बटन आपको पिछली स्क्रीन पर वापस ले जाता है।</small></a></li>
+</ul>
+<footer class="help-foot">
+  <span>टूरिस्ट 2.61.1171.551, 2026-11-17 से कैप्चर किया गया।</span>
+  <a href="index.html">सहायता सूची</a>
+</footer>
+</main>
+</body>
+</html>

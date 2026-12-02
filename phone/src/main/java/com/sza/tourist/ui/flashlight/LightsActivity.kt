@@ -94,7 +94,7 @@ class LightsActivity : BaseActivity<ActivityLightsBinding>() {
             // ~200 ms, and a tap landing on it is lost - a burst of an even number of taps then left the
             // torch lit (S0019).
             val accepted = toggleManager.toggle()
-            Timber.d("S0019: camera torch row toggled in place, accepted=%b", accepted)
+            Timber.d("TOURST-0019: camera torch row toggled in place, accepted=%b", accepted)
             if (!accepted) {
                 Toast.makeText(this, R.string.physical_flashlight_unavailable, Toast.LENGTH_SHORT).show()
             }

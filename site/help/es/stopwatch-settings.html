@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Ayuda - Ajustes del cron&#243;metro</title>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sza-kit.css">
+<link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
+</head>
+<body class="help">
+<main class="container">
+<nav class="help-crumbs" aria-label="&#205;ndice de ayuda">
+  <a href="index.html">&#205;ndice de ayuda</a><span class="sep" aria-hidden="true">/</span><span>Ajustes del cron&#243;metro</span>
+</nav>
+<header class="hero">
+  <p class="kicker">Ayuda de ventana</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="Turista">Ajustes del cron&#243;metro</h1>
+  <p class="lead">Esta ventana se abre desde la pantalla del cron&#243;metro con el bot&#243;n de engranaje (<b>Ajustes del cron&#243;metro</b>). Elige cu&#225;ntas personas cronometras, si suena m&#250;sica y qu&#233; hacen las teclas de volumen; <b>Aplicar</b> guarda los cambios y <b>Cancelar</b> o Atr&#225;s vuelve al cron&#243;metro sin cambios.</p>
+</header>
+<figure class="shot">
+  <div class="frame">
+    <img class="on-dark" src="../en/img/stopwatch-settings-dark.jpg" width="540" height="1200" alt="La ventana Ajustes del cron&#243;metro sobre el cron&#243;metro: las filas Participantes, Reproducir m&#250;sica mientras corre, Pista y Las teclas de volumen inician y detienen, los botones Cancelar y Aplicar y el bot&#243;n de ayuda en el t&#237;tulo.">
+    <img class="on-light" src="../en/img/stopwatch-settings-light.jpg" width="540" height="1200" alt="">
+      <a class="pin" style="--x:81.61%;--y:36.77%" href="#e-participants" aria-label="1, Participantes">1</a>
+      <a class="pin" style="--x:81.61%;--y:45.31%" href="#e-music" aria-label="2, Reproducir m&#250;sica mientras corre">2</a>
+      <a class="pin" style="--x:81.61%;--y:53.25%" href="#e-track" aria-label="3, Pista">3</a>
+      <a class="pin" style="--x:81.61%;--y:62.06%" href="#e-volume-keys" aria-label="4, Las teclas de volumen inician y detienen">4</a>
+      <a class="pin" style="--x:84.72%;--y:29.58%" href="#e-help" aria-label="5, Ayuda (F1)">5</a>
+  </div>
+  <figcaption>Contenido de demostraci&#243;n. Selecciona un n&#250;mero para leer sobre esa parte de la ventana.</figcaption>
+</figure>
+<h2>En este orden</h2>
+<ol class="order">
+  <li>Elige el n&#250;mero de participantes <a class="ref" href="#e-participants">1</a>: 1, 2 o 4. Hazlo primero, porque decide c&#243;mo se divide la pantalla del cron&#243;metro.</li>
+  <li>Activa <a class="ref" href="#e-music">2</a> si quieres m&#250;sica durante la carrera, luego abre <a class="ref" href="#e-track">3</a> y toca una pista; elegir una pista activa la m&#250;sica por s&#237; sola.</li>
+  <li>Decide qu&#233; hacen las teclas de volumen <a class="ref" href="#e-volume-keys">4</a>: d&#233;jalo activado para iniciar, marcar vuelta y parar con los botones de volumen, o desact&#237;valo para reservarlos para el volumen.</li>
+  <li>Pulsa <b>Aplicar</b> para guardar los cambios. <b>Cancelar</b>, Atr&#225;s o <kbd>Esc</kbd> cierran la ventana y dejan todo como estaba.</li>
+</ol>
+<h2>Los elementos</h2>
+<div class="elements">
+  <details class="el" id="e-participants">
+    <summary><span class="mk">1</span><span><span class="name">Participantes</span><span class="one">Cu&#225;ntas personas se cronometran: 1, 2 o 4.</span></span></summary>
+    <div class="full">
+      <p>Una lista desplegable con tres opciones: 1, 2 o 4. La pantalla del cron&#243;metro se divide entre ese n&#250;mero de participantes, cada uno con su tiempo y sus vueltas.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>Elige tantos participantes como personas midas; con uno, toda la pantalla muestra un &#250;nico tiempo.</dd>
+        <dt>Siguiente</dt><dd>Tras <b>Aplicar</b> la pantalla del cron&#243;metro muestra esa cantidad de &#225;reas, y con dos o cuatro aparece un bot&#243;n para todos a la vez.</dd>
+        <dt>Deshacer</dt><dd>S&#237;, elige otro n&#250;mero. Bajarlo solo oculta participantes, y sus tiempos vuelven cuando lo subes de nuevo.</dd>
+      </dl>
+      <div class="note"><span class="tag">Consejo</span><p>Un participante oculto no se detiene: si estaba contando sigue contando fuera de vista, y solo los participantes visibles pasan al resultado.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-music">
+    <summary><span class="mk">2</span><span><span class="name">Reproducir m&#250;sica mientras corre</span><span class="one">Reproduce una pista mientras corre la medici&#243;n.</span></span></summary>
+    <div class="full">
+      <p>Cuando est&#225; activada, la pista elegida suena en bucle mientras al menos un participante est&#233; contando, y se detiene cuando todos paran.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>Act&#237;vala si quieres correr con m&#250;sica, desact&#237;vala para hacerlo en silencio.</dd>
+        <dt>Siguiente</dt><dd>Elige la pista en la fila <b>Pista</b>; sin ninguna el cron&#243;metro queda en silencio.</dd>
+        <dt>Deshacer</dt><dd>S&#237;, vuelve a desactivarla.</dd>
+      </dl>
+      <div class="note"><span class="tag">Consejo</span><p>La m&#250;sica suena solo mientras la pantalla del cron&#243;metro est&#225; delante: se para al cambiar de app o bloquear el tel&#233;fono y se reanuda al volver si sigue contando. Un cambio hecho en marcha se oye a partir del siguiente inicio.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-track">
+    <summary><span class="mk">3</span><span><span class="name">Pista</span><span class="one">Elige la m&#250;sica desde el tel&#233;fono.</span></span></summary>
+    <div class="full">
+      <p>Abre la lista <b>Elegir m&#250;sica</b> con los archivos de audio del tel&#233;fono: el t&#237;tulo, con artista y duraci&#243;n debajo si constan; toca una pista para elegirla. La fila muestra la pista elegida o <b>Sin elegir</b>.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>Elige la m&#250;sica que quieres escuchar durante la sesi&#243;n.</dd>
+        <dt>Siguiente</dt><dd>Al tocar una pista vuelves aqu&#237;, se muestra su nombre en la fila y se activa <b>Reproducir m&#250;sica mientras corre</b>; la elecci&#243;n se guarda al pulsar <b>Aplicar</b>.</dd>
+        <dt>Deshacer</dt><dd>S&#237;, elige otra pista o desactiva la m&#250;sica; Atr&#225;s cierra la lista sin elegir.</dd>
+      </dl>
+      <div class="note"><span class="tag">Consejo</span><p>La lista pide acceso a tus archivos de audio y solo puede mostrar pistas cuando lo concedes. Si indica que no se encontr&#243; m&#250;sica, copia archivos de audio al tel&#233;fono y vuelve a abrir la lista.</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-volume-keys">
+    <summary><span class="mk">4</span><span><span class="name">Las teclas de volumen inician y detienen</span><span class="one">Permite que los botones de volumen controlen el cron&#243;metro.</span></span></summary>
+    <div class="full">
+      <p>Activado por defecto. Con el cron&#243;metro abierto, subir volumen inicia o marca vuelta y bajar volumen detiene; desactivado, los botones vuelven al sistema y ajustan el volumen normal.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>&#218;salo cuando pulsar un bot&#243;n sea m&#225;s c&#243;modo que tocar la pantalla; desact&#237;valo si prefieres conservarlos para el volumen.</dd>
+        <dt>Siguiente</dt><dd>Con varios participantes los botones act&#250;an sobre el primero o sobre el seleccionado con teclado. Mientras est&#233; activado, el volumen de la m&#250;sica se ajusta con el deslizador en la pantalla del cron&#243;metro.</dd>
+        <dt>Deshacer</dt><dd>S&#237;, desact&#237;valo y pulsa <b>Aplicar</b>; los botones vuelven al sistema.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-help">
+    <summary><span class="mk">5</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">Ayuda (F1)</span><span class="one">Abre esta p&#225;gina.</span></span></summary>
+    <div class="full">
+      <p>El signo de interrogaci&#243;n en el t&#237;tulo de la ventana abre esta p&#225;gina.</p>
+      <dl class="facts">
+        <dt>Por qu&#233;</dt><dd>Explica la ventana con una imagen, sin salir de la app y sin red.</dd>
+        <dt>Siguiente</dt><dd>Atr&#225;s cierra la ayuda y vuelve a esta ventana.</dd>
+        <dt>Atajo</dt><dd><kbd>F1</kbd> en un teclado conectado hace lo mismo.</dd>
+      </dl>
+    </div>
+  </details>
+</div>
+<h2>Relacionado</h2>
+<ul class="related">
+  <li><a href="stopwatch.html#e-settings"><b>Cron&#243;metro</b><span class="pill">Pantalla</span><small>La pantalla del cron&#243;metro y el bot&#243;n de engranaje que abre esta ventana.</small></a></li>
+  <li><a href="index.html"><b>&#205;ndice de ayuda</b><small>Atr&#225;s vuelve a la pantalla de la que vienes.</small></a></li>
+</ul>
+<footer class="help-foot">
+  <span>Capturado con Turista 2.61.1171.551, 2026-11-17.</span>
+  <a href="index.html">&#205;ndice de ayuda</a>
+</footer>
+</main>
+</body>
+</html>

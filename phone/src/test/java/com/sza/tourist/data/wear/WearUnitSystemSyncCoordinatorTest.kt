@@ -1,11 +1,13 @@
 package com.sza.tourist.data.wear
 
 import com.google.gson.Gson
+import com.sza.tourist.domain.model.AppSettings
+import com.sza.tourist.domain.model.PowerSavingTrigger
 import com.sza.tourist.domain.model.UnitSystem
 import com.sza.tourist.domain.model.WearEventEnvelope
 import com.sza.tourist.domain.model.WearNode
+import com.sza.tourist.domain.repository.SettingsRepository
 import com.sza.tourist.domain.repository.WearableDataLayerRepository
-import com.sza.tourist.domain.usecase.ObserveUnitSystemUseCase
 import com.sza.tourist.domain.usecase.PushWearSettingsUseCase
 import com.sza.tourist.service.WearDataLayerPaths
 import io.mockk.coEvery
@@ -19,13 +21,13 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /**
- * S0008: the unit-system push. New in this product - FastMediaSorter pushes from a companion-screen button.
- * Runs the ported [PushWearSettingsUseCase] over a mocked bridge rather than mocking the use case, whose
- * `Result` return does not mock cleanly.
+ * S0008 / S2536: the unit-system and power-saving trigger push. New in this product - FastMediaSorter
+ * pushes from a companion-screen button. Runs the ported [PushWearSettingsUseCase] over a mocked bridge
+ * rather than mocking the use case, whose `Result` return does not mock cleanly.
  */
 class WearUnitSystemSyncCoordinatorTest {
 
-    private val observeUnitSystem = mockk<ObserveUnitSystemUseCase>()
+    private val settingsRepository = mockk<SettingsRepository>()
     private val bridge = mockk<WearableDataLayerRepository>()
     private val pushWearSettings = PushWearSettingsUseCase(bridge, Gson())
     private val sent = mutableListOf<Pair<String, String>>()
@@ -38,18 +40,23 @@ class WearUnitSystemSyncCoordinatorTest {
     }
 
     @Test
-    fun `the current system is pushed at start and every change after it`() = runTest {
-        every { observeUnitSystem() } returns flowOf(UnitSystem.METRIC, UnitSystem.IMPERIAL)
+    fun `the current settings are pushed at start and on every change of unit system or trigger`() = runTest {
+        every { settingsRepository.getSettings() } returns flowOf(
+            AppSettings(unitSystem = UnitSystem.METRIC, powerSavingTrigger = PowerSavingTrigger.BELOW_20),
+            AppSettings(unitSystem = UnitSystem.IMPERIAL, powerSavingTrigger = PowerSavingTrigger.BELOW_20),
+            AppSettings(unitSystem = UnitSystem.IMPERIAL, powerSavingTrigger = PowerSavingTrigger.BELOW_10),
+        )
         coEvery { bridge.getConnectedNodes() } returns listOf(WearNode("node-1", "Watch"))
         recordSends()
 
-        WearUnitSystemSyncCoordinator(observeUnitSystem, pushWearSettings, this).start()
+        WearUnitSystemSyncCoordinator(settingsRepository, pushWearSettings, this).start()
         advanceUntilIdle()
 
         assertEquals(
             listOf(
-                WearDataLayerPaths.SETTINGS_PUSH to """{"unitSystem":"METRIC"}""",
-                WearDataLayerPaths.SETTINGS_PUSH to """{"unitSystem":"IMPERIAL"}""",
+                WearDataLayerPaths.SETTINGS_PUSH to """{"unitSystem":"METRIC","powerSavingTrigger":"BELOW_20"}""",
+                WearDataLayerPaths.SETTINGS_PUSH to """{"unitSystem":"IMPERIAL","powerSavingTrigger":"BELOW_20"}""",
+                WearDataLayerPaths.SETTINGS_PUSH to """{"unitSystem":"IMPERIAL","powerSavingTrigger":"BELOW_10"}""",
             ),
             sent,
         )
@@ -57,10 +64,12 @@ class WearUnitSystemSyncCoordinatorTest {
 
     @Test
     fun `a second start does not add a second collector`() = runTest {
-        every { observeUnitSystem() } returns flowOf(UnitSystem.IMPERIAL)
+        every { settingsRepository.getSettings() } returns flowOf(
+            AppSettings(unitSystem = UnitSystem.IMPERIAL, powerSavingTrigger = PowerSavingTrigger.OFF),
+        )
         coEvery { bridge.getConnectedNodes() } returns listOf(WearNode("node-1", "Watch"))
         recordSends()
-        val coordinator = WearUnitSystemSyncCoordinator(observeUnitSystem, pushWearSettings, this)
+        val coordinator = WearUnitSystemSyncCoordinator(settingsRepository, pushWearSettings, this)
 
         coordinator.start()
         coordinator.start()
@@ -71,15 +80,21 @@ class WearUnitSystemSyncCoordinatorTest {
 
     @Test
     fun `a push with no watch connected is not an error and the next change still pushes`() = runTest {
-        every { observeUnitSystem() } returns flowOf(UnitSystem.METRIC, UnitSystem.IMPERIAL)
+        every { settingsRepository.getSettings() } returns flowOf(
+            AppSettings(unitSystem = UnitSystem.METRIC, powerSavingTrigger = PowerSavingTrigger.BELOW_20),
+            AppSettings(unitSystem = UnitSystem.IMPERIAL, powerSavingTrigger = PowerSavingTrigger.BELOW_15),
+        )
         coEvery { bridge.getConnectedNodes() } returnsMany
             listOf(emptyList(), listOf(WearNode("node-1", "Watch")))
         recordSends()
 
-        WearUnitSystemSyncCoordinator(observeUnitSystem, pushWearSettings, this).start()
+        WearUnitSystemSyncCoordinator(settingsRepository, pushWearSettings, this).start()
         advanceUntilIdle()
 
-        assertEquals(listOf(WearDataLayerPaths.SETTINGS_PUSH to """{"unitSystem":"IMPERIAL"}"""), sent)
+        assertEquals(
+            listOf(WearDataLayerPaths.SETTINGS_PUSH to """{"unitSystem":"IMPERIAL","powerSavingTrigger":"BELOW_15"}"""),
+            sent,
+        )
         coVerify(exactly = 2) { bridge.getConnectedNodes() }
     }
 }

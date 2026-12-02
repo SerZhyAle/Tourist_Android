@@ -271,10 +271,22 @@
     <string name="settings_pages">Разделы</string>
     <string name="settings_selected">Выбрано</string>
     <string name="settings_loading">Загрузка настроек</string>
-    <string name="settings_theme">Тема</string>
+    <string name="color_theme">Цветовая тема</string>
+    <string-array name="color_theme_options">
+        <item>Авто (за устройством)</item>
+        <item>Светлая</item>
+        <item>Тёмная</item>
+        <item>Тёмно-зелёная</item>
+        <item>Тёмно-синяя</item>
+        <item>Тёмно-красная</item>
+        <item>Светло-зелёная</item>
+        <item>Светло-синяя</item>
+        <item>Светло-красная</item>
+    </string-array>
+    <string name="restart_app_title">Перезапустить приложение</string>
+    <string name="restart_app_color_theme_message">Для применения новой цветовой темы необходимо перезапустить приложение. Продолжить?</string>
+    <string name="restart">Перезапустить</string>
     <string name="settings_system">Как в системе</string>
-    <string name="settings_light">Светлая</string>
-    <string name="settings_dark">Тёмная</string>
     <string name="settings_language">Язык</string>
     <string name="settings_units">Система измерения</string>
     <string name="settings_metric">Метрическая</string>
@@ -283,6 +295,13 @@
     <string name="settings_awake_description">Пока открыт экран прибора, он не гаснет. Если отключить, действует системное время ожидания.</string>
     <string name="settings_description">Tourist - походный набор для телефона и часов: показания приборов, счётчик, фонари, SOS и секундомер.</string>
     <string name="settings_version">Версия %1$s (%2$d)</string>
+    <string name="settings_author">Автор: %1$s</string>
+    <string name="settings_author_site">Сайт автора (sza.od.ua)</string>
+    <string name="settings_official_site">Официальный сайт</string>
+    <string name="settings_online_guide">Руководство онлайн</string>
+    <string name="settings_watch_app_mention">Tourist для Wear OS переносит на запястье дашборд, водный фонарь, SOS и секундомер.</string>
+    <string name="settings_watch_app_page">Страница приложения для часов</string>
+    <string name="settings_watch_face_page">Страница циферблата «Турист»</string>
     <string name="settings_resources">Ресурсы</string>
     <string name="settings_license_text">Лицензия: MIT. Разрешается использовать, копировать, изменять и распространять программу с сохранением уведомлений об авторском праве и лицензии. Программа предоставляется без гарантий.</string>
     <string name="settings_privacy_text">Конфиденциальность: местоположение считывается, пока открыт экран с координатами. Запрос погоды передаёт координаты Open-Meteo. Сопряжённые устройства обмениваются настройками, показаниями и командами сигнала. Разрешение камеры управляет вспышкой. Разрешения активности и здоровья дают соответствующие показания. Доступ к музыке читает выбранный трек. Уведомления показывают включённые вами ярлыки. Диагностика содержит только сведения о сборке и платформе; место сохранения ZIP выбираете вы. SOS не звонит и не отправляет SMS.</string>
@@ -318,4 +337,80 @@
     <string name="water_flashlight_pin_title">Запуск водного фонаря</string>
     <string name="water_flashlight_pin_message">Подтвердите запрос Android на закрепление приложения, чтобы заблокировать касания и включить фонарь. Если вы отклонили запрос, нажмите «Запустить» для повтора или «Отмена» для возврата.</string>
     <string name="water_flashlight_start">Запустить</string>
+    <string name="splash_slogan">Готов в путь..</string>
+    <!-- Выбор виджета для домашнего экрана (TOURST-0134): перенесено из FastMediaSorter. -->
+    <string name="settings_add_home_widget_title">Добавить виджет на домашний экран Android..</string>
+    <string name="widget_picker_dialog_title">Выберите виджет</string>
+    <string name="widget_pin_not_supported">Закрепление виджетов не поддерживается на этом устройстве</string>
+    <string name="widget_none_available">Нет доступных виджетов. Сначала включите программу в настройках.</string>
+    <!-- Экран управления разрешениями и единые пояснения (TOURST-0135): перенесено из FastMediaSorter. -->
+    <string name="settings_category_permissions">Разрешения и доступ</string>
+    <string name="grant_permission">Предоставить</string>
+    <string name="perm_btn_grant_all">Выдать все</string>
+    <string name="perm_btn_open_system_settings">Открыть настройки системы</string>
+    <string name="permission_open_settings_for_feature">Чтобы включить «%1$s», откройте настройки приложения.</string>
+    <string name="permission_open_settings_generic">Требуется разрешение. Откройте настройки приложения и включите его.</string>
+    <string name="perm_action_grant">Выдать</string>
+    <string name="perm_action_manage">Управление</string>
+    <string name="perm_action_settings">Настройки</string>
+    <string name="perm_state_granted">Доступ выдан</string>
+    <string name="perm_state_missing">Доступ ещё не выдан</string>
+    <string name="perm_state_blocked">Заблокировано в системных настройках</string>
+    <string name="perm_state_asked_each_time">Спрашивается каждый раз</string>
+    <string name="perm_group_location">Местоположение</string>
+    <string name="perm_group_camera">Камера</string>
+    <string name="perm_group_notification">Уведомления</string>
+    <string name="perm_group_system">Система</string>
+    <string name="perm_group_storage">Хранилище</string>
+    <string name="perm_group_optional">Необязательные разрешения</string>
+    <string name="perm_title_location_extended">Точное местоположение</string>
+    <string name="perm_desc_location_extended">Координаты, скорость, высота, спутники, время солнца и погода на панели «Турист»</string>
+    <string name="perm_rationale_location_extended">Точное местоположение используется, пока открыта панель «Турист», чтобы показывать координаты, скорость, высоту, спутники, склонение компаса, время солнца и местную погоду из Open-Meteo. В фоне местоположение не читается, а своих серверов у нас нет.</string>
+    <string name="perm_title_access_coarse_location">Приблизительное местоположение</string>
+    <string name="perm_desc_access_coarse_location_extended">Приблизительная позиция, время солнца и местная погода на панели «Турист»</string>
+    <string name="perm_rationale_access_coarse_location_extended">Приблизительное местоположение используется, пока открыта панель «Турист», чтобы показывать ориентировочные координаты, время солнца и местную погоду из Open-Meteo. В фоне местоположение не читается, а своих серверов у нас нет.</string>
+    <string name="perm_title_camera">Камера</string>
+    <string name="perm_desc_camera">Вспышка для фонаря, водного фонаря и стробоскопа SOS</string>
+    <string name="perm_rationale_camera">«Турист» обращается ко вспышке камеры только для включения фонаря, водного фонаря и светового сигнала SOS. Приложение не снимает фото и видео.</string>
+    <string name="perm_title_post_notifications">Уведомления</string>
+    <string name="perm_desc_post_notifications">Ярлык фонаря в шторке и уведомление активного сигнала SOS</string>
+    <string name="perm_rationale_post_notifications">Уведомления держат ярлык фонаря в шторке и показывают активный сигнал бедствия SOS с кнопкой остановки. Без этого разрешения сигнал SOS всё равно работает, но его уведомление скрыто.</string>
+    <string name="perm_addendum_post_notifications_flashlight_shortcut">Разрешите уведомления, чтобы «Турист» мог показывать ярлык переключения фонаря в шторке уведомлений.</string>
+    <string name="perm_addendum_post_notifications_sos">Разрешите уведомления, чтобы работающий сигнал SOS оставался виден в шторке с быстрой кнопкой остановки.</string>
+    <string name="perm_title_activity_recognition">Физическая активность</string>
+    <string name="perm_desc_activity_recognition">Счётчик шагов и темп на панели «Турист»</string>
+    <string name="perm_rationale_activity_recognition">«Турист» читает счётчик шагов, который телефон ведёт сам, чтобы показывать шаги и темп на панели. Ничего не записывается и никуда не отправляется.</string>
+    <string name="perm_title_read_media_audio">Доступ к музыке</string>
+    <string name="perm_desc_read_media_audio">Аудиотреки на устройстве для секундомера</string>
+    <string name="perm_rationale_read_media_audio">«Турист» читает список аудиотреков на устройстве, чтобы вы могли выбрать фоновую музыку для секундомера. Файлы остаются на устройстве и никуда не загружаются.</string>
+    <string name="perm_title_read_external_storage">Доступ к локальному аудио</string>
+    <string name="perm_desc_read_external_storage">Аудиотреки на устройстве для секундомера</string>
+    <string name="perm_rationale_read_external_storage">«Туристу» нужен доступ к хранилищу на Android 9-12, чтобы показать список аудиотреков при выборе фоновой музыки для секундомера. Файлы остаются на устройстве и никуда не загружаются.</string>
+    <string name="perm_addendum_audio_stopwatch_music">Разрешите доступ, чтобы выбрать музыкальный трек с устройства для секундомера.</string>
+    <string name="pref_disable_animations_title">Отключить анимацию</string>
+    <string name="pref_disable_animations_desc">Отключить визуальные переходы и декоративные анимации</string>
+    <string name="pref_power_saving_title">Режим энергосбережения</string>
+    <string name="pref_power_saving_desc">Останавливает непрерывную анимацию и перестаёт удерживать экран при низком заряде</string>
+    <string name="pref_power_saving_state_low_battery">Сейчас включён: заряд ниже %1$d%%</string>
+    <string name="pref_power_saving_state_system_saver">Сейчас включён: включено системное энергосбережение Android</string>
+    <string name="pref_power_saving_state_always">Сейчас включён: вы выбрали держать его включённым</string>
+    <string name="pref_power_saving_state_no_battery">Устройство не сообщает уровень заряда, поэтому пороговые значения ничего не делают</string>
+    <string name="pref_power_saving_off">Выключено</string>
+    <string name="pref_power_saving_always">Всегда включён</string>
+    <string name="pref_power_saving_below_10">Ниже 10%</string>
+    <string name="pref_power_saving_below_15">Ниже 15%</string>
+    <string name="pref_power_saving_below_20">Ниже 20%</string>
+    <string name="pref_power_saving_below_30">Ниже 30%</string>
+    <!-- TOURST-0127: FastMediaSorter settings page anatomy -->
+    <string name="settings_tab_general">Общие</string>
+    <string name="settings_tab_operations">Управление</string>
+    <string name="settings_category_interface">Общие настройки интерфейса</string>
+    <string name="settings_category_additional_programs">Дополнительные программы и сценарии</string>
+    <string name="setting_group_system_apps_title">Взаимодействие с операционной системой</string>
+    <string name="settings_category_about_app">Всё об этом приложении</string>
+    <string name="setting_stopwatch_settings_desc">Участники, музыка и поведение кнопок громкости</string>
+    <string name="collapsible_section_state_expanded">Развёрнуто</string>
+    <string name="collapsible_section_state_collapsed">Свёрнуто</string>
+    <string name="tooltip_prevent_sleep_title">Предотвратить сон</string>
+    <string name="tooltip_prevent_sleep_message">Держит экраны приборов включёнными, пока они открыты, до срабатывания режима энергосбережения. Предотвращает засыпание и затемнение устройства; блокировка касаний водного фонаря не меняется.</string>
 </resources>

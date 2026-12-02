@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Night, API 31+: the splash of TOURST-0099 with the parent chain's windowDisablePreview=true
+         lifted (FastMediaSorter S1706). This bucket must exist on its own: values-night outranks
+         values-v31 during resource resolution, so without it the night theme would drop the splash
+         items on every modern device. -->
+    <style name="Theme.Tourist" parent="Theme.Tourist.Base">
+        <item name="android:windowDisablePreview">false</item>
+        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_animated</item>
+        <item name="android:windowSplashScreenAnimationDuration">700</item>
+    </style>
+</resources>

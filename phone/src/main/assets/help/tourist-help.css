@@ -1,0 +1,12 @@
+/* ============================================================
+   tourist-help.css - Tourist's own layer over help.css (CONTEXT-HELP 0.6 items Q and R, TOURST-0097).
+   Loaded after help.css, which stays the catalog's file byte for byte. It adds only what this product's pages draw
+   beyond the catalog anatomy: the product's picture before the title and the glyph before an element's name.
+   It makes no request: no font, no image, no @import.
+   ============================================================ */
+
+/* Q: the help.head picture on the title's line, between the cap height and twice it. */
+.help .hero h1 .help-head { display:inline-block; width:1.1em; height:1.1em; vertical-align:-.14em; margin-inline-end:.35em; }
+
+/* R: the ICON-SET glyph of the element's control, in the text colour, sized to the name. */
+details.el .el-glyph { display:inline-block; width:1.15em; height:1.15em; vertical-align:-.22em; margin-inline-end:.4em; fill:currentColor; }

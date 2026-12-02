@@ -6,12 +6,8 @@
     "lat": 0.0
   },
   "pages": {
-    "home": {
-      "start": ".MainActivity",
-      "expect": "MainActivity"
-    },
     "dashboard": {
-      "start": ".ui.tourist.TouristInfoActivity",
+      "start": ".MainActivity",
       "geo": true,
       "wait": 6,
       "expect": "TouristInfoActivity",

@@ -69,8 +69,8 @@ tile.
 
 Updated 2026-11-16 (S0085, the approximate-location port): with an approximate-only grant the dashboard now
 works and its weather request sends approximate coordinates, so the Data safety location answer is "Precise
-location and Approximate location" in this record. The console still holds the 2026-11-14 answer (Precise
-location only) until the owner re-enters it before the next submission (S0054).
+location and Approximate location" in this record. Entered in the console on 2026-11-19 (S0054 pass 14, below):
+Approximate location added beside Precise location with the same answer, saved, not yet sent for review.
 
 ## The answers - `com.sza.tourist.watchface`
 
@@ -121,10 +121,10 @@ App content > Foreground service permissions. The `store` phone package declares
 `mediaPlayback`, on `SosService` (`phone/src/main/AndroidManifest.xml`, with `FOREGROUND_SERVICE_MEDIA_PLAYBACK`): the SOS
 signal - a siren on the alarm stream, the torch strobe, or both - keeps sounding when the screen goes off or the app leaves the
 screen, shows an ongoing notification with a Stop action, and stops itself after 30 minutes. The store watch app and the
-watch face declare no type. Play refuses the first commit of a bundle whose type App content does not declare, so this is
-entered before the first upload, and `declaredFgsTypes` of `tools/release/play-history.json` records what the console then
-holds (S0079). The merged release manifest is read again by the pre-flight (`play-fgs`): a type a library adds is a new
-declaration first.
+watch face declare no type. Before an API upload, compare the merged release manifest with the previous release and save and
+confirm required declarations in App content outside any edit (`GOOGLE-PLAY` 0.4 section 8C). Record the saved types and date
+in `tools/release/play-history.json` for the `play-fgs` check. If the declaration form is unavailable or the save fails, stop before
+API upload. The historical Console observation below concerns the accepted 2026-11-17 phone artifact.
 
 | Field | Answer |
 | --- | --- |
@@ -155,7 +155,28 @@ terms of use). Nothing is uploaded, nothing is sent for review.
 | Data safety | saved | collects or shares: Yes; encrypted in transit: Yes; account creation: "My app does not allow users to create an account", login with outside accounts: No; deletion request: No. Location - Precise location and App activity - In-app search history: collected, not shared, processed ephemerally, users can choose, App functionality. The store preview reads "No data collection declared / No data shared with third parties": Play does not show ephemerally processed data on the listing |
 | Content rating | saved, fresh IARC questionnaire | category All Other App Types, contact `sza@ukr.net`, every answer No (the table above). Ratings: ESRB Everyone, PEGI 3, USK all ages, ClassInd all ages, IARC generic 3+, Google Play Russia and South Korea 3+ |
 
-Overview after these: "You're all caught up" (re-checked 2026-11-15: Need attention is empty, Actioned holds the 10 declarations above; "Location permissions" and "Foreground service permissions" are not surfaced before the first APK/AAB declaring them is uploaded to a track, so both are entered after the first internal-testing upload and before `Send changes for review`).
+Overview after these: "You're all caught up" (re-checked 2026-11-15: Need attention was empty, Actioned held the 10 declarations above, and the location and foreground-service forms were absent).
+
+Console record (2026-11-17, after saving `261117170` / `2.61.1171.702` to the phone internal testing track):
+- **Foreground service permissions** (`FOREGROUND_SERVICE_MEDIA_PLAYBACK`): surfaced in Need attention, filled, saved, and read back under Actioned (`Last edited: Nov 17, 2026`). Task checked: `Media playback` (`Show picture in picture` and `Other` unchecked). Video link: `https://drive.google.com/file/d/1hqC-JOmkENcxb5_LEXpl0qD6QOjvjtR_/view?usp=drivesdk` (`83` chars). The console form offered no Use case, Description, or Impact if interrupted fields for `Media playback`.
+- **Location permissions** (`ACCESS_FINE_LOCATION`, S0036 A1, deadline `2027-01-27`): checked after reload of App content (`10` Actioned, `1` Need attention: `Health apps` untouched): `Location permissions` did not appear in either Need attention or Actioned. The `722`-char text above remains ready in this file if Play Console surfaces it later. Re-read the same day at about 18:00: still absent from App content, and Policy status shows nothing until the app has been reviewed. No other console page offers the fine location form yet, so the declaration stays open, with its Play deadline of `2027-01-27`.
+- **Health apps** (`ACTIVITY_RECOGNITION`): the 2026-11-13 answer no longer covered the uploaded bundle, and the item came back in Need attention. The form has three steps:
+  - Health features in your app: Activity and fitness.
+  - Health data permissions: one item, Activity recognition, which asks for a description of the permission's use. The text below was entered and saved; the read-back shows 648 of 10000 characters, SHA-256 `8774e478..51b6de`, equal to the text below, and "1/1 permission completed".
+  - Regional requirements: "Currently, you're not required to provide any regional requirements".
+
+  Saved on 2026-11-17 at the owner's explicit go ("Разреши явно"). Nothing was sent for review: the "Go to Publishing overview?" dialog was answered "Not now". App content now reads "You're all caught up".
+
+  > Tourist is a hiking kit. Its dashboard, on the phone and on the paired Wear OS watch, shows a step count and the walking cadence (steps per minute) among its tiles. Both come from the device's built-in step counter sensor (TYPE_STEP_COUNTER), which Android delivers only to an app that holds the ACTIVITY_RECOGNITION permission. The sensor is read only while a dashboard screen is open. The readings are shown on the same device and stay on it: they are not sent to the developer or to any third party, and the app has no account, no analytics and no server of its own. Tourist does not use Health Connect and reads no other health or fitness data.
+
+Console record (2026-11-19, S0054 pass 14, on the owner's order "произведи всё сам в хроме"):
+- **Data safety:** Data types > Location now holds Approximate location and Precise location. Approximate location answered as
+  Precise location is: collected, not shared, processed ephemerally, users can choose, App functionality; both rows read
+  "Completed", App activity unchanged (In-app search history). Saved; the Publishing overview lists it under "Changes not yet
+  submitted for review" ("Submit 1 change for review"). Not sent: the owner chose to send nothing in this session. The
+  store preview still reads "No data collection declared / No data shared with third parties" (ephemeral data is not shown).
+- **Location permissions:** still absent from App content (Need attention empty, 11 Actioned, none of them location) and Policy
+  status reads "No issues found"; the 722-character text above stays ready, deadline `2027-01-27`.
 
 ### `com.sza.tourist.watchface` (app 4973503680609248842, "Tourist Watch Face")
 

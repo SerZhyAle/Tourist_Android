@@ -3,10 +3,7 @@ package com.sza.tourist.ui.common.widget
 import android.app.Application
 import android.content.Context
 import android.view.ContextThemeWrapper
-import android.view.KeyEvent
-import android.view.MotionEvent
 import android.view.View
-import android.widget.EditText
 import android.widget.TextView
 import com.sza.tourist.R
 import org.junit.Assert.*
@@ -29,77 +26,73 @@ class UnifiedUiComponentsTest {
         context = ContextThemeWrapper(RuntimeEnvironment.getApplication(), R.style.Theme_Tourist)
     }
 
-    @Test fun `checkbox activation emits once and silent restore emits nothing`() {
-        val row = SettingsCheckboxRow(context)
+    @Test fun `switch row activation emits once and silent restore emits nothing`() {
+        val row = SettingsToggleRow(context)
         var calls = 0
         row.setOnCheckedChangeListener { calls++ }
         row.setCheckedSilently(true)
         assertEquals(0, calls)
-        val heading = row.findViewById<View>(R.id.scr_headingArea)
-        heading.performClick()
+        assertTrue(row.performClick())
         assertFalse(row.isChecked)
         assertEquals(1, calls)
         row.isEnabled = false
-        heading.performClick()
+        row.performClick()
         assertFalse(row.isChecked)
         assertEquals(1, calls)
     }
 
-    @Test fun `explanation and background never edit option`() {
-        val row = SettingsCheckboxRow(context)
-        row.setSubtitle("An explanation")
-        assertFalse(row.performClick())
-        assertFalse(row.findViewById<View>(R.id.scr_subtitle).performClick())
-        assertFalse(row.isChecked)
-    }
-
-    @Test fun `space is consumed on both edges and changes value once`() {
-        val row = SettingsCheckboxRow(context)
-        val activity = Robolectric.buildActivity(android.app.Activity::class.java).setup().get()
-        activity.setContentView(row)
-        layout(row, 320)
-        val heading = row.findViewById<View>(R.id.scr_headingArea)
-        heading.isFocusableInTouchMode = true
-        heading.requestFocus()
-        assertTrue(heading.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_SPACE)))
-        assertFalse(row.isChecked)
-        assertTrue(heading.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_SPACE)))
-        assertTrue(row.isChecked)
-    }
-
-    @Test fun `scroll cancellation cannot complete a pending checkbox tap`() {
-        val row = SettingsCheckboxRow(context)
+    @Test fun `switch row exposes one switch with its checked state`() {
+        val row = SettingsToggleRow(context)
         row.setTitle("Caption")
-        layout(row, 320)
-        val heading = row.findViewById<View>(R.id.scr_headingArea)
-        listOf(MotionEvent.ACTION_DOWN, MotionEvent.ACTION_CANCEL, MotionEvent.ACTION_UP).forEach { action ->
-            val event = MotionEvent.obtain(0, 0, action, 12f, 12f, 0)
-            heading.dispatchTouchEvent(event)
-            event.recycle()
+        row.setCheckedSilently(true)
+        val info = row.createAccessibilityNodeInfo()
+        assertEquals(android.widget.Switch::class.java.name, info.className.toString())
+        assertTrue(info.isCheckable)
+        assertTrue(info.isChecked)
+    }
+
+    @Test fun `collapsible section header starts collapsed and toggles on click`() {
+        val header = CollapsibleSectionHeader(context)
+        var events = 0
+        var lastState = false
+        header.setOnExpandedChangeListener { open ->
+            events++
+            lastState = open
         }
-        assertFalse(row.isChecked)
+        assertFalse(header.isExpanded())
+        header.findViewById<View>(R.id.csh_headerRow).performClick()
+        assertTrue(header.isExpanded())
+        assertTrue(lastState)
+        assertEquals(1, events)
+        header.findViewById<View>(R.id.csh_headerRow).performClick()
+        assertFalse(header.isExpanded())
+        assertFalse(lastState)
+        assertEquals(2, events)
     }
 
-    @Test fun `group starts collapsed and does not reset child values`() {
-        val group = CollapsibleGroup(context)
-        val input = EditText(context).apply { setText("Retained") }
-        group.addBodyControl(input)
-        assertEquals(View.GONE, group.body.visibility)
-        group.toggle()
-        assertEquals(View.VISIBLE, group.body.visibility)
-        group.toggle()
-        group.toggle()
-        assertEquals("Retained", input.text.toString())
-        assertFalse(group.body.performClick())
-        assertTrue(group.isExpanded)
+    @Test fun `collapsible section header in virtual mode ignores expand clicks`() {
+        val header = CollapsibleSectionHeader(context).apply { setVirtual(true) }
+        var events = 0
+        header.setOnExpandedChangeListener { events++ }
+        assertFalse(header.findViewById<View>(R.id.csh_headerRow).isClickable)
+        header.setExpanded(true)
+        assertFalse(header.isExpanded())
+        assertEquals(0, events)
     }
 
-    @Test fun `group choices persist separately by stable key`() {
-        val key = "test.${System.nanoTime()}"
-        val first = CollapsibleGroup(context).apply { setRememberKey(key); toggle() }
-        assertTrue(first.isExpanded)
-        assertTrue(CollapsibleGroup(context).apply { setRememberKey(key) }.isExpanded)
-        assertFalse(CollapsibleGroup(context).apply { setRememberKey("$key.other") }.isExpanded)
+    @Test fun `settings rows expose inline help icon only when payload is set`() {
+        val toggle = SettingsToggleRow(context)
+        val dropdown = SettingsDropdownRow(context)
+        val selection = SettingsSelectionRow(context)
+        listOf<HelpableRow>(toggle, dropdown, selection).forEach { row ->
+            assertFalse(row.isHelpVisible)
+            row.setHelp(R.string.tooltip_prevent_sleep_title, R.string.tooltip_prevent_sleep_message)
+            assertTrue(row.isHelpVisible)
+            row.setHelpVisible(false)
+            assertFalse(row.isHelpVisible)
+            row.setHelpVisible(true)
+            assertTrue(row.isHelpVisible)
+        }
     }
 
     @Test fun `command wrapping equalizes visual rows without stretching widths`() {
@@ -115,12 +108,12 @@ class UnifiedUiComponentsTest {
         assertTrue(next.right <= panel.width)
     }
 
-    @Test fun `large text grows checkbox heading without clipping`() {
-        val row = SettingsCheckboxRow(context)
+    @Test fun `large text grows switch row caption without clipping`() {
+        val row = SettingsToggleRow(context)
         row.setTitle("A long translated caption with several words")
-        row.findViewById<TextView>(R.id.scr_title).textSize = 40f
+        row.findViewById<TextView>(R.id.str_title).textSize = 40f
         layout(row, 260)
-        val title = row.findViewById<TextView>(R.id.scr_title)
+        val title = row.findViewById<TextView>(R.id.str_title)
         assertTrue(title.lineCount > 1)
         assertTrue(title.height >= title.layout.height)
     }

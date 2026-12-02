@@ -162,9 +162,10 @@ class WaterFlashlightActivity : BaseActivity<ActivityWaterFlashlightBinding>() {
 
     /**
      * Taken at dispatch rather than in `onKeyDown`: the volume keys must leave the lamp rather than
-     * change its volume. `KEYCODE_BACK` is swallowed on purpose - under gesture navigation it arrives
-     * from a swipe across the glass and cannot be told apart from the touch this screen ignores. Every
-     * event of an exit key is swallowed too, so the exit press does not also move the volume.
+     * change its volume. `KEYCODE_BACK` is always swallowed and counts only when it comes from an
+     * identified physical key: under gesture navigation it arrives from a swipe across the glass, the
+     * touch this screen ignores. Every event of an exit key is swallowed too, so the exit press does not
+     * also move the volume.
      *
      * What counts as leaving is [WaterFlashlightExitGate]: a hold or three presses, never one release.
      *
@@ -172,15 +173,21 @@ class WaterFlashlightActivity : BaseActivity<ActivityWaterFlashlightBinding>() {
      * unpins the task before finishing so the previous screen and the launcher remain usable.
      */
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        if (event.keyCode == KeyEvent.KEYCODE_BACK) return true
-        if (event.keyCode !in EXIT_KEYS) return super.dispatchKeyEvent(event)
+        val isBack = event.keyCode == KeyEvent.KEYCODE_BACK
+        if (!isBack && event.keyCode !in EXIT_KEYS) return super.dispatchKeyEvent(event)
+        if (!isBack || WaterFlashlightExitGate.isIdentifiedHardwareKey(event.device?.isVirtual, event.flags)) {
+            leaveIfGateAllows(event)
+        }
+        return true
+    }
+
+    private fun leaveIfGateAllows(event: KeyEvent) {
         val leaves = exitGate.shouldLeave(event.action, event.repeatCount, event.downTime, event.eventTime)
         if (leaves && !isFinishing) {
             Timber.d("water flashlight left by hardware key %d", event.keyCode)
             lockdown.release(this)
             finish()
         }
-        return true
     }
 
     /**

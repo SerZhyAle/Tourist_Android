@@ -1,7 +1,8 @@
 package com.sza.tourist.wear.ui.apps.waterflashlight
 
-import android.os.Build
+import android.os.PowerManager
 import android.view.WindowManager
+import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -33,6 +34,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.Text
 import com.sza.tourist.wear.R
@@ -58,8 +61,8 @@ import kotlinx.coroutines.delay
  * as long as the light is on.
  *
  * S3394: no single event leaves either, because a single event is what water produces. The way out is
- * three backs in quick succession, or a held key on a watch whose button reaches the app at all - the
- * decision is [WaterFlashlightExitGate]'s.
+ * three hardware key presses in quick succession, or a held key on a watch whose button reaches the app
+ * at all - the decision is [WaterFlashlightExitGate]'s.
  */
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -71,14 +74,14 @@ fun WaterFlashlightScreen(
     val exitGate = remember { WaterFlashlightExitGate() }
     val currentLeave by rememberUpdatedState(onLeave)
     SystemShadeLockEffect(enabled = viewModel.locksSystemShade)
+    TouchLockSystemExitEffect(onLeave = currentLeave)
 
-    // The back dispatcher claims BACK on its own and pops this route whatever the key handler below
-    // returns (measured on the Galaxy Watch 7, 2026-09-23), so the gate has to decide here as well.
+    // S4876: OnBackPressedDispatcher delivers a callback with no InputDevice or KeyEvent origin, so a
+    // wet-glass Back swipe cannot be distinguished here from a button press. Swallowing it unconditionally
+    // prevents touch-driven Back swipes from advancing the exit streak; hardware buttons that reach the
+    // app arrive through onPreviewKeyEvent below, where their device origin is checked.
     BackHandler {
-        val leaving = exitGate.onBack(System.currentTimeMillis())
-        if (leaving) {
-            currentLeave()
-        }
+        // Unidentified Back callback is ignored so wet-glass swipes cannot advance the exit streak.
     }
 
     val clockText = rememberMinuteClock()
@@ -132,24 +135,55 @@ fun WaterFlashlightScreen(
 }
 
 /**
+ * S4930: ends the touch lock when a system-owned hardware button (Home, Recents, or an OS-bound
+ * shortcut button) moves the activity out of the foreground while the display stays interactive.
+ *
+ * Shared between the water flashlight and the Tourist lock so watches whose physical buttons are
+ * intercepted by Wear OS before any `KeyEvent` reaches the app still have a physical-button exit.
+ */
+@Composable
+internal fun TouchLockSystemExitEffect(onLeave: () -> Unit) {
+    val context = LocalContext.current
+    val currentLeave by rememberUpdatedState(onLeave)
+    DisposableEffect(context) {
+        val activity = context.findActivity() as? ComponentActivity
+        val powerManager = context.getSystemService(PowerManager::class.java)
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) {
+                val isInteractive = powerManager?.isInteractive ?: true
+                val isChangingConfig = activity?.isChangingConfigurations ?: false
+                if (WaterFlashlightExitGate.isSystemButtonLeave(isInteractive, isChangingConfig)) {
+                    currentLeave()
+                }
+            }
+        }
+        activity?.lifecycle?.addObserver(observer)
+        onDispose {
+            activity?.lifecycle?.removeObserver(observer)
+        }
+    }
+}
+
+/**
  * Feeds one key event to the gate and leaves when the gate says so. Shared with the Tourist lock, the
  * module's other touch-locked screen, so the two exits cannot drift apart.
  *
- * BACK is a single event here, never a timed press. From Android 16 on - which this app targets - the
- * dispatcher hands every back to the [BackHandler] as well, so the key half is ignored there rather
- * than counted twice; below Android 16 the consumed key never reaches the dispatcher and is counted
- * here, or no back could ever leave.
+ * S4876: `Key.Back` only counts towards the exit streak when its native event comes from a non-virtual
+ * hardware device (`WaterFlashlightExitGate.isIdentifiedHardwareKey`). Unidentified or virtual Back
+ * events are ignored so wet-glass swipes cannot unlock or close the screen.
  */
 internal fun WaterFlashlightExitGate.onScreenKey(event: KeyEvent, onLeave: () -> Unit) {
     val nowMs = System.currentTimeMillis()
+    val native = event.nativeKeyEvent
     val leaving = when {
         event.key == Key.Back ->
-            event.type == KeyEventType.KeyUp && !backReachesDispatcher && onBack(nowMs)
+            event.type == KeyEventType.KeyUp &&
+                WaterFlashlightExitGate.isIdentifiedHardwareKey(native.device?.isVirtual, native.flags) &&
+                onBack(nowMs)
         event.type == KeyEventType.KeyDown -> {
             onKeyDown(
                 keyCode = event.key.keyCode,
                 nowMs = nowMs,
-                longPress = event.nativeKeyEvent.isLongPress || event.nativeKeyEvent.repeatCount > 0,
             )
             false
         }
@@ -160,8 +194,6 @@ internal fun WaterFlashlightExitGate.onScreenKey(event: KeyEvent, onLeave: () ->
         onLeave()
     }
 }
-
-private val backReachesDispatcher = Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
 
 /**
  * Holds the display on at full brightness for as long as the screen is shown, and gives both back on

@@ -1,5 +1,7 @@
 package com.sza.tourist.ui.tourist
 
+import android.content.Intent
+import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.recyclerview.widget.GridLayoutManager
@@ -9,6 +11,12 @@ import com.sza.tourist.core.ui.BaseActivity
 import com.sza.tourist.databinding.ActivityTouristInfoBinding
 import com.sza.tourist.domain.model.tourist.TouristTileType
 import com.sza.tourist.domain.unit.UnitSystemProvider
+import com.sza.tourist.ui.flashlight.LightsActivity
+import com.sza.tourist.ui.main.helpers.MainWatchInstallOfferDependencies
+import com.sza.tourist.ui.main.helpers.MainWatchInstallOfferManager
+import com.sza.tourist.ui.settings.ColorThemeRestartHelper
+import com.sza.tourist.ui.settings.SettingsActivity
+import com.sza.tourist.ui.stopwatch.StopwatchActivity
 import com.sza.tourist.ui.tourist.counter.TouristCounterActivity
 import com.sza.tourist.ui.tourist.helpers.TouristActionsManager
 import com.sza.tourist.ui.tourist.helpers.TouristHeroTileManager
@@ -35,6 +43,10 @@ class TouristInfoActivity : BaseActivity<ActivityTouristInfoBinding>() {
     @Inject
     lateinit var unitSystemProvider: UnitSystemProvider
 
+    // One-time offer of the watch app and watch face on launcher entry.
+    @Inject
+    lateinit var watchInstallOffer: MainWatchInstallOfferDependencies
+
     private lateinit var heroTileManager: TouristHeroTileManager
     private lateinit var secondaryTilesAdapter: TouristSecondaryTilesAdapter
     private lateinit var actionsManager: TouristActionsManager
@@ -45,12 +57,36 @@ class TouristInfoActivity : BaseActivity<ActivityTouristInfoBinding>() {
             runWhenViewsReady { onResumeWithViews() }
         }
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (isTaskRoot) {
+            binding.toolbar.navigationIcon = null
+            binding.toolbar.navigationContentDescription = null
+        }
+        val returningToSettings = savedInstanceState == null && ColorThemeRestartHelper.consumeReturnToSettings(this)
+        if (returningToSettings) {
+            startActivity(Intent(this, SettingsActivity::class.java))
+        } else if (savedInstanceState == null && isLauncherEntry(intent)) {
+            MainWatchInstallOfferManager(
+                activity = this,
+                findOffer = watchInstallOffer.findOffer,
+                openWatchApp = watchInstallOffer.openWatchApp,
+                openWatchFace = watchInstallOffer.openWatchFace,
+                ioDispatcher = watchInstallOffer.ioDispatcher,
+            ).offerIfNeeded()
+        }
+    }
+
     override fun getViewBinding(): ActivityTouristInfoBinding =
         ActivityTouristInfoBinding.inflate(layoutInflater)
 
     override fun setupViews() {
         binding.touristRoot.applySystemBarInsetPadding()
-        binding.toolbar.setUpNavigation(this)
+        if (isTaskRoot) {
+            binding.toolbar.setNavigationOnClickListener(null)
+        } else {
+            binding.toolbar.setUpNavigation(this)
+        }
 
         val valueFormatter = TouristTileValueFormatter(this, quantityFormatter) {
             unitSystemProvider.value
@@ -80,6 +116,16 @@ class TouristInfoActivity : BaseActivity<ActivityTouristInfoBinding>() {
         // one and reads as a once-per-second blink that also keeps the GPU busy.
         (binding.rvSecondaryTiles.itemAnimator as? SimpleItemAnimator)?.supportsChangeAnimations = false
 
+        binding.programShortcuts.btnProgramLights.setOnClickListener {
+            startActivity(Intent(this, LightsActivity::class.java))
+        }
+        binding.programShortcuts.btnProgramStopwatch.setOnClickListener {
+            startActivity(StopwatchActivity.createIntent(this))
+        }
+        binding.programShortcuts.btnProgramSettings.setOnClickListener {
+            startActivity(Intent(this, SettingsActivity::class.java))
+        }
+
         binding.btnOpenMap.setOnClickListener {
             val state = viewModel.state.value
             actionsManager.openMap(state.latitude, state.longitude)
@@ -92,8 +138,7 @@ class TouristInfoActivity : BaseActivity<ActivityTouristInfoBinding>() {
 
         binding.btnResetTrip.setOnClickListener { viewModel.resetFor(viewModel.state.value.focusedTile) }
 
-        // The dashboard is where the owner already is when something goes wrong outdoors, so the
-        // distress signal is one tap from it rather than back through the start screen.
+        // The dashboard is the phone start screen, so the distress signal stays one tap away.
         binding.btnSos.setOnClickListener { actionsManager.launchSos() }
 
         binding.cardHeroTile.setOnClickListener {
@@ -137,8 +182,17 @@ class TouristInfoActivity : BaseActivity<ActivityTouristInfoBinding>() {
         renderDashboard()
     }
 
+    private fun isLauncherEntry(launchIntent: Intent?): Boolean {
+        if (launchIntent == null) return false
+        if (launchIntent.action == Intent.ACTION_MAIN && launchIntent.hasCategory(Intent.CATEGORY_LAUNCHER)) {
+            return true
+        }
+        return launchIntent.component?.className == LAUNCHER_ALIAS_CLASS_NAME
+    }
+
     companion object {
         private const val SECONDARY_TILE_SPAN_COUNT = 2
+        private const val LAUNCHER_ALIAS_CLASS_NAME = "com.sza.tourist.MainActivity"
 
         fun createIntent(context: android.content.Context): android.content.Intent =
             android.content.Intent(context, TouristInfoActivity::class.java)

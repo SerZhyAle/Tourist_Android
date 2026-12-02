@@ -1,28 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Consumed by SettingsCheckboxRow.kt (BOOLEAN-OPTION 2.0, S0015). Public attrs use the scr_
-         prefix. -->
-    <declare-styleable name="SettingsCheckboxRow">
-        <attr name="scr_title" format="string|reference" />
-        <attr name="scr_subtitle" format="string|reference" />
-        <attr name="scr_checked" format="boolean" />
-        <!-- Optional leading semantic glyph (decorative, hidden when unset). -->
-        <attr name="scr_icon" format="reference" />
+    <!-- S4460: optional feature glyph shown between the back arrow and the title; tint comes from the toolbar style. -->
+    <declare-styleable name="StandardToolbar">
+        <attr name="stbTitleIcon" format="reference" />
+        <attr name="stbTitleIconTint" format="color|reference" />
     </declare-styleable>
 
-    <!-- Consumed by CollapsibleGroup.kt (COLLAPSIBLE-GROUP 1.1, S0015). Public attrs use the cg_
-         prefix. -->
-    <declare-styleable name="CollapsibleGroup">
-        <attr name="cg_title" format="string|reference" />
-        <attr name="cg_expanded" format="boolean" />
+    <!-- Consumed by SettingsToggleRow.kt. All public attrs use the str_ prefix. -->
+    <declare-styleable name="SettingsToggleRow">
+        <attr name="str_title" format="string|reference" />
+        <attr name="str_subtitle" format="string|reference" />
+        <attr name="str_showHelp" format="boolean" />
+        <attr name="str_helpTitle" format="string|reference" />
+        <attr name="str_helpMessage" format="string|reference" />
+        <attr name="str_checked" format="boolean" />
+        <!-- Optional leading feature icon (decorative). Hidden when unset. S0776. -->
+        <attr name="str_icon" format="reference" />
+        <!-- Optional title/subtitle sizes; unset keeps toggler_*_text_size, so only a host that needs
+             its own scale (the tablet Welcome pages) diverges from Settings. S4026. -->
+        <attr name="str_titleTextSize" format="dimension" />
+        <attr name="str_subtitleTextSize" format="dimension" />
     </declare-styleable>
 
-<!-- Consumed by SettingsSelectionRow.kt. All public attrs use the ssr_ prefix. -->
+    <!-- Consumed by CollapsibleSectionHeader.kt (FastMediaSorter attrs.xml, TOURST-0127). -->
+    <declare-styleable name="CollapsibleSectionHeader">
+        <attr name="csh_title" format="string|reference" />
+        <attr name="csh_summary" format="string|reference" />
+        <attr name="csh_expanded" format="boolean" />
+        <attr name="csh_showHelp" format="boolean" />
+        <attr name="csh_helpTitle" format="string|reference" />
+        <attr name="csh_helpMessage" format="string|reference" />
+        <attr name="csh_virtual" format="boolean" />
+        <attr name="csh_chevronTint" format="color|reference" />
+        <attr name="csh_titleTextColor" format="color|reference" />
+        <attr name="csh_prefixTextColor" format="color|reference" />
+        <attr name="csh_titleTextSize" format="dimension" />
+        <attr name="csh_titleBold" format="boolean" />
+        <attr name="csh_headerBackground" format="reference|color" />
+        <attr name="csh_headerPaddingHorizontal" format="dimension" />
+        <attr name="csh_headerPaddingVertical" format="dimension" />
+        <attr name="csh_prefixPaddingEnd" format="dimension" />
+        <attr name="csh_icon" format="reference" />
+    </declare-styleable>
+
+    <!-- Consumed by SettingsSelectionRow.kt. All public attrs use the ssr_ prefix. -->
     <declare-styleable name="SettingsSelectionRow">
         <attr name="ssr_title" format="string|reference" />
         <attr name="ssr_value" format="string|reference" />
         <attr name="ssr_subtitle" format="string|reference" />
         <attr name="ssr_icon" format="reference" />
+        <attr name="ssr_showHelp" format="boolean" />
+        <attr name="ssr_helpTitle" format="string|reference" />
+        <attr name="ssr_helpMessage" format="string|reference" />
         <attr name="ssr_showChevron" format="boolean" />
         <!-- Packs the chevron right after the value (text group hugs content) and drops the tall touch-target band, for dense landscape rows. Default false. -->
         <attr name="ssr_inline" format="boolean" />
@@ -35,6 +64,11 @@
         <attr name="sdr_title" format="string|reference" />
         <attr name="sdr_subtitle" format="string|reference" />
         <attr name="sdr_entries" format="reference" />
+        <!-- Optional leading feature icon (decorative). Hidden when unset. S4570. -->
+        <attr name="sdr_icon" format="reference" />
+        <attr name="sdr_showHelp" format="boolean" />
+        <attr name="sdr_helpTitle" format="string|reference" />
+        <attr name="sdr_helpMessage" format="string|reference" />
         <!-- Renders the label inline to the left of the field on one line (dense landscape). Default false = stacked. -->
         <attr name="sdr_inline" format="boolean" />
         <!-- Caps the dropdown field to a fixed width instead of filling the row, for short-value selectors. Default unset = match_parent (stacked) / weight (inline). -->
@@ -43,5 +77,14 @@
         <attr name="sdr_fieldMaxWidth" format="dimension|reference" />
         <!-- Drops the outlined field and shows the value as text on the title line, like SettingsSelectionRow. Default false. -->
         <attr name="sdr_valueAsText" format="boolean" />
+    </declare-styleable>
+
+    <!-- Consumed by SettingsValueRowGroup.kt (FastMediaSorter attrs.xml, TOURST-0127). -->
+    <declare-styleable name="SettingsValueRowGroup">
+        <attr name="svrg_spanDescendants" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="SettingsValueRowGroup_Layout">
+        <attr name="layout_excludeFromLabelColumn" format="boolean" />
     </declare-styleable>
 </resources>

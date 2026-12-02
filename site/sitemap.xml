@@ -3,85 +3,885 @@
   <url>
     <loc>https://serzhyale.github.io/Tourist_Android/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/bn/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/hi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/it/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/"/>
   </url>
   <url>
     <loc>https://serzhyale.github.io/Tourist_Android/ru/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/"/>
   </url>
   <url>
     <loc>https://serzhyale.github.io/Tourist_Android/uk/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/ur/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/zh-Hans/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/"/>
   </url>
   <url>
     <loc>https://serzhyale.github.io/Tourist_Android/guide.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/guide.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/guide.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/ar/guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/bn/guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/de/guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/es/guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/fr/guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/hi/guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/it/guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/pt/guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/guide.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
   </url>
   <url>
     <loc>https://serzhyale.github.io/Tourist_Android/ru/guide.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/guide.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/guide.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/guide.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
   </url>
   <url>
     <loc>https://serzhyale.github.io/Tourist_Android/uk/guide.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/guide.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/guide.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/ur/guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/zh-Hans/guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/guide.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/guide.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/guide.html"/>
   </url>
   <url>
     <loc>https://serzhyale.github.io/Tourist_Android/support.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/support.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/support.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/support.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/support.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/support.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/support.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/support.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/support.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/support.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/support.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/ar/support.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/support.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/support.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/support.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/support.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/support.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/support.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/support.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/support.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/support.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/bn/support.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/support.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/support.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/support.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/support.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/support.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/support.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/support.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/support.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/support.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/de/support.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/support.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/support.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/support.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/support.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/support.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/support.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/support.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/support.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/support.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/es/support.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/support.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/support.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/support.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/support.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/support.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/support.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/support.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/support.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/support.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/fr/support.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/support.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/support.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/support.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/support.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/support.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/support.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/support.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/support.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/support.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/hi/support.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/support.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/support.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/support.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/support.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/support.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/support.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/support.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/support.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/support.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/it/support.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/support.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/support.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/support.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/support.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/support.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/support.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/support.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/support.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/support.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/pt/support.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/support.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/support.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/support.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/support.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/support.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/support.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/support.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/support.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/support.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/support.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
   </url>
   <url>
     <loc>https://serzhyale.github.io/Tourist_Android/ru/support.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/support.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/support.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/support.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/support.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/support.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/support.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/support.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/support.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/support.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/support.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/support.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
   </url>
   <url>
     <loc>https://serzhyale.github.io/Tourist_Android/uk/support.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/support.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/support.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/support.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/support.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/support.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/support.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/support.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/support.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/support.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/support.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/ur/support.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/support.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/support.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/support.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/support.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/support.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/support.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/support.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/support.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/support.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/zh-Hans/support.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/ar/support.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/bn/support.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/de/support.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/es/support.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/fr/support.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/hi/support.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/it/support.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/pt/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/ru/support.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/uk/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/ur/support.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/zh-Hans/support.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/support.html"/>
   </url>
   <url>
     <loc>https://serzhyale.github.io/Tourist_Android/privacy.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/privacy-ar.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/privacy-bn.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/privacy-de.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/privacy-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/privacy-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/privacy-hi.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/privacy-it.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/privacy-pt.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/privacy-ru.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/privacy-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/privacy-ur.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/privacy-zh-Hans.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/privacy-ar.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/privacy-ar.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/privacy-bn.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/privacy-de.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/privacy-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/privacy-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/privacy-hi.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/privacy-it.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/privacy-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/privacy-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/privacy-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/privacy-ur.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/privacy-zh-Hans.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/privacy-bn.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/privacy-ar.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/privacy-bn.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/privacy-de.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/privacy-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/privacy-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/privacy-hi.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/privacy-it.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/privacy-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/privacy-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/privacy-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/privacy-ur.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/privacy-zh-Hans.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/privacy-de.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/privacy-ar.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/privacy-bn.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/privacy-de.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/privacy-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/privacy-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/privacy-hi.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/privacy-it.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/privacy-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/privacy-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/privacy-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/privacy-ur.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/privacy-zh-Hans.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/privacy-es.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/privacy-ar.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/privacy-bn.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/privacy-de.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/privacy-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/privacy-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/privacy-hi.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/privacy-it.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/privacy-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/privacy-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/privacy-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/privacy-ur.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/privacy-zh-Hans.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/privacy-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/privacy-ar.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/privacy-bn.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/privacy-de.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/privacy-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/privacy-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/privacy-hi.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/privacy-it.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/privacy-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/privacy-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/privacy-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/privacy-ur.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/privacy-zh-Hans.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/privacy-hi.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/privacy-ar.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/privacy-bn.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/privacy-de.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/privacy-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/privacy-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/privacy-hi.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/privacy-it.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/privacy-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/privacy-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/privacy-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/privacy-ur.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/privacy-zh-Hans.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/privacy-it.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/privacy-ar.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/privacy-bn.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/privacy-de.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/privacy-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/privacy-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/privacy-hi.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/privacy-it.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/privacy-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/privacy-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/privacy-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/privacy-ur.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/privacy-zh-Hans.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/privacy-pt.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/privacy-ar.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/privacy-bn.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/privacy-de.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/privacy-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/privacy-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/privacy-hi.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/privacy-it.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/privacy-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/privacy-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/privacy-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/privacy-ur.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/privacy-zh-Hans.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
   </url>
   <url>
     <loc>https://serzhyale.github.io/Tourist_Android/privacy-ru.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/privacy-ar.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/privacy-bn.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/privacy-de.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/privacy-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/privacy-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/privacy-hi.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/privacy-it.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/privacy-pt.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/privacy-ru.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/privacy-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/privacy-ur.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/privacy-zh-Hans.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
   </url>
   <url>
     <loc>https://serzhyale.github.io/Tourist_Android/privacy-uk.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/privacy-ar.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/privacy-bn.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/privacy-de.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/privacy-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/privacy-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/privacy-hi.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/privacy-it.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/privacy-pt.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/privacy-ru.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/privacy-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/privacy-ur.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/privacy-zh-Hans.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/privacy-ur.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/privacy-ar.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/privacy-bn.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/privacy-de.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/privacy-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/privacy-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/privacy-hi.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/privacy-it.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/privacy-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/privacy-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/privacy-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/privacy-ur.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/privacy-zh-Hans.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://serzhyale.github.io/Tourist_Android/privacy-zh-Hans.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://serzhyale.github.io/Tourist_Android/privacy-ar.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://serzhyale.github.io/Tourist_Android/privacy-bn.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://serzhyale.github.io/Tourist_Android/privacy-de.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://serzhyale.github.io/Tourist_Android/privacy-es.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://serzhyale.github.io/Tourist_Android/privacy-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://serzhyale.github.io/Tourist_Android/privacy-hi.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://serzhyale.github.io/Tourist_Android/privacy-it.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://serzhyale.github.io/Tourist_Android/privacy-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://serzhyale.github.io/Tourist_Android/privacy-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://serzhyale.github.io/Tourist_Android/privacy-uk.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://serzhyale.github.io/Tourist_Android/privacy-ur.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://serzhyale.github.io/Tourist_Android/privacy-zh-Hans.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://serzhyale.github.io/Tourist_Android/privacy.html"/>
   </url>
 </urlset>

@@ -1,11 +1,14 @@
 package com.sza.tourist.data.wear
 
 import com.sza.tourist.core.di.ApplicationScope
+import com.sza.tourist.domain.model.PowerSavingTrigger
 import com.sza.tourist.domain.model.UnitSystem
 import com.sza.tourist.domain.model.WearSettingsPayload
-import com.sza.tourist.domain.usecase.ObserveUnitSystemUseCase
+import com.sza.tourist.domain.repository.SettingsRepository
 import com.sza.tourist.domain.usecase.PushWearSettingsUseCase
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import java.util.concurrent.atomic.AtomicBoolean
@@ -13,12 +16,12 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Keeps the watch's measurement system equal to the phone's (S2731), with no screen to press a button on.
+ * Keeps the watch's mirrored phone settings equal to the phone's (`unitSystem` for S2731 and
+ * `powerSavingTrigger` for S2536), with no companion screen to press a button on.
  *
- * FastMediaSorter pushes its settings from a "send" action of the Wear companion screen
- * (`WearSyncViewModel.pushSettings`); this product has no such screen and its only mirrored setting is the
- * unit system, so one collector stands in for the button. It pushes when the app starts (the first
- * emission) and on every change of the setting, through the ported [PushWearSettingsUseCase].
+ * Both fields travel in one [WearSettingsPayload] because `SETTINGS_PUSH` overwrites the Data Item
+ * on each push. It pushes when the app starts (the first emission) and on every change of either
+ * setting, through the ported [PushWearSettingsUseCase].
  *
  * The push is a Data Item, which the Data Layer delivers to a watch that connects later, so a push made
  * while no watch is reachable is not lost - but the use case refuses to send when no node is connected,
@@ -28,7 +31,7 @@ import javax.inject.Singleton
  */
 @Singleton
 class WearUnitSystemSyncCoordinator @Inject constructor(
-    private val observeUnitSystem: ObserveUnitSystemUseCase,
+    private val settingsRepository: SettingsRepository,
     private val pushWearSettings: PushWearSettingsUseCase,
     @param:ApplicationScope private val scope: CoroutineScope,
 ) {
@@ -41,14 +44,25 @@ class WearUnitSystemSyncCoordinator @Inject constructor(
             return
         }
         scope.launch {
-            observeUnitSystem().collect { system -> push(system) }
+            settingsRepository.getSettings()
+                .map { it.unitSystem to it.powerSavingTrigger }
+                .distinctUntilChanged()
+                .collect { (system, trigger) -> push(system, trigger) }
         }
     }
 
-    private suspend fun push(system: UnitSystem) {
-        pushWearSettings(WearSettingsPayload(unitSystem = system.name)).fold(
-            onSuccess = { Timber.d("Unit system %s pushed to the watch", system) },
-            onFailure = { Timber.i("Unit system %s not pushed: %s", system, it.message) },
+    private suspend fun push(system: UnitSystem, trigger: PowerSavingTrigger) {
+        val payload = WearSettingsPayload(
+            unitSystem = system.name,
+            powerSavingTrigger = trigger.name,
+        )
+        pushWearSettings(payload).fold(
+            onSuccess = {
+                Timber.d("Watch settings pushed: unitSystem=%s, powerSavingTrigger=%s", system, trigger)
+            },
+            onFailure = {
+                Timber.i("Watch settings not pushed (unitSystem=%s, powerSavingTrigger=%s): %s", system, trigger, it.message)
+            },
         )
     }
 }

@@ -1,15 +1,22 @@
 package com.sza.tourist.core.ui
 
-import com.sza.tourist.domain.model.AppSettings
+import com.sza.tourist.core.util.AnimationPolicy
+import com.sza.tourist.core.util.PowerPolicyLevel
 
 /**
- * The single answer to "must this window keep the screen on".
+ * S3285: the single answer to "must this window keep the screen on".
  *
- * The kit's answer is the user setting alone for now: the power-saving level FastMediaSorter also
- * folds in arrives with a power-policy port, if one ever does - the parameter is where it would plug
- * in. Pure and free of Android types, so it is unit-testable.
+ * Pure and free of Android types, so it is unit-testable.
  */
 object KeepScreenAwakePolicy {
 
-    fun shouldKeepScreenAwake(preventSleep: Boolean): Boolean = preventSleep
+    /**
+     * S2536: the global hold stands down in the power-saving level, whatever the user setting says.
+     * The level is passed in rather than read here so a caller that already has it (or a test) does
+     * not depend on process-wide state.
+     */
+    fun shouldKeepScreenAwake(
+        preventSleep: Boolean,
+        level: PowerPolicyLevel = AnimationPolicy.level,
+    ): Boolean = preventSleep && level != PowerPolicyLevel.SAVING
 }

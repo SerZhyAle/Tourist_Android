@@ -5,8 +5,11 @@
 .DESCRIPTION
     -Check registry  rules 1-2: every record of every registry carries the required fields, every declared path
                      matches a file, every corpus file is declared by exactly one record or ignored with a reason,
-                     and a tracked registry names no git-ignored file while a local one names only ignored files
-                     (0.11 item K). A registry is tracked or local by git check-ignore --no-index of its own file.
+                     and neither registry names a file the other holds (0.11 item K read with 0.14 item AA): the
+                     registry of the published corpus - tracked or local, its role comes from docs.config.json -
+                     names only published files, a local engineering registry only ignored ones. Where the registry
+                     of the published corpus is local and absent (a fresh clone), the check exits 2 naming it
+                     (0.14 item AA point 3); an absent local registry is passed over in silence.
     -Check links     rule 3: relative Markdown links resolve to a file or folder, and a #fragment to a heading of
                      the target. Links inside a declared archive are not judged (0.11 item Q); links into it are.
     -Check style     rule 5: no "..." or U+2026, no em or en dash in Markdown prose; code is removed first.
@@ -20,8 +23,8 @@
     raises any more fails until it is removed. -UpdateBaseline rewrites the entries of the checks run from the
     current findings and prints every identifier it accepts.
 
-    Exit codes (CHECK-VERDICT): 0 PASS, 1 FAIL, 2 COULD NOT VERIFY (unreadable configuration or registry, no git
-    work tree, the harness missing). The verdict line is the last line written.
+    Exit codes (CHECK-VERDICT): 0 PASS, 1 FAIL, 2 COULD NOT VERIFY (unreadable configuration or registry, an absent
+    registry of the published corpus, no git work tree, the harness missing). The verdict line is the last line written.
 #>
 [CmdletBinding()]
 param(
@@ -189,8 +192,17 @@ function Add-Finding($result, [string]$id, [string]$message) { $result.Findings.
 function Read-Registries {
     $regs = [Collections.Generic.List[object]]::new()
     foreach ($regRel in @($config.registries)) {
+        $local = @($config.localRegistries) -contains $regRel
         $full = Join-Path $Root $regRel
-        if (-not (Test-Path -LiteralPath $full -PathType Leaf)) { throw "registry not found: $regRel" }
+        if (-not (Test-Path -LiteralPath $full -PathType Leaf)) {
+            # DOC-INTERNAL-QUALITY 0.14 item AA point 3: a registry is read from disk. Where the registry of the
+            # published corpus is local and absent - a fresh clone of a public repository - the absence is carried
+            # to the registry check, which exits 2 naming it, so the other checks still run; a local engineering
+            # registry is passed over in silence, exactly as the harness validator does.
+            if ($local) { continue }
+            $regs.Add([pscustomobject]@{ Path = $regRel; Records = [Collections.Generic.List[object]]::new(); Local = $false; Missing = $true })
+            continue
+        }
         $records = [Collections.Generic.List[object]]::new()
         $n = 0
         foreach ($line in [IO.File]::ReadAllLines($full)) {
@@ -198,7 +210,7 @@ function Read-Registries {
             if (-not $line.Trim()) { continue }
             try { $records.Add(($line | ConvertFrom-Json)) } catch { throw "${regRel} line ${n}: invalid JSON" }
         }
-        $regs.Add([pscustomobject]@{ Path = $regRel; Records = $records })
+        $regs.Add([pscustomobject]@{ Path = $regRel; Records = $records; Local = $local; Missing = $false })
     }
     $regs
 }
@@ -228,8 +240,14 @@ function Invoke-RegistryCheck {
     }
     Test-Ignored (@($script:corpus) + @($script:registries | ForEach-Object Path))
     foreach ($reg in $script:registries) {
-        $local = $script:ignoredCache[$reg.Path]
-        $kinds += "$($reg.Path) $(if ($local) { 'local' } else { 'tracked' })"
+        if ($reg.Missing) {
+            # Item AA point 3: never a pass, and not a failure for the absence alone - the check could not
+            # verify, and it says which registry a fresh clone does not carry.
+            $r.Error = "registry not found: $($reg.Path)"
+            $r.Counts = "$($reg.Path) absent on disk"
+            return $r
+        }
+        $kinds += "$($reg.Path) $(if ($reg.Local) { 'local corpus' } else { 'published corpus' })"
         foreach ($rec in $reg.Records) {
             $recordCount++
             $rid = [string]$rec.id
@@ -250,9 +268,12 @@ function Invoke-RegistryCheck {
                         continue
                     }
                     $owner[$h] = $rid
-                    if ($script:ignoredCache[$h] -ne $local) {
-                        $what = if ($local) { 'tracked file in the local' } else { 'git-ignored file in the tracked' }
-                        Add-Finding $r "split $h" "$h is a $what registry $($reg.Path) (DOC-INTERNAL-QUALITY 0.11 item K)"
+                    # Item AA point 2: a registry's role is what its gate configures, not the Git tracking of the
+                    # registry file itself - in a public repository the registry of the published corpus is local
+                    # too. Item K, read with AA: neither registry names a file the other holds.
+                    if ($script:ignoredCache[$h] -ne $reg.Local) {
+                        $what = if ($reg.Local) { 'a tracked file in the local' } else { 'an ignored file in the published' }
+                        Add-Finding $r "split $h" "$h is $what registry $($reg.Path) (DOC-INTERNAL-QUALITY 0.11 item K, 0.14 item AA)"
                     }
                 }
             }

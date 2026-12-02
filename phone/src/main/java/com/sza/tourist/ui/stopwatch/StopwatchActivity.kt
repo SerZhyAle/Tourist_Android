@@ -8,6 +8,7 @@ import androidx.activity.viewModels
 import androidx.core.view.isVisible
 import com.google.android.material.slider.Slider
 import com.sza.tourist.R
+import com.sza.tourist.core.input.TvNavAction
 import com.sza.tourist.core.ui.BaseActivity
 import com.sza.tourist.databinding.ActivityStopwatchBinding
 import com.sza.tourist.ui.stopwatch.helpers.MediaPlayerStopwatchAudioOutput
@@ -103,9 +104,9 @@ class StopwatchActivity : BaseActivity<ActivityStopwatchBinding>() {
         val command = inputManager.handleKeyEvent(event, addressedRegion())
         return when {
             command != null -> consume(command)
-            handleVolumeKeyDown(event) -> true
-            // Consuming only the ACTION_DOWN half of a volume key would leave the system to act on
-            // the unmatched ACTION_UP and change the volume anyway, so the release is swallowed too.
+            // The base pipeline hands the ACTION_DOWN of a volume key to onTvNavigation below.
+            // Consuming only that half would leave the system to act on the unmatched ACTION_UP and
+            // change the volume anyway, so the rest of an intercepted press is swallowed here.
             isInterceptedVolumeRelease(event) -> true
             else -> super.dispatchKeyEvent(event)
         }
@@ -115,15 +116,14 @@ class StopwatchActivity : BaseActivity<ActivityStopwatchBinding>() {
      * Volume up starts or laps, volume down stops. With the escape hatch off the system gets the
      * keys back.
      */
-    private fun handleVolumeKeyDown(event: KeyEvent): Boolean {
-        if (event.action != KeyEvent.ACTION_DOWN) return false
+    override fun onTvNavigation(action: TvNavAction): Boolean {
         val participantId = volumeKeyRegion()
         if (!volumeKeysDriveMeasurement || participantId == StopwatchRegionBinder.NO_REGION) {
             return false
         }
-        return when (event.keyCode) {
-            KeyEvent.KEYCODE_VOLUME_UP -> consume(StopwatchCommand.StartOrLap(participantId))
-            KeyEvent.KEYCODE_VOLUME_DOWN -> consume(StopwatchCommand.Stop(participantId))
+        return when (action) {
+            TvNavAction.VolumeUp -> consume(StopwatchCommand.StartOrLap(participantId))
+            TvNavAction.VolumeDown -> consume(StopwatchCommand.Stop(participantId))
             else -> false
         }
     }

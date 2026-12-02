@@ -1,9 +1,12 @@
 package com.sza.tourist.wear.domain.usecase
 
+import com.sza.tourist.wear.domain.model.WearTileKind
 import com.sza.tourist.wear.domain.repository.WearStopwatchSessionRepository
 import com.sza.tourist.wear.domain.stopwatch.WearStopwatchEngine
 import com.sza.tourist.wear.domain.stopwatch.WearStopwatchOngoingIndicator
 import com.sza.tourist.wear.domain.stopwatch.WearStopwatchState
+import io.mockk.mockk
+import io.mockk.verify
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.test.runTest
@@ -12,37 +15,37 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * Trimmed to the kit: FastMediaSorter's version also verified the programs-tile redraw on a start and a stop.
- * This product carries no tiles, so those assertions (and the tile use case they mocked) are not ported.
- */
 class UpdateWearStopwatchUseCaseTest {
 
     private val session = InMemorySession(WearStopwatchState.initial(2))
     private val indicator = RecordingIndicator()
-    private val useCase = UpdateWearStopwatchUseCase(session, indicator)
+    private val requestTileRefresh: RequestWearTileRefreshUseCase = mockk(relaxed = true)
+    private val useCase = UpdateWearStopwatchUseCase(session, indicator, requestTileRefresh)
 
     @Test
-    fun `a start shows the indicator`() = runTest {
+    fun `a start shows the indicator and redraws the tile once`() = runTest {
         useCase(START) { state, now -> WearStopwatchEngine.startOrLap(state, 0, now) }
 
         assertEquals(1, indicator.shown)
+        verify(exactly = 1) { requestTileRefresh(WearTileKind.PROGRAMS) }
     }
 
     @Test
-    fun `a lap while running re-posts the indicator`() = runTest {
+    fun `a lap while running re-posts the indicator and leaves the tile alone`() = runTest {
         useCase(START) { state, now -> WearStopwatchEngine.startOrLap(state, 0, now) }
         useCase(START + LAP_GAP) { state, now -> WearStopwatchEngine.startOrLap(state, 0, now) }
 
         assertEquals(2, indicator.shown)
+        verify(exactly = 1) { requestTileRefresh(WearTileKind.PROGRAMS) }
     }
 
     @Test
-    fun `stopping the last runner hides the indicator`() = runTest {
+    fun `stopping the last runner hides the indicator and redraws the tile`() = runTest {
         useCase(START) { state, now -> WearStopwatchEngine.startOrLap(state, 0, now) }
         useCase(START + LAP_GAP) { state, now -> WearStopwatchEngine.stopOrReset(state, 0, now) }
 
         assertEquals(1, indicator.hidden)
+        verify(exactly = 2) { requestTileRefresh(WearTileKind.PROGRAMS) }
     }
 
     @Test

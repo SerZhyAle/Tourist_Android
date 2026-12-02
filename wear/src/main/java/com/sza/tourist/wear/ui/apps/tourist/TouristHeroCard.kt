@@ -37,6 +37,9 @@ import java.util.Locale
 // The card contributes the standard 10/8 inset, so only the missing 4dp of the panel's original
 // 12dp vertical breathing room is added back here - the focal digit keeps the height it was read at.
 private val HERO_INNER_PADDING = 4.dp
+// S4742: pulls the top-end lock glyph clear of the 20dp WearHeroShape corner arc and the round bezel clip.
+private val LOCK_INSET_TOP = 6.dp
+private val LOCK_INSET_END = 8.dp
 private val NEEDLE_SIZE = 64.dp
 private const val NEEDLE_BASE_FRACTION = 0.22f
 private const val NEEDLE_PIVOT_FRACTION = 0.10f
@@ -72,6 +75,7 @@ fun TouristHeroCard(
                     style = MaterialTheme.typography.body2,
                     modifier = Modifier
                         .align(Alignment.TopEnd)
+                        .padding(top = LOCK_INSET_TOP, end = LOCK_INSET_END)
                         .clickable(onClick = onLockScreen)
                         .semantics { contentDescription = lockDescription },
                 )
@@ -314,7 +318,7 @@ private fun HeroCoordinatesView(state: WearTouristState) {
         )
     } else {
         Text(
-            text = stringResource(R.string.wear_tourist_no_fix),
+            text = stringResource(coordinatesMissingTextRes(state)),
             style = MaterialTheme.typography.body1,
             color = MaterialTheme.colors.onSurfaceVariant,
         )
@@ -328,6 +332,14 @@ private fun HeroSatellitesView(state: WearTouristState) {
         style = MaterialTheme.typography.caption2,
         color = WearAppTheme.colors.touristAccent,
     )
+    if (state.isApproximateLocationOnly) {
+        Text(
+            text = stringResource(R.string.wear_tourist_precise_needed),
+            style = MaterialTheme.typography.body1,
+            color = MaterialTheme.colors.onSurfaceVariant,
+        )
+        return
+    }
     val used = state.usedSatellites ?: 0
     val total = state.satelliteCount ?: 0
     Text(

@@ -4,7 +4,7 @@
     "en": {
       "summary": "A tally counter: add, subtract, set a starting number, keep a history.",
       "lead": "The counter tallies anything you count by hand on the way. Each count is one tap on **+1**; the number is kept when you leave the screen or close the app. Open it from the dashboard: tap the {ui:tourist_tile_counter} tile, then tap the big card.",
-      "alt": "The {ui:tourist_tile_counter} screen: the count in large figures with the starting number under it, the buttons **-1** and **+1**, the {ui:tourist_counter_extra_steps} checkbox, the buttons {ui:tourist_counter_set_start} and {ui:tourist_counter_reset}, and the {ui:tourist_counter_history} list; the Help button is in the top-right corner.",
+      "alt": "The {ui:tourist_tile_counter} screen: the count in large figures with the starting number under it, the buttons **-1** and **+1**, the {ui:tourist_counter_extra_steps} switch, the buttons {ui:tourist_counter_set_start} and {ui:tourist_counter_reset}, and the {ui:tourist_counter_history} list; the Help button is in the top-right corner.",
       "order": [
         "Read the count {e-value}: the large number is the current count, with the starting number under it.",
         "If the count should not begin at 0, press {ui:tourist_counter_set_start} {e-start} first: the number you enter becomes the count at once.",
@@ -40,9 +40,9 @@
         },
         "e-extra-steps": {
           "one": "Shows buttons for larger steps.",
-          "what": "A checkbox that shows or hides six more buttons - **+3**, **+5**, **+10**, **+50**, **+100** and **+1000** - each adding that many at once. They only add; there are no larger subtract buttons.",
+          "what": "A switch that shows or hides six more buttons - **+3**, **+5**, **+10**, **+50**, **+100** and **+1000** - each adding that many at once. They only add; there are no larger subtract buttons.",
           "why": "Use them when you count in groups or the number is large.",
-          "next": "The checkbox is remembered, so the buttons are still there the next time you open the counter.",
+          "next": "The switch is remembered, so the buttons are still there the next time you open the counter.",
           "undo": "Turning it off hides the buttons and changes no number."
         },
         "e-start": {
@@ -79,27 +79,29 @@
         "e-watch": {
           "name": "The watch",
           "one": "The watch has its own counter, opened from the dashboard.",
-          "what": "On the watch the program {wear:wear_tourist_counter} opens from the tile {wear:wear_tourist_counter} of the watch dashboard. It shows the count in large type, a big {wear:wear_tourist_counter_add_one} button with a small {wear:wear_tourist_counter_subtract_one} button beside it, the checkbox {wear:wear_tourist_counter_extra_steps} for larger steps, the chips {wear:wear_tourist_counter_start} and {wear:wear_tourist_counter_reset}, and below them the {wear:wear_tourist_counter_history} of finished counts. The watch keeps its own count; it is not shared with the counter of the phone.",
+          "what": "On the watch the program {wear:wear_tourist_counter} opens from the tile {wear:wear_tourist_counter} of the watch dashboard. It shows the count in large type, a big {wear:wear_tourist_counter_add_one} button with a small {wear:wear_tourist_counter_subtract_one} button beside it, the switch {wear:wear_tourist_counter_extra_steps} for larger steps, the chips {wear:wear_tourist_counter_start} and {wear:wear_tourist_counter_reset}, and below them the {wear:wear_tourist_counter_history} of finished counts. The watch keeps its own count; it is not shared with the counter of the phone.",
           "why": "Tally people, laps or anything else from the wrist, without taking the phone out.",
-          "next": "The count changes at once and is kept after the program closes. {wear:wear_tourist_counter_reset} and {wear:wear_tourist_counter_clear_history} ask for confirmation first. The arrow {wear:wear_navigate_back} at the left edge returns to the dashboard.",
+          "next": "The count changes at once and is kept after the program closes. {wear:wear_tourist_counter_reset} and {wear:wear_tourist_counter_clear_history} ask for confirmation first. The arrow {wear:wear_navigate_back} at the left edge returns to the dashboard, and the moon button {wear:wear_screen_off} at the right edge blanks the screen until a double tap, long press or watch button wakes it.",
           "undo": "{wear:wear_tourist_counter_subtract_one} takes one off. A reset saves the current count to the {wear:wear_tourist_counter_history}; {wear:wear_tourist_counter_clear_history} deletes that list for good.",
           "tip": "The counter is on the watch only in the edition installed outside the store, because the dashboard tile is what opens it."
         }
       },
       "related": [
-        { "help": "dashboard", "note": "Its {ui:tourist_tile_counter} tile shows the same count and leads here." },
-        { "help": "home", "note": "The start screen." }
+        {
+          "help": "dashboard",
+          "note": "The start screen; its {ui:tourist_tile_counter} tile shows the same count and leads here."
+        }
       ]
     },
     "ru": {
       "summary": "Счётчик: прибавляйте, отнимайте, задайте начальное число, смотрите историю.",
       "lead": "Счётчик считает всё, что вы отмечаете вручную в пути. Каждый отсчёт - одно нажатие **+1**; число сохраняется, когда вы уходите с экрана или закрываете приложение. Открывается с дашборда: нажмите плитку {ui:tourist_tile_counter}, а затем крупную плитку.",
-      "alt": "Экран {ui:tourist_tile_counter}: счёт крупными цифрами и начальное число под ним, кнопки **-1** и **+1**, флажок {ui:tourist_counter_extra_steps}, кнопки {ui:tourist_counter_set_start} и {ui:tourist_counter_reset}, список {ui:tourist_counter_history}; в правом верхнем углу - кнопка справки.",
+      "alt": "Экран {ui:tourist_tile_counter}: счёт крупными цифрами и начальное число под ним, кнопки **-1** и **+1**, переключатель {ui:tourist_counter_extra_steps}, кнопки {ui:tourist_counter_set_start} и {ui:tourist_counter_reset}, список {ui:tourist_counter_history}; в правом верхнем углу - кнопка справки.",
       "order": [
         "Посмотрите на счёт {e-value}: крупное число - текущий счёт, под ним начальное число.",
         "Если счёт должен начинаться не с 0, сначала нажмите {ui:tourist_counter_set_start} {e-start}: введённое число сразу становится счётом.",
         "Нажимайте кнопку **+1** {e-plus-one} при каждом отсчёте, а кнопкой **-1** {e-minus-one} исправляйте ошибку.",
-        "Для крупных шагов включите флажок {ui:tourist_counter_extra_steps} {e-extra-steps} и пользуйтесь дополнительными кнопками.",
+        "Для крупных шагов включите переключатель {ui:tourist_counter_extra_steps} {e-extra-steps} и пользуйтесь дополнительными кнопками.",
         "Когда счёт закончен, нажмите {ui:tourist_counter_reset} {e-reset} и подтвердите: итог попадёт в историю, а счёт вернётся к начальному числу.",
         "Прежние итоги смотрите в разделе {ui:tourist_counter_history} {e-history}; кнопка {ui:tourist_counter_clear_history} там очищает список после подтверждения.",
         "Нажмите {e-help}, чтобы снова прочитать эту страницу."
@@ -130,9 +132,9 @@
         },
         "e-extra-steps": {
           "one": "Показывает кнопки для крупных шагов.",
-          "what": "Флажок показывает или прячет ещё шесть кнопок - **+3**, **+5**, **+10**, **+50**, **+100** и **+1000**; каждая сразу прибавляет столько. Они только прибавляют: крупных кнопок вычитания нет.",
+          "what": "Переключатель показывает или прячет ещё шесть кнопок - **+3**, **+5**, **+10**, **+50**, **+100** и **+1000**; каждая сразу прибавляет столько. Они только прибавляют: крупных кнопок вычитания нет.",
           "why": "Удобно, когда считаете группами или число большое.",
-          "next": "Положение флажка запоминается, поэтому кнопки на месте и при следующем открытии счётчика.",
+          "next": "Положение переключателя запоминается, поэтому кнопки на месте и при следующем открытии счётчика.",
           "undo": "Выключение прячет кнопки и не меняет ни одно число."
         },
         "e-start": {
@@ -169,27 +171,29 @@
         "e-watch": {
           "name": "Часы",
           "one": "У часов свой счётчик, он открывается с дашборда.",
-          "what": "На часах программа {wear:wear_tourist_counter} открывается плиткой {wear:wear_tourist_counter} на дашборде часов. Она показывает счёт крупными цифрами, большую кнопку {wear:wear_tourist_counter_add_one} и рядом маленькую {wear:wear_tourist_counter_subtract_one}, флажок {wear:wear_tourist_counter_extra_steps} для крупных шагов, кнопки {wear:wear_tourist_counter_start} и {wear:wear_tourist_counter_reset}, а под ними - {wear:wear_tourist_counter_history} завершённых отсчётов. Счёт на часах свой, со счётчиком телефона он не связан.",
+          "what": "На часах программа {wear:wear_tourist_counter} открывается плиткой {wear:wear_tourist_counter} на дашборде часов. Она показывает счёт крупными цифрами, большую кнопку {wear:wear_tourist_counter_add_one} и рядом маленькую {wear:wear_tourist_counter_subtract_one}, переключатель {wear:wear_tourist_counter_extra_steps} для крупных шагов, кнопки {wear:wear_tourist_counter_start} и {wear:wear_tourist_counter_reset}, а под ними - {wear:wear_tourist_counter_history} завершённых отсчётов. Счёт на часах свой, со счётчиком телефона он не связан.",
           "why": "Считайте людей, круги или что угодно ещё прямо с запястья, не доставая телефон.",
-          "next": "Счёт меняется сразу и сохраняется после закрытия программы. Кнопки {wear:wear_tourist_counter_reset} и {wear:wear_tourist_counter_clear_history} сначала просят подтверждения. Стрелка {wear:wear_navigate_back} у левого края возвращает на дашборд.",
+          "next": "Счёт меняется сразу и сохраняется после закрытия программы. Кнопки {wear:wear_tourist_counter_reset} и {wear:wear_tourist_counter_clear_history} сначала просят подтверждения. Стрелка {wear:wear_navigate_back} у левого края возвращает на дашборд, а кнопка луны {wear:wear_screen_off} у правого края гасит экран, пока его не разбудят двойной тап, долгое нажатие или кнопка часов.",
           "undo": "{wear:wear_tourist_counter_subtract_one} убирает единицу. Сброс сохраняет текущий счёт в разделе {wear:wear_tourist_counter_history}; {wear:wear_tourist_counter_clear_history} удаляет этот список насовсем.",
           "tip": "Счётчик есть на часах только в сборке, установленной не из магазина: его открывает плитка дашборда."
         }
       },
       "related": [
-        { "help": "dashboard", "note": "Его плитка {ui:tourist_tile_counter} показывает тот же счёт и ведёт сюда." },
-        { "help": "home", "note": "Стартовый экран." }
+        {
+          "help": "dashboard",
+          "note": "Стартовый экран; его плитка {ui:tourist_tile_counter} показывает тот же счёт и ведёт сюда."
+        }
       ]
     },
     "uk": {
       "summary": "Лічильник: додавайте, віднімайте, задайте початкове число, дивіться історію.",
       "lead": "Лічильник рахує все, що ви відзначаєте вручну в дорозі. Кожен відлік - одне натискання **+1**; число зберігається, коли ви полишаєте екран або закриваєте застосунок. Відкривається з дашборду: натисніть плитку {ui:tourist_tile_counter}, а потім велику плитку.",
-      "alt": "Екран {ui:tourist_tile_counter}: лік великими цифрами і початкове число під ним, кнопки **-1** та **+1**, прапорець {ui:tourist_counter_extra_steps}, кнопки {ui:tourist_counter_set_start} і {ui:tourist_counter_reset}, список {ui:tourist_counter_history}; у правому верхньому куті - кнопка довідки.",
+      "alt": "Екран {ui:tourist_tile_counter}: лік великими цифрами і початкове число під ним, кнопки **-1** та **+1**, перемикач {ui:tourist_counter_extra_steps}, кнопки {ui:tourist_counter_set_start} і {ui:tourist_counter_reset}, список {ui:tourist_counter_history}; у правому верхньому куті - кнопка довідки.",
       "order": [
         "Подивіться на лік {e-value}: велике число - поточний лік, під ним початкове число.",
         "Якщо лік має починатися не з 0, спершу натисніть {ui:tourist_counter_set_start} {e-start}: введене число одразу стає ліком.",
         "Натискайте кнопку **+1** {e-plus-one} за кожним відліком, а кнопкою **-1** {e-minus-one} виправляйте помилку.",
-        "Для більших кроків увімкніть прапорець {ui:tourist_counter_extra_steps} {e-extra-steps} і користуйтеся додатковими кнопками.",
+        "Для більших кроків увімкніть перемикач {ui:tourist_counter_extra_steps} {e-extra-steps} і користуйтеся додатковими кнопками.",
         "Коли лік завершено, натисніть {ui:tourist_counter_reset} {e-reset} і підтвердьте: підсумок потрапить в історію, а лік повернеться до початкового числа.",
         "Попередні підсумки дивіться в розділі {ui:tourist_counter_history} {e-history}; кнопка {ui:tourist_counter_clear_history} там очищає список після підтвердження.",
         "Натисніть {e-help}, щоб знову прочитати цю сторінку."
@@ -220,9 +224,9 @@
         },
         "e-extra-steps": {
           "one": "Показує кнопки для більших кроків.",
-          "what": "Прапорець показує або ховає ще шість кнопок - **+3**, **+5**, **+10**, **+50**, **+100** і **+1000**; кожна одразу додає стільки. Вони лише додають: великих кнопок віднімання немає.",
+          "what": "Перемикач показує або ховає ще шість кнопок - **+3**, **+5**, **+10**, **+50**, **+100** і **+1000**; кожна одразу додає стільки. Вони лише додають: великих кнопок віднімання немає.",
           "why": "Зручно, коли рахуєте групами або число велике.",
-          "next": "Положення прапорця запам’ятовується, тож кнопки на місці й під час наступного відкриття лічильника.",
+          "next": "Положення перемикача запам’ятовується, тож кнопки на місці й під час наступного відкриття лічильника.",
           "undo": "Вимкнення ховає кнопки й не змінює жодне число."
         },
         "e-start": {
@@ -259,16 +263,938 @@
         "e-watch": {
           "name": "Годинник",
           "one": "Годинник має власний лічильник, він відкривається з дашборда.",
-          "what": "На годиннику програма {wear:wear_tourist_counter} відкривається плиткою {wear:wear_tourist_counter} на дашборді годинника. Вона показує лік великими цифрами, велику кнопку {wear:wear_tourist_counter_add_one} і поруч малу {wear:wear_tourist_counter_subtract_one}, прапорець {wear:wear_tourist_counter_extra_steps} для більших кроків, кнопки {wear:wear_tourist_counter_start} і {wear:wear_tourist_counter_reset}, а під ними - {wear:wear_tourist_counter_history} завершених відліків. Лік на годиннику власний, із лічильником телефона він не пов’язаний.",
+          "what": "На годиннику програма {wear:wear_tourist_counter} відкривається плиткою {wear:wear_tourist_counter} на дашборді годинника. Вона показує лік великими цифрами, велику кнопку {wear:wear_tourist_counter_add_one} і поруч малу {wear:wear_tourist_counter_subtract_one}, перемикач {wear:wear_tourist_counter_extra_steps} для більших кроків, кнопки {wear:wear_tourist_counter_start} і {wear:wear_tourist_counter_reset}, а під ними - {wear:wear_tourist_counter_history} завершених відліків. Лік на годиннику власний, із лічильником телефона він не пов’язаний.",
           "why": "Рахуйте людей, кола чи будь-що інше просто із зап’ястка, не виймаючи телефон.",
-          "next": "Лік змінюється одразу й зберігається після закриття програми. Кнопки {wear:wear_tourist_counter_reset} і {wear:wear_tourist_counter_clear_history} спершу просять підтвердження. Стрілка {wear:wear_navigate_back} біля лівого краю повертає на дашборд.",
+          "next": "Лік змінюється одразу й зберігається після закриття програми. Кнопки {wear:wear_tourist_counter_reset} і {wear:wear_tourist_counter_clear_history} спершу просять підтвердження. Стрілка {wear:wear_navigate_back} біля лівого краю повертає на дашборд, а кнопка місяця {wear:wear_screen_off} біля правого краю гасить екран, доки його не розбудять подвійний тап, довге натискання або кнопка годинника.",
           "undo": "{wear:wear_tourist_counter_subtract_one} забирає одиницю. Скидання зберігає поточний лік у розділі {wear:wear_tourist_counter_history}; {wear:wear_tourist_counter_clear_history} видаляє цей список назавжди.",
           "tip": "Лічильник є на годиннику лише в збірці, встановленій не з магазину: його відкриває плитка дашборда."
         }
       },
       "related": [
-        { "help": "dashboard", "note": "Його плитка {ui:tourist_tile_counter} показує такий самий лік і веде сюди." },
-        { "help": "home", "note": "Стартовий екран." }
+        {
+          "help": "dashboard",
+          "note": "Стартовий екран; його плитка {ui:tourist_tile_counter} показує такий самий лік і веде сюди."
+        }
+      ]
+    },
+    "ar": {
+      "summary": "عداد يدوي: أضف واطرح وحدد رقم البداية واحتفظ بسجل.",
+      "lead": "يحسب العداد أي شيء تعدّه يدوياً في الطريق. كل عدّة هي لمسة على **+1**؛ ويُحفظ الرقم عند مغادرة الشاشة أو إغلاق التطبيق. افتحه من لوحة المعلومات: اضغط بطاقة {ui:tourist_tile_counter} ثم اضغط البطاقة الكبيرة.",
+      "alt": "شاشة {ui:tourist_tile_counter}: العدد بأرقام كبيرة وتحته رقم البداية، والزران **-1** و**+1**، ومفتاح {ui:tourist_counter_extra_steps}، والزران {ui:tourist_counter_set_start} و{ui:tourist_counter_reset}، وقائمة {ui:tourist_counter_history}؛ وزر المساعدة في الزاوية العليا.",
+      "order": [
+        "اقرأ العدد {e-value}: الرقم الكبير هو العدد الحالي، وتحته رقم البداية.",
+        "إذا لم يكن العد ليبدأ من 0، اضغط {ui:tourist_counter_set_start} {e-start} أولاً: الرقم الذي تدخله يصبح العدد الحالي فوراً.",
+        "المس زر **+1** {e-plus-one} لكل عنصر تعدّه، وزر **-1** {e-minus-one} لتصحيح خطأ.",
+        "للخطوات الأكبر فعّل {ui:tourist_counter_extra_steps} {e-extra-steps} واستخدم الأزرار الإضافية.",
+        "عند انتهاء عدّ واحد اضغط {ui:tourist_counter_reset} {e-reset} وأكّد: ينتقل الناتج إلى السجل ويعود العدد إلى رقم البداية.",
+        "راجع النتائج السابقة في {ui:tourist_counter_history} {e-history}؛ والزر {ui:tourist_counter_clear_history} هناك يفرغ القائمة بعد التأكيد.",
+        "اضغط {e-help} لقراءة هذه الصفحة مجدداً."
+      ],
+      "elements": {
+        "e-value": {
+          "name": "العدد",
+          "one": "العدد الحالي بأرقام كبيرة.",
+          "what": "يعرض الرقم الذي عددته، وتحته رقم البداية، ومتى بدأت هذا العد إذا عددت شيئاً بعد آخر إعادة ضبط.",
+          "why": "هو الرقم الأساسي للقراءة: وتعرض بطاقة {ui:tourist_tile_counter} في لوحة المعلومات العدد نفسه.",
+          "next": "يتغير فوراً مع كل زر، وكل تغيير يُحفظ.",
+          "undo": "لا ينزل أبداً دون 0 ويتوقف عند 999999999؛ **-1** يُرجع واحداً و{ui:tourist_counter_reset} يعيده إلى رقم البداية."
+        },
+        "e-plus-one": {
+          "one": "يضيف واحداً إلى العدد.",
+          "what": "الزر الكبير على اليمين. كل لمسة تضيف 1 إلى العدد فوراً.",
+          "why": "استخدمه مع كل عنصر تعدّه.",
+          "next": "يتحدث الرقم ويُحفظ؛ كما تسجل اللمسة الأولى بعد إعادة الضبط وقت بدء هذا العد.",
+          "undo": "المس **-1** لإنقاص واحد.",
+          "tip": "مع لوحة مفاتيح أو لوحة اتجاهات تُفتح الشاشة والتركيز على هذا الزر، لذا [[Enter]] يضيف واحداً."
+        },
+        "e-minus-one": {
+          "one": "ينقص واحداً من العدد.",
+          "what": "الزر الأصغر على اليسار. كل لمسة تطرح 1؛ وعند 0 يكون باهتاً ولا يفعل شيئاً لأن العدد لا ينزل تحت الصفر.",
+          "why": "استخدمه لتصحيح خطأ في العد أو التراجع عن لمسة زائدة.",
+          "next": "يتحدث الرقم ويُحفظ فوراً.",
+          "undo": "المس **+1** لإعادته."
+        },
+        "e-extra-steps": {
+          "one": "يعرض أزراراً لخطوات أكبر.",
+          "what": "مفتاح تبديل يظهر أو يخفي ستة أزرار إضافية - **+3** و**+5** و**+10** و**+50** و**+100** و**+1000** - يضيف كل منها هذا المقدار دفعة واحدة. وهي تضيف فقط؛ ولا توجد أزرار طرح كبيرة.",
+          "why": "استخدمها عندما تعدّ في مجموعات أو يكون الرقم كبيراً.",
+          "next": "يُحفظ وضع المفتاح، فتبقى الأزرار ظاهرة في المرة التالية التي تفتح فيها العداد.",
+          "undo": "إطفاؤه يخفي الأزرار ولا يغير أي رقم."
+        },
+        "e-start": {
+          "one": "يحدد الرقم الذي يبدأ منه العد.",
+          "what": "يفتح نافذة صغيرة بحقل واحد لعدد صحيح من 0 بحد أقصى تسع خانات؛ {ui:ok} يعتمده و{ui:cancel} يغلق النافذة دون تغيير. يصبح الرقم هو رقم البداية **والعدد الحالي فوراً**، ولا يُحفظ العدد الذي استُبدل في السجل.",
+          "why": "استخدمه عندما لا ينبغي أن يبدأ العد من 0، مثلاً للمتابعة من رقم دوّنته سابقاً.",
+          "next": "يقفز الرقم الكبير إليه، وسيرجع {ui:tourist_counter_reset} إليه لاحقاً. الحقل الفارغ يبقي النافذة مفتوحة مع رسالة {ui:tourist_counter_start_invalid}.",
+          "undo": "لا يوجد تراجع، والعدد المستبدل لا يدخل السجل.",
+          "tip": "للنافذة زر مساعدة خاص بها، كما يفتح [[F1]] فيها هذا البند أيضاً."
+        },
+        "e-reset": {
+          "one": "ينهي هذا العد ويبدأ التالي.",
+          "what": "يطلب التأكيد مع ذكر رقم البداية؛ وعند الضغط على {ui:tourist_counter_reset} يحفظ العدد الحالي في السجل مع وقت البدء والانتهاء ويعيد الرقم إلى رقم البداية. {ui:cancel} يبقي كل شيء كما كان.",
+          "why": "استخدمه عند انتهاء عدّ وبداية عدّ جديد مع الرغبة في الاحتفاظ بالنتيجة.",
+          "next": "يعود الرقم الكبير لعرض رقم البداية، ويوضع العد المنتهي في أعلى السجل.",
+          "undo": "لا يمكن التراجع عن إعادة الضبط، لكن العد المنتهي يبقى في السجل.",
+          "tip": "إعادة الضبط عندما لم يُعدّ شيء منذ آخر إعادة ضبط أو منذ تحديد رقم البداية لا تضيف شيئاً إلى السجل."
+        },
+        "e-history": {
+          "one": "العدادات المنتهية، الأحدث أولاً.",
+          "what": "يسرد كل عدّ أنهيته بزر {ui:tourist_counter_reset}: الرقم الذي بلغه والفترة التي استغرقها؛ وحتى يوجد واحد، تعرض القائمة {ui:tourist_counter_history_empty}.",
+          "why": "استخدمه لمراجعة نتائج العدّ السابقة.",
+          "next": "يسأل {ui:tourist_counter_clear_history} السؤال {ui:tourist_counter_clear_history_title}، وعند التأكيد يحذف كل الصفوف؛ ويكون باهتاً ما دامت القائمة فارغة.",
+          "undo": "لا يمكن التراجع عن المسح، ولا يغير العدد الحالي.",
+          "tip": "يحتفظ السجل بآخر 100 عدّة؛ وتخرج الأقدم من نهاية القائمة."
+        },
+        "e-help": {
+          "one": "يفتح هذه الصفحة.",
+          "what": "زر المساعدة في الزاوية العليا للشريط العلوي يفتح هذه الصفحة دون مغادرة التطبيق.",
+          "why": "تشرح العداد مع صورة، دون الحاجة إلى شبكة.",
+          "undo": "فتحها لا يغير شيئاً؛ وزر الرجوع يغلقها.",
+          "shortcut": "[[F1]] على لوحة مفاتيح متصلة يؤدي المهمة نفسها."
+        },
+        "e-watch": {
+          "name": "الساعة",
+          "one": "للساعة عدادها الخاص الذي يُفتح من لوحة المعلومات.",
+          "what": "على الساعة يُفتح برنامج {wear:wear_tourist_counter} من بطاقة {wear:wear_tourist_counter} في لوحة معلومات الساعة. يعرض العدد بخط كبير، وزر {wear:wear_tourist_counter_add_one} كبير وبجانبه زر {wear:wear_tourist_counter_subtract_one} صغير، ومفتاح {wear:wear_tourist_counter_extra_steps} للخطوات الأكبر، وشريحتَي {wear:wear_tourist_counter_start} و{wear:wear_tourist_counter_reset}، وتحتها {wear:wear_tourist_counter_history} للعدادات المنتهية. تحتفظ الساعة بعدادها المستقل ولا تشاركه مع عداد الهاتف.",
+          "why": "عدّ الأشخاص أو اللفات أو أي شيء من المعصم دون إخراج الهاتف.",
+          "next": "يتغير العدد فوراً ويُحفظ بعد إغلاق البرنامج. يطلب {wear:wear_tourist_counter_reset} و{wear:wear_tourist_counter_clear_history} التأكيد أولاً. السهم {wear:wear_navigate_back} عند الحافة اليسرى يعيدك إلى لوحة المعلومات، وزر القمر {wear:wear_screen_off} عند الحافة اليمنى يطفئ الشاشة حتى يوقظها نقر مزدوج أو ضغط مطول أو زر الساعة.",
+          "undo": "{wear:wear_tourist_counter_subtract_one} ينقص واحداً. إعادة الضبط تحفظ العدد الحالي في {wear:wear_tourist_counter_history}؛ و{wear:wear_tourist_counter_clear_history} يحذف تلك القائمة نهائياً.",
+          "tip": "العداد متاح على الساعة فقط في الإصدار المثبت خارج المتجر، لأن بطاقة لوحة المعلومات هي ما يفتحه."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "شاشة البداية؛ تعرض بطاقة {ui:tourist_tile_counter} فيها العدد نفسه وتؤدي إلى هنا."
+        }
+      ]
+    },
+    "bn": {
+      "summary": "হাতে গণনার কাউন্টার: যোগ ও বিয়োগ করুন, শুরুর সংখ্যা সেট করুন, ইতিহাস রাখুন।",
+      "lead": "পথে চলते চলते হাতে যা কিছু গুনছেন তা কাউন্টার হিসাব রাখে। প্রতিবার **+1**-এ এক ট্যাপেই গণনা হয়; স্ক্রিন ছাড়লে বা অ্যাপ বন্ধ করলেও সংখ্যাটি থেকে যায়। ড্যাশবোর্ড থেকে খুলুন: {ui:tourist_tile_counter} টাইল ট্যাপ করুন, তারপর বড় কার্ডে ট্যাপ করুন।",
+      "alt": "{ui:tourist_tile_counter} স্ক্রিন: বড় অঙ্কে গণনা ও তার নিচে শুরুর সংখ্যা, **-1** ও **+1** বোতাম, {ui:tourist_counter_extra_steps} সুইচ, {ui:tourist_counter_set_start} ও {ui:tourist_counter_reset} বোতাম এবং {ui:tourist_counter_history} তালিকা; উপরের ডান কোণে সহায়তা বোতাম।",
+      "order": [
+        "গণনা {e-value} পড়ুন: বড় সংখ্যাটি বর্তমান গণনা, নিচে রয়েছে শুরুর সংখ্যা।",
+        "গণনা ০ থেকে শুরু না হলে প্রথমে {ui:tourist_counter_set_start} {e-start} চাপুন: আপনি যে সংখ্যা লিখবেন তা সাথে সাথে বর্তমান গণনা হয়ে যায়।",
+        "প্রতিটি আইটেম গুনতে **+1** বোতাম {e-plus-one} ট্যাপ করুন, এবং ভুল গণনা ঠিক করতে **-1** বোতাম {e-minus-one} ট্যাপ করুন।",
+        "বড় ধাপের জন্য {ui:tourist_counter_extra_steps} {e-extra-steps} চালু করে অতিরিক্ত বোতামগুলো ব্যবহার করুন।",
+        "একটি গণনা শেষ হলে {ui:tourist_counter_reset} {e-reset} চেপে নিশ্চিত করুন: ফলাফল ইতিহাসে চলে যায় এবং গণনা শুরুর সংখ্যায় ফিরে আসে।",
+        "{ui:tourist_counter_history} {e-history}-এ আগের ফলাফল দেখুন; সেখানকার {ui:tourist_counter_clear_history} বোতাম নিশ্চিত করার পর তালিকা খালি করে দেয়।",
+        "এই পাতা আবার পড়তে {e-help} চাপুন।"
+      ],
+      "elements": {
+        "e-value": {
+          "name": "গণনা",
+          "one": "বড় অঙ্কে বর্তমান গণনা।",
+          "what": "আপনার গোনা সংখ্যা দেখায়, তার নিচে শুরুর সংখ্যা এবং শেষ রিসেটের পর কিছু গুনলে কখন এই গণনা শুরু হয়েছে তা দেখায়।",
+          "why": "এটিই পড়ার মূল সংখ্যা: ড্যাশবোর্ডের {ui:tourist_tile_counter} টাইলও একই গণনা দেখায়।",
+          "next": "প্রতিটি বোতামেই সাথে সাথে বদলায় এবং প্রতিটি পরিবর্তন সংরক্ষিত হয়।",
+          "undo": "এটি কখনো ০-এর নিচে নামে না এবং ৯৯৯৯৯৯৯৯৯-এ থামে; **-1** এক কমায় এবং {ui:tourist_counter_reset} শুরুর সংখ্যায় ফিরিয়ে আনে।"
+        },
+        "e-plus-one": {
+          "one": "গণনায় এক যোগ করে।",
+          "what": "ডান দিকের বড় বোতাম। প্রতিটি ট্যাপে গণনায় সাথে সাথে ১ যোগ হয়।",
+          "why": "গোনা প্রতিটি আইটেমের জন্য ব্যবহার করুন।",
+          "next": "সংখ্যা আপডেট ও সংরক্ষিত হয়; রিসেটের পর প্রথম ট্যাপ এই গণনা শুরু হওয়ার সময়ও রেকর্ড করে।",
+          "undo": "এক কমাতে **-1** ট্যাপ করুন।",
+          "tip": "কিবোর্ড বা ডি-প্যাডে স্ক্রিন খুললে এই বোতামেই ফোকাস থাকে, তাই [[Enter]] চাপলে এক যোগ হয়।"
+        },
+        "e-minus-one": {
+          "one": "গণনা থেকে এক বিয়োগ করে।",
+          "what": "বাম দিকের ছোট বোতাম। প্রতিটি ট্যাপে ১ বিয়োগ হয়; ০-তে এটি অনুজ্জ্বল থাকে এবং কিছু করে না, কারণ গণনা শূন্যের নিচে যায় না।",
+          "why": "ভুল গণনা ঠিক করতে বা বাড়তি ট্যাপ ফিরিয়ে নিতে ব্যবহার করুন।",
+          "next": "সংখ্যা সাথে সাথে আপডেট ও সংরক্ষিত হয়।",
+          "undo": "ফিরিয়ে আনতে **+1** ট্যাপ করুন।"
+        },
+        "e-extra-steps": {
+          "one": "বড় ধাপের বোতামগুলো দেখায়।",
+          "what": "একটি সুইচ যা আরও ছয়টি বোতাম দেখায় বা লুকায় - **+3**, **+5**, **+10**, **+50**, **+100** এবং **+1000** - প্রতিটি একসাথে তত যোগ করে। এগুলো কেবল যোগ করে; বড় বিয়োগ বোতাম নেই।",
+          "why": "দলে দলে গুনলে বা সংখ্যা বড় হলে ব্যবহার করুন।",
+          "next": "সুইচের অবস্থা মনে রাখা হয়, তাই পরের বার কাউন্টার খুললেও বোতামগুলো থাকে।",
+          "undo": "বন্ধ করলে বোতামগুলো লুকিয়ে যায় এবং কোনো সংখ্যা বদলায় না।"
+        },
+        "e-start": {
+          "one": "গণনা যে সংখ্যা থেকে শুরু হবে তা ঠিক করে।",
+          "what": "০ থেকে শুরু করে সর্বোচ্চ নয় অঙ্কের পূর্ণ সংখ্যার একটি ঘরের ছোট উইন্ডো খোলে; {ui:ok} গ্রহণ করে এবং {ui:cancel} পরিবর্তন ছাড়াই বন্ধ করে। সংখ্যাটি শুরুর সংখ্যা **এবং সাথে সাথেই বর্তমান গণনা** হয়ে যায়, আর বদলে যাওয়া গণনা ইতিহাসে সংরক্ষিত হয় না।",
+          "why": "গণনা ০ থেকে শুরু না হওয়ার হলে ব্যবহার করুন, যেমন আগে লিখে রাখা সংখ্যা থেকে চালিয়ে যেতে।",
+          "next": "বড় সংখ্যাটি সেখানে চলে যায় এবং পরে {ui:tourist_counter_reset} সেখানেই ফিরিয়ে আনবে। ঘর ফাঁকা থাকলে {ui:tourist_counter_start_invalid} বার্তাসহ উইন্ডো খোলা থাকে।",
+          "undo": "বাতিলের উপায় নেই, আর বদলে যাওয়া গণনা ইতিহাসে যায় না।",
+          "tip": "উইন্ডোটির নিজস্ব সহায়তা বোতাম রয়েছে এবং সেখানে [[F1]] চাপলেও এই বিবরণ খোলে।"
+        },
+        "e-reset": {
+          "one": "এই গণনা শেষ করে পরেরটি শুরু করে।",
+          "what": "শুরুর সংখ্যা উল্লেখ করে নিশ্চিত করতে বলে; {ui:tourist_counter_reset} চাপলে শুরুর ও শেষের সময়সহ বর্তমান গণনা ইতিহাসে সংরক্ষণ করে এবং সংখ্যাটিকে শুরুর সংখ্যায় ফিরিয়ে আনে। {ui:cancel} সব আগের মতো রাখে।",
+          "why": "একটি গণনা শেষ হয়ে নতুন একটি শুরু হলে এবং ফলাফলটি রাখতে চাইলে ব্যবহার করুন।",
+          "next": "বড় সংখ্যাটি আবার শুরুর সংখ্যা দেখায় এবং শেষ হওয়া গণনা ইতিহাসের শীর্ষে থাকে।",
+          "undo": "রিসেট বাতিল করা যায় না, তবে শেষ হওয়া গণনা ইতিহাসে থেকে যায়।",
+          "tip": "শেষ রিসেটের পর বা শুরুর সংখ্যা সেট করার পর কিছু না গুনলে রিসেট করলে ইতিহাসে কিছু যোগ হয় না।"
+        },
+        "e-history": {
+          "one": "সমাপ্ত গণনাসমূহ, নতুনগুলো সবার আগে।",
+          "what": "{ui:tourist_counter_reset} দিয়ে শেষ করা প্রতিটি গণনা তালিকাভুক্ত করে: কত সংখ্যা হয়েছে এবং কোন সময়ে চলেছে; কোনোটি না থাকা পর্যন্ত তালিকায় {ui:tourist_counter_history_empty} দেখায়।",
+          "why": "আগের গণনাগুলো কীভাবে শেষ হয়েছিল তা দেখতে ব্যবহার করুন।",
+          "next": "{ui:tourist_counter_clear_history} চাপলে {ui:tourist_counter_clear_history_title} জিজ্ঞাসা করে এবং নিশ্চিত করলে সব সারি মুছে দেয়; তালিকা ফাঁকা থাকলে এটি অনুজ্জ্বল থাকে।",
+          "undo": "মুছে ফেলা বাতিল করা যায় না এবং এটি বর্তমান গণনা বদলায় না।",
+          "tip": "ইতিহাসে সর্বশেষ ১০০টি গণনা থাকে; এর চেয়ে পুরনোগুলো তালিকার শেষ থেকে বাদ পড়ে।"
+        },
+        "e-help": {
+          "one": "এই পাতাটি খোলে।",
+          "what": "উপরের বারের ডান কোণের সহায়তা বোতাম অ্যাপ না ছেড়ে এই পাতাটি খোলে।",
+          "why": "নেটওয়ার্ক ছাড়াই ছবিসহ কাউন্টারটি ব্যাখ্যা করে।",
+          "undo": "খুললে কিছু বদলায় না; ব্যাক এটি বন্ধ করে।",
+          "shortcut": "সংযুক্ত কিবোর্ডে [[F1]] চাপলেও একই কাজ হয়।"
+        },
+        "e-watch": {
+          "name": "ঘড়ি",
+          "one": "ঘড়ির নিজস্ব কাউন্টার রয়েছে, যা ড্যাশবোর্ড থেকে খোলে।",
+          "what": "ঘড়িতে {wear:wear_tourist_counter} প্রোগ্রাম ঘড়ির ড্যাশবোর্ডের {wear:wear_tourist_counter} টাইল থেকে খোলে। এতে বড় অঙ্কে গণনা, বড় {wear:wear_tourist_counter_add_one} বোতাম ও পাশে ছোট {wear:wear_tourist_counter_subtract_one} বোতাম, বড় ধাপের জন্য {wear:wear_tourist_counter_extra_steps} সুইচ, {wear:wear_tourist_counter_start} ও {wear:wear_tourist_counter_reset} চিপ এবং নিচে সমাপ্ত গণনার {wear:wear_tourist_counter_history} দেখায়। ঘড়ি নিজস্ব গণনা রাখে; এটি ফোনের কাউন্টারের সাথে ভাগ করা হয় না।",
+          "why": "ফোন বের না করেই কব্জি থেকে মানুষ, ল্যাপ বা যেকোনো কিছু গুনতে।",
+          "next": "গণনা সাথে সাথে বদলায় এবং প্রোগ্রাম বন্ধের পরও সংরক্ষিত থাকে। {wear:wear_tourist_counter_reset} ও {wear:wear_tourist_counter_clear_history} আগে নিশ্চিতকরণ চায়। বাম প্রান্তের তীর {wear:wear_navigate_back} ড্যাশবোর্ডে ফিরিয়ে আনে, এবং ডান প্রান্তের চাঁদ বোতাম {wear:wear_screen_off} ডাবল ট্যাপ, দীর্ঘ চাপ বা ঘড়ির বোতামে জাগা পর্যন্ত স্ক্রিন অন্ধকার করে রাখে।",
+          "undo": "{wear:wear_tourist_counter_subtract_one} এক কমায়। রিসেট বর্তমান গণনাকে {wear:wear_tourist_counter_history}-এ সংরক্ষণ করে; {wear:wear_tourist_counter_clear_history} তালিকাটি স্থায়ীভাবে মুছে ফেলে।",
+          "tip": "ঘড়িতে কাউন্টারটি কেবল স্টোরের বাইরে ইনস্টল করা সংস্করণে থাকে, কারণ ড্যাশবোর্ড টাইল থেকেই এটি খোলে।"
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "শুরুর স্ক্রিন; এর {ui:tourist_tile_counter} টাইল একই গণনা দেখায় এবং এখানে নিয়ে আসে।"
+        }
+      ]
+    },
+    "de": {
+      "summary": "Ein Zähler: addieren, subtrahieren, Startwert festlegen, Verlauf führen.",
+      "lead": "Der Zähler zählt alles, was Sie unterwegs von Hand zählen. Jeder Schritt ist ein Tipp auf **+1**; der Stand bleibt beim Verlassen des Bildschirms oder Schließen der App erhalten. Vom Dashboard öffnen: Tippen Sie auf die Kachel {ui:tourist_tile_counter} und dann auf die große Karte.",
+      "alt": "Der Bildschirm {ui:tourist_tile_counter}: der Stand in großen Ziffern mit dem Startwert darunter, die Schaltflächen **-1** und **+1**, der Schalter {ui:tourist_counter_extra_steps}, die Schaltflächen {ui:tourist_counter_set_start} und {ui:tourist_counter_reset} sowie die Liste {ui:tourist_counter_history}; die Hilfe-Schaltfläche sitzt oben rechts.",
+      "order": [
+        "Lesen Sie den Zählerstand {e-value}: Die große Zahl ist der aktuelle Stand, darunter steht der Startwert.",
+        "Soll die Zählung nicht bei 0 beginnen, tippen Sie zuerst auf {ui:tourist_counter_set_start} {e-start}: Die eingegebene Zahl wird sofort zum Stand.",
+        "Tippen Sie für jeden gezählten Posten auf **+1** {e-plus-one} und zur Korrektur eines Fehlers auf **-1** {e-minus-one}.",
+        "Für größere Schritte aktivieren Sie {ui:tourist_counter_extra_steps} {e-extra-steps} und nutzen die Zusatzschaltflächen.",
+        "Ist eine Zählung fertig, tippen Sie auf {ui:tourist_counter_reset} {e-reset} und bestätigen Sie: Das Ergebnis wandert in den Verlauf und der Stand kehrt zum Startwert zurück.",
+        "Schlagen Sie frühere Ergebnisse in {ui:tourist_counter_history} {e-history} nach; die Schaltfläche {ui:tourist_counter_clear_history} dort leert die Liste nach Bestätigung.",
+        "Tippen Sie auf {e-help}, um diese Seite erneut zu lesen."
+      ],
+      "elements": {
+        "e-value": {
+          "name": "Der Zählerstand",
+          "one": "Der aktuelle Stand in großen Ziffern.",
+          "what": "Zeigt die gezählte Zahl mit dem Startwert darunter und, sobald seit dem letzten Zurücksetzen gezählt wurde, der Startzeit dieser Zählung.",
+          "why": "Die zentrale Zahl zum Ablesen: Die Kachel {ui:tourist_tile_counter} auf dem Dashboard zeigt denselben Stand.",
+          "next": "Ändert sich sofort mit jeder Schaltfläche, und jede Änderung wird gespeichert.",
+          "undo": "Er fällt nie unter 0 und stoppt bei 999999999; **-1** nimmt eins zurück und {ui:tourist_counter_reset} setzt auf den Startwert zurück."
+        },
+        "e-plus-one": {
+          "one": "Zählt eins hinzu.",
+          "what": "Die große Schaltfläche rechts. Jeder Tipp erhöht den Stand sofort um 1.",
+          "why": "Für jedes gezählte Element antippen.",
+          "next": "Die Zahl aktualisiert sich und wird gespeichert; der erste Tipp nach dem Zurücksetzen hält zudem den Beginn dieser Zählung fest.",
+          "undo": "Tippen Sie auf **-1**, um eins zurückzunehmen.",
+          "tip": "Mit Tastatur oder Steuerkreuz startet der Bildschirm mit Fokus auf dieser Schaltfläche; [[Enter]] zählt also eins hoch."
+        },
+        "e-minus-one": {
+          "one": "Zieht eins vom Stand ab.",
+          "what": "Die kleinere Schaltfläche links. Jeder Tipp zieht 1 ab; bei 0 ist sie abgeblendet und wirkungslos, weil der Stand nie negativ wird.",
+          "why": "Zum Korrigieren eines Verzählers oder eines überzähligen Tipps.",
+          "next": "Die Zahl aktualisiert sich und wird sofort gespeichert.",
+          "undo": "Tippen Sie auf **+1**, um eins wieder hinzuzufügen."
+        },
+        "e-extra-steps": {
+          "one": "Zeigt Schaltflächen für größere Schritte.",
+          "what": "Ein Schalter, der sechs weitere Schaltflächen ein- oder ausblendet - **+3**, **+5**, **+10**, **+50**, **+100** und **+1000** - die jeweils diesen Betrag auf einmal addieren. Sie zählen nur hoch; größere Minus-Schaltflächen gibt es nicht.",
+          "why": "Wenn Sie in Gruppen zählen oder die Zahl groß ist.",
+          "next": "Der Zustand wird gemerkt, sodass die Schaltflächen beim nächsten Öffnen des Zählers wieder da sind.",
+          "undo": "Das Ausschalten verbirgt die Schaltflächen und verändert keine Zahl."
+        },
+        "e-start": {
+          "one": "Legt den Wert fest, bei dem die Zählung beginnt.",
+          "what": "Öffnet ein kleines Fenster mit einem Feld für eine ganze Zahl ab 0 mit höchstens neun Stellen; {ui:ok} übernimmt sie und {ui:cancel} schließt ohne Änderung. Die Zahl wird sofort zum Startwert **und zum aktuellen Stand**, und der ersetzte Stand wird nicht im Verlauf gespeichert.",
+          "why": "Wenn die Zählung nicht bei 0 starten soll, etwa um bei einem früher notierten Wert weiterzumachen.",
+          "next": "Die große Zahl springt darauf, und {ui:tourist_counter_reset} kehrt später dorthin zurück. Ein leeres Feld hält das Fenster mit dem Hinweis {ui:tourist_counter_start_invalid} offen.",
+          "undo": "Es gibt kein Rückgängig, und der ersetzte Stand gelangt nicht in den Verlauf.",
+          "tip": "Das Fenster hat eine eigene Hilfe-Schaltfläche, und [[F1]] darin öffnet ebenfalls diesen Eintrag."
+        },
+        "e-reset": {
+          "one": "Beendet diese Zählung und beginnt die nächste.",
+          "what": "Fragt unter Nennung des Startwerts nach Bestätigung; bei {ui:tourist_counter_reset} wird der aktuelle Stand samt Start- und Endzeit im Verlauf gesichert und auf den Startwert zurückgesetzt. {ui:cancel} belässt alles unverändert.",
+          "why": "Wenn eine Zählung abgeschlossen ist, eine neue beginnt und das Ergebnis behalten werden soll.",
+          "next": "Die große Zahl zeigt wieder den Startwert, und die abgeschlossene Zählung steht oben im Verlauf.",
+          "undo": "Das Zurücksetzen lässt sich nicht rückgängig machen, doch der abgeschlossene Stand bleibt im Verlauf.",
+          "tip": "Ein Zurücksetzen ohne Zählung seit dem letzten Reset oder seit dem Festlegen des Startwerts trägt nichts in den Verlauf ein."
+        },
+        "e-history": {
+          "one": "Abgeschlossene Zählungen, neueste zuerst.",
+          "what": "Listet jede mit {ui:tourist_counter_reset} beendete Zählung mit Endzahl und Zeitraum auf; solange keine vorliegt, steht dort {ui:tourist_counter_history_empty}.",
+          "why": "Zum Nachschlagen, wie frühere Zählungen endeten.",
+          "next": "{ui:tourist_counter_clear_history} fragt {ui:tourist_counter_clear_history_title} und entfernt nach Bestätigung alle Einträge; ist die Liste leer, bleibt sie abgeblendet.",
+          "undo": "Das Leeren lässt sich nicht rückgängig machen und ändert nicht den aktuellen Stand.",
+          "tip": "Der Verlauf speichert die letzten 100 Zählungen; ältere fallen am Listenende heraus."
+        },
+        "e-help": {
+          "one": "Öffnet diese Seite.",
+          "what": "Die Hilfe-Schaltfläche rechts in der oberen Leiste öffnet diese Seite, ohne die App zu verlassen.",
+          "why": "Sie erklärt den Zähler mit Abbildung, ohne Netzwerk.",
+          "undo": "Das Öffnen ändert nichts; Zurück schließt sie.",
+          "shortcut": "[[F1]] auf einer angeschlossenen Tastatur bewirkt dasselbe."
+        },
+        "e-watch": {
+          "name": "Die Uhr",
+          "one": "Die Uhr hat einen eigenen Zähler, der vom Dashboard geöffnet wird.",
+          "what": "Auf der Uhr öffnet sich {wear:wear_tourist_counter} über die Kachel {wear:wear_tourist_counter} des Uhr-Dashboards. Er zeigt den Stand groß, eine große Schaltfläche {wear:wear_tourist_counter_add_one} mit einer kleinen {wear:wear_tourist_counter_subtract_one} daneben, den Schalter {wear:wear_tourist_counter_extra_steps} für größere Schritte, die Chips {wear:wear_tourist_counter_start} und {wear:wear_tourist_counter_reset} sowie darunter {wear:wear_tourist_counter_history} abgeschlossener Zählungen. Die Uhr führt einen eigenen Zähler ohne Abgleich mit dem Telefon.",
+          "why": "Personen, Runden oder anderes direkt am Handgelenk zählen, ohne das Telefon herauszunehmen.",
+          "next": "Der Stand ändert sich sofort und bleibt nach dem Schließen erhalten. {wear:wear_tourist_counter_reset} und {wear:wear_tourist_counter_clear_history} fragen zuerst nach Bestätigung. Der Pfeil {wear:wear_navigate_back} links führt zurück zum Dashboard, und der Mond rechts ({wear:wear_screen_off}) dunkelt den Bildschirm ab, bis Doppeltipp, langes Drücken oder eine Uhrtaste ihn weckt.",
+          "undo": "{wear:wear_tourist_counter_subtract_one} zieht eins ab. Ein Reset sichert den aktuellen Stand in {wear:wear_tourist_counter_history}; {wear:wear_tourist_counter_clear_history} löscht diese Liste endgültig.",
+          "tip": "Der Zähler steht auf der Uhr nur in der Edition außerhalb des Store zur Verfügung, da er über die Dashboard-Kachel geöffnet wird."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "Der Startbildschirm; seine Kachel {ui:tourist_tile_counter} zeigt denselben Stand und führt hierher."
+        }
+      ]
+    },
+    "es": {
+      "summary": "Un contador manual: suma, resta, fija un número inicial y guarda historial.",
+      "lead": "El contador registra todo lo que cuentas a mano en el camino. Cada cuenta es un toque en **+1**; el número se conserva al salir de la pantalla o cerrar la aplicación. Ábrelo desde el panel: toca el mosaico {ui:tourist_tile_counter} y luego toca la tarjeta grande.",
+      "alt": "La pantalla {ui:tourist_tile_counter}: la cuenta en cifras grandes con el número inicial debajo, los botones **-1** y **+1**, el interruptor {ui:tourist_counter_extra_steps}, los botones {ui:tourist_counter_set_start} y {ui:tourist_counter_reset} y la lista {ui:tourist_counter_history}; el botón de ayuda está en la esquina superior derecha.",
+      "order": [
+        "Lee la cuenta {e-value}: el número grande es la cuenta actual, con el número inicial debajo.",
+        "Si la cuenta no debe empezar en 0, pulsa primero {ui:tourist_counter_set_start} {e-start}: el número que introduzcas pasa a ser la cuenta al instante.",
+        "Toca el botón **+1** {e-plus-one} por cada elemento contado y el botón **-1** {e-minus-one} para corregir un error.",
+        "Para pasos mayores activa {ui:tourist_counter_extra_steps} {e-extra-steps} y usa los botones adicionales.",
+        "Al terminar una cuenta pulsa {ui:tourist_counter_reset} {e-reset} y confirma: el resultado pasa al historial y la cuenta vuelve al número inicial.",
+        "Consulta resultados anteriores en {ui:tourist_counter_history} {e-history}; el botón {ui:tourist_counter_clear_history} vacía la lista tras confirmar.",
+        "Pulsa {e-help} para volver a leer esta página."
+      ],
+      "elements": {
+        "e-value": {
+          "name": "La cuenta",
+          "one": "La cuenta actual en cifras grandes.",
+          "what": "Muestra el número contado, con el número inicial debajo y, si ya contaste desde el último reinicio, la hora en que empezó esta cuenta.",
+          "why": "Es el número principal a consultar: el mosaico {ui:tourist_tile_counter} del panel muestra la misma cuenta.",
+          "next": "Cambia al instante con cada botón y cada cambio queda guardado.",
+          "undo": "Nunca baja de 0 y se detiene en 999999999; **-1** resta uno y {ui:tourist_counter_reset} lo devuelve al número inicial."
+        },
+        "e-plus-one": {
+          "one": "Suma uno a la cuenta.",
+          "what": "El botón grande de la derecha. Cada toque suma 1 a la cuenta al instante.",
+          "why": "Úsalo para cada elemento que cuentes.",
+          "next": "El número se actualiza y se guarda; el primer toque tras reiniciar registra también cuándo empezó esta cuenta.",
+          "undo": "Toca **-1** para restar uno.",
+          "tip": "Con teclado o cruceta la pantalla abre con el foco en este botón, así que [[Enter]] suma uno."
+        },
+        "e-minus-one": {
+          "one": "Resta uno a la cuenta.",
+          "what": "El botón más pequeño de la izquierda. Cada toque resta 1; en 0 aparece atenuado y no hace nada porque la cuenta nunca baja de cero.",
+          "why": "Úsalo para corregir un error o deshacer un toque de más.",
+          "next": "El número se actualiza y se guarda al instante.",
+          "undo": "Toca **+1** para volver a sumarlo."
+        },
+        "e-extra-steps": {
+          "one": "Muestra botones para pasos más grandes.",
+          "what": "Un interruptor que muestra u oculta seis botones extra - **+3**, **+5**, **+10**, **+50**, **+100** y **+1000** - sumando esa cantidad de golpe. Solo suman; no hay botones grandes para restar.",
+          "why": "Úsalos cuando cuentes por grupos o el número sea alto.",
+          "next": "El interruptor se recuerda, así que los botones seguirán allí la próxima vez que abras el contador.",
+          "undo": "Desactivarla oculta los botones y no cambia ningún número."
+        },
+        "e-start": {
+          "one": "Fija el número desde el que empieza la cuenta.",
+          "what": "Abre una pequeña ventana con un campo para un número entero desde 0, de nueve cifras como máximo; {ui:ok} lo acepta y {ui:cancel} cierra sin cambios. El número pasa a ser el número inicial **y la cuenta actual al instante**, y la cuenta sustituida no se guarda en el historial.",
+          "why": "Úsalo cuando la cuenta no deba empezar en 0, por ejemplo para seguir desde un número anotado antes.",
+          "next": "El número grande salta a él, y {ui:tourist_counter_reset} volverá a ese valor después. Un campo vacío mantiene la ventana abierta con el mensaje {ui:tourist_counter_start_invalid}.",
+          "undo": "No se puede deshacer, y la cuenta sustituida no entra al historial.",
+          "tip": "La ventana tiene su propio botón de ayuda, y [[F1]] en ella también abre esta entrada."
+        },
+        "e-reset": {
+          "one": "Termina esta cuenta y empieza la siguiente.",
+          "what": "Pide confirmación indicando el número inicial; al pulsar {ui:tourist_counter_reset} guarda la cuenta actual en el historial con su hora de inicio y fin y devuelve el número al valor inicial. {ui:cancel} deja todo igual.",
+          "why": "Úsalo cuando acaba una cuenta y empieza otra y quieres guardar el resultado.",
+          "next": "El número grande vuelve a mostrar el valor inicial y la cuenta terminada queda arriba en el historial.",
+          "undo": "El reinicio no se puede deshacer, pero la cuenta terminada permanece en el historial.",
+          "tip": "Reiniciar cuando no se ha contado nada desde el último reinicio o desde que se fijó el valor inicial no añade nada al historial."
+        },
+        "e-history": {
+          "one": "Cuentas terminadas, las más recientes primero.",
+          "what": "Lista cada cuenta que cerraste con {ui:tourist_counter_reset}: el número alcanzado y el intervalo; mientras no haya ninguna, la lista muestra {ui:tourist_counter_history_empty}.",
+          "why": "Úsala para consultar cómo terminaron cuentas anteriores.",
+          "next": "{ui:tourist_counter_clear_history} pregunta {ui:tourist_counter_clear_history_title} y, al confirmar, borra todas las filas; aparece atenuado mientras la lista está vacía.",
+          "undo": "Vaciarlo no se puede deshacer y no cambia la cuenta actual.",
+          "tip": "El historial conserva las últimas 100 cuentas; las más antiguas salen por el final de la lista."
+        },
+        "e-help": {
+          "one": "Abre esta página.",
+          "what": "El botón de ayuda en la esquina superior derecha abre esta página sin salir de la aplicación.",
+          "why": "Explica el contador con una imagen, sin necesidad de red.",
+          "undo": "Abrirla no cambia nada; Atrás la cierra.",
+          "shortcut": "[[F1]] en un teclado conectado hace lo mismo."
+        },
+        "e-watch": {
+          "name": "El reloj",
+          "one": "El reloj tiene su propio contador, abierto desde el panel.",
+          "what": "En el reloj, el programa {wear:wear_tourist_counter} se abre desde el mosaico {wear:wear_tourist_counter} del panel del reloj. Muestra la cuenta en grande, un botón grande {wear:wear_tourist_counter_add_one} con uno pequeño {wear:wear_tourist_counter_subtract_one} al lado, el interruptor {wear:wear_tourist_counter_extra_steps} para pasos grandes, los chips {wear:wear_tourist_counter_start} y {wear:wear_tourist_counter_reset}, y debajo {wear:wear_tourist_counter_history} con las cuentas terminadas. El reloj lleva su propia cuenta y no se comparte con la del teléfono.",
+          "why": "Contar personas, vueltas o cualquier cosa desde la muñeca sin sacar el teléfono.",
+          "next": "La cuenta cambia al instante y se conserva al cerrar el programa. {wear:wear_tourist_counter_reset} y {wear:wear_tourist_counter_clear_history} piden confirmación primero. La flecha {wear:wear_navigate_back} en el borde izquierdo vuelve al panel y el botón de luna {wear:wear_screen_off} en el derecho apaga la pantalla hasta despertarla con doble toque, pulsación larga o botón del reloj.",
+          "undo": "{wear:wear_tourist_counter_subtract_one} resta uno. Reiniciar guarda la cuenta actual en {wear:wear_tourist_counter_history}; {wear:wear_tourist_counter_clear_history} borra esa lista para siempre.",
+          "tip": "El contador solo está en el reloj en la edición instalada fuera de la tienda, porque se abre desde el mosaico del panel."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "La pantalla inicial; su mosaico {ui:tourist_tile_counter} muestra la misma cuenta y lleva aquí."
+        }
+      ]
+    },
+    "fr": {
+      "summary": "Un compteur manuel : ajouter, soustraire, fixer un nombre de départ, garder un historique.",
+      "lead": "Le compteur compte tout ce que vous relevez à la main en chemin. Chaque unité est un appui sur **+1** ; le total est conservé quand vous quittez l'écran ou fermez l'app. Ouvrez-le depuis le tableau de bord : touchez la tuile {ui:tourist_tile_counter}, puis la grande carte.",
+      "alt": "L'écran {ui:tourist_tile_counter} : le total en grands chiffres avec le nombre de départ dessous, les boutons **-1** et **+1**, l'interrupteur {ui:tourist_counter_extra_steps}, les boutons {ui:tourist_counter_set_start} et {ui:tourist_counter_reset}, et la liste {ui:tourist_counter_history} ; le bouton d'aide est en haut à droite.",
+      "order": [
+        "Lisez le total {e-value} : le grand chiffre est le compte en cours, avec la valeur de départ dessous.",
+        "Si le comptage ne doit pas partir de 0, appuyez d'abord sur {ui:tourist_counter_set_start} {e-start} : le nombre saisi devient aussitôt le total.",
+        "Touchez **+1** {e-plus-one} à chaque élément compté, et **-1** {e-minus-one} pour corriger une erreur.",
+        "Pour de plus grands pas, activez {ui:tourist_counter_extra_steps} {e-extra-steps} et utilisez les boutons supplémentaires.",
+        "Une fois un comptage terminé, appuyez sur {ui:tourist_counter_reset} {e-reset} et confirmez : le total va dans l'historique et le compteur revient à la valeur de départ.",
+        "Consultez les résultats précédents dans {ui:tourist_counter_history} {e-history} ; le bouton {ui:tourist_counter_clear_history} vide la liste après confirmation.",
+        "Appuyez sur {e-help} pour relire cette page."
+      ],
+      "elements": {
+        "e-value": {
+          "name": "Le compteur",
+          "one": "Le total en cours, en grands chiffres.",
+          "what": "Affiche le nombre compté, la valeur de départ dessous et, dès que vous avez compté depuis la dernière réinitialisation, l'heure de début de ce comptage.",
+          "why": "C'est le chiffre principal à lire : la tuile {ui:tourist_tile_counter} du tableau de bord affiche le même total.",
+          "next": "Change aussitôt à chaque bouton et chaque modification est enregistrée.",
+          "undo": "Ne descend jamais sous 0 et s'arrête à 999999999 ; **-1** retire une unité et {ui:tourist_counter_reset} revient au nombre de départ."
+        },
+        "e-plus-one": {
+          "one": "Ajoute un au total.",
+          "what": "Le grand bouton à droite. Chaque appui ajoute aussitôt 1 au total.",
+          "why": "Utilisez-le pour chaque élément compté.",
+          "next": "Le chiffre se met à jour et s'enregistre ; le premier appui après réinitialisation note aussi l'heure de début.",
+          "undo": "Touchez **-1** pour en retirer un.",
+          "tip": "Avec un clavier ou une croix directionnelle, l'écran s'ouvre avec le focus sur ce bouton : [[Enter]] ajoute donc un."
+        },
+        "e-minus-one": {
+          "one": "Retire un du total.",
+          "what": "Le bouton plus petit à gauche. Chaque appui retire 1 ; à 0 il est grisé et sans effet car le compte ne passe jamais sous zéro.",
+          "why": "Sert à corriger une erreur ou annuler un appui de trop.",
+          "next": "Le chiffre est mis à jour et enregistré aussitôt.",
+          "undo": "Touchez **+1** pour le remettre."
+        },
+        "e-extra-steps": {
+          "one": "Affiche des boutons pour de plus grands pas.",
+          "what": "Un interrupteur qui affiche ou masque six boutons supplémentaires - **+3**, **+5**, **+10**, **+50**, **+100** et **+1000** - ajoutant chacun autant d'un coup. Ils ne font qu'ajouter ; il n'y a pas de grands boutons pour soustraire.",
+          "why": "Utile pour compter par groupes ou atteindre de grands nombres.",
+          "next": "L'état de l'interrupteur est mémorisé pour la prochaine ouverture du compteur.",
+          "undo": "La décocher masque les boutons sans changer aucun chiffre."
+        },
+        "e-start": {
+          "one": "Définit le nombre d'où part le comptage.",
+          "what": "Ouvre une petite fenêtre avec un champ pour un entier à partir de 0, neuf chiffres au maximum ; {ui:ok} valide et {ui:cancel} ferme sans changement. Ce nombre devient le point de départ **et le total actuel sur-le-champ**, et l'ancien total n'est pas enregistré dans l'historique.",
+          "why": "À utiliser quand le compte ne doit pas partir de 0, par exemple pour reprendre à partir d'un chiffre noté plus tôt.",
+          "next": "Le grand chiffre passe à cette valeur et {ui:tourist_counter_reset} y reviendra ensuite. Un champ vide laisse la fenêtre ouverte avec le message {ui:tourist_counter_start_invalid}.",
+          "undo": "Aucune annulation possible, et le compte remplacé ne va pas dans l'historique.",
+          "tip": "La fenêtre possède son propre bouton d'aide, et [[F1]] y ouvre aussi cette entrée."
+        },
+        "e-reset": {
+          "one": "Clôt ce comptage et commence le suivant.",
+          "what": "Demande confirmation en rappelant la valeur de départ ; avec {ui:tourist_counter_reset}, enregistre le total actuel dans l'historique avec ses heures de début et de fin et ramène le compteur à la valeur de départ. {ui:cancel} laisse tout tel quel.",
+          "why": "Quand un comptage est fini, qu'un nouveau démarre et que vous souhaitez garder le résultat.",
+          "next": "Le grand chiffre affiche de nouveau la valeur de départ et le comptage clos apparaît en haut de l'historique.",
+          "undo": "La réinitialisation est irréversible, mais le comptage clos reste dans l'historique.",
+          "tip": "Réinitialiser sans rien avoir compté depuis la dernière réinitialisation ou la définition du point de départ n'ajoute rien à l'historique."
+        },
+        "e-history": {
+          "one": "Comptages terminés, les plus récents en premier.",
+          "what": "Liste chaque comptage clos avec {ui:tourist_counter_reset} : le total atteint et la plage horaire ; tant qu'il n'y en a aucun, la liste affiche {ui:tourist_counter_history_empty}.",
+          "why": "Sert à revoir les résultats des comptages précédents.",
+          "next": "{ui:tourist_counter_clear_history} demande {ui:tourist_counter_clear_history_title} et efface toutes les lignes après confirmation ; il reste grisé tant que la liste est vide.",
+          "undo": "L'effacement est irréversible et ne modifie pas le total en cours.",
+          "tip": "L'historique garde les 100 derniers comptages ; les plus anciens disparaissent en fin de liste."
+        },
+        "e-help": {
+          "one": "Ouvre cette page.",
+          "what": "Le bouton d'aide en haut à droite ouvre cette page sans quitter l'application.",
+          "why": "Elle explique le compteur avec une image, sans réseau.",
+          "undo": "L'ouverture ne change rien ; Retour la ferme.",
+          "shortcut": "[[F1]] sur un clavier connecté fait de même."
+        },
+        "e-watch": {
+          "name": "La montre",
+          "one": "La montre a son propre compteur, ouvert depuis le tableau de bord.",
+          "what": "Sur la montre, le programme {wear:wear_tourist_counter} s'ouvre depuis la tuile {wear:wear_tourist_counter} du tableau de bord. Il affiche le total en grand, un gros bouton {wear:wear_tourist_counter_add_one} avec un petit {wear:wear_tourist_counter_subtract_one} à côté, l'interrupteur {wear:wear_tourist_counter_extra_steps} pour de grands pas, les puces {wear:wear_tourist_counter_start} et {wear:wear_tourist_counter_reset}, et dessous {wear:wear_tourist_counter_history} des comptages terminés. La montre garde son propre total sans le partager avec le téléphone.",
+          "why": "Compter des personnes, des tours ou autre depuis le poignet sans sortir le téléphone.",
+          "next": "Le total change aussitôt et reste gardé après fermeture. {wear:wear_tourist_counter_reset} et {wear:wear_tourist_counter_clear_history} demandent d'abord confirmation. La flèche {wear:wear_navigate_back} à gauche ramène au tableau de bord et la lune {wear:wear_screen_off} à droite éteint l'écran jusqu'à un double appui, un appui long ou un bouton de la montre.",
+          "undo": "{wear:wear_tourist_counter_subtract_one} retire un. Une réinitialisation enregistre le total actuel dans {wear:wear_tourist_counter_history} ; {wear:wear_tourist_counter_clear_history} supprime définitivement la liste.",
+          "tip": "Le compteur n'est présent sur la montre que dans l'édition installée hors boutique, car il s'ouvre par la tuile du tableau de bord."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "L'écran d'accueil ; sa tuile {ui:tourist_tile_counter} montre le même total et mène ici."
+        }
+      ]
+    },
+    "hi": {
+      "summary": "हाथ से गिनने का काउंटर: जोड़ें, घटाएं, शुरुआती संख्या सेट करें, इतिहास रखें।",
+      "lead": "रास्ते में आप हाथ से जो कुछ भी गिनते हैं काउंटर उसका हिसाब रखता है। हर गिनती **+1** पर एक टैप है; स्क्रीन छोड़ने या ऐप बंद करने पर भी संख्या सुरक्षित रहती है। इसे डैशबोर्ड से खोलें: {ui:tourist_tile_counter} टाइल पर टैप करें, फिर बड़े कार्ड पर टैप करें।",
+      "alt": "{ui:tourist_tile_counter} स्क्रीन: बड़े अंकों में गिनती और उसके नीचे शुरुआती संख्या, **-1** और **+1** बटन, {ui:tourist_counter_extra_steps} स्विच, {ui:tourist_counter_set_start} और {ui:tourist_counter_reset} बटन तथा {ui:tourist_counter_history} सूची; ऊपरी-दाएं कोने में सहायता बटन।",
+      "order": [
+        "गिनती {e-value} पढ़ें: बड़ी संख्या वर्तमान गिनती है, और उसके नीचे शुरुआती संख्या है।",
+        "यदि गिनती 0 से शुरू नहीं होनी है, तो पहले {ui:tourist_counter_set_start} {e-start} दबाएं: जो संख्या आप डालेंगे वह तुरंत गिनती बन जाती है।",
+        "हर गिनी गई चीज़ के लिए **+1** बटन {e-plus-one} टैप करें और गलत गिनती सुधारने के लिए **-1** बटन {e-minus-one} टैप करें।",
+        "बड़े चरणों के लिए {ui:tourist_counter_extra_steps} {e-extra-steps} चालू करें और अतिरिक्त बटनों का उपयोग करें।",
+        "एक गिनती पूरी होने पर {ui:tourist_counter_reset} {e-reset} दबाएं और पुष्टि करें: परिणाम इतिहास में चला जाता है और गिनती शुरुआती संख्या पर लौट आती है।",
+        "{ui:tourist_counter_history} {e-history} में पिछले परिणाम देखें; वहां {ui:tourist_counter_clear_history} बटन पुष्टि के बाद सूची खाली कर देता है।",
+        "यह पृष्ठ फिर से पढ़ने के लिए {e-help} दबाएं।"
+      ],
+      "elements": {
+        "e-value": {
+          "name": "गिनती",
+          "one": "बड़े अंकों में वर्तमान गिनती।",
+          "what": "आपकी गिनी गई संख्या दिखाता है, नीचे शुरुआती संख्या और आखिरी रीसेट के बाद कुछ गिनने पर इस गिनती के शुरू होने का समय दिखाता है।",
+          "why": "पढ़ने की मुख्य संख्या यही है: डैशबोर्ड की {ui:tourist_tile_counter} टाइल भी यही गिनती दिखाती है।",
+          "next": "हर बटन के साथ तुरंत बदलती है और हर बदलाव सहेजा जाता है।",
+          "undo": "यह कभी 0 से नीचे नहीं जाती और 999999999 पर रुकती है; **-1** एक कम करता है और {ui:tourist_counter_reset} इसे शुरुआती संख्या पर लौटाता है।"
+        },
+        "e-plus-one": {
+          "one": "गिनती में एक जोड़ता है।",
+          "what": "दाईं ओर बड़ा बटन। हर टैप से गिनती में तुरंत 1 जुड़ जाता है।",
+          "why": "गिनने वाली हर चीज़ के लिए उपयोग करें।",
+          "next": "संख्या अपडेट होकर सहेजी जाती है; रीसेट के बाद पहला टैप यह भी दर्ज करता है कि यह गिनती कब शुरू हुई।",
+          "undo": "एक वापस लेने के लिए **-1** टैप करें।",
+          "tip": "कीबोर्ड या डी-पैड से स्क्रीन खुलने पर फ़ोकस इसी बटन पर रहता है, इसलिए [[Enter]] एक जोड़ता है।"
+        },
+        "e-minus-one": {
+          "one": "गिनती से एक घटाता है।",
+          "what": "बाईं ओर छोटा बटन। हर टैप से 1 घटता है; 0 पर यह धुंधला रहता है और कुछ नहीं करता क्योंकि गिनती शून्य से नीचे नहीं जाती।",
+          "why": "गलत गिनती सुधारने या अतिरिक्त टैप वापस लेने के लिए उपयोग करें।",
+          "next": "संख्या तुरंत अपडेट होकर सहेजी जाती है।",
+          "undo": "वापस जोड़ने के लिए **+1** टैप करें।"
+        },
+        "e-extra-steps": {
+          "one": "बड़े चरणों के बटन दिखाता है।",
+          "what": "एक स्विच जो छह और बटन दिखाता या छिपाता है - **+3**, **+5**, **+10**, **+50**, **+100** और **+1000** - जिनमें से हर एक बार में उतना जोड़ता है। ये केवल जोड़ते हैं; बड़े घटाने वाले बटन नहीं हैं।",
+          "why": "जब आप समूहों में गिनते हैं या संख्या बड़ी हो तब उपयोग करें।",
+          "next": "स्विच की स्थिति याद रखी जाती है, इसलिए अगली बार काउंटर खोलने पर भी बटन वहीं रहते हैं।",
+          "undo": "बंद करने पर बटन छिप जाते हैं और कोई संख्या नहीं बदलती।"
+        },
+        "e-start": {
+          "one": "वह संख्या सेट करता है जिससे गिनती शुरू होती है।",
+          "what": "0 से शुरू करके अधिकतम नौ अंकों की पूर्ण संख्या के एक फ़ील्ड वाली छोटी विंडो खोलता है; {ui:ok} उसे स्वीकार करता है और {ui:cancel} बिना बदलाव बंद करता है। संख्या शुरुआती संख्या **और तुरंत वर्तमान गिनती** बन जाती है, और बदली गई गिनती इतिहास में सहेजी नहीं जाती।",
+          "why": "जब गिनती 0 से शुरू न करनी हो, जैसे पहले नोट की गई संख्या से आगे बढ़ने के लिए।",
+          "next": "बड़ी संख्या उस पर पहुंच जाती है, और बाद में {ui:tourist_counter_reset} उसी पर वापस लौटाएगा। खाली फ़ील्ड {ui:tourist_counter_start_invalid} संदेश के साथ विंडो खुली रखता है।",
+          "undo": "कोई पूर्ववत नहीं है, और बदली गई गिनती इतिहास में नहीं जाती।",
+          "tip": "विंडो का अपना सहायता बटन है, और उसमें [[F1]] दबाने से भी यही प्रविष्टि खुलती है।"
+        },
+        "e-reset": {
+          "one": "इस गिनती को समाप्त कर अगली शुरू करता है।",
+          "what": "शुरुआती संख्या बताते हुए पुष्टि मांगता है; {ui:tourist_counter_reset} पर वर्तमान गिनती को शुरू और समाप्ति समय के साथ इतिहास में सहेजता है और संख्या को शुरुआती संख्या पर लौटाता है। {ui:cancel} सब कुछ पहले जैसा रखता है।",
+          "why": "जब एक गिनती पूरी हो जाए, नई शुरू करनी हो और आप परिणाम रखना चाहें।",
+          "next": "बड़ी संख्या फिर से शुरुआती संख्या दिखाती है, और समाप्त गिनती इतिहास में सबसे ऊपर रहती है।",
+          "undo": "रीसेट को पूर्ववत नहीं किया जा सकता, लेकिन समाप्त गिनती इतिहास में बनी रहती है।",
+          "tip": "पिछले रीसेट के बाद या शुरुआती संख्या सेट करने के बाद कुछ न गिनने पर रीसेट इतिहास में कुछ नहीं जोड़ता।"
+        },
+        "e-history": {
+          "one": "समाप्त गिनतियां, सबसे नई पहले।",
+          "what": "{ui:tourist_counter_reset} से समाप्त की गई हर गिनती को सूचीबद्ध करता है: पहुंची हुई संख्या और अवधि; जब तक कोई न हो, सूची में {ui:tourist_counter_history_empty} दिखता है।",
+          "why": "पिछली गिनतियां कहां समाप्त हुईं यह देखने के लिए उपयोग करें।",
+          "next": "{ui:tourist_counter_clear_history} पूछता है {ui:tourist_counter_clear_history_title} और पुष्टि करने पर हर पंक्ति हटा देता है; सूची खाली होने पर यह धुंधला रहता है।",
+          "undo": "साफ़ करने को पूर्ववत नहीं किया जा सकता और यह वर्तमान गिनती नहीं बदलता।",
+          "tip": "इतिहास में अंतिम 100 गिनतियां रहती हैं; पुरानी गिनतियां सूची के अंत से हट जाती हैं।"
+        },
+        "e-help": {
+          "one": "यह पृष्ठ खोलता है।",
+          "what": "ऊपरी बार के दाएं कोने का सहायता बटन ऐप छोड़े बिना यह पृष्ठ खोलता है।",
+          "why": "यह बिना नेटवर्क के चित्र के साथ काउंटर समझाता है।",
+          "undo": "खोलने से कुछ नहीं बदलता; बैक इसे बंद करता है।",
+          "shortcut": "जुड़े हुए कीबोर्ड पर [[F1]] भी यही काम करता है।"
+        },
+        "e-watch": {
+          "name": "घड़ी",
+          "one": "घड़ी का अपना काउंटर है, जो डैशबोर्ड से खुलता है।",
+          "what": "घड़ी पर {wear:wear_tourist_counter} प्रोग्राम घड़ी के डैशबोर्ड की {wear:wear_tourist_counter} टाइल से खुलता है। यह बड़े अक्षरों में गिनती, बड़ा {wear:wear_tourist_counter_add_one} बटन और उसके पास छोटा {wear:wear_tourist_counter_subtract_one} बटन, बड़े चरणों के लिए {wear:wear_tourist_counter_extra_steps} स्विच, {wear:wear_tourist_counter_start} व {wear:wear_tourist_counter_reset} चिप्स और उनके नीचे समाप्त गिनतियों का {wear:wear_tourist_counter_history} दिखाता है। घड़ी अपनी अलग गिनती रखती है; यह फ़ोन के काउंटर से साझा नहीं होती।",
+          "why": "फ़ोन निकाले बिना कलाई से ही लोग, लैप या कुछ भी गिनने के लिए।",
+          "next": "गिनती तुरंत बदलती है और प्रोग्राम बंद करने के बाद भी सुरक्षित रहती है। {wear:wear_tourist_counter_reset} और {wear:wear_tourist_counter_clear_history} पहले पुष्टि मांगते हैं। बाएं किनारे का तीर {wear:wear_navigate_back} डैशबोर्ड पर लौटाता है, और दाएं किनारे का चांद बटन {wear:wear_screen_off} स्क्रीन को तब तक काला रखता है जब तक डबल टैप, लॉन्ग प्रेस या घड़ी का बटन उसे जगा न दे।",
+          "undo": "{wear:wear_tourist_counter_subtract_one} एक घटाता है। रीसेट वर्तमान गिनती को {wear:wear_tourist_counter_history} में सहेजता है; {wear:wear_tourist_counter_clear_history} उस सूची को हमेशा के लिए हटा देता है।",
+          "tip": "घड़ी पर काउंटर केवल स्टोर के बाहर इंस्टॉल किए गए संस्करण में ही है, क्योंकि इसे डैशबोर्ड टाइल ही खोलती है।"
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "प्रारंभ स्क्रीन; इसकी {ui:tourist_tile_counter} टाइल यही गिनती दिखाती है और यहां लाती है।"
+        }
+      ]
+    },
+    "it": {
+      "summary": "Un contatore manuale: aggiungi, sottrai, imposta un numero iniziale, conserva la cronologia.",
+      "lead": "Il contatore tiene il conto di tutto ciò che conti a mano lungo il percorso. Ogni conteggio è un tocco su **+1**; il numero resta salvato quando esci dalla schermata o chiudi l'app. Aprilo dal pannello: tocca il riquadro {ui:tourist_tile_counter}, poi tocca la scheda grande.",
+      "alt": "La schermata {ui:tourist_tile_counter}: il conteggio in cifre grandi con il numero iniziale sotto, i pulsanti **-1** e **+1**, l'interruttore {ui:tourist_counter_extra_steps}, i pulsanti {ui:tourist_counter_set_start} e {ui:tourist_counter_reset} e l'elenco {ui:tourist_counter_history}; il pulsante di guida è in alto a destra.",
+      "order": [
+        "Leggi il conteggio {e-value}: il numero grande è il valore attuale, con sotto il numero iniziale.",
+        "Se il conteggio non deve partire da 0, premi prima {ui:tourist_counter_set_start} {e-start}: il numero inserito diventa subito il conteggio.",
+        "Tocca il pulsante **+1** {e-plus-one} per ogni elemento contato e **-1** {e-minus-one} per correggere un errore.",
+        "Per incrementi maggiori attiva {ui:tourist_counter_extra_steps} {e-extra-steps} e usa i pulsanti aggiuntivi.",
+        "Al termine di un conteggio premi {ui:tourist_counter_reset} {e-reset} e conferma: il risultato va nella cronologia e il conteggio torna al numero iniziale.",
+        "Consulta i risultati precedenti in {ui:tourist_counter_history} {e-history}; il pulsante {ui:tourist_counter_clear_history} svuota l'elenco dopo la conferma.",
+        "Premi {e-help} per rileggere questa pagina."
+      ],
+      "elements": {
+        "e-value": {
+          "name": "Il conteggio",
+          "one": "Il conteggio attuale in cifre grandi.",
+          "what": "Mostra il numero contato, con sotto il numero iniziale e, una volta contato qualcosa dall'ultimo azzeramento, l'ora di inizio di questo conteggio.",
+          "why": "È il numero principale da leggere: il riquadro {ui:tourist_tile_counter} del pannello mostra lo stesso valore.",
+          "next": "Cambia subito a ogni pulsante e ogni variazione viene salvata.",
+          "undo": "Non scende mai sotto 0 e si ferma a 999999999; **-1** toglie uno e {ui:tourist_counter_reset} riporta al numero iniziale."
+        },
+        "e-plus-one": {
+          "one": "Aggiunge uno al conteggio.",
+          "what": "Il pulsante grande a destra. Ogni tocco aggiunge subito 1 al conteggio.",
+          "why": "Usalo per ogni elemento contato.",
+          "next": "Il numero si aggiorna e viene salvato; il primo tocco dopo un azzeramento registra anche l'inizio di questo conteggio.",
+          "undo": "Tocca **-1** per togliere uno.",
+          "tip": "Con tastiera o D-pad la schermata si apre con il focus su questo pulsante, quindi [[Enter]] aggiunge uno."
+        },
+        "e-minus-one": {
+          "one": "Toglie uno dal conteggio.",
+          "what": "Il pulsante più piccolo a sinistra. Ogni tocco sottrae 1; a 0 è attenuato e non fa nulla perché il conteggio non scende sotto zero.",
+          "why": "Usalo per correggere un errore o annullare un tocco di troppo.",
+          "next": "Il numero si aggiorna e viene salvato subito.",
+          "undo": "Tocca **+1** per rimetterlo."
+        },
+        "e-extra-steps": {
+          "one": "Mostra pulsanti per passi più grandi.",
+          "what": "Un interruttore che mostra o nasconde altri sei pulsanti - **+3**, **+5**, **+10**, **+50**, **+100** e **+1000** - ognuno dei quali aggiunge quel valore in un colpo solo. Aggiungono soltanto; non ci sono pulsanti grandi per sottrarre.",
+          "why": "Usali quando conti a gruppi o il numero è alto.",
+          "next": "L'interruttore viene ricordato, così i pulsanti sono presenti anche alla riapertura.",
+          "undo": "Disattivarla nasconde i pulsanti e non altera alcun numero."
+        },
+        "e-start": {
+          "one": "Imposta il numero da cui inizia il conteggio.",
+          "what": "Apre una finestrella con un campo per un numero intero da 0, al massimo nove cifre; {ui:ok} lo accetta e {ui:cancel} chiude senza modifiche. Il numero diventa il valore iniziale **e subito il conteggio attuale**, e il conteggio sostituito non viene salvato nella cronologia.",
+          "why": "Usalo quando il conteggio non deve iniziare da 0, ad esempio per riprendere da un numero annotato prima.",
+          "next": "Il numero grande passa subito a quel valore, e {ui:tourist_counter_reset} vi ritornerà in seguito. Un campo vuoto lascia aperta la finestra con il messaggio {ui:tourist_counter_start_invalid}.",
+          "undo": "Non si può annullare, e il conteggio sostituito non va nella cronologia.",
+          "tip": "La finestra ha il proprio pulsante di guida, e anche [[F1]] al suo interno apre questa voce."
+        },
+        "e-reset": {
+          "one": "Chiude questo conteggio e avvia il successivo.",
+          "what": "Chiede conferma citando il numero iniziale; su {ui:tourist_counter_reset} salva il conteggio attuale nella cronologia con ora di inizio e fine e riporta il numero al valore iniziale. {ui:cancel} lascia tutto com'era.",
+          "why": "Usalo quando un conteggio è concluso, ne inizia un altro e vuoi conservare il risultato.",
+          "next": "Il numero grande mostra di nuovo il valore iniziale e il conteggio concluso si trova in cima alla cronologia.",
+          "undo": "L'azzeramento non si può annullare, ma il conteggio concluso resta nella cronologia.",
+          "tip": "Azzerare senza aver contato nulla dall'ultimo azzeramento o dall'impostazione del valore iniziale non aggiunge nulla alla cronologia."
+        },
+        "e-history": {
+          "one": "Conteggi conclusi, i più recenti in alto.",
+          "what": "Elenca ogni conteggio terminato con {ui:tourist_counter_reset}: il numero raggiunto e l'intervallo di tempo; finché non ce ne sono, l'elenco mostra {ui:tourist_counter_history_empty}.",
+          "why": "Usala per rivedere come sono terminati i conteggi precedenti.",
+          "next": "{ui:tourist_counter_clear_history} chiede {ui:tourist_counter_clear_history_title} e, alla conferma, rimuove tutte le righe; rimane attenuato mentre l'elenco è vuoto.",
+          "undo": "La cancellazione non si può annullare e non modifica il conteggio attuale.",
+          "tip": "La cronologia conserva gli ultimi 100 conteggi; quelli più vecchi escono dal fondo dell'elenco."
+        },
+        "e-help": {
+          "one": "Apre questa pagina.",
+          "what": "Il pulsante di guida nell'angolo superiore destro apre questa pagina senza uscire dall'app.",
+          "why": "Spiega il contatore con un'immagine, senza rete.",
+          "undo": "Aprirla non cambia nulla; Indietro la chiude.",
+          "shortcut": "[[F1]] su una tastiera collegata fa lo stesso."
+        },
+        "e-watch": {
+          "name": "L'orologio",
+          "one": "L'orologio ha il proprio contatore, aperto dal pannello.",
+          "what": "Sull'orologio il programma {wear:wear_tourist_counter} si apre dal riquadro {wear:wear_tourist_counter} del pannello dell'orologio. Mostra il conteggio in grande, un grande pulsante {wear:wear_tourist_counter_add_one} con accanto il piccolo {wear:wear_tourist_counter_subtract_one}, l'interruttore {wear:wear_tourist_counter_extra_steps} per passi maggiori, i chip {wear:wear_tourist_counter_start} e {wear:wear_tourist_counter_reset} e sotto {wear:wear_tourist_counter_history} dei conteggi conclusi. L'orologio tiene il proprio conteggio senza condividerlo con il telefono.",
+          "why": "Contare persone, giri o altro dal polso senza tirare fuori il telefono.",
+          "next": "Il conteggio cambia subito e resta salvato alla chiusura del programma. {wear:wear_tourist_counter_reset} e {wear:wear_tourist_counter_clear_history} chiedono prima conferma. La freccia {wear:wear_navigate_back} sul bordo sinistro riporta al pannello e il pulsante luna {wear:wear_screen_off} sul bordo destro oscura lo schermo finché doppio tocco, pressione prolungata o tasto dell'orologio lo risveglia.",
+          "undo": "{wear:wear_tourist_counter_subtract_one} toglie uno. Un azzeramento salva il conteggio attuale in {wear:wear_tourist_counter_history}; {wear:wear_tourist_counter_clear_history} elimina definitivamente quell'elenco.",
+          "tip": "Il contatore è presente sull'orologio solo nell'edizione installata fuori dal Play Store, perché viene aperto dal riquadro del pannello."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "La schermata iniziale; il suo riquadro {ui:tourist_tile_counter} mostra lo stesso conteggio e porta qui."
+        }
+      ]
+    },
+    "pt": {
+      "summary": "Um contador manual: somar, subtrair, definir número inicial e guardar histórico.",
+      "lead": "O contador registra tudo o que você conta à mão no caminho. Cada unidade é um toque em **+1**; o número é mantido quando você sai da tela ou fecha o app. Abra pelo painel: toque no bloco {ui:tourist_tile_counter} e depois no cartão grande.",
+      "alt": "A tela {ui:tourist_tile_counter}: a contagem em números grandes com o valor inicial abaixo, os botões **-1** e **+1**, o interruptor {ui:tourist_counter_extra_steps}, os botões {ui:tourist_counter_set_start} e {ui:tourist_counter_reset} e a lista {ui:tourist_counter_history}; o botão de ajuda fica no canto superior direito.",
+      "order": [
+        "Leia a contagem {e-value}: o número grande é a contagem atual, com o número inicial abaixo.",
+        "Se a contagem não começar em 0, toque em {ui:tourist_counter_set_start} {e-start} primeiro: o número digitado vira a contagem na hora.",
+        "Toque no botão **+1** {e-plus-one} para cada item contado e em **-1** {e-minus-one} para corrigir um erro.",
+        "Para passos maiores ligue {ui:tourist_counter_extra_steps} {e-extra-steps} e use os botões extras.",
+        "Quando uma contagem terminar, toque em {ui:tourist_counter_reset} {e-reset} e confirme: o resultado vai para o histórico e a contagem volta ao número inicial.",
+        "Consulte resultados anteriores em {ui:tourist_counter_history} {e-history}; o botão {ui:tourist_counter_clear_history} limpa a lista após você confirmar.",
+        "Toque em {e-help} para ler esta página novamente."
+      ],
+      "elements": {
+        "e-value": {
+          "name": "A contagem",
+          "one": "A contagem atual em números grandes.",
+          "what": "Mostra o número contado, com o número inicial abaixo e, depois que algo for contado desde o último reinício, a hora em que essa contagem começou.",
+          "why": "É o número principal de leitura: o bloco {ui:tourist_tile_counter} do painel mostra a mesma contagem.",
+          "next": "Muda na hora a cada botão, e cada alteração é salva.",
+          "undo": "Nunca fica abaixo de 0 e para em 999999999; **-1** tira um e {ui:tourist_counter_reset} retorna ao número inicial."
+        },
+        "e-plus-one": {
+          "one": "Adiciona um à contagem.",
+          "what": "O botão grande à direita. Cada toque soma 1 à contagem na hora.",
+          "why": "Use para cada item que contar.",
+          "next": "O número atualiza e é salvo; o primeiro toque após um reinício também registra quando esta contagem começou.",
+          "undo": "Toque em **-1** para voltar um.",
+          "tip": "Com teclado ou direcional, a tela abre com este botão em foco, então [[Enter]] adiciona um."
+        },
+        "e-minus-one": {
+          "one": "Tira um da contagem.",
+          "what": "O botão menor à esquerda. Cada toque subtrai 1; em 0 fica esmaecido e nada faz porque a contagem nunca fica negativa.",
+          "why": "Use para corrigir uma contagem errada ou desfazer um toque extra.",
+          "next": "O número atualiza e é salvo na hora.",
+          "undo": "Toque em **+1** para repor."
+        },
+        "e-extra-steps": {
+          "one": "Mostra botões para passos maiores.",
+          "what": "Um interruptor que exibe ou oculta mais seis botões - **+3**, **+5**, **+10**, **+50**, **+100** e **+1000** - somando cada um esse valor de uma vez. Eles só somam; não há botões grandes de subtração.",
+          "why": "Use quando contar em grupos ou quando o número for grande.",
+          "next": "O interruptor é lembrado, então os botões continuam lá na próxima vez que abrir o contador.",
+          "undo": "Desligar oculta os botões e não altera nenhum número."
+        },
+        "e-start": {
+          "one": "Define o número de onde a contagem começa.",
+          "what": "Abre uma janelinha com um campo para número inteiro a partir de 0, até nove dígitos; {ui:ok} aceita e {ui:cancel} fecha sem alterações. O número vira o valor inicial **e a contagem atual na hora**, e a contagem substituída não é salva no histórico.",
+          "why": "Use quando a contagem não deve iniciar em 0, por exemplo para continuar de um número anotado antes.",
+          "next": "O número grande salta para ele, e {ui:tourist_counter_reset} voltará para ele depois. Um campo vazio mantém a janela aberta com a mensagem {ui:tourist_counter_start_invalid}.",
+          "undo": "Não há desfazer, e a contagem substituída não vai para o histórico.",
+          "tip": "A janela tem o próprio botão de ajuda, e [[F1]] nela também abre este item."
+        },
+        "e-reset": {
+          "one": "Encerra esta contagem e inicia a próxima.",
+          "what": "Pede confirmação citando o número inicial; em {ui:tourist_counter_reset} salva a contagem atual no histórico com hora de início e fim e retorna o número ao valor inicial. {ui:cancel} deixa tudo como estava.",
+          "why": "Use quando uma contagem acabou, outra começa e você quer guardar o resultado.",
+          "next": "O número grande volta a mostrar o valor inicial e a contagem concluída fica no topo do histórico.",
+          "undo": "O reinício não pode ser desfeito, mas a contagem concluída permanece no histórico.",
+          "tip": "Reiniciar sem nada contado desde o último reinício ou desde a definição do valor inicial não adiciona nada ao histórico."
+        },
+        "e-history": {
+          "one": "Contagens concluídas, mais recentes primeiro.",
+          "what": "Lista cada contagem encerrada com {ui:tourist_counter_reset}: o número atingido e o período; até haver alguma, a lista exibe {ui:tourist_counter_history_empty}.",
+          "why": "Use para consultar como terminaram contagens anteriores.",
+          "next": "{ui:tourist_counter_clear_history} pergunta {ui:tourist_counter_clear_history_title} e, ao confirmar, remove todas as linhas; fica esmaecido enquanto a lista está vazia.",
+          "undo": "Limpar não pode ser desfeito e não muda a contagem atual.",
+          "tip": "O histórico guarda as últimas 100 contagens; as mais antigas saem do fim da lista."
+        },
+        "e-help": {
+          "one": "Abre esta página.",
+          "what": "O botão de ajuda no canto superior direito abre esta página sem sair do aplicativo.",
+          "why": "Explica o contador com uma imagem, sem rede.",
+          "undo": "Abrir não altera nada; Voltar fecha.",
+          "shortcut": "[[F1]] em um teclado conectado faz o mesmo."
+        },
+        "e-watch": {
+          "name": "O relógio",
+          "one": "O relógio tem o próprio contador, aberto pelo painel.",
+          "what": "No relógio o programa {wear:wear_tourist_counter} abre pelo bloco {wear:wear_tourist_counter} do painel do relógio. Mostra a contagem grande, um botão grande {wear:wear_tourist_counter_add_one} com um pequeno {wear:wear_tourist_counter_subtract_one} ao lado, o interruptor {wear:wear_tourist_counter_extra_steps} para passos maiores, os chips {wear:wear_tourist_counter_start} e {wear:wear_tourist_counter_reset} e abaixo {wear:wear_tourist_counter_history} das contagens concluídas. O relógio mantém a própria contagem sem compartilhar com o telefone.",
+          "why": "Contar pessoas, voltas ou qualquer coisa pelo pulso sem tirar o telefone do bolso.",
+          "next": "A contagem muda na hora e é mantida ao fechar o programa. {wear:wear_tourist_counter_reset} e {wear:wear_tourist_counter_clear_history} pedem confirmação antes. A seta {wear:wear_navigate_back} na borda esquerda retorna ao painel, e o botão da lua {wear:wear_screen_off} na borda direita apaga a tela até toque duplo, toque longo ou botão do relógio acordá-la.",
+          "undo": "{wear:wear_tourist_counter_subtract_one} tira um. Um reinício salva a contagem atual em {wear:wear_tourist_counter_history}; {wear:wear_tourist_counter_clear_history} apaga essa lista em definitivo.",
+          "tip": "O contador está no relógio apenas na edição instalada fora da loja, pois é aberto pelo bloco do painel."
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "A tela inicial; o bloco {ui:tourist_tile_counter} mostra a mesma contagem e traz para cá."
+        }
+      ]
+    },
+    "ur": {
+      "summary": "دستی کاؤنٹر: جمع کریں، منفی کریں، ابتدائی عدد طے کریں، ریکارڈ رکھیں۔",
+      "lead": "راستے میں آپ ہاتھ سے جو کچھ بھی گنتے ہیں کاؤنٹر اس کا حساب رکھتا ہے۔ ہر گنتی **+1** پر ایک ٹیپ ہے؛ اسکرین چھوڑنے یا ایپ بند کرنے پر بھی عدد محفوظ رہتا ہے۔ اسے ڈیش بورڈ سے کھولیں: {ui:tourist_tile_counter} ٹائل پر ٹیپ کریں، پھر بڑے کارڈ پر ٹیپ کریں۔",
+      "alt": "{ui:tourist_tile_counter} اسکرین: بڑے ہندسوں میں گنتی اور اس کے نیچے ابتدائی عدد، **-1** اور **+1** بٹن، {ui:tourist_counter_extra_steps} سوئچ، {ui:tourist_counter_set_start} اور {ui:tourist_counter_reset} بٹن اور {ui:tourist_counter_history} فہرست؛ مدد کا بٹن اوپری دائیں کونے میں ہے۔",
+      "order": [
+        "گنتی {e-value} پڑھیں: بڑا عدد موجودہ گنتی ہے، اور اس کے نیچے ابتدائی عدد ہے۔",
+        "اگر گنتی 0 سے شروع نہ ہونی ہو تو پہلے {ui:tourist_counter_set_start} {e-start} دبائیں: آپ جو عدد درج کریں گے وہ فوراً گنتی بن جائے گا۔",
+        "گنی جانے والی ہر چیز کے لیے **+1** بٹن {e-plus-one} پر ٹیپ کریں، اور غلط گنتی درست کرنے کے لیے **-1** بٹن {e-minus-one} پر ٹیپ کریں۔",
+        "بڑے قدموں کے لیے {ui:tourist_counter_extra_steps} {e-extra-steps} آن کریں اور اضافی بٹن استعمال کریں۔",
+        "جب ایک گنتی مکمل ہو جائے تو {ui:tourist_counter_reset} {e-reset} دبائیں اور تصدیق کریں: نتیجہ تاریخ میں چلا جاتا ہے اور گنتی ابتدائی عدد پر لوٹ آتی ہے۔",
+        "پچھلے نتائج {ui:tourist_counter_history} {e-history} میں دیکھیں؛ وہاں {ui:tourist_counter_clear_history} بٹن تصدیق کے بعد فہرست خالی کر دیتا ہے۔",
+        "یہ صفحہ دوبارہ پڑھنے کے لیے {e-help} دبائیں۔"
+      ],
+      "elements": {
+        "e-value": {
+          "name": "گنتی",
+          "one": "بڑے ہندسوں میں موجودہ گنتی۔",
+          "what": "آپ کا گنا ہوا عدد دکھاتا ہے، نیچے ابتدائی عدد اور آخری ری سیٹ کے بعد کچھ گننے پر اس گنتی کے شروع ہونے کا وقت دکھاتا ہے۔",
+          "why": "پڑھنے کا اصل عدد یہی ہے: ڈیش بورڈ کی {ui:tourist_tile_counter} ٹائل بھی یہی گنتی دکھاتی ہے۔",
+          "next": "ہر بٹن کے ساتھ فوراً بدلتا ہے اور ہر تبدیلی محفوظ ہوتی ہے۔",
+          "undo": "یہ کبھی 0 سے نیچے نہیں جاتا اور 999999999 پر رکتا ہے؛ **-1** ایک کم کرتا ہے اور {ui:tourist_counter_reset} اسے ابتدائی عدد پر لوٹاتا ہے۔"
+        },
+        "e-plus-one": {
+          "one": "گنتی میں ایک جمع کرتا ہے۔",
+          "what": "دائیں طرف بڑا بٹن۔ ہر ٹیپ سے گنتی میں فوراً 1 جمع ہو جاتا ہے۔",
+          "why": "گنی جانے والی ہر چیز کے لیے استعمال کریں۔",
+          "next": "عدد اپ ڈیٹ ہو کر محفوظ ہو جاتا ہے؛ ری سیٹ کے بعد پہلا ٹیپ یہ بھی درج کرتا ہے کہ یہ گنتی کب شروع ہوئی۔",
+          "undo": "ایک واپس لینے کے لیے **-1** ٹیپ کریں۔",
+          "tip": "کی بورڈ یا ڈی پیڈ کے ساتھ اسکرین کھلنے پر فوکس اسی بٹن پر ہوتا ہے، اس لیے [[Enter]] ایک جمع کرتا ہے۔"
+        },
+        "e-minus-one": {
+          "one": "گنتی سے ایک منفی کرتا ہے۔",
+          "what": "بائیں طرف چھوٹا بٹن۔ ہر ٹیپ سے 1 گھٹتا ہے؛ 0 پر یہ مدھم ہوتا ہے اور کچھ نہیں کرتا کیونکہ گنتی صفر سے نیچے نہیں جاتی۔",
+          "why": "غلط گنتی درست کرنے یا اضافی ٹیپ واپس لینے کے لیے استعمال کریں۔",
+          "next": "عدد فوراً اپ ڈیٹ ہو کر محفوظ ہو جاتا ہے۔",
+          "undo": "واپس رکھنے کے لیے **+1** ٹیپ کریں۔"
+        },
+        "e-extra-steps": {
+          "one": "بڑے قدموں کے بٹن دکھاتا ہے۔",
+          "what": "ایک سوئچ جو چھ مزید بٹن دکھاتا یا چھپاتا ہے - **+3**، **+5**، **+10**، **+50**، **+100** اور **+1000** - جن میں سے ہر ایک بیک وقت اتنا ہی جمع کرتا ہے۔ یہ صرف جمع کرتے ہیں؛ منفی کے بڑے بٹن نہیں ہیں۔",
+          "why": "جب آپ گروہوں میں گنتے ہوں یا عدد بڑا ہو تب استعمال کریں۔",
+          "next": "سوئچ کی حالت یاد رکھی جاتی ہے، اس لیے اگلی بار کاؤنٹر کھولنے پر بھی بٹن موجود رہتے ہیں۔",
+          "undo": "بند کرنے سے بٹن چھپ جاتے ہیں اور کوئی عدد نہیں بدلتا۔"
+        },
+        "e-start": {
+          "one": "وہ عدد طے کرتا ہے جہاں سے گنتی شروع ہوتی ہے۔",
+          "what": "0 سے شروع کر کے زیادہ سے زیادہ نو ہندسوں کے مکمل عدد کے ایک خانے والی چھوٹی ونڈو کھولتا ہے؛ {ui:ok} اسے قبول کرتا ہے اور {ui:cancel} تبدیلی کے بغیر ونڈو بند کرتا ہے۔ یہ عدد ابتدائی عدد **اور فوراً موجودہ گنتی** بن جاتا ہے، اور بدلی گئی گنتی تاریخ میں محفوظ نہیں ہوتی۔",
+          "why": "جب گنتی 0 سے شروع نہ ہونی ہو، مثلاً پہلے نوٹ کیے گئے عدد سے آگے بڑھنے کے لیے۔",
+          "next": "بڑا عدد اس پر آ جاتا ہے اور بعد میں {ui:tourist_counter_reset} اسی پر واپس لے جائے گا۔ خالی خانہ {ui:tourist_counter_start_invalid} پیغام کے ساتھ ونڈو کھلی رکھتا ہے۔",
+          "undo": "کوئی واپسی نہیں، اور بدلی گئی گنتی تاریخ میں نہیں جاتی۔",
+          "tip": "ونڈو کا اپنا مدد کا بٹن ہے اور اس میں [[F1]] دبانے سے بھی یہی اندراج کھلتا ہے۔"
+        },
+        "e-reset": {
+          "one": "یہ گنتی ختم کر کے اگلی شروع کرتا ہے۔",
+          "what": "ابتدائی عدد کا نام لے کر تصدیق مانگتا ہے؛ {ui:tourist_counter_reset} پر موجودہ گنتی کو آغاز اور اختتام کے وقت سمیت تاریخ میں محفوظ کرتا ہے اور عدد کو ابتدائی عدد پر لوٹاتا ہے۔ {ui:cancel} سب کچھ ویسا ہی رہنے دیتا ہے۔",
+          "why": "جب ایک گنتی مکمل ہو جائے، نئی شروع ہو اور آپ نتیجہ رکھنا چاہیں۔",
+          "next": "بڑا عدد دوبارہ ابتدائی عدد دکھاتا ہے اور مکمل شدہ گنتی تاریخ کے اوپر آ جاتی ہے۔",
+          "undo": "ری سیٹ واپس نہیں لیا جا سکتا، لیکن مکمل شدہ گنتی تاریخ میں رہتی ہے۔",
+          "tip": "آخری ری سیٹ کے بعد یا ابتدائی عدد طے کرنے کے بعد کچھ نہ گننے کی صورت میں ری سیٹ تاریخ میں کچھ شامل نہیں کرتا۔"
+        },
+        "e-history": {
+          "one": "مکمل شدہ گنتیاں، سب سے نئی پہلے۔",
+          "what": "{ui:tourist_counter_reset} سے ختم کی گئی ہر گنتی کی فہرست دیتا ہے: حاصل عدد اور دورانیہ؛ جب تک کوئی نہ ہو فہرست میں {ui:tourist_counter_history_empty} لکھا ہوتا ہے۔",
+          "why": "پچھلی گنتیاں کہاں ختم ہوئیں یہ دیکھنے کے لیے استعمال کریں۔",
+          "next": "{ui:tourist_counter_clear_history} پوچھتا ہے {ui:tourist_counter_clear_history_title} اور تصدیق پر ہر قطار حذف کر دیتا ہے؛ فہرست خالی ہونے پر یہ مدھم رہتا ہے۔",
+          "undo": "صاف کرنے کو واپس نہیں لیا جا سکتا اور یہ موجودہ گنتی نہیں بدلتا۔",
+          "tip": "تاریخ میں آخری 100 گنتیاں محفوظ رہتی ہیں؛ پرانی گنتیاں فہرست کے آخر سے نکل جاتی ہیں۔"
+        },
+        "e-help": {
+          "one": "یہ صفحہ کھولتا ہے۔",
+          "what": "اوپری بار کے اوپری دائیں کونے میں مدد کا بٹن ایپ چھوڑے بغیر یہ صفحہ کھولتا ہے۔",
+          "why": "یہ نیٹ ورک کے بغیر تصویر کے ساتھ کاؤنٹر کی وضاحت کرتا ہے۔",
+          "undo": "اسے کھولنے سے کچھ نہیں بدلتا؛ بیک اسے بند کر دیتا ہے۔",
+          "shortcut": "منسلک کی بورڈ پر [[F1]] بھی یہی کام کرتا ہے۔"
+        },
+        "e-watch": {
+          "name": "گھڑی",
+          "one": "گھڑی کا اپنا کاؤنٹر ہے جو ڈیش بورڈ سے کھلتا ہے۔",
+          "what": "گھڑی پر {wear:wear_tourist_counter} پروگرام گھڑی کے ڈیش بورڈ کی {wear:wear_tourist_counter} ٹائل سے کھلتا ہے۔ یہ بڑے ہندسوں میں گنتی، بڑا {wear:wear_tourist_counter_add_one} بٹن اور پاس چھوٹا {wear:wear_tourist_counter_subtract_one} بٹن، بڑے قدموں کے لیے {wear:wear_tourist_counter_extra_steps} سوئچ، {wear:wear_tourist_counter_start} اور {wear:wear_tourist_counter_reset} چپس اور ان کے نیچے مکمل گنتیوں کا {wear:wear_tourist_counter_history} دکھاتا ہے۔ گھڑی اپنی الگ گنتی رکھتی ہے؛ یہ فون کے کاؤنٹر کے ساتھ شیئر نہیں ہوتی۔",
+          "why": "فون نکالے بغیر کلائی سے لوگ، لیپس یا کوئی بھی چیز گنیں۔",
+          "next": "گنتی فوراً بدلتی ہے اور پروگرام بند ہونے کے بعد بھی محفوظ رہتی ہے۔ {wear:wear_tourist_counter_reset} اور {wear:wear_tourist_counter_clear_history} پہلے تصدیق مانگتے ہیں۔ بائیں کنارے پر تیر {wear:wear_navigate_back} ڈیش بورڈ پر لوٹاتا ہے، اور دائیں کنارے پر چاند بٹن {wear:wear_screen_off} اسکرین کو اس وقت تک بند رکھتا ہے جب تک ڈبل ٹیپ، لمبا دباؤ یا گھڑی کا بٹن اسے بیدار نہ کرے۔",
+          "undo": "{wear:wear_tourist_counter_subtract_one} ایک منفی کرتا ہے۔ ری سیٹ موجودہ گنتی کو {wear:wear_tourist_counter_history} میں محفوظ کرتا ہے؛ {wear:wear_tourist_counter_clear_history} اس فہرست کو ہمیشہ کے لیے مٹا دیتا ہے۔",
+          "tip": "گھڑی پر کاؤنٹر صرف اسٹور کے باہر انسٹال کردہ ایڈیشن میں ہوتا ہے، کیونکہ ڈیش بورڈ ٹائل ہی اسے کھولتی ہے۔"
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "ابتدائی اسکرین؛ اس کی {ui:tourist_tile_counter} ٹائل یہی گنتی دکھاتی ہے اور یہاں لاتی ہے۔"
+        }
+      ]
+    },
+    "zh-Hans": {
+      "summary": "手动计数器：加减计数、设置起始值并保留历史记录。",
+      "lead": "计数器用于在途中手动记录任何数量。每次计数只需轻点 **+1**；离开屏幕或关闭应用后数字仍会保留。从仪表盘打开：点击 {ui:tourist_tile_counter} 磁贴，再点击大卡片。",
+      "alt": "{ui:tourist_tile_counter} 屏幕：大号显示的当前计数与下方的起始值、**-1** 与 **+1** 按钮、{ui:tourist_counter_extra_steps} 开关、{ui:tourist_counter_set_start} 与 {ui:tourist_counter_reset} 按钮以及 {ui:tourist_counter_history} 列表；右上角为帮助按钮。",
+      "order": [
+        "查看计数 {e-value}：大号数字为当前计数，下方为起始值。",
+        "如果计数不应从 0 开始，请先按 {ui:tourist_counter_set_start} {e-start}：输入的数字会立即成为当前计数。",
+        "每数一项就点击 **+1** 按钮 {e-plus-one}，若数错可点击 **-1** 按钮 {e-minus-one} 纠正。",
+        "需要较大步长时，开启 {ui:tourist_counter_extra_steps} {e-extra-steps} 并使用额外按钮。",
+        "一段计数结束后，按 {ui:tourist_counter_reset} {e-reset} 并确认：结果会写入历史记录，计数回到起始值。",
+        "在 {ui:tourist_counter_history} {e-history} 中查看过往结果；那里的 {ui:tourist_counter_clear_history} 按钮会在确认后清空列表。",
+        "按 {e-help} 可再次阅读本页。"
+      ],
+      "elements": {
+        "e-value": {
+          "name": "计数",
+          "one": "以大号数字显示的当前计数。",
+          "what": "显示已计数的数字，下方为起始值；若自上次重置后已有计数，还会显示本次计数的开始时间。",
+          "why": "它是主读数：仪表盘上的 {ui:tourist_tile_counter} 磁贴显示的也是同一计数。",
+          "next": "每次按键都会立即变化并自动保存。",
+          "undo": "不会低于 0，上限为 999999999；**-1** 可减 1，{ui:tourist_counter_reset} 会将其恢复为起始值。"
+        },
+        "e-plus-one": {
+          "one": "将计数加一。",
+          "what": "右侧的大按钮。每次点击都会立即为计数加 1。",
+          "why": "每数到一项时点击一次。",
+          "next": "数字更新并保存；重置后的第一次点击还会记录本次计数的开始时间。",
+          "undo": "点击 **-1** 可减去一。",
+          "tip": "连接键盘或方向键时，打开此屏幕焦点默认在此按钮上，因此按 [[Enter]] 即可加一。"
+        },
+        "e-minus-one": {
+          "one": "将计数减一。",
+          "what": "左侧的较小按钮。每次点击减 1；处于 0 时按钮变暗且无操作，因为计数不会低于零。",
+          "why": "用于纠正误计或撤销多余的一次点击。",
+          "next": "数字会立即更新并保存。",
+          "undo": "点击 **+1** 可加回。"
+        },
+        "e-extra-steps": {
+          "one": "显示更大步长的按钮。",
+          "what": "一个开关，用于显示或隐藏另外六个按钮：**+3**、**+5**、**+10**、**+50**、**+100** 和 **+1000**，每个按钮一次加上对应数值。它们仅用于增加，没有大步长的减法按钮。",
+          "why": "适合成组计数或数值较大时使用。",
+          "next": "系统会记住该开关状态，下次打开计数器时按钮依然存在。",
+          "undo": "关闭后会隐藏这些按钮，不会改变任何数字。"
+        },
+        "e-start": {
+          "one": "设置计数开始的数值。",
+          "what": "打开一个带单输入框的小窗口，可输入从 0 开始、最多九位的整数；按 {ui:ok} 确认，按 {ui:cancel} 不做更改关闭窗口。该数值会立即成为起始值**以及当前计数**，被替换的计数不会写入历史记录。",
+          "why": "当计数不应从 0 开始（例如从先前记下的数字接着数）时使用。",
+          "next": "大号数字会立即跳至该值，之后 {ui:tourist_counter_reset} 也会回到该值。留空输入框会保持窗口打开并提示 {ui:tourist_counter_start_invalid}。",
+          "undo": "无法撤销，且被替换的计数不会进入历史记录。",
+          "tip": "该窗口自带帮助按钮，在其中按 [[F1]] 也会打开本条说明。"
+        },
+        "e-reset": {
+          "one": "结束本次计数并开始下一次。",
+          "what": "会提及起始值并请您确认；确认 {ui:tourist_counter_reset} 后会把当前计数连同开始与结束时间存入历史记录，并将数字恢复为起始值。{ui:cancel} 保持原样。",
+          "why": "当一段计数结束、准备重新计数且想保留结果时使用。",
+          "next": "大号数字重新显示起始值，已结束的计数排在历史列表最上方。",
+          "undo": "重置无法撤销，但已结束的计数会保留在历史记录中。",
+          "tip": "如果自上次重置或设置起始值后尚未计数，此时重置不会向历史记录添加条目。"
+        },
+        "e-history": {
+          "one": "已完成的计数，最新记录在最前。",
+          "what": "列出通过 {ui:tourist_counter_reset} 结束的每一次计数：最终数字及起止时段；在没有任何记录之前，列表显示 {ui:tourist_counter_history_empty}。",
+          "why": "用于查看先前计数是如何结束的。",
+          "next": "{ui:tourist_counter_clear_history} 会询问 {ui:tourist_counter_clear_history_title}，确认后清除所有行；列表为空时该按钮变暗。",
+          "undo": "清空无法撤销，但不会改变当前计数。",
+          "tip": "历史记录最多保留最近 100 次计数；更早的记录会从列表末尾移除。"
+        },
+        "e-help": {
+          "one": "打开本页。",
+          "what": "顶栏右上角的帮助按钮会在不离开应用的情况下打开本页。",
+          "why": "无需联网即可配图说明计数器的用法。",
+          "undo": "打开不会修改任何内容；按返回键关闭。",
+          "shortcut": "在外接键盘上按 [[F1]] 效果相同。"
+        },
+        "e-watch": {
+          "name": "手表端",
+          "one": "手表有独立的计数器，从仪表盘打开。",
+          "what": "在手表上，{wear:wear_tourist_counter} 程序从手表仪表盘的 {wear:wear_tourist_counter} 磁贴打开。界面显示大号计数、较大的 {wear:wear_tourist_counter_add_one} 按钮与旁边的较小 {wear:wear_tourist_counter_subtract_one} 按钮、用于大步长的 {wear:wear_tourist_counter_extra_steps} 开关、{wear:wear_tourist_counter_start} 与 {wear:wear_tourist_counter_reset} 芯片按钮，以及下方已完成计数的 {wear:wear_tourist_counter_history}。手表各自保存计数，不与手机共享。",
+          "why": "无需拿出手机，抬腕即可统计人数、圈数或其他项目。",
+          "next": "计数立即更新并在关闭程序后继续保留。{wear:wear_tourist_counter_reset} 与 {wear:wear_tourist_counter_clear_history} 会先请求确认。左侧边缘箭头 {wear:wear_navigate_back} 返回仪表盘，右侧边缘月亮按钮 {wear:wear_screen_off} 可熄灭屏幕，直至双击、长按或按手表按键唤醒。",
+          "undo": "{wear:wear_tourist_counter_subtract_one} 减一。重置会将当前计数存入 {wear:wear_tourist_counter_history}；{wear:wear_tourist_counter_clear_history} 会永久删除该列表。",
+          "tip": "只有非商店渠道安装的版本才在手表上提供计数器，因为它由仪表盘磁贴打开。"
+        }
+      },
+      "related": [
+        {
+          "help": "dashboard",
+          "note": "起始屏幕；其 {ui:tourist_tile_counter} 磁贴显示同一计数并可跳转至此。"
+        }
       ]
     }
   }

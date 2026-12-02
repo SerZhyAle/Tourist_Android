@@ -229,17 +229,21 @@ function Get-RowDocs {
 }
 
 function Get-ShippedLocaleNames {
-    # The UI's locale set at a root: the source locale plus every values-xx directory with a strings file.
+    # The UI's locale set at a root: the source locale plus every values-xx / values-b+xx+Script directory with a strings file.
     param([Parameter(Mandatory)][string] $Root)
-    $found = [System.Collections.Generic.List[string]]::new()
-    $found.Add('en')
+    $extra = [System.Collections.Generic.List[string]]::new()
     $res = Join-Path $Root 'phone\src\main\res'
     if (Test-Path -LiteralPath $res -PathType Container) {
         foreach ($directory in Get-ChildItem -LiteralPath $res -Directory -Filter 'values-*') {
-            if ($directory.Name -match '^values-([a-z]{2,3})$' -and (Test-Path -LiteralPath (Join-Path $directory.FullName 'strings.xml'))) { $found.Add($Matches[1]) }
+            if (-not (Test-Path -LiteralPath (Join-Path $directory.FullName 'strings.xml'))) { continue }
+            if ($directory.Name -match '^values-([a-z]{2,3})$') {
+                $extra.Add($Matches[1])
+            } elseif ($directory.Name -match '^values-b\+([a-z]{2,3})\+([A-Za-z0-9]+)$') {
+                $extra.Add("$($Matches[1])-$($Matches[2])")
+            }
         }
     }
-    return , @($found)
+    return , (@('en') + @($extra | Sort-Object))
 }
 
 function Get-AffectedHelp {
@@ -510,7 +514,7 @@ function Read-PortScopeRaw {
                 if ('decidedOn' -notin $entryNames) { throw "$Path : exclude '$($entry.glob)' is pinned and needs 'decidedOn'." }
             }
             if ('decidedOn' -in $entryNames) { Assert-Date ([string]$entry.decidedOn) "$Path : exclude '$($entry.glob)' decidedOn" }
-            if ('ticket' -in $entryNames -and [string]$entry.ticket -notmatch '^S\d{4}$') { throw "$Path : exclude '$($entry.glob)': ticket '$($entry.ticket)' is not Snnnn." }
+            if ('ticket' -in $entryNames -and [string]$entry.ticket -notmatch '^(?:TOURST-|S)\d{4}$') { throw "$Path : exclude '$($entry.glob)': ticket '$($entry.ticket)' is not TOURST-nnnn or Snnnn." }
         }
     }
     return $raw

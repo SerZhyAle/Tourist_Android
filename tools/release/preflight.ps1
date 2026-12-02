@@ -44,7 +44,7 @@
       families    the PACKAGE-VERSIONING rows are registered in the catalog (OPEN until they are)
       reach       per package: minSdk, ABIs, required features against tools/release/reach-baseline.json;
                   with no baseline the candidate defines it (reach-candidate.json in the output)
-      play-*      GOOGLE-PLAY 0.1 rung 2 (S0079), tools/release/check-play-upload.ps1 on the universal APK of each bundle
+      play-*      GOOGLE-PLAY 0.4 sections 4 and 8C, tools/release/check-play-upload.ps1 on the universal APK of each bundle
                   against tools/release/play-history.json: play-version (rule 6), play-target-api (rule 8), play-reach
                   (rule 9), play-fgs (rule 22); OPEN without bundletool; play-selftest is its self-test
       notices     a package that bundles native binaries carries THIRD-PARTY-NOTICES.txt
@@ -440,7 +440,7 @@ try {
         Add-Check 'families' 'OPEN' 'UNVERIFIED: the contracts catalog cannot be read from this machine'
         Add-Check 'contracts' 'OPEN' 'UNVERIFIED: the contracts catalog cannot be read from this machine'
     } else {
-        $rows = @(Get-Content $registryFile | Where-Object { $_ -match '^\| `[A-Z0-9-]+` \| Tourist Android \|' })
+        $rows = @(Get-Content $registryFile | Where-Object { $_ -match '^\| `[A-Z0-9-]+` \| tourist-mob(?:\s*\([^|]+\))? \|' })
         # Registration in the contract and the product's verification row are separate facts.
         $bandFile = Join-Path $catalog 'package-versioning\README.md'
         $bandPatterns = @(
@@ -568,6 +568,31 @@ try {
     Add-Check 'channels' $(if ($missingChannels.Count) { 'OPEN' } else { 'PASS' }) $(if ($missingChannels.Count) { "not declared: $($missingChannels -join ', ')" } else { 'GitHub sideload and Play declared' })
 
     $verdict = Write-Verdict $version
+    if ($verdict -eq 'PASS') {
+        $harness = Join-Path $script:RepoRoot 'tools\harness.ps1'
+        $ledgerKind = if ($WorkingTree -or $rehearsal) { 'test' } else { 'release' }
+        $ledgerEntries = @(
+            @{ pkg = 'phone'; flavor = 'store'; file = "tourist-phone-store-$version.aab" },
+            @{ pkg = 'phone'; flavor = 'noLegal'; file = "tourist-phone-noLegal-$version.apk" },
+            @{ pkg = 'wear'; flavor = 'store'; file = "tourist-wear-store-$version.aab" },
+            @{ pkg = 'wear'; flavor = 'noLegal'; file = "tourist-wear-noLegal-$version.apk" },
+            @{ pkg = 'watchface'; flavor = 'default'; file = "tourist-watchface-$version.aab" }
+        )
+        foreach ($entry in $ledgerEntries) {
+            $artifactPath = Join-Path $pkgDir $entry.file
+            try {
+                $rlArgs = @('releases/release-ledger', 'build', '-Package', $entry.pkg, '-Flavor', $entry.flavor,
+                    '-Kind', $ledgerKind, '-Version', $version, '-Artifact', $artifactPath)
+                if ($rehearsal) { $rlArgs += @('-Note', 'rehearsal keys') }
+                & pwsh -NoProfile -File $harness @rlArgs
+                if ($LASTEXITCODE -ne 0) {
+                    Write-Warning "preflight: release-ledger build ($($entry.pkg)/$($entry.flavor)) exited $LASTEXITCODE (ignored)."
+                }
+            } catch {
+                Write-Warning "preflight: release-ledger build ($($entry.pkg)/$($entry.flavor)) failed: $($_.Exception.Message)"
+            }
+        }
+    }
     exit $(if ($verdict -eq 'PASS') { 0 } else { 1 })
 } catch {
     Write-Error "preflight could not run: $($_.Exception.Message)" -ErrorAction Continue

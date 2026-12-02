@@ -5,10 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -39,7 +35,7 @@ private const val QUAD_COUNT = 4
 private const val PAIR_COUNT = 2
 
 /** A button of a quarter-sized region still has to be pressable, so it never goes below this. */
-private val BUTTON_MIN_HEIGHT = 48.dp
+private val BUTTON_MIN_HEIGHT = 28.dp
 
 /**
  * The participant regions, one per independent measurement.
@@ -123,7 +119,6 @@ private fun ColumnScope.ColumnRegion(
  * The primary button's WORD carries the running state - `Lap` while it runs, `Start` while it does not -
  * so the two states are told apart without relying on colour (strategic §3.2).
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun WearStopwatchRegion(
     participant: WearStopwatchParticipant,
@@ -136,7 +131,7 @@ private fun WearStopwatchRegion(
     val readingStyle = readingStyleFor(participantCount)
     val labelStyle = MaterialTheme.typography.caption2
     Column(
-        modifier = modifier.padding(REGION_PADDING).verticalScroll(rememberScrollState()),
+        modifier = modifier.padding(REGION_PADDING),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -166,10 +161,9 @@ private fun WearStopwatchRegion(
                 maxLines = 1
             )
         }
-        FlowRow(
+        Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(REGION_GAP)
         ) {
             RegionButton(
                 label = if (participant.isRunning) {
@@ -178,7 +172,7 @@ private fun WearStopwatchRegion(
                     stringResource(R.string.wear_stopwatch_start)
                 },
                 onClick = { onStartOrLap(participant.index) },
-                modifier = Modifier
+                modifier = Modifier.weight(1f)
             )
             RegionButton(
                 label = if (participant.isRunning) {
@@ -188,7 +182,7 @@ private fun WearStopwatchRegion(
                 },
                 onClick = { onStopOrReset(participant.index) },
                 colorsAreSecondary = true,
-                modifier = Modifier
+                modifier = Modifier.weight(1f)
             )
         }
     }
@@ -203,14 +197,18 @@ private fun RegionButton(
 ) {
     RectangularButton(
         onClick = onClick,
-        modifier = modifier.heightIn(min = BUTTON_MIN_HEIGHT).padding(horizontal = 16.dp, vertical = 8.dp),
+        modifier = modifier.heightIn(min = BUTTON_MIN_HEIGHT),
         colors = if (colorsAreSecondary) {
             ButtonDefaults.secondaryButtonColors()
         } else {
             ButtonDefaults.primaryButtonColors()
         }
     ) {
-        Text(text = label, style = MaterialTheme.typography.button)
+        // S3362: same failure as the reading above, one size down - a four-region cell is about a
+        // third of the glass wide and holds two of these, so a font scale of 1.24 turns "Reset" into
+        // a cut word. The label shrinks inside the button rather than the button growing, because the
+        // grid it sits in is sized by the display.
+        WearFitText(text = label, style = MaterialTheme.typography.button)
     }
 }
 

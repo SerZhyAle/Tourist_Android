@@ -19,6 +19,11 @@
 .policy-card td{color:var(--text-2)}
 .policy-card td:first-child{overflow-wrap:anywhere}
 .lang-links{margin:.5rem 0;color:var(--muted)}
+.lang-row{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .55rem;padding:.35rem var(--gutter);margin:0 auto;max-width:var(--container,72rem);font-size:.85rem;color:var(--muted)}
+.lang-row a{display:inline-flex;align-items:center;min-height:28px;padding:.1rem .35rem;border-radius:var(--radius-sm);color:var(--text-2);text-decoration:none}
+.lang-row a:hover,.lang-row a[aria-current=page]{color:var(--text)}
+.lang-row a[aria-current=page]{font-weight:700;background:var(--card);border:1px solid var(--border)}
+html[data-ui-profile=touch] .lang-row a{min-height:44px}
 
 /* ---- Generated pages: landing, guide, support (tools/site/build-site.ps1). Same rule as above: no max-width on a
    wrapper, so every block spans the viewport less the kit gutter; only running prose is capped for reading. ---- */

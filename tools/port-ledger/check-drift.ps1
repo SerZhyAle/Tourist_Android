@@ -214,7 +214,7 @@ foreach ($open in $uncarried) {
         Write-Host "               PARTIAL: only part of this file is carried here - $($open.Region). Read the change against that part; the rest of the file is not ours." -ForegroundColor DarkYellow
     }
     # The carry list is also the documentation to-do list (S0049): carrying a behaviour change updates these help pages
-    # and the strings they name in every shipped locale, in the same edit (CLAUDE.md section 2 rule 2).
+    # and the strings they name in every shipped locale, in the same edit (CLAUDE.md section 2 rule 7).
     if ($open.State -in 'DRIFT', 'SOURCE GONE') {
         $localesText = $shippedLocales -join ', '
         if ($open.AffectedHelp.Count -eq 0) {

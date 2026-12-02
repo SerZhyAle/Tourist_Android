@@ -1,4 +1,4 @@
-#requires -Version 7.0
+﻿#requires -Version 7.0
 <#
 .SYNOPSIS
     Renders the product site pages of Tourist from the copy deck (S0026 W1, W2, W4, W5, W6).
@@ -10,6 +10,9 @@
     deck or this script and run it again.
       build-site.ps1            write every render target
       build-site.ps1 -Check     write nothing; fail when a render target on disk differs from what the deck renders
+    The in-app help pages of phone/src/main/assets/help/<locale>/ are copied to site/help/<locale>/ with their pictures
+    and stylesheets, each page with one added line, <meta name="robots" content="noindex"> (CONTEXT-HELP item G); they
+    are not deck pages and stay out of the sitemap.
     The three privacy pages are hand-written (owner's order of 2026-11-13) and are not touched; they only appear in the
     sitemap and in the footers' links. The kit (site/assets/sza-kit.css) and the page layer (site/assets/policy.css) are
     hand-maintained inputs too.
@@ -35,7 +38,22 @@ $tomlPath = Join-Path $Root 'gradle/libs.versions.toml'
 foreach ($p in @($deckPath, $tomlPath)) { if (-not (Test-Path -LiteralPath $p)) { Stop-Verify "missing $p" } }
 $deck = [IO.File]::ReadAllText($deckPath, $utf8) | ConvertFrom-Json
 $base = $deck.site.base
-$locKeys = @('en', 'ru', 'uk')
+$locKeys = @('en', 'ar', 'bn', 'de', 'es', 'fr', 'hi', 'it', 'pt', 'ru', 'uk', 'ur', 'zh-Hans')
+$langRowMeta = @(
+    @{ Loc = 'ru'; Label = 'RU'; Title = 'Русский'; Sza = 'ru' },
+    @{ Loc = 'en'; Label = 'EN'; Title = 'English'; Sza = 'en' },
+    @{ Loc = 'uk'; Label = 'UA'; Title = 'Українська'; Sza = 'ua' },
+    @{ Loc = 'ar'; Label = 'العربية'; Title = 'العربية'; Sza = '' },
+    @{ Loc = 'bn'; Label = 'বাংলা'; Title = 'বাংলা'; Sza = '' },
+    @{ Loc = 'de'; Label = 'DE'; Title = 'Deutsch'; Sza = '' },
+    @{ Loc = 'es'; Label = 'ES'; Title = 'Español'; Sza = '' },
+    @{ Loc = 'fr'; Label = 'FR'; Title = 'Français'; Sza = '' },
+    @{ Loc = 'hi'; Label = 'हिन्दी'; Title = 'हिन्दी'; Sza = '' },
+    @{ Loc = 'it'; Label = 'IT'; Title = 'Italiano'; Sza = '' },
+    @{ Loc = 'pt'; Label = 'PT'; Title = 'Português'; Sza = '' },
+    @{ Loc = 'ur'; Label = 'اردو'; Title = 'اردو'; Sza = '' },
+    @{ Loc = 'zh-Hans'; Label = '中文'; Title = '简体中文'; Sza = '' }
+)
 $siteDir = Join-Path $Root 'site'
 
 # ---- minimum platform levels, read from the build ----
@@ -77,6 +95,7 @@ function Get-GroupHref([string]$From, [string]$Group, [string]$Loc) {
     if ($Group -eq 'landing') { return Get-LandingHref $From $Loc }
     return Get-Rel $From (Get-PagePath $Group $Loc)
 }
+function Get-HelpHref([string]$From, [string]$Loc) { return (Get-Rel $From "help/$Loc") + '/' }
 function Enc([string]$s) { return [System.Net.WebUtility]::HtmlEncode($s) }
 
 # ---- placeholders of the deck ----
@@ -87,7 +106,8 @@ function Expand-Deck([string]$Text, [string]$From, [string]$Loc) {
         'guide'   = { Get-GroupHref $From 'guide' $Loc }
         'support' = { Get-GroupHref $From 'support' $Loc }
         'privacy' = { Get-GroupHref $From 'privacy' $Loc }
-        'repo'    = { $deck.site.repo }
+        'help'    = { Get-HelpHref $From $Loc }
+        'repo'   = { $deck.site.repo }
         'issues'  = { $deck.site.issues }
         'hub'     = { $deck.site.hub }
         'github'  = { $deck.site.github }
@@ -107,7 +127,7 @@ function Expand-Deck([string]$Text, [string]$From, [string]$Loc) {
 # ---- templates ----
 $shellTpl = @'
 <!doctype html>
-<html lang="@@LANG@@" dir="ltr" data-theme="dark">
+<html lang="@@LANG@@" dir="@@DIR@@" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -143,6 +163,7 @@ $shellTpl = @'
 }catch(e){}})();
   </script>
 @@FORWARD@@
+  <link rel="icon" href="@@PREFIX@@assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="@@PREFIX@@assets/sza-kit.css">
   <link rel="stylesheet" href="@@PREFIX@@assets/policy.css">
 </head>
@@ -172,6 +193,11 @@ $shellTpl = @'
       location.href=urls[k];
     });
   });
+  Array.prototype.forEach.call(document.querySelectorAll('.lang-row a[data-sza-lang]'),function(a){
+    a.addEventListener('click',function(){
+      try{localStorage.setItem('sza-lang',a.getAttribute('data-sza-lang'))}catch(e){}
+    });
+  });
   Array.prototype.forEach.call(document.querySelectorAll('[data-expand]'),function(b){
     b.addEventListener('click',function(){
       var open=b.getAttribute('data-expand')==='all';
@@ -198,10 +224,10 @@ $shellTpl = @'
 $forwardTpl = @'
   <script>
 (function(){try{
-  var q=(location.search.match(/[?&]lang=(ru|en|uk|ua)\b/i)||location.search.match(/[?&]l=(ru|en|uk|ua)\b/i)||[])[1];
+  var m={ru:'ru/',en:'./',uk:'uk/',ua:'uk/',ar:'ar/',bn:'bn/',de:'de/',es:'es/',fr:'fr/',hi:'hi/',it:'it/',pt:'pt/',ur:'ur/','zh-hans':'zh-Hans/'};
+  var q=(location.search.match(/[?&](?:lang|l)=([a-z-]+)\b/i)||[])[1];
   var l=q?q.toLowerCase():localStorage.getItem('sza-lang');
-  if(l==='uk')l='ua';
-  if(l==='ru'||l==='ua')location.replace(l==='ru'?'ru/':'uk/');
+  if(l&&m[l]&&l!=='en')location.replace(m[l]);
 }catch(e){}})();
   </script>
 '@
@@ -215,6 +241,23 @@ function Get-Alternates([string]$Group) {
     foreach ($k in $locKeys) { $lines.Add("  <link rel=""alternate"" hreflang=""$k"" href=""$(Get-PageUrl (Get-PagePath $Group $k))"">") }
     $lines.Add("  <link rel=""alternate"" hreflang=""x-default"" href=""$(Get-PageUrl (Get-PagePath $Group 'en'))"">")
     return ($lines -join "`n")
+}
+
+function New-LangRow([string]$From, [string]$Loc, [string]$Group) {
+    $ui = $deck.locales.$Loc.ui
+    $links = foreach ($m in $langRowMeta) {
+        $href = Get-GroupHref $From $Group $m.Loc
+        $cur = if ($m.Loc -eq $Loc) { ' aria-current="page"' } else { '' }
+        $sza = if ($m.Sza) { " data-sza-lang=""$($m.Sza)""" } else { '' }
+        "  <a href=""$href"" hreflang=""$($m.Loc)"" lang=""$($m.Loc)"" title=""$(Enc $m.Title)""$sza$cur>$(Enc $m.Label)</a>"
+    }
+    return "<nav class=""lang-row"" aria-label=""$(Enc $ui.language)"">`n$($links -join "`n")`n</nav>"
+}
+function New-NoscriptLangLinks([string]$From, [string]$Group) {
+    $links = foreach ($m in $langRowMeta) {
+        "<a href=""$(Get-GroupHref $From $Group $m.Loc)"" hreflang=""$($m.Loc)"">$(Enc $m.Title)</a>"
+    }
+    return "  <noscript><p class=""lang-links"">$($links -join ' &middot; ')</p></noscript>"
 }
 
 function New-Header([string]$From, [string]$Loc, [string]$Group) {
@@ -242,6 +285,7 @@ $($seg -join "`n")
   </div>
   <button type="button" class="theme-btn" id="themeBtn" aria-label="$(Enc $ui.toLight)"><span class="gi gi-theme" aria-hidden="true"></span><span>$(Enc $ui.theme)</span></button>$get
 </header>
+$(New-LangRow $From $Loc $Group)
 "@
 }
 
@@ -285,7 +329,8 @@ function New-Page {
     $og = foreach ($k in $locKeys) { if ($k -ne $Loc) { "  <meta property=""og:locale:alternate"" content=""$($deck.locales.$k.ogLocale)"">" } }
     $imageAlt = "$($deck.site.brand) - $($L.landing.kicker)"
     $map = @{
-        LANG = $L.lang; TITLE = (Enc $Title); DESC = (Enc $Description); CANON = (Get-PageUrl $path)
+        LANG = $L.lang; DIR = $(if ($Loc -in @('ar', 'he', 'fa', 'ur')) { 'rtl' } else { 'ltr' })
+        TITLE = (Enc $Title); DESC = (Enc $Description); CANON = (Get-PageUrl $path)
         ALTERNATES = (Get-Alternates $Group); OGLOCALE = $L.ogLocale; OGALTERNATES = ($og -join "`n")
         IMAGE = "${base}assets/social-1280x640.png"; IMAGEALT = (Enc $imageAlt); JSONLD = (ConvertTo-LdJson $JsonLd)
         FORWARD = $(if ($Forward) { $forwardTpl.TrimEnd() } else { '' }); PREFIX = $prefix; SKIP = (Enc $ui.skip)
@@ -326,8 +371,11 @@ function New-Landing([string]$Loc) {
 
     $scen = (@($d.scenarios) | ForEach-Object { "      <article class=""card""><h3>$(Enc $_.t)</h3><p>$(& $x $_.x)</p></article>" }) -join "`n"
     $shots = (@($d.shots) | ForEach-Object {
-            "      <li><img src=""${prefix}assets/shots/$Loc/$($_.key).png"" width=""$($_.w)"" height=""$($_.h)"" alt=""$(Enc $_.alt)"" loading=""lazy""></li>"
-            $copies.Add(@{ From = "docs/play/screenshots/$($_.dir)/$Loc/$($_.src)"; To = "site/assets/shots/$Loc/$($_.key).png" })
+            $shotLoc = if (Test-Path -LiteralPath (Join-Path $Root "docs/play/screenshots/$($_.dir)/$Loc/$($_.src)")) { $Loc } else { 'en' }
+            "      <li><img src=""${prefix}assets/shots/$shotLoc/$($_.key).png"" width=""$($_.w)"" height=""$($_.h)"" alt=""$(Enc $_.alt)"" loading=""lazy""></li>"
+            if ($shotLoc -eq $Loc) {
+                $copies.Add(@{ From = "docs/play/screenshots/$($_.dir)/$shotLoc/$($_.src)"; To = "site/assets/shots/$shotLoc/$($_.key).png" })
+            }
         }) -join "`n"
     $steps = (@($d.steps) | ForEach-Object { "      <li>$(& $x $_)</li>" }) -join "`n"
     $n = 0
@@ -343,7 +391,7 @@ function New-Landing([string]$Loc) {
 
     $main = @"
 <main class="container" id="main">
-  <noscript><p class="lang-links"><a href="$(Get-LandingHref $path en)" hreflang="en">English</a> &middot; <a href="$(Get-LandingHref $path ru)" hreflang="ru">Русский</a> &middot; <a href="$(Get-LandingHref $path uk)" hreflang="uk">Українська</a></p></noscript>
+$(New-NoscriptLangLinks $path $group)
   <section class="hero" aria-labelledby="top">
     <div class="identity">
       <img class="product-icon" src="${prefix}assets/icon-512.png" width="104" height="104" alt="">
@@ -404,7 +452,7 @@ $det
         'url'                 = (Get-PageUrl $path)
         'applicationCategory' = 'TravelApplication'
         'operatingSystem'     = 'Android, Wear OS'
-        'inLanguage'          = @('en', 'ru', 'uk')
+        'inLanguage'          = $locKeys
         'image'               = "${base}assets/icon-512.png"
         'author'              = [ordered]@{ '@type' = 'Person'; 'name' = $deck.site.author; 'url' = $deck.site.hub }
         'license'             = "$($deck.site.repo)/blob/main/LICENSE"
@@ -425,7 +473,7 @@ function New-Doc([string]$Group, [string]$Loc) {
     }
     $main = @"
 <main class="container" id="main">
-  <noscript><p class="lang-links"><a href="$(Get-GroupHref $path $Group 'en')" hreflang="en">English</a> &middot; <a href="$(Get-GroupHref $path $Group 'ru')" hreflang="ru">Русский</a> &middot; <a href="$(Get-GroupHref $path $Group 'uk')" hreflang="uk">Українська</a></p></noscript>
+$(New-NoscriptLangLinks $path $Group)
   <article class="policy-card doc">
 <h1>$(Enc $d.h1)</h1>
 <p class="lead">$(Enc $d.lead)</p>
@@ -463,7 +511,7 @@ function Get-Shape($Object, [string]$Prefix) {
     return $lines.ToArray()
 }
 $enShape = Get-Shape $deck.locales.en 'L'
-foreach ($k in @('ru', 'uk')) {
+foreach ($k in ($locKeys | Where-Object { $_ -ne 'en' })) {
     $shape = Get-Shape $deck.locales.$k 'L'
     $diff = Compare-Object $enShape $shape
     if ($diff) { Stop-Verify "locale $k differs in structure from en: $(($diff | Select-Object -First 3 | ForEach-Object { $_.InputObject }) -join '; ')" }
@@ -475,6 +523,31 @@ foreach ($k in $locKeys) {
     New-Doc 'support' $k
 }
 $copies.Add(@{ From = 'docs/github/social-preview-1280x640.png'; To = 'site/assets/social-1280x640.png' })
+
+# ---- the in-app help, published at help/<locale>/ (S0057, CONTEXT-HELP items F and G) ----
+# The generated pages of phone/src/main/assets/help stay the only source: each page is copied whole with one line added
+# to its head, the noindex tag of item G; the pictures and the two stylesheets the pages link are copied as shipped.
+# Help pages are not deck pages and never enter the sitemap.
+$helpSrc = Join-Path $Root 'phone/src/main/assets/help'
+if (-not (Test-Path -LiteralPath $helpSrc -PathType Container)) { Stop-Verify 'missing phone/src/main/assets/help' }
+$viewport = '<meta name="viewport" content="width=device-width, initial-scale=1">' + "`n"
+foreach ($css in @('help.css', 'sza-kit.css', 'tourist-help.css', 'tourist-mark.svg')) { $copies.Add(@{ From = "phone/src/main/assets/help/$css"; To = "site/help/$css" }) }
+foreach ($k in $locKeys) {
+    $locDir = Join-Path $helpSrc $k
+    if (-not (Test-Path -LiteralPath (Join-Path $locDir 'index.html'))) { Stop-Verify "missing help index for $k" }
+    foreach ($f in @(Get-ChildItem -LiteralPath $locDir -Filter '*.html' -File | Sort-Object Name)) {
+        $src = [IO.File]::ReadAllText($f.FullName, $utf8).Replace("`r`n", "`n")
+        $hits = ([regex]::Matches($src, [regex]::Escape($viewport))).Count
+        if ($hits -ne 1) { Stop-Verify "help/$k/$($f.Name): $hits viewport lines, expected 1" }
+        $outputs["help/$k/$($f.Name)"] = $src.Replace($viewport, $viewport + '<meta name="robots" content="noindex">' + "`n")
+    }
+    $imgDir = Join-Path $locDir 'img'
+    if (Test-Path -LiteralPath $imgDir -PathType Container) {
+        foreach ($f in @(Get-ChildItem -LiteralPath $imgDir -File | Sort-Object Name)) {
+            $copies.Add(@{ From = "phone/src/main/assets/help/$k/img/$($f.Name)"; To = "site/help/$k/img/$($f.Name)" })
+        }
+    }
+}
 
 # ---- sitemap: every public page, privacy included, each with the reciprocal alternates ----
 $sm = New-Object System.Collections.Generic.List[string]

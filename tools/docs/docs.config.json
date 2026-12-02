@@ -1,10 +1,11 @@
 {
-  "$comment": "Configuration of tools/docs/check-docs.ps1 (DOC-INTERNAL-QUALITY, S0029). corpus: what reverse coverage walks - whole folders, plus files matched by pattern. registries: the tracked documentation registry; each is classed tracked or local by git check-ignore of its own file. ignore: files of the corpus consciously left out of every registry, each {path, reason}; empty means every file is declared.",
+  "$comment": "Configuration of tools/docs/check-docs.ps1 (DOC-INTERNAL-QUALITY, S0029). corpus: what reverse coverage walks - whole folders, plus files matched by pattern. registries: the registries the gate reads from disk in this order; the first is the registry of the published corpus, the ones named in localRegistries are registries of the local, ignored corpus (DOC-INTERNAL-QUALITY 0.14 item AA: whether a registry file is Git-tracked follows the repository's layout rules - in a public repository the primary registry is local and gitignored). An absent published registry makes the registry check exit 2 naming it; an absent local registry is passed over in silence, as the harness validator does. ignore: files of the corpus consciously left out of every registry, each {path, reason}; empty means every file is declared.",
   "corpus": {
     "folders": ["docs"],
-    "files": ["AGENTS.md", "CLAUDE.md", "README.md", "tools/**/*.md"]
+    "files": ["AGENTS.md", "CLAUDE.md", "README.md", "tools/**/*.md", ".claude/rules/*.md"]
   },
-  "registries": ["docs/DOCUMENT_REGISTRY.jsonl"],
+  "registries": ["docs/DOCUMENT_REGISTRY.jsonl", "dev/DOCUMENT_REGISTRY.jsonl"],
+  "localRegistries": ["dev/DOCUMENT_REGISTRY.jsonl"],
   "ignore": [],
   "baseline": "tools/docs/baseline.txt"
 }

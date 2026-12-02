@@ -8,7 +8,10 @@ each verdict with its claims and one carrier ticket per claim. Written by S0079 
 the release before, the declared foreground-service types, the target-API floors - is `tools/release/play-history.json`
 (rung 2, `tools/release/README.md`). Every console act here is the owner's; the console holds a copy, this file the record.
 
-State on 2026-11-17: both console apps exist as drafts; nothing is uploaded, saved on a track or sent for review; the
+State on 2026-11-17: both console apps exist as drafts; `com.sza.tourist` holds `2.61.1171.702` on its two internal
+tracks (phone `261117170`, Wear OS `261117176`, both with the auto-generated license testers list), the watch face holds
+`261117170` (`2.61.1171.702`) on its Wear OS internal track, and nothing is
+sent for review or released to production; the
 release keys exist in `P:\ANDROID\Tourist_credentials` since 2026-11-17 (S0010 Q1): app signing `tourist-app-signing.jks`
 alias `tourist`, SHA-256 `3D:95:92:5B:0B:58:C5:CE:D4:5B:84:33:D8:BC:18:8A:84:D5:54:30:E4:74:CE:88:22:20:30:7F:22:77:B3:7A`;
 upload `tourist-upload.jks` alias `tourist-upload`, SHA-256
@@ -36,10 +39,10 @@ was uploaded, and the console fingerprints equal these two character for charact
 | --- | --- |
 | App signing key SHA-256 | `3D:95:92:5B:0B:58:C5:CE:D4:5B:84:33:D8:BC:18:8A:84:D5:54:30:E4:74:CE:88:22:20:30:7F:22:77:B3:7A` (console, 2026-11-17, Change key > Export and upload a key from Java keystore); equal to `tourist-app-signing.jks` |
 | Upload key SHA-256 | `A9:7E:00:E7:02:59:D4:2D:83:54:B5:F8:3A:DD:30:10:C3:B0:4A:B5:99:72:37:E8:13:6B:1A:8B:7B:A3:4E:CB` (console, registered in the same save, 2026-11-17); equal to `tourist-upload.jks`; still to equal `apksigner verify --print-certs` of the uploaded store APK. The new key showed on the page only at the second reload, about 25 s after Save |
-| Foreground-service types (rule 22) | the store phone build declares `mediaPlayback` (the SOS signal, `SosService`) and `FOREGROUND_SERVICE_MEDIA_PLAYBACK` in its source manifest; App content > Foreground service permissions declares nothing and is not offered before an upload (read 2026-11-13, 2026-11-15 and 2026-11-17: "You're all caught up", ten actioned declarations); the declaration text is `PLAY_DATA_SAFETY.md` "Foreground service declaration", entered once the item surfaces after the first upload; the watch app declares no type |
+| Foreground-service types (rule 22) | the store phone build declares `mediaPlayback` (the SOS signal, `SosService`) and `FOREGROUND_SERVICE_MEDIA_PLAYBACK` in its source manifest; App content > Foreground service permissions declared `mediaPlayback` on 2026-11-17 (read back same day after `261117170` reached the phone internal testing track: `Media playback` checked, video link `https://drive.google.com/file/d/1hqC-JOmkENcxb5_LEXpl0qD6QOjvjtR_/view?usp=drivesdk`, 83 chars; no Use case / Description / Impact fields offered by the console form); the watch app declares no type |
 | Form factors (rule 12) | phone bundle to the phone tracks, watch bundle to the Wear OS tracks (`wear:internal`, `wear:production`); the Wear OS opt-in comes last: Wear OS screenshots in every listing language (uploaded 2026-11-13), a Wear OS bundle on a testing track, then "Opt-in to Wear OS and agree to the review policy" |
 | Watch review (rule 24) | proven on the store build at 192 dp and 227 dp round, mid-gesture, before the watch bundle is sent for review (S0064 owner test, S0027 P6) |
-| Internal-testing join link (rule 13) | not yet; `https://play.google.com/apps/internaltest/<track id>` of the phone and of the Wear OS internal track, written when each first release is saved |
+| Internal-testing join link (rule 13) | phone: `https://play.google.com/apps/internaltest/4700706941240387025` (recorded 2026-11-17); Wear OS: `https://play.google.com/apps/internaltest/4699010072331038576` (recorded 2026-11-17). Testers: both tracks select "License testers (auto-generated)", 1 address, the owner's account, no address typed (saved and read back 2026-11-17 on the owner's "Сначала тестеры"); after the save the phone track reads "Active", the Wear OS track still "Inactive" |
 | Review batches (rule 16) | none sent |
 | Verdicts (rule 21) | none |
 
@@ -52,14 +55,15 @@ was uploaded, and the console fingerprints equal these two character for charact
 | Foreground-service types | none: the package has no code (`android:hasCode="false"`) |
 | Form factor | Wear OS only; its bundle goes to the Wear OS tracks |
 | Icons (rule 25) | met (S0080, 2026-11-15): one capture of the real face - the store build, round `Wear_OS_XL_Round` emulator at 480 x 480, interactive mode, clock at the face's `PREVIEW_TIME`, battery unplugged, no user notifications - is the source of every icon: the store icon `docs/play/watchface/icon-512.png`, `docs/play/watchface/feature-graphic-1024x500.png`, the launcher icon `watchface/src/main/res/mipmap-*/ic_watch_face_launcher.png` and the picker preview `watchface/src/main/res/drawable/preview.png` (the capture itself); all four are re-captured and re-rendered together whenever the face changes (`tools/store/render-store-assets.ps1`) |
-| Internal-testing join link (rule 13) | not yet |
+| Internal-testing join link (rule 13) | Wear OS: `https://play.google.com/apps/internaltest/4698332067225062940` (recorded 2026-11-17). Testers: "License testers (auto-generated)", 1 address, the owner's account, no address typed; after the publish the track reads "Inactive", like the Wear OS track of `com.sza.tourist` |
 | Review batches (rule 16) | none sent; the face is its own batch by construction (rule 1) |
 | Verdicts (rule 21) | none |
 
 ## Review batches
 
-One row per **Send changes for review**, per console app: date, app, change count shown under "Changes not yet submitted
-for review", what the batch carried (versionCode per track, listings, declarations, the opt-in).
+One row per submission, per console app, from Publishing overview. Record the date, app, change count and what the batch
+carried (versionCode per track, listings, declarations and the opt-in). Include the pending Console changes that an API
+commit sends for review.
 
 | Date | App | Changes | Carried |
 | --- | --- | --- | --- |
@@ -71,11 +75,19 @@ One row per verdict: date, app, routing id, the versionCodes it names, each clai
 | Date | App | Routing id | versionCodes | Claim | Carrier |
 | --- | --- | --- | --- | --- | --- |
 
-## Read-back after each upload (rung 3)
+## Read-back after each release edit (rung 3)
 
-No Play Developer API publisher exists for this product: the owner uploads, saves and sends in the console. After each save,
-one row per track: the console's Releases page read for the versionCode it now serves (rules 12, 15) and how the change went
-to review (rule 18: `console, sent by the owner`); after approval, `tools/release/read-play-public.ps1` (rule 20).
+For API releases follow the [release runbook](../../tools/release/README.md#google-play-google-play-07) and keep the evidence
+required by `GOOGLE-PLAY` 0.4 section 8E. Record prior accepted artifact evidence, the merged-manifest delta, saved declaration
+evidence and authorization before upload. Before commit record the approved batch, app-wide review observation, app and edit
+owner, serialization, guard, mode and result. Record a rule 18 fallback refusal and the guard on the held request when used.
+
+After the edit ends, add one row per configured track and versionCode. Keep rollout status, notes languages and any dated API
+lifecycle result with the track. Record Publishing overview and Console claims separately, and prove public serving independently
+with `tools/release/read-play-public.ps1` and the served artifact. The Console rows below record the 2026-11-17 bootstrap.
 
 | Date | App | Track | versionCode | Review mode | Public page |
 | --- | --- | --- | --- | --- | --- |
+| 2026-11-17 | `com.sza.tourist` | `internal` (phone) | `261117170` (`2.61.1171.702`) | `console, saved by the owner (Not reviewed)` | - |
+| 2026-11-17 | `com.sza.tourist` | `wear:internal` | `261117176` (`2.61.1171.702`) | `console, saved and published on the owner's go "Да, Wear OS internal" (Not reviewed)`; "significantly higher" cleared with Proceed anyway (rule 7); warnings read: no testers, native code without debug symbols | - |
+| 2026-11-17 | `com.sza.tourist.watchface` | `wear:internal` | `261117170` (`2.61.1171.702`) | `console, saved and published on the owner's go "Да, все три" (Not reviewed)`; "significantly higher" cleared with Proceed anyway (rule 7), confirmed after the owner's "Нажал Proceed"; no release notes; App content read after the publish: "You're all caught up" | - |

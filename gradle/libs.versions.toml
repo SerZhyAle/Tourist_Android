@@ -56,6 +56,11 @@ androidx-wear-input = "1.1.0"
 androidx-wear-ongoing = "1.0.0"
 androidx-wear-wear = "1.3.0"
 gson = "2.10.1"
+androidx-protolayout-expression = "1.4.2"
+androidx-protolayout-material = "1.4.2"
+androidx-protolayout-protolayout = "1.4.2"
+androidx-watchface-complications-data-source-ktx = "1.3.0"
+androidx-wear-tiles = "1.6.2"
 
 [libraries]
 android-gradle-plugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
@@ -82,6 +87,11 @@ androidx-wear-compose-navigation = { group = "androidx.wear.compose", name = "co
 androidx-wear-input = { group = "androidx.wear", name = "wear-input", version.ref = "androidx-wear-input" }
 androidx-wear-ongoing = { group = "androidx.wear", name = "wear-ongoing", version.ref = "androidx-wear-ongoing" }
 androidx-wear-wear = { group = "androidx.wear", name = "wear", version.ref = "androidx-wear-wear" }
+androidx-wear-tiles = { group = "androidx.wear.tiles", name = "tiles", version.ref = "androidx-wear-tiles" }
+androidx-protolayout-protolayout = { group = "androidx.wear.protolayout", name = "protolayout", version.ref = "androidx-protolayout-protolayout" }
+androidx-protolayout-material = { group = "androidx.wear.protolayout", name = "protolayout-material", version.ref = "androidx-protolayout-material" }
+androidx-protolayout-expression = { group = "androidx.wear.protolayout", name = "protolayout-expression", version.ref = "androidx-protolayout-expression" }
+androidx-watchface-complications-data-source-ktx = { group = "androidx.wear.watchface", name = "watchface-complications-data-source-ktx", version.ref = "androidx-watchface-complications-data-source-ktx" }
 androidx-wear-remote-interactions = { group = "androidx.wear", name = "wear-remote-interactions", version.ref = "androidx-wear-remote-interactions" }
 androidx-concurrent-futures-ktx = { group = "androidx.concurrent", name = "concurrent-futures-ktx", version.ref = "androidx-concurrent-futures-ktx" }
 androidx-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "androidx-hilt-navigation-compose" }

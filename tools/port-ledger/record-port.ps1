@@ -101,7 +101,7 @@ if ($Refresh) {
     else {
         Write-Host "record-port: $sourceRel carried, $($previousHash.Substring(0, 12)) -> $($hash.Substring(0, 12))."
     }
-    # A carry is complete only with its documentation (CLAUDE.md section 2 rule 2, S0049): say what is still owed.
+    # A carry is complete only with its documentation (CLAUDE.md section 2 rule 7, S0049): say what is still owed.
     $mapped = Get-RowDocs $existing[0]
     if ($mapped.Count -gt 0) {
         Write-Host "record-port: affected help: $($mapped -join ', ') - the carry is complete only when its prose and the strings it names are updated in every shipped locale."

@@ -25,14 +25,14 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCancel"
-            style="@style/Widget.Tourist.Button.Tonal"
+            style="@style/Widget.Tourist.Button.DialogCancel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/cancel" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnOk"
-            style="@style/Widget.Tourist.Button.Filled"
+            style="@style/Widget.Tourist.Button.DialogConfirm"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/ok"

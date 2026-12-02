@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="bn" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>সহায়িকা - কাউন্টার</title>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sza-kit.css">
+<link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
+</head>
+<body class="help">
+<main class="container">
+<nav class="help-crumbs" aria-label="সহায়িকা সূচি">
+  <a href="index.html">সহায়িকা সূচি</a><span class="sep" aria-hidden="true">/</span><span>কাউন্টার</span>
+</nav>
+<header class="hero">
+  <p class="kicker">স্ক্রিন সহায়িকা</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="ট্যুরিস্ট">কাউন্টার</h1>
+  <p class="lead">পথে চলते চলते হাতে যা কিছু গুনছেন তা কাউন্টার হিসাব রাখে। প্রতিবার <b>+1</b>-এ এক ট্যাপেই গণনা হয়; স্ক্রিন ছাড়লে বা অ্যাপ বন্ধ করলেও সংখ্যাটি থেকে যায়। ড্যাশবোর্ড থেকে খুলুন: <b>কাউন্টার</b> টাইল ট্যাপ করুন, তারপর বড় কার্ডে ট্যাপ করুন।</p>
+</header>
+<figure class="shot">
+  <div class="frame">
+    <img class="on-dark" src="../en/img/counter-dark.jpg" width="540" height="768" alt="কাউন্টার স্ক্রিন: বড় অঙ্কে গণনা ও তার নিচে শুরুর সংখ্যা, -1 ও +1 বোতাম, আরও বোতাম: +3 থেকে +1000 সুইচ, শুরুর সংখ্যা ও রিসেট বোতাম এবং ইতিহাস তালিকা; উপরের ডান কোণে সহায়তা বোতাম।">
+    <img class="on-light" src="../en/img/counter-light.jpg" width="540" height="768" alt="">
+      <a class="pin" style="--x:90.04%;--y:27.86%" href="#e-value" aria-label="1, গণনা">1</a>
+      <a class="pin" style="--x:36.99%;--y:49.22%" href="#e-plus-one" aria-label="2, এক যোগ করুন">2</a>
+      <a class="pin" style="--x:13.66%;--y:49.22%" href="#e-minus-one" aria-label="3, এক বিয়োগ করুন">3</a>
+      <a class="pin" style="--x:90.04%;--y:60.03%" href="#e-extra-steps" aria-label="4, আরও বোতাম: +3 থেকে +1000">4</a>
+      <a class="pin" style="--x:19.26%;--y:69.6%" href="#e-start" aria-label="5, শুরুর সংখ্যা">5</a>
+      <a class="pin" style="--x:45.74%;--y:69.6%" href="#e-reset" aria-label="6, রিসেট">6</a>
+      <a class="pin" style="--x:90.04%;--y:82.55%" href="#e-history" aria-label="7, ইতিহাস">7</a>
+      <a class="pin" style="--x:94.12%;--y:13.74%" href="#e-help" aria-label="8, সাহায্য (F1)">8</a>
+  </div>
+  <figcaption>ডেমো বিষয়বস্তু। স্ক্রিনের সেই অংশ সম্পর্কে পড়তে একটি নম্বর নির্বাচন করুন।</figcaption>
+</figure>
+<h2>এই ক্রমে</h2>
+<ol class="order">
+  <li>গণনা <a class="ref" href="#e-value">1</a> পড়ুন: বড় সংখ্যাটি বর্তমান গণনা, নিচে রয়েছে শুরুর সংখ্যা।</li>
+  <li>গণনা ০ থেকে শুরু না হলে প্রথমে <b>শুরুর সংখ্যা</b> <a class="ref" href="#e-start">5</a> চাপুন: আপনি যে সংখ্যা লিখবেন তা সাথে সাথে বর্তমান গণনা হয়ে যায়।</li>
+  <li>প্রতিটি আইটেম গুনতে <b>+1</b> বোতাম <a class="ref" href="#e-plus-one">2</a> ট্যাপ করুন, এবং ভুল গণনা ঠিক করতে <b>-1</b> বোতাম <a class="ref" href="#e-minus-one">3</a> ট্যাপ করুন।</li>
+  <li>বড় ধাপের জন্য <b>আরও বোতাম: +3 থেকে +1000</b> <a class="ref" href="#e-extra-steps">4</a> চালু করে অতিরিক্ত বোতামগুলো ব্যবহার করুন।</li>
+  <li>একটি গণনা শেষ হলে <b>রিসেট</b> <a class="ref" href="#e-reset">6</a> চেপে নিশ্চিত করুন: ফলাফল ইতিহাসে চলে যায় এবং গণনা শুরুর সংখ্যায় ফিরে আসে।</li>
+  <li><b>ইতিহাস</b> <a class="ref" href="#e-history">7</a>-এ আগের ফলাফল দেখুন; সেখানকার <b>পরিষ্কার করুন</b> বোতাম নিশ্চিত করার পর তালিকা খালি করে দেয়।</li>
+  <li>এই পাতা আবার পড়তে <a class="ref" href="#e-help">8</a> চাপুন।</li>
+</ol>
+<h2>উপাদানসমূহ</h2>
+<div class="elements">
+  <details class="el" id="e-value">
+    <summary><span class="mk">1</span><span><span class="name">গণনা</span><span class="one">বড় অঙ্কে বর্তমান গণনা।</span></span></summary>
+    <div class="full">
+      <p>আপনার গোনা সংখ্যা দেখায়, তার নিচে শুরুর সংখ্যা এবং শেষ রিসেটের পর কিছু গুনলে কখন এই গণনা শুরু হয়েছে তা দেখায়।</p>
+      <dl class="facts">
+        <dt>কেন</dt><dd>এটিই পড়ার মূল সংখ্যা: ড্যাশবোর্ডের <b>কাউন্টার</b> টাইলও একই গণনা দেখায়।</dd>
+        <dt>পরবর্তী</dt><dd>প্রতিটি বোতামেই সাথে সাথে বদলায় এবং প্রতিটি পরিবর্তন সংরক্ষিত হয়।</dd>
+        <dt>বাতিল করা যাবে?</dt><dd>এটি কখনো ০-এর নিচে নামে না এবং ৯৯৯৯৯৯৯৯৯-এ থামে; <b>-1</b> এক কমায় এবং <b>রিসেট</b> শুরুর সংখ্যায় ফিরিয়ে আনে।</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-plus-one">
+    <summary><span class="mk">2</span><span><span class="name">এক যোগ করুন</span><span class="one">গণনায় এক যোগ করে।</span></span></summary>
+    <div class="full">
+      <p>ডান দিকের বড় বোতাম। প্রতিটি ট্যাপে গণনায় সাথে সাথে ১ যোগ হয়।</p>
+      <dl class="facts">
+        <dt>কেন</dt><dd>গোনা প্রতিটি আইটেমের জন্য ব্যবহার করুন।</dd>
+        <dt>পরবর্তী</dt><dd>সংখ্যা আপডেট ও সংরক্ষিত হয়; রিসেটের পর প্রথম ট্যাপ এই গণনা শুরু হওয়ার সময়ও রেকর্ড করে।</dd>
+        <dt>বাতিল করা যাবে?</dt><dd>এক কমাতে <b>-1</b> ট্যাপ করুন।</dd>
+      </dl>
+      <div class="note"><span class="tag">পরামর্শ</span><p>কিবোর্ড বা ডি-প্যাডে স্ক্রিন খুললে এই বোতামেই ফোকাস থাকে, তাই <kbd>Enter</kbd> চাপলে এক যোগ হয়।</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-minus-one">
+    <summary><span class="mk">3</span><span><span class="name">এক বিয়োগ করুন</span><span class="one">গণনা থেকে এক বিয়োগ করে।</span></span></summary>
+    <div class="full">
+      <p>বাম দিকের ছোট বোতাম। প্রতিটি ট্যাপে ১ বিয়োগ হয়; ০-তে এটি অনুজ্জ্বল থাকে এবং কিছু করে না, কারণ গণনা শূন্যের নিচে যায় না।</p>
+      <dl class="facts">
+        <dt>কেন</dt><dd>ভুল গণনা ঠিক করতে বা বাড়তি ট্যাপ ফিরিয়ে নিতে ব্যবহার করুন।</dd>
+        <dt>পরবর্তী</dt><dd>সংখ্যা সাথে সাথে আপডেট ও সংরক্ষিত হয়।</dd>
+        <dt>বাতিল করা যাবে?</dt><dd>ফিরিয়ে আনতে <b>+1</b> ট্যাপ করুন।</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-extra-steps">
+    <summary><span class="mk">4</span><span><span class="name">আরও বোতাম: +3 থেকে +1000</span><span class="one">বড় ধাপের বোতামগুলো দেখায়।</span></span></summary>
+    <div class="full">
+      <p>একটি সুইচ যা আরও ছয়টি বোতাম দেখায় বা লুকায় - <b>+3</b>, <b>+5</b>, <b>+10</b>, <b>+50</b>, <b>+100</b> এবং <b>+1000</b> - প্রতিটি একসাথে তত যোগ করে। এগুলো কেবল যোগ করে; বড় বিয়োগ বোতাম নেই।</p>
+      <dl class="facts">
+        <dt>কেন</dt><dd>দলে দলে গুনলে বা সংখ্যা বড় হলে ব্যবহার করুন।</dd>
+        <dt>পরবর্তী</dt><dd>সুইচের অবস্থা মনে রাখা হয়, তাই পরের বার কাউন্টার খুললেও বোতামগুলো থাকে।</dd>
+        <dt>বাতিল করা যাবে?</dt><dd>বন্ধ করলে বোতামগুলো লুকিয়ে যায় এবং কোনো সংখ্যা বদলায় না।</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-start">
+    <summary><span class="mk">5</span><span><span class="name">শুরুর সংখ্যা</span><span class="one">গণনা যে সংখ্যা থেকে শুরু হবে তা ঠিক করে।</span></span></summary>
+    <div class="full">
+      <p>০ থেকে শুরু করে সর্বোচ্চ নয় অঙ্কের পূর্ণ সংখ্যার একটি ঘরের ছোট উইন্ডো খোলে; <b>ঠিক আছে</b> গ্রহণ করে এবং <b>বাতিল করুন</b> পরিবর্তন ছাড়াই বন্ধ করে। সংখ্যাটি শুরুর সংখ্যা <b>এবং সাথে সাথেই বর্তমান গণনা</b> হয়ে যায়, আর বদলে যাওয়া গণনা ইতিহাসে সংরক্ষিত হয় না।</p>
+      <dl class="facts">
+        <dt>কেন</dt><dd>গণনা ০ থেকে শুরু না হওয়ার হলে ব্যবহার করুন, যেমন আগে লিখে রাখা সংখ্যা থেকে চালিয়ে যেতে।</dd>
+        <dt>পরবর্তী</dt><dd>বড় সংখ্যাটি সেখানে চলে যায় এবং পরে <b>রিসেট</b> সেখানেই ফিরিয়ে আনবে। ঘর ফাঁকা থাকলে <b>0 বা তার বেশি একটি পূর্ণসংখ্যা লিখুন</b> বার্তাসহ উইন্ডো খোলা থাকে।</dd>
+        <dt>বাতিল করা যাবে?</dt><dd>বাতিলের উপায় নেই, আর বদলে যাওয়া গণনা ইতিহাসে যায় না।</dd>
+      </dl>
+      <div class="note"><span class="tag">পরামর্শ</span><p>উইন্ডোটির নিজস্ব সহায়তা বোতাম রয়েছে এবং সেখানে <kbd>F1</kbd> চাপলেও এই বিবরণ খোলে।</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-reset">
+    <summary><span class="mk">6</span><span><span class="name">রিসেট</span><span class="one">এই গণনা শেষ করে পরেরটি শুরু করে।</span></span></summary>
+    <div class="full">
+      <p>শুরুর সংখ্যা উল্লেখ করে নিশ্চিত করতে বলে; <b>রিসেট</b> চাপলে শুরুর ও শেষের সময়সহ বর্তমান গণনা ইতিহাসে সংরক্ষণ করে এবং সংখ্যাটিকে শুরুর সংখ্যায় ফিরিয়ে আনে। <b>বাতিল করুন</b> সব আগের মতো রাখে।</p>
+      <dl class="facts">
+        <dt>কেন</dt><dd>একটি গণনা শেষ হয়ে নতুন একটি শুরু হলে এবং ফলাফলটি রাখতে চাইলে ব্যবহার করুন।</dd>
+        <dt>পরবর্তী</dt><dd>বড় সংখ্যাটি আবার শুরুর সংখ্যা দেখায় এবং শেষ হওয়া গণনা ইতিহাসের শীর্ষে থাকে।</dd>
+        <dt>বাতিল করা যাবে?</dt><dd>রিসেট বাতিল করা যায় না, তবে শেষ হওয়া গণনা ইতিহাসে থেকে যায়।</dd>
+      </dl>
+      <div class="note"><span class="tag">পরামর্শ</span><p>শেষ রিসেটের পর বা শুরুর সংখ্যা সেট করার পর কিছু না গুনলে রিসেট করলে ইতিহাসে কিছু যোগ হয় না।</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-history">
+    <summary><span class="mk">7</span><span><span class="name">ইতিহাস</span><span class="one">সমাপ্ত গণনাসমূহ, নতুনগুলো সবার আগে।</span></span></summary>
+    <div class="full">
+      <p><b>রিসেট</b> দিয়ে শেষ করা প্রতিটি গণনা তালিকাভুক্ত করে: কত সংখ্যা হয়েছে এবং কোন সময়ে চলেছে; কোনোটি না থাকা পর্যন্ত তালিকায় <b>এখনও কোনো সম্পন্ন গণনা নেই</b> দেখায়।</p>
+      <dl class="facts">
+        <dt>কেন</dt><dd>আগের গণনাগুলো কীভাবে শেষ হয়েছিল তা দেখতে ব্যবহার করুন।</dd>
+        <dt>পরবর্তী</dt><dd><b>পরিষ্কার করুন</b> চাপলে <b>কাউন্টারের ইতিহাস পরিষ্কার করবেন?</b> জিজ্ঞাসা করে এবং নিশ্চিত করলে সব সারি মুছে দেয়; তালিকা ফাঁকা থাকলে এটি অনুজ্জ্বল থাকে।</dd>
+        <dt>বাতিল করা যাবে?</dt><dd>মুছে ফেলা বাতিল করা যায় না এবং এটি বর্তমান গণনা বদলায় না।</dd>
+      </dl>
+      <div class="note"><span class="tag">পরামর্শ</span><p>ইতিহাসে সর্বশেষ ১০০টি গণনা থাকে; এর চেয়ে পুরনোগুলো তালিকার শেষ থেকে বাদ পড়ে।</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-help">
+    <summary><span class="mk">8</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">সাহায্য (F1)</span><span class="one">এই পাতাটি খোলে।</span></span></summary>
+    <div class="full">
+      <p>উপরের বারের ডান কোণের সহায়তা বোতাম অ্যাপ না ছেড়ে এই পাতাটি খোলে।</p>
+      <dl class="facts">
+        <dt>কেন</dt><dd>নেটওয়ার্ক ছাড়াই ছবিসহ কাউন্টারটি ব্যাখ্যা করে।</dd>
+        <dt>বাতিল করা যাবে?</dt><dd>খুললে কিছু বদলায় না; ব্যাক এটি বন্ধ করে।</dd>
+        <dt>শর্টকাট</dt><dd>সংযুক্ত কিবোর্ডে <kbd>F1</kbd> চাপলেও একই কাজ হয়।</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-watch">
+    <summary><span class="mk">9</span><span><span class="name">ঘড়ি</span> <span class="pill">ঘড়িতে</span><span class="one">ঘড়ির নিজস্ব কাউন্টার রয়েছে, যা ড্যাশবোর্ড থেকে খোলে।</span></span></summary>
+    <div class="full">
+      <p>ঘড়িতে <b>কাউন্টার</b> প্রোগ্রাম ঘড়ির ড্যাশবোর্ডের <b>কাউন্টার</b> টাইল থেকে খোলে। এতে বড় অঙ্কে গণনা, বড় <b>এক যোগ করুন</b> বোতাম ও পাশে ছোট <b>এক বিয়োগ করুন</b> বোতাম, বড় ধাপের জন্য <b>আরও ধাপ</b> সুইচ, <b>শুরুর সংখ্যা</b> ও <b>রিসেট</b> চিপ এবং নিচে সমাপ্ত গণনার <b>ইতিহাস</b> দেখায়। ঘড়ি নিজস্ব গণনা রাখে; এটি ফোনের কাউন্টারের সাথে ভাগ করা হয় না।</p>
+      <dl class="facts">
+        <dt>কেন</dt><dd>ফোন বের না করেই কব্জি থেকে মানুষ, ল্যাপ বা যেকোনো কিছু গুনতে।</dd>
+        <dt>পরবর্তী</dt><dd>গণনা সাথে সাথে বদলায় এবং প্রোগ্রাম বন্ধের পরও সংরক্ষিত থাকে। <b>রিসেট</b> ও <b>ইতিহাস পরিষ্কার করুন</b> আগে নিশ্চিতকরণ চায়। বাম প্রান্তের তীর <b>ফিরে যান</b> ড্যাশবোর্ডে ফিরিয়ে আনে, এবং ডান প্রান্তের চাঁদ বোতাম <b>স্ক্রিন বন্ধ</b> ডাবল ট্যাপ, দীর্ঘ চাপ বা ঘড়ির বোতামে জাগা পর্যন্ত স্ক্রিন অন্ধকার করে রাখে।</dd>
+        <dt>বাতিল করা যাবে?</dt><dd><b>এক বিয়োগ করুন</b> এক কমায়। রিসেট বর্তমান গণনাকে <b>ইতিহাস</b>-এ সংরক্ষণ করে; <b>ইতিহাস পরিষ্কার করুন</b> তালিকাটি স্থায়ীভাবে মুছে ফেলে।</dd>
+      </dl>
+      <div class="note"><span class="tag">পরামর্শ</span><p>ঘড়িতে কাউন্টারটি কেবল স্টোরের বাইরে ইনস্টল করা সংস্করণে থাকে, কারণ ড্যাশবোর্ড টাইল থেকেই এটি খোলে।</p></div>
+    </div>
+  </details>
+</div>
+<h2>সম্পর্কিত</h2>
+<ul class="related">
+  <li><a href="dashboard.html"><b>ট্যুরিস্ট ড্যাশবোর্ড</b><span class="pill">স্ক্রিন</span><small>শুরুর স্ক্রিন; এর <b>কাউন্টার</b> টাইল একই গণনা দেখায় এবং এখানে নিয়ে আসে।</small></a></li>
+  <li><a href="index.html"><b>সহায়িকা সূচি</b><small>ব্যাক বোতাম আপনাকে পূর্বের স্ক্রিনে ফিরিয়ে আনে।</small></a></li>
+</ul>
+<footer class="help-foot">
+  <span>ট্যুরিস্ট 2.61.1171.551, 2026-11-17 থেকে সংগৃহীত।</span>
+  <a href="index.html">সহায়িকা সূচি</a>
+</footer>
+</main>
+</body>
+</html>

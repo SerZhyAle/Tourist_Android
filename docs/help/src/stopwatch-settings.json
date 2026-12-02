@@ -52,7 +52,11 @@
         }
       },
       "related": [
-        { "help": "stopwatch", "anchor": "e-settings", "note": "The stopwatch screen and the gear button that opens this window." }
+        {
+          "help": "stopwatch",
+          "anchor": "e-settings",
+          "note": "The stopwatch screen and the gear button that opens this window."
+        }
       ]
     },
     "ru": {
@@ -106,7 +110,11 @@
         }
       },
       "related": [
-        { "help": "stopwatch", "anchor": "e-settings", "note": "Экран секундомера и кнопка с шестерёнкой, которая открывает это окно." }
+        {
+          "help": "stopwatch",
+          "anchor": "e-settings",
+          "note": "Экран секундомера и кнопка с шестерёнкой, которая открывает это окно."
+        }
       ]
     },
     "uk": {
@@ -160,7 +168,591 @@
         }
       },
       "related": [
-        { "help": "stopwatch", "anchor": "e-settings", "note": "Екран секундоміра і кнопка з шестернею, що відкриває це вікно." }
+        {
+          "help": "stopwatch",
+          "anchor": "e-settings",
+          "note": "Екран секундоміра і кнопка з шестернею, що відкриває це вікно."
+        }
+      ]
+    },
+    "ar": {
+      "summary": "المشاركون والموسيقى ومفاتيح الصوت.",
+      "lead": "تُفتح هذه النافذة من شاشة ساعة الإيقاف بزر الترس ({ui:stopwatch_action_settings}). اختر عدد الأشخاص الذين تقيس وقتهم، وهل تعمل الموسيقى، وماذا تفعل مفاتيح الصوت؛ يحفظ {ui:apply} الاختيارات، ويعيدك {ui:cancel} أو الرجوع إلى ساعة الإيقاف دون تغيير.",
+      "alt": "نافذة {ui:stopwatch_settings_title} فوق ساعة الإيقاف: الصفوف {ui:stopwatch_settings_participants} و{ui:stopwatch_settings_music} و{ui:stopwatch_settings_track} و{ui:stopwatch_settings_volume_keys}، والزران {ui:cancel} و{ui:apply}، وزر المساعدة في العنوان.",
+      "order": [
+        "اختر عدد المشاركين {e-participants}: 1 أو 2 أو 4. ابدأ بهذا لأن تقسيم شاشة ساعة الإيقاف يعتمد عليه.",
+        "شغّل {e-music} إذا أردت مقطوعة أثناء الجري، ثم افتح {e-track} واختر مقطوعة؛ اختيار مقطوعة يشغل الموسيقى تلقائياً.",
+        "حدّد وظيفة مفاتيح الصوت {e-volume-keys}: اتركها مفعّلة للبدء وتسجيل اللفة والإيقاف بأزرار الصوت، أو أطفئها لإبقاء الأزرار للتحكم بالصوت.",
+        "اضغط {ui:apply} لحفظ الاختيارات. {ui:cancel} أو الرجوع أو [[Esc]] تغلق النافذة وتبقي كل شيء كما كان."
+      ],
+      "elements": {
+        "e-participants": {
+          "one": "عدد الأشخاص المقاس وقتهم: 1 أو 2 أو 4.",
+          "what": "قائمة منسدلة بثلاثة خيارات: 1 أو 2 أو 4. تُقسّم شاشة ساعة الإيقاف بين هذا العدد من المشاركين ولكل منهم وقته ولفاته.",
+          "why": "اختر عدداً يناسب من تقيس وقتهم؛ ومع مشارك واحد تعرض الشاشة كلها توقيتاً واحداً.",
+          "next": "بعد {ui:apply} تعرض شاشة ساعة الإيقاف هذا العدد من المساحات، ومع 2 أو 4 يظهر زر للجميع معاً.",
+          "undo": "نعم، اختر رقماً آخر. تقليل العدد يخفي المشاركين فقط، وتعود أوقاتهم عند زيادته مجدداً.",
+          "tip": "المشارك المخفي لا يتوقف: من كان يعد يستمر بالعد بعيداً عن الأنظار، ولا يدخل في النتيجة إلا المشاركون الظاهرون على الشاشة."
+        },
+        "e-music": {
+          "one": "يشغل مقطوعة صوتية أثناء القياس.",
+          "what": "عند التفعيل، تتكرر المقطوعة المختارة ما دام مشارك واحد على الأقل يعد، وتتوقف عندما يتوقف الجميع.",
+          "why": "فعّلها للجري مع موسيقى، وأطفئها لقياس صامت.",
+          "next": "اختر المقطوعة من صف {ui:stopwatch_settings_track}؛ ومن دونها تبقى ساعة الإيقاف صامتة.",
+          "undo": "نعم، أطفئها مجدداً.",
+          "tip": "تعمل الموسيقى فقط ما دامت شاشة ساعة الإيقاف في المقدمة: تتوقف عند الانتقال لتطبيق آخر أو قفل الهاتف، وتستأنف عند عودتك إذا كان القياس جارياً. وأي تغيير أثناء التشغيل يُسمع عند البدء التالي."
+        },
+        "e-track": {
+          "one": "يختار الموسيقى من الهاتف.",
+          "what": "يفتح قائمة {ui:stopwatch_music_picker_title} بالملفات الصوتية على الهاتف: العنوان وتحته الفنان والمدة عند توفرهما؛ المس مقطوعة لاختيارها. ويعرض الصف المقطوعة المختارة أو {ui:stopwatch_settings_track_none}.",
+          "why": "اختر الموسيقى التي تريد سماعها أثناء الجري.",
+          "next": "لمس مقطوعة يعيدك إلى هنا ويعرض اسمها في الصف ويشغّل {ui:stopwatch_settings_music}؛ ويُحفظ الاختيار عند الضغط على {ui:apply}.",
+          "undo": "نعم، اختر مقطوعة أخرى أو أطفئ الموسيقى؛ زر الرجوع يغلق القائمة دون اختيار.",
+          "tip": "تطلب القائمة إذن الوصول إلى ملفاتك الصوتية ولا تعرض المقاطع إلا بعد سماحك. وإذا أفادت بعدم العثور على موسيقى، انسخ ملفات صوتية إلى الهاتف وافتح القائمة مجدداً."
+        },
+        "e-volume-keys": {
+          "one": "يتيح لأزرار الصوت تشغيل ساعة الإيقاف.",
+          "what": "مفعّل افتراضياً. أثناء فتح ساعة الإيقاف، رفع الصوت يبدأ أو يسجل لفة وخفضه يوقف؛ وعند إطفائه تعود الأزرار للنظام وتغير مستوى الصوت كالمعتاد.",
+          "why": "استخدمه عندما يكون ضغط الزر أسهل من لمس الشاشة؛ وأطفئه إذا فضلت إبقاء الأزرار للصوت.",
+          "next": "مع عدة مشاركين تعمل الأزرار على الأول أو على من حددته بلوحة المفاتيح. وأثناء تفعيل هذا الخيار يُضبط صوت الموسيقى من شريط التمرير على شاشة ساعة الإيقاف.",
+          "undo": "نعم، أطفئه واضغط {ui:apply}؛ وتعود الأزرار إلى النظام."
+        },
+        "e-help": {
+          "one": "يفتح هذه الصفحة.",
+          "what": "علامة الاستفهام في عنوان النافذة تفتح هذه الصفحة.",
+          "why": "تشرح النافذة مع صورة، دون مغادرة التطبيق ودون شبكة.",
+          "next": "زر الرجوع يغلق المساعدة ويعيدك إلى هذه النافذة.",
+          "shortcut": "[[F1]] على لوحة مفاتيح متصلة يؤدي المهمة نفسها."
+        }
+      },
+      "related": [
+        {
+          "help": "stopwatch",
+          "anchor": "e-settings",
+          "note": "شاشة ساعة الإيقاف وزر الترس الذي يفتح هذه النافذة."
+        }
+      ]
+    },
+    "bn": {
+      "summary": "অংশগ্রহণকারী, মিউজিক এবং ভলিউম বোতাম।",
+      "lead": "স্টপওয়াচ স্ক্রিন থেকে গিয়ার বোতাম ({ui:stopwatch_action_settings}) চাপলে এই উইন্ডো খোলে। কতজনের সময় মাপবেন, মিউজিক বাজবে কি না এবং ভলিউম বোতাম কী করবে তা বেছে নিন; {ui:apply} পছন্দ সংরক্ষণ করে, আর {ui:cancel} বা ব্যাক কোনো পরিবর্তন ছাড়াই স্টপওয়াচে ফিরিয়ে আনে।",
+      "alt": "স্টপওয়াচের উপরে {ui:stopwatch_settings_title} উইন্ডো: {ui:stopwatch_settings_participants}, {ui:stopwatch_settings_music}, {ui:stopwatch_settings_track} এবং {ui:stopwatch_settings_volume_keys} সারি, {ui:cancel} ও {ui:apply} বোতাম এবং শিরোনামে সহায়তা বোতাম।",
+      "order": [
+        "অংশগ্রহণকারীর সংখ্যা {e-participants} বেছে নিন: ১, ২ বা ৪। এটি সবার আগে করুন, কারণ স্টপওয়াচ স্ক্রিন কীভাবে ভাগ হবে তা এর উপর নির্ভর করে।",
+        "দৌড়ের সময় ট্র্যাক চাইলে {e-music} চালু করুন, তারপর {e-track} খুলে একটি ট্র্যাক ট্যাপ করুন; ট্র্যাক বাছাই করলে মিউজিক নিজেই চালু হয়ে যায়।",
+        "ভলিউম বোতাম কী করবে {e-volume-keys} তা ঠিক করুন: ভলিউম বোতামে শুরু, ল্যাপ ও থামাতে চাইলে চালু রাখুন, আর ভলিউম নিয়ন্ত্রণের জন্য রাখতে চাইলে বন্ধ করুন।",
+        "পছন্দ সংরক্ষণ করতে {ui:apply} চাপুন। {ui:cancel}, ব্যাক বা [[Esc]] উইন্ডো বন্ধ করে সব আগের মতো রাখে।"
+      ],
+      "elements": {
+        "e-participants": {
+          "one": "কতজনের সময় মাপা হচ্ছে: ১, ২ বা ৪।",
+          "what": "তিনটি বিকল্পসহ একটি ড্রপ-ডাউন তালিকা: ১, ২ বা ৪। স্টপওয়াচ স্ক্রিন ততজন অংশগ্রহণকারীর মধ্যে ভাগ হয়, প্রত্যেকের নিজস্ব সময় ও ল্যাপ থাকে।",
+          "why": "যতজন মানুষের সময় মাপতে চান ততজন বেছে নিন; একজনের ক্ষেত্রে পুরো স্ক্রিনে একটিই সময় দেখায়।",
+          "next": "{ui:apply} চাপার পর স্টপওয়াচ স্ক্রিনে ততগুলো অংশ দেখা যায়, এবং দুই বা চারজন হলে সবার জন্য একসাথে একটি বোতাম আসে।",
+          "undo": "হ্যাঁ, অন্য সংখ্যা বেছে নিন। সংখ্যা কমালে কেবল অংশগ্রহণকারীরা লুকিয়ে থাকে, বাড়ালে তাদের সময় ফিরে আসে।",
+          "tip": "লুকানো অংশগ্রহণকারী থামে না: যে গণনা করছিল সে আড়ালে গণনা চালিয়ে যায়, আর কেবল স্ক্রিনে থাকা অংশগ্রহণকারীরাই ফলাফলে যায়।"
+        },
+        "e-music": {
+          "one": "মাপ চলাকালে একটি ট্র্যাক বাজায়।",
+          "what": "চালু থাকলে অন্তত একজন অংশগ্রহণকারী গণনা করা পর্যন্ত বাছাই করা ট্র্যাকটি লুপে বাজতে থাকে এবং সবাই থামলে নীরব হয়।",
+          "why": "মিউজিকসহ দৌড়ের জন্য চালু করুন, নীরব দৌড়ের জন্য বন্ধ করুন।",
+          "next": "{ui:stopwatch_settings_track} সারিতে ট্র্যাক বেছে নিন; ট্র্যাক না থাকলে স্টপওয়াচ নীরব থাকে।",
+          "undo": "হ্যাঁ, আবার বন্ধ করে দিন।",
+          "tip": "স্টপওয়াচ স্ক্রিন সামনে থাকলেই কেবল মিউজিক বাজে: অন্য অ্যাপে গেলে বা ফোন লক করলে এটি থামে, আর মাপ চলতে থাকা অবস্থায় ফিরে এলে আবার শুরু হয়। চলার সময় করা পরিবর্তন পরের শুরুতে শোনা যায়।"
+        },
+        "e-track": {
+          "one": "ফোন থেকে মিউজিক বেছে নেয়।",
+          "what": "ফোনের অডিও ফাইলের {ui:stopwatch_music_picker_title} তালিকা খোলে: শিরোনাম, আর জানা থাকলে নিচে শিল্পী ও দৈর্ঘ্য; বাছাই করতে একটি ট্র্যাক ট্যাপ করুন। সারিটিতে বাছাই করা ট্র্যাক বা {ui:stopwatch_settings_track_none} দেখায়।",
+          "why": "দৌড়ের সময় আপনি যে মিউজিক শুনতে চান তা বেছে নিন।",
+          "next": "ট্র্যাক ট্যাপ করলে এখানে ফিরে আসে, সারিতে তার নাম দেখায় এবং {ui:stopwatch_settings_music} চালু করে; {ui:apply} চাপলে পছন্দ সংরক্ষিত হয়।",
+          "undo": "হ্যাঁ, অন্য ট্র্যাক বেছে নিন বা মিউজিক বন্ধ করুন; ব্যাক কোনো বাছাই ছাড়াই তালিকা বন্ধ করে।",
+          "tip": "তালিকাটি আপনার অডিও ফাইল দেখার অনুমতি চায় এবং অনুমতি দিলেই কেবল ট্র্যাক দেখাতে পারে। কোনো মিউজিক পাওয়া যায়নি বললে ফোনে অডিও ফাইল কপি করে তালিকাটি আবার খুলুন।"
+        },
+        "e-volume-keys": {
+          "one": "ভলিউম বোতাম দিয়ে স্টপওয়াচ চালানোর অনুমতি দেয়।",
+          "what": "ডিফল্টভাবে চালু থাকে। স্টপওয়াচ খোলা থাকাকালে ভলিউম আপ শুরু বা ল্যাপ করে এবং ভলিউম ডাউন থামায়; বন্ধ করলে বোতামগুলো সিস্টেমে ফিরে যায় ও স্বাভাবিকভাবে ভলিউম বদলায়।",
+          "why": "স্ক্রিন ছোঁয়ার চেয়ে বোতাম চাপা সহজ হলে ব্যবহার করুন; বোতামগুলো ভলিউমের জন্য রাখতে চাইলে বন্ধ করুন।",
+          "next": "একাধিক অংশগ্রহণকারী থাকলে বোতামগুলো প্রথমজনের উপর বা কিবোর্ডে নির্বাচিতজনের উপর কাজ করে। এটি চালু থাকাকালে মিউজিকের ভলিউম স্টপওয়াচ স্ক্রিনের স্লাইডার দিয়ে ঠিক করা হয়।",
+          "undo": "হ্যাঁ, এটি বন্ধ করে {ui:apply} চাপুন; বোতামগুলো সিস্টেমে ফিরে যাবে।"
+        },
+        "e-help": {
+          "one": "এই পাতাটি খোলে।",
+          "what": "উইন্ডোর শিরোনামে থাকা প্রশ্নবোধক চিহ্ন এই পাতাটি খোলে।",
+          "why": "অ্যাপ না ছেড়ে এবং নেটওয়ার্ক ছাড়াই ছবিসহ উইন্ডোটি ব্যাখ্যা করে।",
+          "next": "ব্যাক সহায়তা বন্ধ করে এই উইন্ডোতে ফিরিয়ে আনে।",
+          "shortcut": "সংযুক্ত কিবোর্ডে [[F1]] চাপলেও একই কাজ হয়।"
+        }
+      },
+      "related": [
+        {
+          "help": "stopwatch",
+          "anchor": "e-settings",
+          "note": "স্টপওয়াচ স্ক্রিন এবং যে গিয়ার বোতামটি এই উইন্ডো খোলে।"
+        }
+      ]
+    },
+    "de": {
+      "summary": "Teilnehmer, Musik und die Lautstärketasten.",
+      "lead": "Dieses Fenster öffnet sich über die Zahnrad-Schaltfläche ({ui:stopwatch_action_settings}) auf dem Stoppuhr-Bildschirm. Wählen Sie, für wie viele Personen Sie stoppen, ob Musik spielt und was die Lautstärketasten tun; {ui:apply} übernimmt die Wahl, {ui:cancel} oder Zurück kehrt unverändert zur Stoppuhr zurück.",
+      "alt": "Das Fenster {ui:stopwatch_settings_title} über der Stoppuhr: die Zeilen {ui:stopwatch_settings_participants}, {ui:stopwatch_settings_music}, {ui:stopwatch_settings_track} und {ui:stopwatch_settings_volume_keys}, die Schaltflächen {ui:cancel} und {ui:apply} sowie die Hilfe-Schaltfläche im Titel.",
+      "order": [
+        "Wählen Sie die Teilnehmerzahl {e-participants}: 1, 2 oder 4. Tun Sie das zuerst, denn danach teilt sich der Stoppuhr-Bildschirm auf.",
+        "Schalten Sie {e-music} ein, wenn beim Lauf Musik spielen soll, öffnen Sie dann {e-track} und tippen Sie auf einen Titel; die Titelwahl aktiviert die Musik von selbst.",
+        "Legen Sie fest, was die Lautstärketasten tun {e-volume-keys}: Lassen Sie die Option an für Start, Runde und Stopp per Lautstärketasten, oder aus, um damit die Lautstärke zu regeln.",
+        "Tippen Sie auf {ui:apply}, um die Auswahl zu übernehmen. {ui:cancel}, Zurück oder [[Esc]] schließen das Fenster ohne Änderung."
+      ],
+      "elements": {
+        "e-participants": {
+          "one": "Für wie viele Personen gestoppt wird: 1, 2 oder 4.",
+          "what": "Eine Auswahlliste mit drei Optionen: 1, 2 oder 4. Der Stoppuhr-Bildschirm wird zwischen so vielen Teilnehmern mit eigener Zeit und eigenen Runden aufgeteilt.",
+          "why": "Wählen Sie so viele Teilnehmer, wie Sie Personen messen; bei einem zeigt der ganze Bildschirm eine einzige Zeit.",
+          "next": "Nach {ui:apply} erscheinen entsprechend viele Bereiche und bei zwei oder vier eine Schaltfläche für alle zusammen.",
+          "undo": "Ja, wählen Sie eine andere Zahl. Eine kleinere Zahl blendet Teilnehmer nur aus; beim Erhöhen kehren ihre Zeiten zurück.",
+          "tip": "Ein ausgeblendeter Teilnehmer wird nicht gestoppt: Lief er, zählt er verdeckt weiter, doch nur sichtbare Teilnehmer gehen ins Ergebnis ein."
+        },
+        "e-music": {
+          "one": "Spielt einen Titel, solange eine Messung läuft.",
+          "what": "Ist dies aktiv, läuft der gewählte Titel in Dauerschleife, solange mindestens ein Teilnehmer zählt, und verstummt, wenn alle gestoppt sind.",
+          "why": "Einschalten für einen Lauf mit Musik, ausschalten für einen stillen Lauf.",
+          "next": "Wählen Sie den Titel in der Zeile {ui:stopwatch_settings_track}; ohne Titel bleibt die Stoppuhr stumm.",
+          "undo": "Ja, einfach wieder ausschalten.",
+          "tip": "Die Musik spielt nur, solange der Stoppuhr-Bildschirm im Vordergrund ist: Sie stoppt beim App-Wechsel oder Sperren und setzt bei Rückkehr während einer Messung wieder ein. Eine Änderung während des Laufs wirkt ab dem nächsten Start."
+        },
+        "e-track": {
+          "one": "Wählt die Musik vom Telefon.",
+          "what": "Öffnet die Liste {ui:stopwatch_music_picker_title} mit den Audiodateien auf dem Telefon: Titel sowie sofern bekannt Interpret und Dauer; tippen Sie auf einen Titel. Die Zeile zeigt den gewählten Titel oder {ui:stopwatch_settings_track_none}.",
+          "why": "Wählen Sie die Musik, die Sie beim Lauf hören möchten.",
+          "next": "Ein Tipp auf einen Titel kehrt hierher zurück, zeigt den Namen in der Zeile und aktiviert {ui:stopwatch_settings_music}; {ui:apply} speichert die Wahl.",
+          "undo": "Ja, wählen Sie einen anderen Titel oder schalten Sie die Musik aus; Zurück schließt die Liste ohne Auswahl.",
+          "tip": "Die Liste fragt nach Zugriff auf Ihre Audiodateien und kann erst nach Freigabe Titel anzeigen. Meldet sie keine gefundene Musik, kopieren Sie Audiodateien aufs Telefon und öffnen Sie die Liste erneut."
+        },
+        "e-volume-keys": {
+          "one": "Lässt die Lautstärketasten die Stoppuhr steuern.",
+          "what": "Standardmäßig aktiv. Bei geöffneter Stoppuhr startet Lauter oder nimmt eine Runde und Leiser stoppt; ausgeschaltet steuern die Tasten wieder wie gewohnt die Systemlautstärke.",
+          "why": "Praktisch, wenn Tastendruck leichter ist als Tippen auf den Bildschirm; ausschalten, wenn die Tasten für die Lautstärke bleiben sollen.",
+          "next": "Bei mehreren Teilnehmern wirken die Tasten auf den ersten oder auf den per Tastatur gewählten. Solange dies aktiv ist, regelt der Schieberegler auf dem Stoppuhr-Bildschirm die Musiklautstärke.",
+          "undo": "Ja, ausschalten und {ui:apply} tippen; die Tasten kehren zum System zurück."
+        },
+        "e-help": {
+          "one": "Öffnet diese Seite.",
+          "what": "Das Fragezeichen in der Titelleiste des Fensters öffnet diese Seite.",
+          "why": "Sie erklärt das Fenster mit einer Abbildung, innerhalb der App und ohne Netzwerk.",
+          "next": "Zurück schließt die Hilfe und kehrt zu diesem Fenster zurück.",
+          "shortcut": "[[F1]] auf einer angeschlossenen Tastatur bewirkt dasselbe."
+        }
+      },
+      "related": [
+        {
+          "help": "stopwatch",
+          "anchor": "e-settings",
+          "note": "Der Stoppuhr-Bildschirm und die Zahnrad-Schaltfläche, die dieses Fenster öffnet."
+        }
+      ]
+    },
+    "es": {
+      "summary": "Participantes, música y teclas de volumen.",
+      "lead": "Esta ventana se abre desde la pantalla del cronómetro con el botón de engranaje ({ui:stopwatch_action_settings}). Elige cuántas personas cronometras, si suena música y qué hacen las teclas de volumen; {ui:apply} guarda los cambios y {ui:cancel} o Atrás vuelve al cronómetro sin cambios.",
+      "alt": "La ventana {ui:stopwatch_settings_title} sobre el cronómetro: las filas {ui:stopwatch_settings_participants}, {ui:stopwatch_settings_music}, {ui:stopwatch_settings_track} y {ui:stopwatch_settings_volume_keys}, los botones {ui:cancel} y {ui:apply} y el botón de ayuda en el título.",
+      "order": [
+        "Elige el número de participantes {e-participants}: 1, 2 o 4. Hazlo primero, porque decide cómo se divide la pantalla del cronómetro.",
+        "Activa {e-music} si quieres música durante la carrera, luego abre {e-track} y toca una pista; elegir una pista activa la música por sí sola.",
+        "Decide qué hacen las teclas de volumen {e-volume-keys}: déjalo activado para iniciar, marcar vuelta y parar con los botones de volumen, o desactívalo para reservarlos para el volumen.",
+        "Pulsa {ui:apply} para guardar los cambios. {ui:cancel}, Atrás o [[Esc]] cierran la ventana y dejan todo como estaba."
+      ],
+      "elements": {
+        "e-participants": {
+          "one": "Cuántas personas se cronometran: 1, 2 o 4.",
+          "what": "Una lista desplegable con tres opciones: 1, 2 o 4. La pantalla del cronómetro se divide entre ese número de participantes, cada uno con su tiempo y sus vueltas.",
+          "why": "Elige tantos participantes como personas midas; con uno, toda la pantalla muestra un único tiempo.",
+          "next": "Tras {ui:apply} la pantalla del cronómetro muestra esa cantidad de áreas, y con dos o cuatro aparece un botón para todos a la vez.",
+          "undo": "Sí, elige otro número. Bajarlo solo oculta participantes, y sus tiempos vuelven cuando lo subes de nuevo.",
+          "tip": "Un participante oculto no se detiene: si estaba contando sigue contando fuera de vista, y solo los participantes visibles pasan al resultado."
+        },
+        "e-music": {
+          "one": "Reproduce una pista mientras corre la medición.",
+          "what": "Cuando está activada, la pista elegida suena en bucle mientras al menos un participante esté contando, y se detiene cuando todos paran.",
+          "why": "Actívala si quieres correr con música, desactívala para hacerlo en silencio.",
+          "next": "Elige la pista en la fila {ui:stopwatch_settings_track}; sin ninguna el cronómetro queda en silencio.",
+          "undo": "Sí, vuelve a desactivarla.",
+          "tip": "La música suena solo mientras la pantalla del cronómetro está delante: se para al cambiar de app o bloquear el teléfono y se reanuda al volver si sigue contando. Un cambio hecho en marcha se oye a partir del siguiente inicio."
+        },
+        "e-track": {
+          "one": "Elige la música desde el teléfono.",
+          "what": "Abre la lista {ui:stopwatch_music_picker_title} con los archivos de audio del teléfono: el título, con artista y duración debajo si constan; toca una pista para elegirla. La fila muestra la pista elegida o {ui:stopwatch_settings_track_none}.",
+          "why": "Elige la música que quieres escuchar durante la sesión.",
+          "next": "Al tocar una pista vuelves aquí, se muestra su nombre en la fila y se activa {ui:stopwatch_settings_music}; la elección se guarda al pulsar {ui:apply}.",
+          "undo": "Sí, elige otra pista o desactiva la música; Atrás cierra la lista sin elegir.",
+          "tip": "La lista pide acceso a tus archivos de audio y solo puede mostrar pistas cuando lo concedes. Si indica que no se encontró música, copia archivos de audio al teléfono y vuelve a abrir la lista."
+        },
+        "e-volume-keys": {
+          "one": "Permite que los botones de volumen controlen el cronómetro.",
+          "what": "Activado por defecto. Con el cronómetro abierto, subir volumen inicia o marca vuelta y bajar volumen detiene; desactivado, los botones vuelven al sistema y ajustan el volumen normal.",
+          "why": "Úsalo cuando pulsar un botón sea más cómodo que tocar la pantalla; desactívalo si prefieres conservarlos para el volumen.",
+          "next": "Con varios participantes los botones actúan sobre el primero o sobre el seleccionado con teclado. Mientras esté activado, el volumen de la música se ajusta con el deslizador en la pantalla del cronómetro.",
+          "undo": "Sí, desactívalo y pulsa {ui:apply}; los botones vuelven al sistema."
+        },
+        "e-help": {
+          "one": "Abre esta página.",
+          "what": "El signo de interrogación en el título de la ventana abre esta página.",
+          "why": "Explica la ventana con una imagen, sin salir de la app y sin red.",
+          "next": "Atrás cierra la ayuda y vuelve a esta ventana.",
+          "shortcut": "[[F1]] en un teclado conectado hace lo mismo."
+        }
+      },
+      "related": [
+        {
+          "help": "stopwatch",
+          "anchor": "e-settings",
+          "note": "La pantalla del cronómetro y el botón de engranaje que abre esta ventana."
+        }
+      ]
+    },
+    "fr": {
+      "summary": "Participants, musique et touches de volume.",
+      "lead": "Cette fenêtre s'ouvre depuis l'écran du chronomètre via le bouton engrenage ({ui:stopwatch_action_settings}). Choisissez combien de personnes chronométrer, si la musique joue et le rôle des touches de volume ; {ui:apply} conserve vos choix et {ui:cancel} ou Retour revient au chronomètre sans rien changer.",
+      "alt": "La fenêtre {ui:stopwatch_settings_title} au-dessus du chronomètre : les lignes {ui:stopwatch_settings_participants}, {ui:stopwatch_settings_music}, {ui:stopwatch_settings_track} et {ui:stopwatch_settings_volume_keys}, les boutons {ui:cancel} et {ui:apply} et le bouton d'aide dans le titre.",
+      "order": [
+        "Choisissez le nombre de participants {e-participants} : 1, 2 ou 4. Faites-le d'abord car cela détermine le découpage de l'écran du chronomètre.",
+        "Activez {e-music} si vous voulez une piste pendant la course, puis ouvrez {e-track} et touchez un morceau ; choisir un morceau active automatiquement la musique.",
+        "Décidez du rôle des touches de volume {e-volume-keys} : laissez activé pour démarrer, noter un tour et arrêter avec le volume, ou désactivez pour garder les touches pour le volume.",
+        "Appuyez sur {ui:apply} pour valider. {ui:cancel}, Retour ou [[Esc]] ferment la fenêtre et laissent tout en l'état."
+      ],
+      "elements": {
+        "e-participants": {
+          "one": "Nombre de personnes chronométrées : 1, 2 ou 4.",
+          "what": "Une liste déroulante à trois choix : 1, 2 ou 4. L'écran du chronomètre est partagé entre ce nombre de participants, chacun avec son temps et ses tours.",
+          "why": "Choisissez autant de participants que de personnes mesurées ; avec un seul, tout l'écran affiche un unique chrono.",
+          "next": "Après {ui:apply}, l'écran du chronomètre affiche ce nombre de zones, et avec deux ou quatre apparaît un bouton pour tout le monde.",
+          "undo": "Oui, choisissez un autre nombre. Le réduire masque seulement les participants, et leurs temps reviennent si vous le réaugmentez.",
+          "tip": "Un participant masqué n'est pas arrêté : s'il comptait, il continue hors écran, mais seuls les participants affichés entrent dans le résultat."
+        },
+        "e-music": {
+          "one": "Joue une piste tant qu'une mesure est en cours.",
+          "what": "Lorsque activée, la piste choisie tourne en boucle tant qu'au moins un participant compte, et s'arrête quand tous sont arrêtés.",
+          "why": "Activez pour courir en musique, désactivez pour rester en silence.",
+          "next": "Choisissez la piste dans la ligne {ui:stopwatch_settings_track} ; sans piste le chronomètre reste silencieux.",
+          "undo": "Oui, désactivez-la de nouveau.",
+          "tip": "La musique joue uniquement tant que l'écran du chronomètre est au premier plan : elle s'arrête si vous changez d'app ou verrouillez le téléphone et reprend au retour si le chrono tourne. Un changement en cours de session s'entend au démarrage suivant."
+        },
+        "e-track": {
+          "one": "Choisit la musique sur le téléphone.",
+          "what": "Ouvre la liste {ui:stopwatch_music_picker_title} des fichiers audio du téléphone : le titre, avec artiste et durée dessous s'ils sont connus ; touchez une piste pour la choisir. La ligne affiche la piste choisie ou {ui:stopwatch_settings_track_none}.",
+          "why": "Choisissez la musique à écouter pendant la course.",
+          "next": "Toucher une piste ramène ici, affiche son nom dans la ligne et active {ui:stopwatch_settings_music} ; le choix est conservé quand vous appuyez sur {ui:apply}.",
+          "undo": "Oui, choisissez une autre piste ou coupez la musique ; Retour ferme la liste sans choisir.",
+          "tip": "La liste demande l'accès à vos fichiers audio et ne peut afficher les pistes qu'une fois l'accès accordé. Si elle indique qu'aucune musique n'a été trouvée, copiez des fichiers audio sur le téléphone et rouvrez la liste."
+        },
+        "e-volume-keys": {
+          "one": "Permet aux touches de volume de piloter le chronomètre.",
+          "what": "Activé par défaut. Tant que le chronomètre est ouvert, volume haut démarre ou marque un tour et volume bas arrête ; désactivé, les touches reviennent au système pour régler le volume normalement.",
+          "why": "Pratique quand appuyer sur un bouton est plus simple que toucher l'écran ; désactivez si vous préférez garder ces touches pour le son.",
+          "next": "Avec plusieurs participants, les touches agissent sur le premier ou sur celui sélectionné au clavier. Tant que cette option est active, le volume musical se règle avec le curseur sur l'écran du chronomètre.",
+          "undo": "Oui, désactivez et appuyez sur {ui:apply} ; les touches reviennent au système."
+        },
+        "e-help": {
+          "one": "Ouvre cette page.",
+          "what": "Le point d'interrogation dans le titre de la fenêtre ouvre cette page.",
+          "why": "Elle explique la fenêtre avec une image, sans quitter l'application et sans réseau.",
+          "next": "Retour ferme l'aide et revient à cette fenêtre.",
+          "shortcut": "[[F1]] sur un clavier connecté fait de même."
+        }
+      },
+      "related": [
+        {
+          "help": "stopwatch",
+          "anchor": "e-settings",
+          "note": "L'écran du chronomètre et le bouton engrenage qui ouvre cette fenêtre."
+        }
+      ]
+    },
+    "hi": {
+      "summary": "प्रतिभागी, संगीत और वॉल्यूम कुंजियां।",
+      "lead": "यह विंडो स्टॉपवॉच स्क्रीन से गियर बटन ({ui:stopwatch_action_settings}) द्वारा खुलती है। चुनें कि आप कितने लोगों का समय मापते हैं, संगीत बजे या नहीं और वॉल्यूम कुंजियां क्या करें; {ui:apply} विकल्प सहेजता है, और {ui:cancel} या बैक बिना बदलाव किए स्टॉपवॉच पर लौट आता है।",
+      "alt": "स्टॉपवॉच के ऊपर {ui:stopwatch_settings_title} विंडो: {ui:stopwatch_settings_participants}, {ui:stopwatch_settings_music}, {ui:stopwatch_settings_track} और {ui:stopwatch_settings_volume_keys} पंक्तियां, {ui:cancel} और {ui:apply} बटन तथा शीर्षक में सहायता बटन।",
+      "order": [
+        "प्रतिभागियों की संख्या {e-participants} चुनें: 1, 2 या 4। यह सबसे पहले करें क्योंकि इसी से तय होता है कि स्टॉपवॉच स्क्रीन कैसे बंटेगी।",
+        "दौड़ के दौरान ट्रैक चाहें तो {e-music} चालू करें, फिर {e-track} खोलकर ट्रैक चुनें; ट्रैक चुनते ही संगीत अपने आप चालू हो जाता है।",
+        "तय करें कि वॉल्यूम कुंजियां {e-volume-keys} क्या करें: वॉल्यूम बटन से स्टार्ट, लैप और स्टॉप करने के लिए इसे चालू रखें, या वॉल्यूम बदलने के लिए बंद कर दें।",
+        "विकल्प सहेजने के लिए {ui:apply} दबाएं। {ui:cancel}, बैक या [[Esc]] विंडो बंद कर सब कुछ वैसा ही रखते हैं।"
+      ],
+      "elements": {
+        "e-participants": {
+          "one": "कितने लोगों का समय मापा जाता है: 1, 2 या 4।",
+          "what": "तीन विकल्पों वाली ड्रॉप-डाउन सूची: 1, 2 या 4। स्टॉपवॉच स्क्रीन उतने ही प्रतिभागियों में बंट जाती है, प्रत्येक का अपना समय और लैप होते हैं।",
+          "why": "जितने लोगों को मापना हो उतने प्रतिभागी चुनें; एक के साथ पूरी स्क्रीन एक ही समय दिखाती है।",
+          "next": "{ui:apply} के बाद स्टॉपवॉच स्क्रीन पर उतने ही हिस्से दिखते हैं, और दो या चार होने पर सबके लिए एक साथ वाला बटन भी आता है।",
+          "undo": "हां, कोई दूसरी संख्या चुनें। संख्या घटाने से प्रतिभागी केवल छिपते हैं, और दोबारा बढ़ाने पर उनके समय वापस आ जाते हैं।",
+          "tip": "छिपा हुआ प्रतिभागी रुकता नहीं है: जो गिन रहा था वह छिपे रहते हुए भी गिनता रहता है, और परिणाम में केवल स्क्रीन पर दिखने वाले प्रतिभागी जाते हैं।"
+        },
+        "e-music": {
+          "one": "माप चलने के दौरान ट्रैक चलाता है।",
+          "what": "चालू रहने पर, जब तक कम से कम एक प्रतिभागी गिन रहा हो तब तक चुना गया ट्रैक लूप में बजता है, और सबके रुकने पर बंद हो जाता है।",
+          "why": "संगीत के साथ दौड़ के लिए चालू करें, शांत दौड़ के लिए बंद करें।",
+          "next": "{ui:stopwatch_settings_track} पंक्ति में ट्रैक चुनें; ट्रैक के बिना स्टॉपवॉच शांत रहती है।",
+          "undo": "हां, इसे फिर से बंद करें।",
+          "tip": "संगीत तभी बजता है जब स्टॉपवॉच स्क्रीन सामने हो: दूसरे ऐप पर जाने या फ़ोन लॉक करने पर यह रुकता है और माप जारी रहने पर वापस आने पर फिर शुरू होता है। चलते समय किया गया बदलाव अगली शुरुआत से सुनाई देता है।"
+        },
+        "e-track": {
+          "one": "फ़ोन से संगीत चुनता है।",
+          "what": "फ़ोन की ऑडियो फ़ाइलों की {ui:stopwatch_music_picker_title} सूची खोलता है: शीर्षक, और ज्ञात होने पर नीचे कलाकार व अवधि; चुनने के लिए ट्रैक पर टैप करें। पंक्ति में चुना गया ट्रैक या {ui:stopwatch_settings_track_none} दिखता है।",
+          "why": "वह संगीत चुनें जिसे आप दौड़ के दौरान सुनना चाहते हैं।",
+          "next": "ट्रैक पर टैप करने से आप यहां लौटते हैं, पंक्ति में नाम दिखता है और {ui:stopwatch_settings_music} चालू हो जाता है; {ui:apply} दबाने पर चुनाव सहेजा जाता है।",
+          "undo": "हां, दूसरा ट्रैक चुनें या संगीत बंद करें; बैक बिना चुने सूची बंद करता है।",
+          "tip": "सूची आपकी ऑडियो फ़ाइलों तक पहुंच मांगती है और अनुमति मिलने के बाद ही ट्रैक दिखा सकती है। यदि वह बताए कि कोई संगीत नहीं मिला, तो फ़ोन में ऑडियो फ़ाइलें कॉपी करें और सूची फिर खोलें।"
+        },
+        "e-volume-keys": {
+          "one": "वॉल्यूम बटनों से स्टॉपवॉच चलाने देता है।",
+          "what": "डिफ़ॉल्ट रूप से चालू। स्टॉपवॉच खुले रहने पर वॉल्यूम अप स्टार्ट या लैप करता है और वॉल्यूम डाउन रोकता है; बंद करने पर बटन सिस्टम को लौट जाते हैं और सामान्य रूप से वॉल्यूम बदलते हैं।",
+          "why": "जब स्क्रीन छूने की बजाय बटन दबाना आसान हो तब उपयोग करें; यदि आप बटनों को वॉल्यूम के लिए रखना चाहें तो बंद करें।",
+          "next": "कई प्रतिभागियों होने पर बटन पहले प्रतिभागी या कीबोर्ड से चुने गए प्रतिभागी पर काम करते हैं। इसके चालू रहने पर संगीत का वॉल्यूम स्टॉपवॉच स्क्रीन के स्लाइडर से सेट किया जाता है।",
+          "undo": "हां, इसे बंद करें और {ui:apply} दबाएं; बटन सिस्टम को लौट जाते हैं।"
+        },
+        "e-help": {
+          "one": "यह पृष्ठ खोलता है।",
+          "what": "विंडो के शीर्षक में प्रश्नचिह्न यह पृष्ठ खोलता है।",
+          "why": "यह ऐप छोड़े बिना और बिना नेटवर्क के चित्र के साथ विंडो समझाता है।",
+          "next": "बैक सहायता बंद कर इस विंडो पर लौट आता है।",
+          "shortcut": "जुड़े हुए कीबोर्ड पर [[F1]] भी यही काम करता है।"
+        }
+      },
+      "related": [
+        {
+          "help": "stopwatch",
+          "anchor": "e-settings",
+          "note": "स्टॉपवॉच स्क्रीन और वह गियर बटन जो यह विंडो खोलता है।"
+        }
+      ]
+    },
+    "it": {
+      "summary": "Partecipanti, musica e tasti del volume.",
+      "lead": "Questa finestra si apre dalla schermata del cronometro con il pulsante a ingranaggio ({ui:stopwatch_action_settings}). Scegli quante persone cronometrare, se riprodurre musica e cosa fanno i tasti volume; {ui:apply} salva le scelte, mentre {ui:cancel} o Indietro riporta al cronometro senza modifiche.",
+      "alt": "La finestra {ui:stopwatch_settings_title} sopra il cronometro: le righe {ui:stopwatch_settings_participants}, {ui:stopwatch_settings_music}, {ui:stopwatch_settings_track} e {ui:stopwatch_settings_volume_keys}, i pulsanti {ui:cancel} e {ui:apply} e il pulsante di guida nel titolo.",
+      "order": [
+        "Scegli il numero di partecipanti {e-participants}: 1, 2 o 4. Fallo per primo, perché decide come viene divisa la schermata del cronometro.",
+        "Attiva {e-music} se vuoi una traccia durante la prova, poi apri {e-track} e tocca un brano; scegliere un brano attiva da sé la musica.",
+        "Decidi cosa fanno i tasti volume {e-volume-keys}: lascia attivo per avviare, segnare giri e fermare con i tasti volume, o disattiva per mantenerli per il volume.",
+        "Premi {ui:apply} per salvare le scelte. {ui:cancel}, Indietro o [[Esc]] chiudono la finestra lasciando tutto com'era."
+      ],
+      "elements": {
+        "e-participants": {
+          "one": "Quante persone vengono cronometrate: 1, 2 o 4.",
+          "what": "Un elenco a discesa con tre opzioni: 1, 2 o 4. La schermata del cronometro si divide tra altrettanti partecipanti, ciascuno con il proprio tempo e i propri giri.",
+          "why": "Scegli tanti partecipanti quante sono le persone da misurare; con uno, l'intero schermo mostra un solo tempo.",
+          "next": "Dopo {ui:apply} la schermata del cronometro mostra altrettante aree, e con due o quattro compare il pulsante per tutti insieme.",
+          "undo": "Sì, scegli un altro numero. Ridurlo nasconde soltanto i partecipanti, e i loro tempi tornano se lo aumenti di nuovo.",
+          "tip": "Un partecipante nascosto non si ferma: chi stava contando continua fuori vista, e solo i partecipanti sullo schermo entrano nel risultato."
+        },
+        "e-music": {
+          "one": "Riproduce una traccia mentre la misurazione è attiva.",
+          "what": "Quando è attiva, la traccia scelta suona in loop finché almeno un partecipante sta contando, e tace quando tutti sono fermi.",
+          "why": "Attivala per una sessione con musica, disattivala per restare in silenzio.",
+          "next": "Scegli il brano nella riga {ui:stopwatch_settings_track}; senza brano il cronometro resta silenzioso.",
+          "undo": "Sì, disattivala di nuovo.",
+          "tip": "La musica suona solo mentre la schermata del cronometro è in primo piano: si ferma quando passi a un'altra app o blocchi il telefono, e riprende al ritorno se la misurazione è in corso. Una modifica fatta durante la prova si sente dal prossimo avvio."
+        },
+        "e-track": {
+          "one": "Sceglie la musica dal telefono.",
+          "what": "Apre l'elenco {ui:stopwatch_music_picker_title} dei file audio sul telefono: titolo, con artista e durata sotto se noti; tocca un brano per sceglierlo. La riga mostra il brano scelto oppure {ui:stopwatch_settings_track_none}.",
+          "why": "Scegli la musica che vuoi ascoltare durante la sessione.",
+          "next": "Toccando un brano si torna qui, il suo nome appare nella riga e {ui:stopwatch_settings_music} si attiva; la scelta è salvata premendo {ui:apply}.",
+          "undo": "Sì, scegli un altro brano o disattiva la musica; Indietro chiude l'elenco senza scegliere.",
+          "tip": "L'elenco chiede l'accesso ai tuoi file audio e può mostrare i brani solo dopo l'autorizzazione. Se segnala che non è stata trovata musica, copia file audio sul telefono e riapri l'elenco."
+        },
+        "e-volume-keys": {
+          "one": "Permette ai tasti del volume di comandare il cronometro.",
+          "what": "Attivo per impostazione predefinita. Mentre il cronometro è aperto, volume su avvia o segna il giro e volume giù ferma; disattivato, i tasti tornano al sistema e regolano il volume come di consueto.",
+          "why": "Usalo quando premere un tasto è più comodo che toccare lo schermo; disattivalo se preferisci tenere i tasti per il volume.",
+          "next": "Con più partecipanti i tasti agiscono sul primo o su quello selezionato con la tastiera. Finché è attivo, il volume della musica si regola col cursore sullo schermo del cronometro.",
+          "undo": "Sì, disattivalo e premi {ui:apply}; i tasti tornano al sistema."
+        },
+        "e-help": {
+          "one": "Apre questa pagina.",
+          "what": "Il punto interrogativo nel titolo della finestra apre questa pagina.",
+          "why": "Spiega la finestra con un'immagine, senza uscire dall'app e senza rete.",
+          "next": "Indietro chiude la guida e riporta a questa finestra.",
+          "shortcut": "[[F1]] su una tastiera collegata fa lo stesso."
+        }
+      },
+      "related": [
+        {
+          "help": "stopwatch",
+          "anchor": "e-settings",
+          "note": "La schermata del cronometro e il pulsante a ingranaggio che apre questa finestra."
+        }
+      ]
+    },
+    "pt": {
+      "summary": "Participantes, música e teclas de volume.",
+      "lead": "Esta janela abre pela tela do cronômetro com o botão de engrenagem ({ui:stopwatch_action_settings}). Escolha quantas pessoas cronometrar, se há música e o que fazem as teclas de volume; {ui:apply} mantém as escolhas e {ui:cancel} ou Voltar retorna ao cronômetro sem alterações.",
+      "alt": "A janela {ui:stopwatch_settings_title} sobre o cronômetro: as linhas {ui:stopwatch_settings_participants}, {ui:stopwatch_settings_music}, {ui:stopwatch_settings_track} e {ui:stopwatch_settings_volume_keys}, os botões {ui:cancel} e {ui:apply} e o botão de ajuda no título.",
+      "order": [
+        "Escolha o número de participantes {e-participants}: 1, 2 ou 4. Faça isso primeiro, pois define como a tela do cronômetro é dividida.",
+        "Ligue {e-music} se quiser uma faixa durante a atividade, depois abra {e-track} e toque em uma faixa; escolher uma faixa liga a música por conta própria.",
+        "Decida o que fazem as teclas de volume {e-volume-keys}: deixe ligado para iniciar, marcar volta e parar com os botões de volume, ou desligue para mantê-los para o volume.",
+        "Toque em {ui:apply} para salvar as escolhas. {ui:cancel}, Voltar ou [[Esc]] fecham a janela e deixam tudo como estava."
+      ],
+      "elements": {
+        "e-participants": {
+          "one": "Quantas pessoas são cronometradas: 1, 2 ou 4.",
+          "what": "Uma lista suspensa com três opções: 1, 2 ou 4. A tela do cronômetro é dividida entre esse número de participantes, cada um com seu tempo e suas voltas.",
+          "why": "Escolha tantos participantes quanto pessoas houver para cronometrar; com um, toda a tela exibe um único tempo.",
+          "next": "Após {ui:apply} a tela do cronômetro exibe essa quantidade de áreas, e com dois ou quatro surge um botão para todos juntos.",
+          "undo": "Sim, escolha outro número. Reduzir apenas oculta participantes, e seus tempos voltam quando você aumenta de novo.",
+          "tip": "Um participante oculto não é parado: quem estava contando continua contando fora da tela, e apenas os participantes na tela entram no resultado."
+        },
+        "e-music": {
+          "one": "Reproduz uma faixa enquanto uma medição está ativa.",
+          "what": "Quando ligado, a faixa escolhida toca em repetição enquanto pelo menos um participante estiver contando, e silencia quando todos estiverem parados.",
+          "why": "Ligue para uma corrida com música, desligue para uma silenciosa.",
+          "next": "Escolha a faixa na linha {ui:stopwatch_settings_track}; sem uma faixa o cronômetro fica em silêncio.",
+          "undo": "Sim, desligue novamente.",
+          "tip": "A música toca apenas enquanto a tela do cronômetro está em primeiro plano: para quando você troca de app ou bloqueia o telefone e recomeça ao voltar se uma medição estiver em andamento. Uma alteração feita durante o uso só vale a partir do próximo início."
+        },
+        "e-track": {
+          "one": "Escolhe a música do telefone.",
+          "what": "Abre a lista {ui:stopwatch_music_picker_title} com os arquivos de áudio no telefone: o título, com artista e duração abaixo quando conhecidos; toque em uma faixa para escolher. A linha mostra a faixa escolhida ou {ui:stopwatch_settings_track_none}.",
+          "why": "Escolha a música que deseja ouvir durante a corrida.",
+          "next": "Tocar em uma faixa retorna para cá, mostra o nome dela na linha e liga {ui:stopwatch_settings_music}; a escolha é mantida ao pressionar {ui:apply}.",
+          "undo": "Sim, escolha outra faixa ou desligue a música; Voltar fecha a lista sem escolher.",
+          "tip": "A lista pede acesso aos seus arquivos de áudio e só mostra faixas depois que você permite. Se avisar que nenhuma música foi encontrada, copie arquivos de áudio para o telefone e abra a lista novamente."
+        },
+        "e-volume-keys": {
+          "one": "Permite que os botões de volume operem o cronômetro.",
+          "what": "Ligado por padrão. Enquanto o cronômetro está aberto, aumentar volume inicia ou marca volta e diminuir volume para; desligado, os botões voltam ao sistema e ajustam o volume normalmente.",
+          "why": "Use quando apertar um botão for mais fácil do que tocar na tela; desligue se preferir manter os botões para o volume.",
+          "next": "Com vários participantes os botões agem sobre o primeiro ou sobre o selecionado pelo teclado. Enquanto isso estiver ligado, o volume da música é ajustado pelo controle deslizante na tela do cronômetro.",
+          "undo": "Sim, desligue e toque em {ui:apply}; os botões voltam para o sistema."
+        },
+        "e-help": {
+          "one": "Abre esta página.",
+          "what": "O ponto de interrogação no título da janela abre esta página.",
+          "why": "Explica a janela com uma imagem, sem sair do aplicativo e sem rede.",
+          "next": "Voltar fecha a ajuda e retorna a esta janela.",
+          "shortcut": "[[F1]] em um teclado conectado faz o mesmo."
+        }
+      },
+      "related": [
+        {
+          "help": "stopwatch",
+          "anchor": "e-settings",
+          "note": "A tela do cronômetro e o botão de engrenagem que abre esta janela."
+        }
+      ]
+    },
+    "ur": {
+      "summary": "شرکاء، موسیقی اور والیوم بٹن۔",
+      "lead": "یہ ونڈو اسٹاپ واچ اسکرین سے گیئر بٹن ({ui:stopwatch_action_settings}) کے ذریعے کھلتی ہے۔ منتخب کریں کہ آپ کتنے لوگوں کا وقت ناپتے ہیں، موسیقی چلے یا نہیں اور والیوم بٹن کیا کریں؛ {ui:apply} انتخاب محفوظ کرتا ہے، اور {ui:cancel} یا بیک تبدیلی کے بغیر اسٹاپ واچ پر واپس لے جاتا ہے۔",
+      "alt": "اسٹاپ واچ کے اوپر {ui:stopwatch_settings_title} ونڈو: {ui:stopwatch_settings_participants}، {ui:stopwatch_settings_music}، {ui:stopwatch_settings_track} اور {ui:stopwatch_settings_volume_keys} قطاریں، {ui:cancel} اور {ui:apply} بٹن اور عنوان میں مدد کا بٹن۔",
+      "order": [
+        "شرکاء کی تعداد {e-participants} منتخب کریں: 1، 2 یا 4۔ یہ سب سے پہلے کریں کیونکہ اسٹاپ واچ اسکرین کی تقسیم اس پر منحصر ہے۔",
+        "دوڑ کے دوران ٹریک چاہیں تو {e-music} آن کریں، پھر {e-track} کھول کر ٹریک پر ٹیپ کریں؛ ٹریک منتخب کرنے سے موسیقی خود آن ہو جاتی ہے۔",
+        "طے کریں کہ والیوم بٹن {e-volume-keys} کیا کریں: والیوم بٹنوں سے شروع کرنے، لیپ لگانے اور روکنے کے لیے آن رہنے دیں، یا والیوم کے لیے رکھنے کے لیے آف کر دیں۔",
+        "انتخاب محفوظ کرنے کے لیے {ui:apply} دبائیں۔ {ui:cancel}، بیک یا [[Esc]] ونڈو بند کر کے سب کچھ پہلے جیسا رکھتے ہیں۔"
+      ],
+      "elements": {
+        "e-participants": {
+          "one": "کتنے لوگوں کا وقت ناپا جا رہا ہے: 1، 2 یا 4۔",
+          "what": "تین انتخاب والی ڈراپ ڈاؤن فہرست: 1، 2 یا 4۔ اسٹاپ واچ اسکرین اتنے ہی شرکاء میں تقسیم ہو جاتی ہے، ہر ایک کا اپنا وقت اور لیپس ہوتے ہیں۔",
+          "why": "جتنے لوگوں کا وقت ناپنا ہو اتنے شرکاء چنیں؛ ایک شریک ہونے پر پوری اسکرین ایک وقت دکھاتی ہے۔",
+          "next": "{ui:apply} کے بعد اسٹاپ واچ اسکرین اتنے ہی حصے دکھاتی ہے، اور دو یا چار کے ساتھ سب کے لیے ایک ساتھ بٹن بھی آتا ہے۔",
+          "undo": "ہاں، کوئی اور نمبر منتخب کریں۔ کم کرنے سے شرکاء صرف چھپ جاتے ہیں، اور دوبارہ بڑھانے پر ان کے اوقات واپس آ جاتے ہیں۔",
+          "tip": "چھپا ہوا شریک رکتا نہیں: جو گن رہا تھا وہ پس پردہ گنتا رہتا ہے، اور صرف اسکرین پر موجود شرکاء ہی نتیجے میں شامل ہوتے ہیں۔"
+        },
+        "e-music": {
+          "one": "پیمائش چلتے وقت ایک ٹریک بجاتا ہے۔",
+          "what": "آن ہونے پر منتخب ٹریک لوپ میں بجتا رہتا ہے جب تک کم از کم ایک شریک گن رہا ہو، اور سب کے رکنے پر بند ہو جاتا ہے۔",
+          "why": "موسیقی کے ساتھ سرگرمی کے لیے آن کریں، خاموشی کے لیے آف کریں۔",
+          "next": "{ui:stopwatch_settings_track} قطار میں ٹریک منتخب کریں؛ ٹریک کے بغیر اسٹاپ واچ خاموش رہتی ہے۔",
+          "undo": "ہاں، اسے دوبارہ آف کر دیں۔",
+          "tip": "موسیقی صرف تب بجتی ہے جب اسٹاپ واچ اسکرین سامنے ہو: کسی اور ایپ پر جانے یا فون لاک کرنے پر رک جاتی ہے اور پیمائش جاری ہونے کی صورت میں واپسی پر دوبارہ شروع ہو جاتی ہے۔ چلنے کے دوران کی گئی تبدیلی اگلی شروعات سے سنائی دیتی ہے۔"
+        },
+        "e-track": {
+          "one": "فون سے موسیقی منتخب کرتا ہے۔",
+          "what": "فون کی آڈیو فائلوں کی {ui:stopwatch_music_picker_title} فہرست کھولتا ہے: عنوان اور معلوم ہونے پر نیچے فنکار و دورانیہ؛ منتخب کرنے کے لیے ٹریک پر ٹیپ کریں۔ قطار میں منتخب ٹریک یا {ui:stopwatch_settings_track_none} دکھائی دیتا ہے۔",
+          "why": "وہ موسیقی منتخب کریں جو آپ دوڑ کے دوران سننا چاہتے ہیں۔",
+          "next": "ٹریک پر ٹیپ کرنے سے آپ یہاں واپس آتے ہیں، قطار میں اس کا نام دکھائی دیتا ہے اور {ui:stopwatch_settings_music} آن ہو جاتا ہے؛ {ui:apply} دبانے پر انتخاب محفوظ ہوتا ہے۔",
+          "undo": "ہاں، کوئی دوسرا ٹریک چنیں یا موسیقی بند کریں؛ بیک کچھ منتخب کیے بغیر فہرست بند کر دیتا ہے۔",
+          "tip": "فہرست آپ کی آڈیو فائلوں تک رسائی مانگتی ہے اور اجازت دینے کے بعد ہی ٹریک دکھا سکتی ہے۔ اگر یہ بتائے کہ کوئی موسیقی نہیں ملی، تو فون پر آڈیو فائلیں کاپی کریں اور فہرست دوبارہ کھولیں۔"
+        },
+        "e-volume-keys": {
+          "one": "والیوم بٹنوں کو اسٹاپ واچ چلانے دیتا ہے۔",
+          "what": "پہلے سے آن۔ اسٹاپ واچ کھلے رہتے ہوئے والیوم اپ شروع کرتا یا لیپ لگاتا ہے اور والیوم ڈاؤن روکتا ہے؛ آف کرنے پر بٹن سسٹم کو لوٹ جاتے ہیں اور معمول کے مطابق والیوم بدلتے ہیں۔",
+          "why": "جب اسکرین چھونے کے بجائے بٹن دبانا آسان ہو تب استعمال کریں؛ اگر آپ بٹن والیوم کے لیے رکھنا چاہیں تو آف کر دیں۔",
+          "next": "کئی شرکاء ہونے پر بٹن پہلے شریک یا کی بورڈ سے منتخب شریک پر کام کرتے ہیں۔ اس کے آن رہتے ہوئے موسیقی کا والیوم اسٹاپ واچ اسکرین کے سلائیڈر سے طے ہوتا ہے۔",
+          "undo": "ہاں، اسے آف کریں اور {ui:apply} دبائیں؛ بٹن سسٹم کو واپس مل جاتے ہیں۔"
+        },
+        "e-help": {
+          "one": "یہ صفحہ کھولتا ہے۔",
+          "what": "ونڈو کے عنوان میں سوالیہ نشان یہ صفحہ کھولتا ہے۔",
+          "why": "یہ ایپ چھوڑے بغیر اور نیٹ ورک کے بغیر تصویر کے ساتھ ونڈو کی وضاحت کرتا ہے۔",
+          "next": "بیک مدد بند کر کے اس ونڈو پر واپس لے آتا ہے۔",
+          "shortcut": "منسلک کی بورڈ پر [[F1]] بھی یہی کام کرتا ہے۔"
+        }
+      },
+      "related": [
+        {
+          "help": "stopwatch",
+          "anchor": "e-settings",
+          "note": "اسٹاپ واچ اسکرین اور وہ گیئر بٹن جو یہ ونڈو کھولتا ہے۔"
+        }
+      ]
+    },
+    "zh-Hans": {
+      "summary": "参与者数量、音乐与音量键设置。",
+      "lead": "在秒表屏幕上点击齿轮按钮（{ui:stopwatch_action_settings}）即可打开此窗口。您可以选择要同时计时的人数、是否播放音乐以及音量键的作用；按 {ui:apply} 保存设置，按 {ui:cancel} 或返回键则不做更改返回秒表。",
+      "alt": "秒表上方的 {ui:stopwatch_settings_title} 窗口：{ui:stopwatch_settings_participants}、{ui:stopwatch_settings_music}、{ui:stopwatch_settings_track} 与 {ui:stopwatch_settings_volume_keys} 设置项、{ui:cancel} 与 {ui:apply} 按钮以及标题栏中的帮助按钮。",
+      "order": [
+        "选择参与者数量 {e-participants}：1、2 或 4。请先设置这一项，因为它决定秒表屏幕如何分区。",
+        "如果希望计时时播放曲目，请开启 {e-music}，再打开 {e-track} 并点击一首曲目；选择曲目会自动开启音乐开关。",
+        "决定音量键的作用 {e-volume-keys}：保持开启即可用音量键开始、计圈和停止，关闭则让音量键继续用于调节音量。",
+        "按 {ui:apply} 保存设置。按 {ui:cancel}、返回键或 [[Esc]] 会关闭窗口并保持原样。"
+      ],
+      "elements": {
+        "e-participants": {
+          "one": "同时计时的人数：1、2 或 4。",
+          "what": "包含三个选项的下拉列表：1、2 或 4。秒表屏幕会划分为对应数量的分栏，每人拥有独立的时间与分圈记录。",
+          "why": "按实际需要计时的人数选择；选 1 人时，整个屏幕只显示一组计时。",
+          "next": "点击 {ui:apply} 后，秒表屏幕会显示相应数量的计时区域；选 2 或 4 人时还会出现控制所有人的总按钮。",
+          "undo": "可以，随时改选其他数字。调小人数只是隐藏参与者，再次调大后他们的时间会恢复显示。",
+          "tip": "被隐藏的参与者不会停止计时：原本在计时的分栏会在后台继续计数，但保存或分享结果时只包含当前屏幕显示的参与者。"
+        },
+        "e-music": {
+          "one": "在计时运行期间循环播放曲目。",
+          "what": "开启后，只要至少有一位参与者仍在计时，所选曲目就会循环播放；当所有人都停止时音乐暂停。",
+          "why": "想要伴随音乐计时时开启，需要保持安静时关闭。",
+          "next": "请在 {ui:stopwatch_settings_track} 一行中选择曲目；未选曲目时秒表会保持静音。",
+          "undo": "可以，再次将其关闭即可。",
+          "tip": "仅当秒表屏幕位于前台时才会播放音乐：切换到其他应用或锁屏时音乐会停止，返回时若仍在计时则会继续播放。计时过程中所做的更改将在下次启动时生效。"
+        },
+        "e-track": {
+          "one": "从手机中选择音乐。",
+          "what": "打开手机音频文件的 {ui:stopwatch_music_picker_title} 列表，显示曲目标题以及已知的艺术家和时长；点击即可选择。该行会显示所选曲目或 {ui:stopwatch_settings_track_none}。",
+          "why": "选择您在运动或计时期间想听的背景音乐。",
+          "next": "点击曲目后会返回本窗口，在该行显示曲名并开启 {ui:stopwatch_settings_music}；按下 {ui:apply} 后保存选择。",
+          "undo": "可以，改选其他曲目或关闭音乐；按返回键则不作选择直接关闭列表。",
+          "tip": "列表需要请求访问您的音频文件权限，授权后才能显示曲目。若提示未找到音乐，请先向手机拷贝音频文件后再打开列表。"
+        },
+        "e-volume-keys": {
+          "one": "允许用音量键控制秒表。",
+          "what": "默认开启。秒表打开时，音量加键用于开始或计圈，音量减键用于停止；关闭后按键交还系统，按常规方式调节音量。",
+          "why": "按实体键比触摸屏幕更方便时开启；如果您更希望用音量键调音量则关闭。",
+          "next": "多参与者模式下，音量键作用于第一位参与者或通过键盘选中的那一位。开启此项期间，音乐音量可通过秒表屏幕上的滑块调节。",
+          "undo": "可以，关闭后按 {ui:apply}，音量键即交还系统。"
+        },
+        "e-help": {
+          "one": "打开本页。",
+          "what": "窗口标题栏上的问号图标会打开本帮助页面。",
+          "why": "无需离开应用或连接网络，即可配图说明此窗口的用法。",
+          "next": "按返回键关闭帮助并返回此窗口。",
+          "shortcut": "在外接键盘上按 [[F1]] 效果相同。"
+        }
+      },
+      "related": [
+        {
+          "help": "stopwatch",
+          "anchor": "e-settings",
+          "note": "秒表屏幕以及打开此窗口的齿轮按钮。"
+        }
       ]
     }
   }

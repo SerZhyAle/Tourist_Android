@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="hi" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>सहायता - स्टॉपवॉच का परिणाम</title>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="icon" href="../tourist-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../sza-kit.css">
+<link rel="stylesheet" href="../help.css">
+<link rel="stylesheet" href="../tourist-help.css">
+</head>
+<body class="help">
+<main class="container">
+<nav class="help-crumbs" aria-label="सहायता सूची">
+  <a href="index.html">सहायता सूची</a><span class="sep" aria-hidden="true">/</span><span>स्टॉपवॉच का परिणाम</span>
+</nav>
+<header class="hero">
+  <p class="kicker">विंडो सहायता</p>
+  <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="टूरिस्ट">स्टॉपवॉच का परिणाम</h1>
+  <p class="lead">स्टॉपवॉच स्क्रीन से <b>परिणाम</b> दबाने पर यह विंडो खुलती है। चाहें तो विवरण और नोट जोड़ें, पूर्वावलोकन जांचें, फिर टेक्स्ट को फ़ाइल में सहेजें या साझा करें; <b>रद्द करें</b> या बैक स्टॉपवॉच पर वापस ले जाता है।</p>
+</header>
+<figure class="shot">
+  <div class="frame">
+    <img class="on-dark" src="../en/img/stopwatch-result-dark.jpg" width="540" height="1200" alt="स्टॉपवॉच के ऊपर स्टॉपवॉच का परिणाम विंडो: विवरण और टिप्पणी फ़ील्ड, समय के साथ पूर्वावलोकन टेक्स्ट, रद्द करें और फ़ाइल में सहेजें बटन, शेयर करें आइकन बटन और शीर्षक में सहायता बटन।">
+    <img class="on-light" src="../en/img/stopwatch-result-light.jpg" width="540" height="1200" alt="">
+      <a class="pin" style="--x:81.61%;--y:40.6%" href="#e-description" aria-label="1, विवरण">1</a>
+      <a class="pin" style="--x:81.61%;--y:47.77%" href="#e-note" aria-label="2, टिप्पणी">2</a>
+      <a class="pin" style="--x:81.61%;--y:59.44%" href="#e-preview" aria-label="3, पूर्वावलोकन">3</a>
+      <a class="pin" style="--x:49.31%;--y:68.48%" href="#e-save" aria-label="4, फ़ाइल में सहेजें">4</a>
+      <a class="pin" style="--x:76.62%;--y:68.48%" href="#e-send" aria-label="5, शेयर करें">5</a>
+      <a class="pin" style="--x:84.72%;--y:33.29%" href="#e-help" aria-label="6, सहायता (F1)">6</a>
+  </div>
+  <figcaption>डेमो सामग्री। विंडो के उस हिस्से के बारे में पढ़ने के लिए एक नंबर चुनें।</figcaption>
+</figure>
+<h2>इस क्रम में</h2>
+<ol class="order">
+  <li>विवरण <a class="ref" href="#e-description">1</a> और चाहें तो नोट <a class="ref" href="#e-note">2</a> लिखें। दोनों वैकल्पिक हैं, और खाली फ़ील्ड टेक्स्ट में शामिल नहीं होता।</li>
+  <li>पूर्वावलोकन <a class="ref" href="#e-preview">3</a> पढ़ें। यही ठीक टेक्स्ट सहेजा या साझा किया जाएगा, इसलिए जब तक यह सही न दिखे, ऊपर के फ़ील्ड सुधारें।</li>
+  <li>टेक्स्ट को अपने Downloads फ़ोल्डर में फ़ाइल में लिखने के लिए <a class="ref" href="#e-save">4</a> दबाएं, या सिस्टम शेयर शीट से किसी दूसरे ऐप को भेजने के लिए <a class="ref" href="#e-send">5</a> दबाएं।</li>
+  <li>सहेजे या साझा किए बिना विंडो बंद करने के लिए <b>रद्द करें</b>, बैक या <kbd>Esc</kbd> दबाएं; स्टॉपवॉच वैसी ही रहती है।</li>
+</ol>
+<h2>तत्व</h2>
+<div class="elements">
+  <details class="el" id="e-description">
+    <summary><span class="mk">1</span><span><span class="name">विवरण</span><span class="one">परिणाम के लिए शीर्षक पंक्ति (वैकल्पिक)।</span></span></summary>
+    <div class="full">
+      <p>टेक्स्ट के सबसे ऊपर की पंक्ति, जैसे दौड़ का नाम। खाली होने पर इसे छोड़ दिया जाता है।</p>
+      <dl class="facts">
+        <dt>क्यों</dt><dd>यह पढ़ने वाले को बताती है कि क्या मापा गया था।</dd>
+        <dt>अगला</dt><dd>पूर्वावलोकन इसे तुरंत दिखाता है।</dd>
+        <dt>पूर्ववत करें</dt><dd>हां, इसे संपादित या साफ करें; जब तक आप सहेजते या साझा नहीं करते, विंडो से कुछ भी बाहर नहीं जाता।</dd>
+      </dl>
+      <div class="note"><span class="tag">सुझाव</span><p>फ़ोन घुमाने पर भी आपका लिखा हुआ बना रहता है।</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-note">
+    <summary><span class="mk">2</span><span><span class="name">टिप्पणी</span><span class="one">अतिरिक्त टिप्पणी (वैकल्पिक)।</span></span></summary>
+    <div class="full">
+      <p>विवरण के नीचे दूसरी पंक्ति, जैसे दौड़ के बारे में कोई टिप्पणी। खाली होने पर इसे छोड़ दिया जाता है।</p>
+      <dl class="facts">
+        <dt>क्यों</dt><dd>ऐसी किसी भी बात के लिए उपयोग करें जो केवल समय से स्पष्ट न हो।</dd>
+        <dt>अगला</dt><dd>पूर्वावलोकन इसे तुरंत दिखाता है।</dd>
+        <dt>पूर्ववत करें</dt><dd>हां, इसे संपादित या साफ करें; जब तक आप सहेजते या साझा नहीं करते, विंडो से कुछ भी बाहर नहीं जाता।</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-preview">
+    <summary><span class="mk">3</span><span><span class="name">पूर्वावलोकन</span><span class="one">ठीक वही टेक्स्ट जो सहेजा या साझा किया जाएगा।</span></span></summary>
+    <div class="full">
+      <p>विवरण और नोट, माप की तारीख़ और समय की एक पंक्ति, फिर प्रत्येक प्रतिभागी के लिए कुल समय और रिकॉर्ड किए गए क्रम में लैप समय दिखाता है।</p>
+      <dl class="facts">
+        <dt>क्यों</dt><dd>सहेजने या साझा करने से पहले इसे पढ़ें: यहां जो दिखता है वही विंडो से बाहर जाता है।</dd>
+        <dt>अगला</dt><dd>यह ऊपर के दो फ़ील्ड में आपके लिखे अनुसार बदलता है। पीछे स्टॉपवॉच चलती रहने पर भी इसमें समय इस विंडो को खोलने के क्षण के रहते हैं।</dd>
+      </dl>
+      <div class="note"><span class="tag">सुझाव</span><p>आप पूर्वावलोकन में टेक्स्ट चुनकर कॉपी कर सकते हैं।</p></div>
+    </div>
+  </details>
+  <details class="el" id="e-save">
+    <summary><span class="mk">4</span><span><span class="name">फ़ाइल में सहेजें</span><span class="one">टेक्स्ट को Downloads में फ़ाइल के रूप में सहेजता है।</span></span></summary>
+    <div class="full">
+      <p>पूर्वावलोकन को आपके Downloads फ़ोल्डर में सादे टेक्स्ट फ़ाइल के रूप में लिखता है; इसका नाम Tourist_stopwatch से शुरू होता है और इसमें तारीख़ व समय शामिल होता है।</p>
+      <dl class="facts">
+        <dt>क्यों</dt><dd>फ़ोन पर दौड़ का रिकॉर्ड रखने के लिए उपयोग करें।</dd>
+        <dt>अगला</dt><dd>विंडो बंद हो जाती है और एक छोटा संदेश सहेजी गई फ़ाइल का नाम दिखाता है, या बताता है कि सहेजा नहीं जा सका।</dd>
+        <dt>पूर्ववत करें</dt><dd>दोबारा सहेजने से एक और फ़ाइल बनती है। अनावश्यक फ़ाइल Downloads में तब तक रहती है जब तक आप उसे वहां से हटा न दें।</dd>
+        <dt>शॉर्टकट</dt><dd>यदि विंडो में किसी बटन पर फ़ोकस न हो, तो जुड़े हुए कीबोर्ड पर <kbd>Enter</kbd> सहेजता है।</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-send">
+    <summary><span class="mk">5</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18,16.08c-0.76,0 -1.44,0.3 -1.96,0.77L8.91,12.7c0.05,-0.23 0.09,-0.46 0.09,-0.7s-0.04,-0.47 -0.09,-0.7l7.05,-4.11c0.54,0.5 1.25,0.81 2.04,0.81 1.66,0 3,-1.34 3,-3s-1.34,-3 -3,-3 -3,1.34 -3,3c0,0.24 0.04,0.47 0.09,0.7L8.04,9.81C7.5,9.31 6.79,9 6,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3c0.79,0 1.5,-0.31 2.04,-0.81l7.12,4.16c-0.05,0.21 -0.08,0.43 -0.08,0.65 0,1.61 1.31,2.92 2.92,2.92 1.61,0 2.92,-1.31 2.92,-2.92s-1.31,-2.92 -2.92,-2.92z" fill="currentColor"/></svg><span class="name">शेयर करें</span><span class="one">टेक्स्ट को दूसरे ऐप में भेजता है।</span></span></summary>
+    <div class="full">
+      <p>टेक्स्ट के रूप में पूर्वावलोकन के साथ सिस्टम शेयर शीट खोलता है; वहां आप चुनते हैं कि कौन सा ऐप इसे प्राप्त करेगा। ऐप चुनने पर ही टेक्स्ट आगे जाता है।</p>
+      <dl class="facts">
+        <dt>क्यों</dt><dd>फ़ाइल सहेजे बिना समय तुरंत आगे भेजने के लिए उपयोग करें।</dd>
+        <dt>अगला</dt><dd>विंडो बंद होती है और शेयर शीट खुलती है; वहां से टेक्स्ट आपके चुने हुए ऐप के पास पहुंचता है।</dd>
+        <dt>पूर्ववत करें</dt><dd>बिना चुने शेयर शीट बंद करने पर कुछ नहीं भेजा जाता; किसी अन्य ऐप से पहले भेजा जा चुका टेक्स्ट यहां से वापस नहीं लिया जा सकता।</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-help">
+    <summary><span class="mk">6</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">सहायता (F1)</span><span class="one">यह पृष्ठ खोलता है।</span></span></summary>
+    <div class="full">
+      <p>विंडो के शीर्षक में प्रश्नचिह्न यह पृष्ठ खोलता है।</p>
+      <dl class="facts">
+        <dt>क्यों</dt><dd>यह ऐप छोड़े बिना और बिना नेटवर्क के चित्र के साथ विंडो समझाता है।</dd>
+        <dt>अगला</dt><dd>बैक सहायता बंद कर इस विंडो पर लौट आता है।</dd>
+        <dt>शॉर्टकट</dt><dd>जुड़े हुए कीबोर्ड पर <kbd>F1</kbd> भी यही काम करता है।</dd>
+      </dl>
+    </div>
+  </details>
+</div>
+<h2>संबंधित</h2>
+<ul class="related">
+  <li><a href="stopwatch.html#e-result"><b>स्टॉपवॉच</b><span class="pill">स्क्रीन</span><small>स्टॉपवॉच स्क्रीन और वह बटन जो यह विंडो खोलता है।</small></a></li>
+  <li><a href="index.html"><b>सहायता सूची</b><small>बैक बटन आपको पिछली स्क्रीन पर वापस ले जाता है।</small></a></li>
+</ul>
+<footer class="help-foot">
+  <span>टूरिस्ट 2.61.1171.551, 2026-11-17 से कैप्चर किया गया।</span>
+  <a href="index.html">सहायता सूची</a>
+</footer>
+</main>
+</body>
+</html>

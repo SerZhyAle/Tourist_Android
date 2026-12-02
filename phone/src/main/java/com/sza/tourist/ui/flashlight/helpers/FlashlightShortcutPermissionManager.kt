@@ -1,6 +1,7 @@
 package com.sza.tourist.ui.flashlight.helpers
 
 import android.Manifest
+import android.app.Activity
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
@@ -10,7 +11,17 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.sza.tourist.R
+import com.sza.tourist.domain.model.PermissionStatus
+import com.sza.tourist.domain.model.PermissionTask
+import com.sza.tourist.ui.common.permissions.PermissionDenialHandler
+import com.sza.tourist.ui.common.permissions.canRequestPermission
+import com.sza.tourist.ui.common.permissions.findPermissionEntry
+import com.sza.tourist.ui.common.permissions.markPermissionRequested
+import com.sza.tourist.ui.common.permissions.permissionRationale
 import com.sza.tourist.util.findLifecycleOwner
+import com.sza.tourist.util.showBoundToHost
 import timber.log.Timber
 
 /**
@@ -20,6 +31,10 @@ import timber.log.Timber
  * Registration goes through [androidx.activity.result.ActivityResultRegistry] rather than
  * `registerForActivityResult`, which is refused once the host has started - and this manager is built
  * lazily from the host's binding, well after that.
+ *
+ * S1436 / S4006: before firing the system dialog for `POST_NOTIFICATIONS`, shows the registry's own
+ * in-app explanation paragraph with the shade-shortcut addendum, and routes permanent denials through
+ * [PermissionDenialHandler] so the toggle never turns into a silent dead control.
  */
 class FlashlightShortcutPermissionManager(
     private val context: Context,
@@ -52,19 +67,48 @@ class FlashlightShortcutPermissionManager(
     val isFlashUnitAvailable: Boolean
         get() = context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)
 
-    /** True when the row may be switched on now; false means the request is on screen instead. */
+    /** True when the row may be switched on now; false means the explanation or settings route was shown instead. */
     fun ensureGranted(): Boolean {
         val granted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
             ContextCompat.checkSelfPermission(
                 context, Manifest.permission.POST_NOTIFICATIONS
             ) == PackageManager.PERMISSION_GRANTED
         if (!granted) {
-            // A null launcher means the view's context chain held no activity, which cannot happen
-            // from a kit screen; the row then stays off rather than switching on and going mute.
-            launcher?.launch(Manifest.permission.POST_NOTIFICATIONS)
-                ?: Timber.w("FlashlightShortcutPermission: no activity to ask from, row stays off")
+            val activity = context.findLifecycleOwner() as? Activity
+            val permissionLauncher = launcher
+            if (activity == null || permissionLauncher == null) {
+                Timber.w("FlashlightShortcutPermission: no activity to ask from, row stays off")
+                return false
+            }
+            if (activity.canRequestPermission(Manifest.permission.POST_NOTIFICATIONS)) {
+                showRationaleDialog(activity, permissionLauncher)
+            } else {
+                activity.findPermissionEntry(Manifest.permission.POST_NOTIFICATIONS)?.let { entry ->
+                    PermissionDenialHandler.handle(activity, entry, PermissionStatus.PERMANENTLY_DENIED)
+                }
+            }
         }
         return granted
+    }
+
+    private fun showRationaleDialog(
+        activity: Activity,
+        permissionLauncher: ActivityResultLauncher<String>,
+    ) {
+        MaterialAlertDialogBuilder(activity)
+            .setTitle(R.string.perm_title_post_notifications)
+            .setMessage(
+                activity.permissionRationale(
+                    Manifest.permission.POST_NOTIFICATIONS,
+                    PermissionTask.FLASHLIGHT_SHORTCUT,
+                ),
+            )
+            .setPositiveButton(R.string.grant_permission) { _, _ ->
+                activity.markPermissionRequested(Manifest.permission.POST_NOTIFICATIONS)
+                permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .showBoundToHost(activity)
     }
 
     private companion object {

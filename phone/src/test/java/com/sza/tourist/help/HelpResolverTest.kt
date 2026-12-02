@@ -101,10 +101,19 @@ class HelpResolverTest {
 
     @Test
     fun `a page is chosen by the application language and falls back to the source language`() {
-        val shipped = setOf("en", "ru", "uk")
+        val shipped = setOf("en", "ar", "bn", "de", "es", "fr", "hi", "it", "pt", "ru", "uk", "ur", "zh-Hans")
         assertEquals("ru", HelpResolver.chooseLocale(shipped, "ru-RU", "en"))
         assertEquals("uk", HelpResolver.chooseLocale(shipped, "uk", "en"))
-        assertEquals("en", HelpResolver.chooseLocale(shipped, "de-DE", "en"))
+        assertEquals("de", HelpResolver.chooseLocale(shipped, "de-DE", "en"))
+        assertEquals("ar", HelpResolver.chooseLocale(shipped, "ar-SA", "en"))
+        assertEquals("ur", HelpResolver.chooseLocale(shipped, "ur-PK", "en"))
+        assertEquals("pt", HelpResolver.chooseLocale(shipped, "pt-BR", "en"))
+        assertEquals("zh-Hans", HelpResolver.chooseLocale(shipped, "zh-Hans", "en"))
+        assertEquals("zh-Hans", HelpResolver.chooseLocale(shipped, "zh-Hans-CN", "en"))
+        assertEquals("zh-Hans", HelpResolver.chooseLocale(shipped, "zh-CN", "en"))
+        assertEquals("zh-Hans", HelpResolver.chooseLocale(shipped, "zh", "en"))
+        assertEquals("en", HelpResolver.chooseLocale(shipped, "zh-TW", "en"))
+        assertEquals("en", HelpResolver.chooseLocale(shipped, "ja-JP", "en"))
         assertEquals("en", HelpResolver.chooseLocale(shipped, "", "en"))
     }
 
@@ -136,8 +145,9 @@ class HelpResolverTest {
 
     @Test
     fun `every shipped locale has a page for every page row`() {
+        val expectedLocales = listOf("en", "ar", "bn", "de", "es", "fr", "hi", "it", "pt", "ru", "uk", "ur", "zh-Hans")
         val locales = File("src/main/assets/help").listFiles { f -> f.isDirectory }.orEmpty().map { it.name }
-        assertTrue("the three shipped locales have page folders", locales.containsAll(listOf("en", "ru", "uk")))
+        assertTrue("all 13 shipped locales have page folders", locales.containsAll(expectedLocales))
         for (locale in locales) {
             for (s in map.surfaces.filter { it.form == HelpResolver.FORM_PAGE }) {
                 val page = File("src/main/assets/${HelpResolver.pagePath(map, locale, s.help!!)}")

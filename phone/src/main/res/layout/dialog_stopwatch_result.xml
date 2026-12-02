@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The description and the note are collected at the moment of export rather than kept
-     as screen state, so this surface is where both fields live. The preview below them is the very
+     as screen state (§2.6), so this surface is where both fields live. The preview below them is the very
      text that gets written and sent - one renderer feeds all three. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -70,10 +70,12 @@
             android:textSize="@dimen/text_size_small" />
     </ScrollView>
 
-    <com.sza.tourist.ui.common.widget.CommandFlowLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/margin_medium">
+        android:layout_marginTop="@dimen/margin_medium"
+        android:gravity="end"
+        android:orientation="horizontal">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnStopwatchResultCancel"
@@ -90,21 +92,21 @@
             android:layout_marginStart="@dimen/dialog_action_button_gap"
             android:text="@string/stopwatch_result_action_save" />
 
-        <!-- The third action is an icon-only share (the text label did not fit the row); the
+        <!-- the third action is an icon-only share (the text label did not fit the row); the
              contentDescription keeps TalkBack reading the same word the button used to carry. -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnStopwatchResultSend"
-            style="@style/Widget.Tourist.Button.Command"
+            style="@style/Widget.Tourist.Button.Icon"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/dialog_action_button_gap"
             android:clickable="true"
-            android:text="@string/stopwatch_result_action_send"
+            android:contentDescription="@string/stopwatch_result_action_send"
             android:focusable="true"
             android:minHeight="@dimen/touch_target_min_height"
             android:minWidth="@dimen/touch_target_min_height"
             app:icon="@drawable/ic_share"
             app:iconGravity="textStart"
             app:iconPadding="0dp" />
-    </com.sza.tourist.ui.common.widget.CommandFlowLayout>
+    </LinearLayout>
 </LinearLayout>

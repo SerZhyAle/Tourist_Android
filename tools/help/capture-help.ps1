@@ -28,7 +28,8 @@ param(
     [string[]]$Pages,
     [string[]]$Locales,
     [int]$ImageWidth = 540,
-    [int]$JpegQuality = 80
+    [int]$JpegQuality = 80,
+    [string]$Package
 )
 
 $ErrorActionPreference = 'Stop'
@@ -46,7 +47,8 @@ $adb = Join-Path $sdk 'platform-tools\adb.exe'
 if (-not (Test-Path $adb)) { Write-Host "help-capture: COULD NOT VERIFY (no adb at $adb)"; exit 2 }
 
 $spec = Read-Json (Join-Path $script:SrcRoot 'capture.json')
-$pkg = $spec.package
+$appNamespace = $spec.package
+$pkg = if ($Package) { $Package } else { "$appNamespace.debug" }
 $map = Read-HelpMap
 $shipped = Get-ShippedLocales
 if (-not $Locales) { $Locales = $shipped }
@@ -149,7 +151,8 @@ try {
                     if (Get-Prop $page 'geo' $false) {
                         Invoke-Adb emu geo fix $spec.geo.lon $spec.geo.lat | Out-Null
                     }
-                    Invoke-Adb shell am start -W -n "$pkg/$($page.start)" | Out-Null
+                    $startComponent = if ($page.start.StartsWith('.')) { "$pkg/$appNamespace$($page.start)" } else { "$pkg/$($page.start)" }
+                    Invoke-Adb shell am start -W -n $startComponent | Out-Null
                     Wait-Seconds ([double](Get-Prop $page 'settle' 3))
                     if (Get-Prop $page 'steps') { Invoke-Steps $page.steps $strings }
                     if (Get-Prop $page 'dump') { $script:DumpMode = $page.dump }

@@ -23,7 +23,7 @@ output-metadata.json
 local.properties
 
 # Signing material and secrets - never in the repository (the key lives outside, in
-# P:\ANDROID\Tourist_credentials, per owner decision 4.2 of 2026-10-02; it is the owner's to create)
+# P:\ANDROID\Tourist_credentials, per owner decision 4.2 of 2026-10-02; created 2026-11-17, S0010 Q1)
 *.jks
 *.keystore
 *.p12
@@ -54,3 +54,23 @@ build-logic/convention/bin/
 # Local specification workspace and archive.
 /PLAN/
 /PLAN/DONE/
+
+# Local agent instructions, agent config/memory and portfolio/harness glue (REPO-LAYOUT 0.12 rule 8, SZA-LAY07;
+# owner decision 2026-11-27, canon:CANONR-0244, TOURST-0111). The local working copies stay on disk; a fresh
+# public clone carries none of these. The primary document registry is local too (DOC-INTERNAL-QUALITY 0.14
+# item AA): dev/ holds the local engineering registry beside the corpus it indexes.
+/CLAUDE.md
+/AGENTS.md
+/GEMINI.md
+/.claude/
+/.agents/
+/.codex/
+/.gemini/
+/memory/
+/.sza-canon.json
+/.sza-profile.json
+/docs/contracts/
+/docs/DOCUMENT_REGISTRY.jsonl
+/docs/releases/
+/dev/
+/tools/harness.ps1

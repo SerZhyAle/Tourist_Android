@@ -21,7 +21,7 @@ Compass dashboard, SOS, flashlights and a stopwatch for hikes, phone and watch
 Tourist puts the tools of a day hike in one app on your phone and your Wear OS watch: a compass dashboard, an SOS signal, a flashlight that stays on in the rain, and a stopwatch for the whole group.
 
 Dashboard
-A compass hero tile with your heading, then speed, altitude, coordinates, satellites, sunrise and sunset, steps and cadence, the trip distance with the climb and descent, and the weather at your position. With a barometer, the magnetic-field tile shows the air pressure in millibars, and the gyroscope tile draws a 3D phone that turns with yours.
+Tourist opens on the dashboard, with quick access to lights, SOS, the stopwatch and settings. A compass hero tile with your heading, then speed, altitude, coordinates, satellites, sunrise and sunset, steps and cadence, the trip distance with the climb and descent, and the weather at your position. With a barometer, the magnetic-field tile shows the air pressure in millibars, and the gyroscope tile draws a 3D phone that turns with yours.
 
 SOS
 One button starts a loud siren and a bright Morse strobe. Started on the phone, the signal also starts on your paired watch, and the other way round, so the people near you can find you. It sends no SMS and makes no call.
@@ -41,7 +41,7 @@ The Wear OS app brings the Tourist dashboard with the compass, speed, the trip, 
 Privacy
 The developer receives none of your data: no account, no analytics, no advertising, no tracking. Location is read only while a Tourist screen is open, and only the weather requests leave the phone, to the Open-Meteo weather service.
 
-Help is built into every screen of the phone app, offline. Interface languages: English, Russian and Ukrainian.
+Help is built into every screen of the phone app, offline. Interface languages: English, Arabic, Bengali, Chinese (Simplified), French, German, Hindi, Italian, Portuguese, Russian, Spanish, Ukrainian and Urdu.
 
 ## Console fields (2026-11-13)
 
