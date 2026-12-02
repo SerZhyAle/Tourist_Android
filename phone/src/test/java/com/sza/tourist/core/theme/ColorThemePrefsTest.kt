@@ -14,7 +14,10 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34]) // Robolectric maxSdkVersion=34; targetSdkVersion=36 needs an explicit pin.
+// Robolectric maxSdkVersion=34; targetSdkVersion=36 needs an explicit pin. A plain Application, not TouristApplication:
+// its start-up collectors load the settings store off the main thread and write its theme into the mirror these tests
+// set, a race that failed them at random (pre-flight 2.61.2021.255, TOURST-0094).
+@Config(sdk = [34], application = Application::class)
 class ColorThemePrefsTest {
 
     private val application: Application = RuntimeEnvironment.getApplication()
