@@ -111,7 +111,9 @@ class UiContractInstrumentation : Instrumentation() {
             val panel = activity.panel
             val children = (0 until panel.childCount).map { panel.getChildAt(it) }
             children.filterIsInstance<com.google.android.material.button.MaterialButton>().forEachIndexed { index, button ->
-                val face = checkNotNull(button.backgroundTintList).getColorForState(button.drawableState, surface)
+                // A text or outlined command has a translucent tint: the face the ink sits on is that tint over the surface.
+                val tint = checkNotNull(button.backgroundTintList).getColorForState(button.drawableState, surface)
+                val face = ColorUtils.compositeColors(tint, surface)
                 val ratio = ColorUtils.calculateContrast(button.currentTextColor, face)
                 assertions.put(JSONObject().put("name", "command $index contrast").put("ratio", ratio)
                     .put("ink", button.currentTextColor).put("face", face))
