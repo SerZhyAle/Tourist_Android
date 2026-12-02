@@ -131,7 +131,7 @@ function Test-Help {
     Write-Utf8 (Join-Path $root 'docs\port-ledger.jsonl') (($ledger -join "`n") + "`n")
     # Bring the sos page to its rebuild so the fixture starts green, whatever the real tree holds.
     $null = & pwsh -NoProfile -File (Join-Path $root 'tools\help\build-help.ps1') -Pages sos 2>&1
-    Assert 'a mapped page that equals its rebuild in every locale passes' (Invoke-Child 'tools\release\check-help-docs.ps1' @('-Root', $root)) 0 @('help-docs: PASS', '1 page(s) x 3 locale(s)', '3 page file(s) compared')
+    Assert 'a mapped page that equals its rebuild in every locale passes' (Invoke-Child 'tools\release\check-help-docs.ps1' @('-Root', $root)) 0 @('help-docs: PASS', '1 page(s) x 13 locale(s)', '13 page file(s) compared')
     $page = Join-Path $root 'phone\src\main\assets\help\ru\sos.html'
     $before = [System.IO.File]::ReadAllText($page)
     [System.IO.File]::WriteAllText($page, $before.Replace('</body>', '<!-- edited by hand --></body>'), $utf8)

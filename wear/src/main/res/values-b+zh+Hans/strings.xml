@@ -214,4 +214,18 @@
     <string name="wear_power_saving_below">低于 %1$d%%</string>
     <string name="wear_power_saving_increase">提高阈值</string>
     <string name="wear_power_saving_decrease">降低阈值</string>
+    <!-- TOURIST-0133: the face-slot and clock-style complication providers (S3558, S3557) -->
+    <string name="wear_complication_clock_style_label">时钟样式</string>
+    <string name="wear_complication_face_slot_1_label">表盘按钮 1</string>
+    <string name="wear_complication_face_slot_2_label">表盘按钮 2</string>
+    <string name="wear_complication_face_slot_3_label">表盘按钮 3</string>
+    <string name="wear_complication_face_slot_4_label">表盘按钮 4</string>
+    <string name="wear_complication_face_slot_5_label">表盘按钮 5</string>
+    <string name="wear_complication_face_slot_6_label">表盘按钮 6</string>
+    <string name="wear_complication_face_slot_battery">手表电池</string>
+    <string name="wear_complication_face_slot_date">日期</string>
+    <string name="wear_complication_face_slot_next_alarm">下一个闹钟</string>
+    <string name="wear_complication_face_slot_alarms">闹钟</string>
+    <string name="wear_complication_face_slot_timer">计时器</string>
+    <string name="wear_complication_face_slot_value_a11y">%1$s: %2$s</string>
 </resources>

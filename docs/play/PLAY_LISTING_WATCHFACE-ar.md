@@ -1,6 +1,6 @@
 # Play listing - watch face, Arabic
 
-Three Google Play store fields of `com.sza.tourist.watchface` for console locale `ar`. English master is [PLAY_LISTING_WATCHFACE.md](PLAY_LISTING_WATCHFACE.md); only shipped watch-face behaviour is stated (no code, no permission, no network access, complication slots start empty until configured on the watch).
+Three Google Play store fields of `com.sza.tourist.watchface` for console locale `ar`. English master is [PLAY_LISTING_WATCHFACE.md](PLAY_LISTING_WATCHFACE.md); only shipped watch-face behaviour is stated (no code, no permission, no network access; what the buttons and the clock style do with the Tourist app is promised only as far as this text says). Updated 2026-12-02 (TOURST-0133).
 
 ## Title
 
@@ -26,8 +26,11 @@ Tourist Watch Face واجهة ساعة رقمية لنظام Wear OS 6 والأ�
 شريط البطارية
 شريط رفيع أعلى الوقت يعرض شحن ساعتك: أبيض، كهرماني عند 25% فأقل، أحمر عند 10% فأقل، وأخضر بإطار ساطع أثناء الشحن.
 
-ست خانات
-ست خانات دائرية، اثنتان فوق الوقت وأربع على القوس السفلي، تستقبل الإضافات التي تختارها من محرر واجهة الساعة ومن المزودين المثبتين عليها. الخانة الفارغة لا ترسم شيئا.
+ستة أزرار
+ست خانات دائرية، اثنتان فوق الوقت وأربع على القوس السفلي، تعمل كأزرار. مع تثبيت تطبيق Tourist على ساعتك تبدأ الواجهة الجديدة ببطارية الساعة والتاريخ ومنبهك التالي في ثلاث منها، وبـ «إيقاف الشاشة» في الخانة العليا اليمنى. اختر ما يعرضه كل زر من إعدادات Tourist على هاتفك - برنامج من Tourist أو قيمة نظام أو شاشة نظام أو لا شيء - أو اختر المزودين بنفسك في محرر واجهة الساعة على ساعتك. الخانة التي لم يُختر لها شيء لا ترسم شيئا.
+
+نمط الساعة
+من إعدادات Tourist على هاتفك اختر خط الوقت من بين 20 خطا، وأظهر الثواني، وحدد عائلة ألوان الموجات. يكرر تطبيق Tourist على ساعتك ألوان الموجات خلف شاشاته.
 
 يفتح Tourist
 لمسة على الوقت والتاريخ تفتح تطبيق Tourist على الساعة عند تثبيته.

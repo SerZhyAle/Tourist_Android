@@ -1,6 +1,6 @@
 # Play listing - watch face, Bengali
 
-Three Google Play store fields of `com.sza.tourist.watchface` for console locale `bn-BD`. English master is [PLAY_LISTING_WATCHFACE.md](PLAY_LISTING_WATCHFACE.md); only shipped watch-face behaviour is stated (no code, no permission, no network access, complication slots start empty until configured on the watch).
+Three Google Play store fields of `com.sza.tourist.watchface` for console locale `bn-BD`. English master is [PLAY_LISTING_WATCHFACE.md](PLAY_LISTING_WATCHFACE.md); only shipped watch-face behaviour is stated (no code, no permission, no network access; what the buttons and the clock style do with the Tourist app is promised only as far as this text says). Updated 2026-12-02 (TOURST-0133).
 
 ## Title
 
@@ -26,8 +26,11 @@ Tourist Watch Face হলো Wear OS 6 ও তার পরের সংস্�
 ব্যাটারি বার
 সময়ের ওপরের সরু বার ঘড়ির চার্জ দেখায়: সাদা, ২৫% বা কম হলে অ্যাম্বার, ১০% বা কম হলে লাল এবং চার্জ হওয়ার সময় উজ্জ্বল কিনারাযুক্ত সবুজ।
 
-ছয়টি স্লট
-ছয়টি গোল স্লট, সময়ের ওপরে দুটি ও নিচের বাঁকে চারটি, আপনার পছন্দের কমপ্লিকেশন রাখে। ঘড়ির ওয়াচ ফেস এডিটর থেকে ইনস্টল করা প্রোভাইডার বেছে নিন। কিছু না বাছা স্লটে কিছুই আঁকা হয় না।
+ছয়টি বোতাম
+ছয়টি গোল স্লট, সময়ের ওপরে দুটি ও নিচের বাঁকে চারটি, বোতামের মতো কাজ করে। ঘড়িতে Tourist অ্যাপ থাকলে নতুন ওয়াচ ফেসের তিনটি স্লটে থাকে ঘড়ির ব্যাটারি, তারিখ ও আপনার পরের অ্যালার্ম, আর ওপরের ডান স্লটে থাকে “স্ক্রিন বন্ধ”। প্রতিটি বোতামে কী দেখাবে তা ফোনের Tourist সেটিংসে বেছে নিন - একটি Tourist প্রোগ্রাম, একটি সিস্টেম মান বা সিস্টেম স্ক্রিন, অথবা কিছুই না - কিংবা ঘড়ির ওয়াচ ফেস এডিটরে নিজেই প্রোভাইডার বেছে নিন। কিছু না বাছা স্লটে কিছুই আঁকা হয় না।
+
+ঘড়ির স্টাইল
+ফোনের Tourist সেটিংসে সময়ের ফন্ট ২০টির মধ্য থেকে বেছে নিন, সেকেন্ড দেখান এবং ঢেউয়ের রঙের পরিবার ঠিক করুন। ঘড়ির Tourist অ্যাপ নিজের স্ক্রিনগুলোর পেছনে একই ঢেউয়ের রং দেখায়।
 
 Tourist খোলে
 সময় ও তারিখে ট্যাপ করলে ঘড়িতে ইনস্টল করা Tourist অ্যাপ খোলে।

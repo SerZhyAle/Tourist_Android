@@ -31,8 +31,9 @@ private const val SAMPLE_STEP = 2
  * S2864: the scrim stays the one contrast mechanism, with the luminance policy available for image
  * frames and [WearWallpaperScrimPolicy.FLOOR_ALPHA] over branded surfaces.
  *
- * Adapted from FastMediaSorter (TOURST-0128): Tourist has no paired-phone clock style sync, so
- * [WaveParticleBackground] runs with default palette and tuning (`paletteSeed = null`).
+ * S3557 / TOURST-0133: the branded animation takes the wave palette the phone's Settings picker chose, so
+ * the watch backdrop repeats it (strategic ADR-5). Until a style arrives the store answers
+ * [com.sza.tourist.wear.domain.model.WearClockStyle.DEFAULT], which is the default palette and tuning.
  */
 @Composable
 fun WearAppBackground(
@@ -51,10 +52,14 @@ fun WearAppBackground(
     ) {
         when (background) {
             is WearBackground.BrandedAnimation -> {
+                val clockStyle = rememberWearClockStyle()
                 WaveParticleBackground(
                     modifier = Modifier.fillMaxSize(),
                     running = running,
-                    intent = AnimationIntent.DECORATIVE
+                    intent = AnimationIntent.DECORATIVE,
+                    palette = clockStyle.palette,
+                    tuning = clockStyle.backdropTuning(),
+                    paletteSeed = clockStyle.sentAt
                 )
                 Box(
                     modifier = Modifier
@@ -64,10 +69,14 @@ fun WearAppBackground(
             }
 
             is WearBackground.BrandedStill -> {
+                val clockStyle = rememberWearClockStyle()
                 WaveParticleBackground(
                     modifier = Modifier.fillMaxSize(),
                     running = false,
-                    intent = AnimationIntent.DECORATIVE
+                    intent = AnimationIntent.DECORATIVE,
+                    palette = clockStyle.palette,
+                    tuning = clockStyle.backdropTuning(),
+                    paletteSeed = clockStyle.sentAt
                 )
                 Box(
                     modifier = Modifier

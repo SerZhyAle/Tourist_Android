@@ -214,4 +214,18 @@
     <string name="wear_power_saving_below">Por debajo del %1$d%%</string>
     <string name="wear_power_saving_increase">Subir el umbral</string>
     <string name="wear_power_saving_decrease">Bajar el umbral</string>
+    <!-- TOURIST-0133: the face-slot and clock-style complication providers (S3558, S3557) -->
+    <string name="wear_complication_clock_style_label">Estilo del reloj</string>
+    <string name="wear_complication_face_slot_1_label">Botón 1 de la esfera</string>
+    <string name="wear_complication_face_slot_2_label">Botón 2 de la esfera</string>
+    <string name="wear_complication_face_slot_3_label">Botón 3 de la esfera</string>
+    <string name="wear_complication_face_slot_4_label">Botón 4 de la esfera</string>
+    <string name="wear_complication_face_slot_5_label">Botón 5 de la esfera</string>
+    <string name="wear_complication_face_slot_6_label">Botón 6 de la esfera</string>
+    <string name="wear_complication_face_slot_battery">Batería del reloj</string>
+    <string name="wear_complication_face_slot_date">Fecha</string>
+    <string name="wear_complication_face_slot_next_alarm">Próxima alarma</string>
+    <string name="wear_complication_face_slot_alarms">Alarmas</string>
+    <string name="wear_complication_face_slot_timer">Temporizador</string>
+    <string name="wear_complication_face_slot_value_a11y">%1$s: %2$s</string>
 </resources>

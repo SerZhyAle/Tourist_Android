@@ -214,4 +214,18 @@
     <string name="wear_power_saving_below">أقل من %1$d%%</string>
     <string name="wear_power_saving_increase">رفع العتبة</string>
     <string name="wear_power_saving_decrease">خفض العتبة</string>
+    <!-- TOURIST-0133: the face-slot and clock-style complication providers (S3558, S3557) -->
+    <string name="wear_complication_clock_style_label">نمط الساعة</string>
+    <string name="wear_complication_face_slot_1_label">زر واجهة الساعة 1</string>
+    <string name="wear_complication_face_slot_2_label">زر واجهة الساعة 2</string>
+    <string name="wear_complication_face_slot_3_label">زر واجهة الساعة 3</string>
+    <string name="wear_complication_face_slot_4_label">زر واجهة الساعة 4</string>
+    <string name="wear_complication_face_slot_5_label">زر واجهة الساعة 5</string>
+    <string name="wear_complication_face_slot_6_label">زر واجهة الساعة 6</string>
+    <string name="wear_complication_face_slot_battery">بطارية الساعة</string>
+    <string name="wear_complication_face_slot_date">التاريخ</string>
+    <string name="wear_complication_face_slot_next_alarm">المنبه التالي</string>
+    <string name="wear_complication_face_slot_alarms">المنبهات</string>
+    <string name="wear_complication_face_slot_timer">المؤقت</string>
+    <string name="wear_complication_face_slot_value_a11y">%1$s: %2$s</string>
 </resources>

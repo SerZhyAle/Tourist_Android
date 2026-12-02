@@ -2,17 +2,17 @@
   "help": "settings",
   "locales": {
     "en": {
-      "summary": "Choose color theme, language and units.",
+      "summary": "Choose color theme, language, units and the watch face.",
       "lead": "Language, units and screen-awake changes apply immediately; changing {ui:color_theme} prompts to restart the app and returns here. Switch between {ui:settings_tab_general} and {ui:settings_tab_operations} tabs.",
-      "alt": "Settings with the General and Management tabs, color theme, language, animations, power saving, units and collapsible cards.",
+      "alt": "Settings with the General and Management tabs, color theme, language, animations, power saving, units, the watch face card and collapsible cards.",
       "order": [
         "Switch between {ui:settings_tab_general} and {ui:settings_tab_operations} {e-pages} tabs.",
         "On {ui:settings_tab_general}, choose {ui:color_theme} {e-theme}, {ui:settings_language} {e-language}, {ui:pref_disable_animations_title} {e-disable-animations}, {ui:pref_power_saving_title} {e-power-saving} and {ui:settings_units} {e-units}.",
+        "On {ui:settings_tab_general}, the {ui:settings_watch_face_title} card sets what each of the six buttons of the watch face does {e-watch-zones}. In the same card, choose {ui:settings_watch_face_font}, {ui:settings_watch_face_seconds} and {ui:settings_watch_face_palette} {e-watch-clock} for the time and the waves on the watch face.",
         "On {ui:settings_tab_operations}, open {ui:stopwatch_settings_title} {e-stopwatch-settings} or tap {ui:settings_add_home_widget_title} {e-add-widget} to pin one of the four kit widgets.",
         "Set {ui:settings_awake} {e-awake} under {ui:setting_group_system_apps_title} and tap its help icon for inline guidance.",
         "Open {ui:settings_category_permissions} {e-permissions} in {ui:settings_category_about_app} to review or grant every permission Tourist uses.",
-        "Expand {ui:settings_category_about_app} {e-about} at the foot of {ui:settings_tab_general} for resources and diagnostic export.",
-        "In {ui:settings_category_about_app}, {ui:wear_watchface_button} {e-watch-face} sends the Tourist watch face to a paired watch."
+        "Expand {ui:settings_category_about_app} {e-about} at the foot of {ui:settings_tab_general} for resources and diagnostic export. In {ui:settings_category_about_app}, {ui:wear_watchface_button} {e-watch-face} sends the Tourist watch face to a paired watch."
       ],
       "elements": {
         "e-pages": {
@@ -30,6 +30,14 @@
         "e-units": {
           "one": "Measurement system",
           "what": "Metric or imperial units apply to readings on the phone and paired watch."
+        },
+        "e-watch-zones": {
+          "one": "Watch face buttons",
+          "what": "The {ui:settings_watch_face_title} card on {ui:settings_tab_general} lists the six button zones around the dial of the Tourist watch face: top left, top right, left outer, left inner, right inner and right outer. Tap a zone to open its list and choose what the button does on the watch: open a Tourist program ({ui:wear_face_slot_opt_tourist}, {ui:wear_face_slot_opt_water_flashlight}, {ui:wear_face_slot_opt_sos}, {ui:wear_face_slot_opt_stopwatch} or {ui:wear_face_slot_opt_home}), show a system value or open a system screen ({ui:wear_face_slot_opt_battery}, {ui:wear_face_slot_opt_date}, {ui:wear_face_slot_opt_next_alarm}, {ui:wear_face_slot_opt_alarms} or {ui:wear_face_slot_opt_timer}), cover the watch screen with a dark sheet ({ui:wear_face_slot_opt_screen_off}) or stay empty ({ui:wear_face_slot_opt_none}). A new face starts with the watch battery, the date and the next alarm in the three lower buttons from the left, nothing in the other lower button and the top left one, and {ui:wear_face_slot_opt_screen_off} at the top right. The choice is saved on the phone and sent to the watch; a choice made while the watch is away reaches it when it is back in reach. A watch face that is already installed keeps the buttons it has: touch and hold the face, tap Edit and choose {wear:wear_complication_face_slot_1_label} to 6 for a zone, or add a fresh Tourist watch face to get every default. The dark sheet of {ui:wear_face_slot_opt_screen_off} ends with a double tap, a press and hold or the watch button."
+        },
+        "e-watch-clock": {
+          "one": "Clock style",
+          "what": "Under the buttons, {ui:settings_watch_face_font} picks the typeface of the time on the watch face from 20 choices - the system default and 19 bundled fonts. {ui:settings_watch_face_seconds} adds the seconds to the time. {ui:settings_watch_face_palette} sets the colors of the waves and dots on the face: {ui:settings_watch_face_palette_dynamic} mixes colors, {ui:settings_watch_face_palette_green}, {ui:settings_watch_face_palette_pink} and {ui:settings_watch_face_palette_blue} keep to one color family. The Tourist watch app draws its own background waves in the same palette. The style reaches the watch the way the buttons do."
         },
         "e-awake": {
           "one": "Keep screen awake",
@@ -82,17 +90,17 @@
       ]
     },
     "ru": {
-      "summary": "Выберите цветовую тему, язык и единицы.",
+      "summary": "Выберите цветовую тему, язык, единицы и циферблат.",
       "lead": "Язык, единицы и параметр экрана применяются сразу; смена пункта {ui:color_theme} предлагает перезапустить приложение и возвращает сюда. Переключайте вкладки {ui:settings_tab_general} и {ui:settings_tab_operations}.",
-      "alt": "Настройки со вкладками «Общие» и «Управление», цветовой темой, языком, анимацией, энергосбережением, единицами и сворачиваемыми карточками.",
+      "alt": "Настройки со вкладками «Общие» и «Управление», цветовой темой, языком, анимацией, энергосбережением, единицами, карточкой циферблата и сворачиваемыми карточками.",
       "order": [
         "Переключайтесь между вкладками {ui:settings_tab_general} и {ui:settings_tab_operations} {e-pages}.",
         "На вкладке {ui:settings_tab_general} выберите {ui:color_theme} {e-theme}, {ui:settings_language} {e-language}, {ui:pref_disable_animations_title} {e-disable-animations}, {ui:pref_power_saving_title} {e-power-saving} и {ui:settings_units} {e-units}.",
+        "На вкладке {ui:settings_tab_general} карточка {ui:settings_watch_face_title} задаёт, что делает каждая из шести кнопок циферблата {e-watch-zones}. В той же карточке настройте {ui:settings_watch_face_font}, {ui:settings_watch_face_seconds} и {ui:settings_watch_face_palette} {e-watch-clock} для времени и волн на циферблате.",
         "На вкладке {ui:settings_tab_operations} откройте {ui:stopwatch_settings_title} {e-stopwatch-settings} или нажмите {ui:settings_add_home_widget_title} {e-add-widget}, чтобы закрепить виджет.",
         "Настройте {ui:settings_awake} {e-awake} в карточке {ui:setting_group_system_apps_title} (значок справки рядом с названием открывает подсказку).",
         "Откройте {ui:settings_category_permissions} {e-permissions} в карточке {ui:settings_category_about_app}, чтобы проверить или выдать все разрешения «Туриста».",
-        "Раскройте {ui:settings_category_about_app} {e-about} внизу вкладки {ui:settings_tab_general} для ресурсов и экспорта диагностики.",
-        "В карточке {ui:settings_category_about_app} кнопка {ui:wear_watchface_button} {e-watch-face} отправляет циферблат «Турист» на сопряжённые часы."
+        "Раскройте {ui:settings_category_about_app} {e-about} внизу вкладки {ui:settings_tab_general} для ресурсов и экспорта диагностики. В карточке {ui:settings_category_about_app} кнопка {ui:wear_watchface_button} {e-watch-face} отправляет циферблат «Турист» на сопряжённые часы."
       ],
       "elements": {
         "e-pages": {
@@ -110,6 +118,14 @@
         "e-units": {
           "one": "Система измерения",
           "what": "Метрические или британские единицы применяются на телефоне и сопряжённых часах."
+        },
+        "e-watch-zones": {
+          "one": "Кнопки циферблата",
+          "what": "Карточка {ui:settings_watch_face_title} на вкладке {ui:settings_tab_general} перечисляет шесть зон кнопок вокруг циферблата «Турист»: верхнюю левую, верхнюю правую, левую внешнюю, левую внутреннюю, правую внутреннюю и правую внешнюю. Нажмите на зону, чтобы открыть её список и выбрать, что будет делать кнопка на часах: открывать программу Tourist ({ui:wear_face_slot_opt_tourist}, {ui:wear_face_slot_opt_water_flashlight}, {ui:wear_face_slot_opt_sos}, {ui:wear_face_slot_opt_stopwatch} или {ui:wear_face_slot_opt_home}), показывать системное значение или открывать системный экран ({ui:wear_face_slot_opt_battery}, {ui:wear_face_slot_opt_date}, {ui:wear_face_slot_opt_next_alarm}, {ui:wear_face_slot_opt_alarms} или {ui:wear_face_slot_opt_timer}), закрывать экран часов тёмной шторкой ({ui:wear_face_slot_opt_screen_off}) или оставаться пустой ({ui:wear_face_slot_opt_none}). Новый циферблат начинается так: заряд батареи часов, дата и ближайший будильник - в трёх нижних кнопках слева, оставшаяся нижняя и верхняя левая кнопки пусты, а вверху справа - {ui:wear_face_slot_opt_screen_off}. Выбор сохраняется на телефоне и отправляется на часы; выбор, сделанный, пока часов нет рядом, доходит до них, когда они снова оказываются в зоне досягаемости. Уже установленный циферблат сохраняет свои кнопки: нажмите на циферблат и удерживайте, коснитесь «Изменить» и выберите для зоны {wear:wear_complication_face_slot_1_label} и так далее до 6 или добавьте новый циферблат «Турист», чтобы получить все значения по умолчанию. Тёмная шторка {ui:wear_face_slot_opt_screen_off} закрывается двойным касанием, нажатием с удержанием или кнопкой часов."
+        },
+        "e-watch-clock": {
+          "one": "Стиль часов",
+          "what": "Под кнопками {ui:settings_watch_face_font} выбирает шрифт времени на циферблате из 20 вариантов - системный по умолчанию и 19 встроенных шрифтов. {ui:settings_watch_face_seconds} добавляет к времени секунды. {ui:settings_watch_face_palette} задаёт цвета волн и точек на циферблате: {ui:settings_watch_face_palette_dynamic} смешивает цвета, а {ui:settings_watch_face_palette_green}, {ui:settings_watch_face_palette_pink} и {ui:settings_watch_face_palette_blue} остаются в одном цветовом семействе. Приложение Tourist для часов рисует собственные фоновые волны в той же палитре. Стиль доходит до часов так же, как кнопки."
         },
         "e-awake": {
           "one": "Не выключать экран",
@@ -162,17 +178,17 @@
       ]
     },
     "uk": {
-      "summary": "Виберіть колірну тему, мову й одиниці.",
+      "summary": "Виберіть колірну тему, мову, одиниці та циферблат.",
       "lead": "Мова, одиниці й параметр екрана застосовуються одразу; зміна пункту {ui:color_theme} пропонує перезапустити застосунок і повертає сюди. Перемикайте вкладки {ui:settings_tab_general} і {ui:settings_tab_operations}.",
-      "alt": "Налаштування з вкладками «Загальні» та «Управління», колірною темою, мовою, анімацією, енергозбереженням, одиницями й згортаними картками.",
+      "alt": "Налаштування з вкладками «Загальні» та «Управління», колірною темою, мовою, анімацією, енергозбереженням, одиницями, карткою циферблата й згортаними картками.",
       "order": [
         "Перемикайтеся між вкладками {ui:settings_tab_general} і {ui:settings_tab_operations} {e-pages}.",
         "На вкладці {ui:settings_tab_general} виберіть {ui:color_theme} {e-theme}, {ui:settings_language} {e-language}, {ui:pref_disable_animations_title} {e-disable-animations}, {ui:pref_power_saving_title} {e-power-saving} і {ui:settings_units} {e-units}.",
+        "На вкладці {ui:settings_tab_general} картка {ui:settings_watch_face_title} задає, що робить кожна з шести кнопок циферблата {e-watch-zones}. У тій самій картці налаштуйте {ui:settings_watch_face_font}, {ui:settings_watch_face_seconds} і {ui:settings_watch_face_palette} {e-watch-clock} для часу та хвиль на циферблаті.",
         "На вкладці {ui:settings_tab_operations} відкрийте {ui:stopwatch_settings_title} {e-stopwatch-settings} або натисніть {ui:settings_add_home_widget_title} {e-add-widget}, щоб закріпити віджет.",
         "Налаштуйте {ui:settings_awake} {e-awake} у картці {ui:setting_group_system_apps_title} (значок довідки поруч із назвою відкриває підказку).",
         "Відкрийте {ui:settings_category_permissions} {e-permissions} у картці {ui:settings_category_about_app}, щоб перевірити або надати всі дозволи «Туриста».",
-        "Розгорніть {ui:settings_category_about_app} {e-about} унизу вкладки {ui:settings_tab_general} для ресурсів та експорту діагностики.",
-        "У картці {ui:settings_category_about_app} кнопка {ui:wear_watchface_button} {e-watch-face} надсилає циферблат «Турист» на сполучений годинник."
+        "Розгорніть {ui:settings_category_about_app} {e-about} унизу вкладки {ui:settings_tab_general} для ресурсів та експорту діагностики. У картці {ui:settings_category_about_app} кнопка {ui:wear_watchface_button} {e-watch-face} надсилає циферблат «Турист» на сполучений годинник."
       ],
       "elements": {
         "e-pages": {
@@ -190,6 +206,14 @@
         "e-units": {
           "one": "Система вимірювання",
           "what": "Метричні або британські одиниці застосовуються на телефоні й сполученому годиннику."
+        },
+        "e-watch-zones": {
+          "one": "Кнопки циферблата",
+          "what": "Картка {ui:settings_watch_face_title} на вкладці {ui:settings_tab_general} перелічує шість зон кнопок навколо циферблата «Турист»: верхню ліву, верхню праву, ліву зовнішню, ліву внутрішню, праву внутрішню та праву зовнішню. Торкніться зони, щоб відкрити її список і вибрати, що робитиме кнопка на годиннику: відкривати програму Tourist ({ui:wear_face_slot_opt_tourist}, {ui:wear_face_slot_opt_water_flashlight}, {ui:wear_face_slot_opt_sos}, {ui:wear_face_slot_opt_stopwatch} або {ui:wear_face_slot_opt_home}), показувати системне значення або відкривати системний екран ({ui:wear_face_slot_opt_battery}, {ui:wear_face_slot_opt_date}, {ui:wear_face_slot_opt_next_alarm}, {ui:wear_face_slot_opt_alarms} або {ui:wear_face_slot_opt_timer}), закривати екран годинника темною шторкою ({ui:wear_face_slot_opt_screen_off}) або залишатися порожньою ({ui:wear_face_slot_opt_none}). Новий циферблат починається так: заряд батареї годинника, дата й найближчий будильник - у трьох нижніх кнопках ліворуч, інша нижня та верхня ліва кнопки порожні, а вгорі праворуч - {ui:wear_face_slot_opt_screen_off}. Вибір зберігається на телефоні й надсилається на годинник; вибір, зроблений, поки годинника немає поруч, доходить до нього, коли той знову опиняється в зоні досяжності. Уже встановлений циферблат зберігає свої кнопки: торкніться циферблата й утримуйте, торкніться «Змінити» та виберіть для зони {wear:wear_complication_face_slot_1_label} і так далі до 6 або додайте новий циферблат «Турист», щоб отримати всі типові значення. Темна шторка {ui:wear_face_slot_opt_screen_off} закривається подвійним дотиком, натисканням з утриманням або кнопкою годинника."
+        },
+        "e-watch-clock": {
+          "one": "Стиль годинника",
+          "what": "Під кнопками {ui:settings_watch_face_font} вибирає шрифт часу на циферблаті з 20 варіантів - системний за замовчуванням і 19 вбудованих шрифтів. {ui:settings_watch_face_seconds} додає до часу секунди. {ui:settings_watch_face_palette} задає кольори хвиль і крапок на циферблаті: {ui:settings_watch_face_palette_dynamic} змішує кольори, а {ui:settings_watch_face_palette_green}, {ui:settings_watch_face_palette_pink} і {ui:settings_watch_face_palette_blue} тримаються однієї колірної родини. Застосунок Tourist для годинника малює власні фонові хвилі в тій самій палітрі. Стиль доходить до годинника так само, як кнопки."
         },
         "e-awake": {
           "one": "Не вимикати екран",
@@ -242,17 +266,17 @@
       ]
     },
     "ar": {
-      "summary": "اختر سمة الألوان واللغة والوحدات.",
+      "summary": "اختر سمة الألوان واللغة والوحدات وواجهة الساعة.",
       "lead": "تغييرات اللغة والوحدات وإبقاء الشاشة مضاءة تسري فوراً؛ أما تغيير {ui:color_theme} فيطلب إعادة تشغيل التطبيق ويعود إلى هنا. بدّل بين علامتي التبويب {ui:settings_tab_general} و{ui:settings_tab_operations}.",
-      "alt": "الإعدادات مع علامتي تبويب عام والإدارة وسمة الألوان واللغة والحركات وتوفير الطاقة والوحدات والبطاقات القابلة للطي.",
+      "alt": "الإعدادات مع علامتي تبويب عام والإدارة وسمة الألوان واللغة والحركات وتوفير الطاقة والوحدات وبطاقة واجهة الساعة والبطاقات القابلة للطي.",
       "order": [
         "بدّل بين علامتي التبويب {ui:settings_tab_general} و{ui:settings_tab_operations} {e-pages}.",
         "في {ui:settings_tab_general}، اختر {ui:color_theme} {e-theme} و{ui:settings_language} {e-language} و{ui:pref_disable_animations_title} {e-disable-animations} و{ui:pref_power_saving_title} {e-power-saving} و{ui:settings_units} {e-units}.",
+        "في {ui:settings_tab_general}، تحدد بطاقة {ui:settings_watch_face_title} ما يفعله كل زر من أزرار واجهة الساعة الستة {e-watch-zones}. في البطاقة نفسها، اضبط {ui:settings_watch_face_font} و{ui:settings_watch_face_seconds} و{ui:settings_watch_face_palette} {e-watch-clock} للوقت والموجات على واجهة الساعة.",
         "في {ui:settings_tab_operations}، افتح {ui:stopwatch_settings_title} {e-stopwatch-settings} أو استخدم {ui:settings_add_home_widget_title} {e-add-widget} لتثبيت إحدى الأدوات الأربع.",
         "اضبط {ui:settings_awake} {e-awake} ضمن {ui:setting_group_system_apps_title} وانقر أيقونة المساعدة بجانب العنوان لعرض التلميح.",
         "افتح {ui:settings_category_permissions} {e-permissions} داخل {ui:settings_category_about_app} لمراجعة أو منح كل إذن يستخدمه Tourist.",
-        "وسّع {ui:settings_category_about_app} {e-about} أسفل {ui:settings_tab_general} للموارد وتصدير التشخيص.",
-        "في {ui:settings_category_about_app}، يرسل {ui:wear_watchface_button} {e-watch-face} واجهة ساعة Tourist إلى الساعة المقترنة."
+        "وسّع {ui:settings_category_about_app} {e-about} أسفل {ui:settings_tab_general} للموارد وتصدير التشخيص. في {ui:settings_category_about_app}، يرسل {ui:wear_watchface_button} {e-watch-face} واجهة ساعة Tourist إلى الساعة المقترنة."
       ],
       "elements": {
         "e-pages": {
@@ -270,6 +294,14 @@
         "e-units": {
           "one": "نظام القياس",
           "what": "تنطبق الوحدات المترية أو الإمبراطورية على القراءات في الهاتف والساعة المقترنة."
+        },
+        "e-watch-zones": {
+          "one": "أزرار واجهة الساعة",
+          "what": "تعرض بطاقة {ui:settings_watch_face_title} في {ui:settings_tab_general} مناطق الأزرار الست حول قرص واجهة ساعة Tourist: أعلى اليسار، أعلى اليمين، اليسار الخارجي، اليسار الداخلي، اليمين الداخلي واليمين الخارجي. المس منطقة لفتح قائمتها واختيار ما يفعله الزر على الساعة: فتح برنامج Tourist ({ui:wear_face_slot_opt_tourist} و{ui:wear_face_slot_opt_water_flashlight} و{ui:wear_face_slot_opt_sos} و{ui:wear_face_slot_opt_stopwatch} أو {ui:wear_face_slot_opt_home})، أو عرض قيمة من النظام أو فتح شاشة نظام ({ui:wear_face_slot_opt_battery} و{ui:wear_face_slot_opt_date} و{ui:wear_face_slot_opt_next_alarm} و{ui:wear_face_slot_opt_alarms} أو {ui:wear_face_slot_opt_timer})، أو تغطية شاشة الساعة بستار داكن ({ui:wear_face_slot_opt_screen_off})، أو البقاء فارغا ({ui:wear_face_slot_opt_none}). تبدأ الواجهة الجديدة ببطارية الساعة والتاريخ والمنبه التالي في الأزرار السفلية الثلاثة من اليسار، ولا شيء في الزر السفلي الآخر والزر العلوي الأيسر، ويكون {ui:wear_face_slot_opt_screen_off} في أعلى اليمين. يُحفظ الاختيار على الهاتف ويُرسل إلى الساعة؛ والاختيار الذي يُجرى أثناء غياب الساعة يصل إليها عندما تعود إلى النطاق. أما واجهة الساعة المثبتة أصلا فتحتفظ بأزرارها: المس الواجهة مع الاستمرار، ثم المس تعديل واختر {wear:wear_complication_face_slot_1_label} إلى 6 للمنطقة، أو أضف واجهة ساعة Tourist جديدة للحصول على كل الإعدادات الافتراضية. ينتهي الستار الداكن لـ{ui:wear_face_slot_opt_screen_off} بنقرة مزدوجة أو بالضغط المطول أو بزر الساعة."
+        },
+        "e-watch-clock": {
+          "one": "نمط عرض الوقت",
+          "what": "تحت الأزرار، يختار {ui:settings_watch_face_font} خط الوقت على واجهة الساعة من 20 خيارا - الخط الافتراضي للنظام و19 خطا مضمّنا. ويضيف {ui:settings_watch_face_seconds} الثواني إلى الوقت. ويحدد {ui:settings_watch_face_palette} ألوان الموجات والنقاط على الواجهة: يمزج {ui:settings_watch_face_palette_dynamic} الألوان، ويلتزم {ui:settings_watch_face_palette_green} و{ui:settings_watch_face_palette_pink} و{ui:settings_watch_face_palette_blue} بعائلة لونية واحدة. ويرسم تطبيق ساعة Tourist موجات خلفيته الخاصة بالألوان نفسها. يصل النمط إلى الساعة بالطريقة نفسها التي تصل بها الأزرار."
         },
         "e-awake": {
           "one": "إبقاء الشاشة مضاءة",
@@ -322,17 +354,17 @@
       ]
     },
     "bn": {
-      "summary": "রঙের থিম, ভাষা এবং একক বেছে নিন।",
+      "summary": "রঙের থিম, ভাষা, একক এবং ওয়াচ ফেস বেছে নিন।",
       "lead": "ভাষা, একক ও স্ক্রিন জাগ্রত রাখার পরিবর্তন সাথে সাথে কার্যকর হয়; {ui:color_theme} পরিবর্তন করলে অ্যাপ পুনরায় চালু করতে বলা হয় এবং এখানেই ফিরে আসে। {ui:settings_tab_general} এবং {ui:settings_tab_operations} ট্যাবের মধ্যে বদলান।",
-      "alt": "সাধারণ ও ব্যবস্থাপনা ট্যাব, রঙের থিম, ভাষা, অ্যানিমেশন, পাওয়ার সেভিং, একক এবং ভাঁজযোগ্য কার্ডসহ সেটিংস।",
+      "alt": "সাধারণ ও ব্যবস্থাপনা ট্যাব, রঙের থিম, ভাষা, অ্যানিমেশন, পাওয়ার সেভিং, একক, ওয়াচ ফেস কার্ড এবং ভাঁজযোগ্য কার্ডসহ সেটিংস।",
       "order": [
         "{ui:settings_tab_general} এবং {ui:settings_tab_operations} {e-pages} ট্যাবের মধ্যে বদলান।",
         "{ui:settings_tab_general}-এ {ui:color_theme} {e-theme}, {ui:settings_language} {e-language}, {ui:pref_disable_animations_title} {e-disable-animations}, {ui:pref_power_saving_title} {e-power-saving} এবং {ui:settings_units} {e-units} বেছে নিন।",
+        "{ui:settings_tab_general}-এ {ui:settings_watch_face_title} কার্ডে ওয়াচ ফেসের ছয়টি বোতামের প্রতিটি কী করবে তা ঠিক করুন {e-watch-zones}। একই কার্ডে ওয়াচ ফেসের সময় ও ঢেউয়ের জন্য {ui:settings_watch_face_font}, {ui:settings_watch_face_seconds} ও {ui:settings_watch_face_palette} {e-watch-clock} বেছে নিন।",
         "{ui:settings_tab_operations}-এ {ui:stopwatch_settings_title} {e-stopwatch-settings} খুলুন অথবা চারটি উইজেটের একটি পিন করতে {ui:settings_add_home_widget_title} {e-add-widget} ট্যাপ করুন।",
         "{ui:setting_group_system_apps_title}-এর অধীনে {ui:settings_awake} {e-awake} সেট করুন এবং নির্দেশনার জন্য শিরোনামের পাশের সাহায্য আইকনে ট্যাপ করুন।",
         "Tourist-এর ব্যবহৃত প্রতিটি অনুমতি দেখতে বা দিতে {ui:settings_category_about_app}-এ {ui:settings_category_permissions} {e-permissions} খুলুন।",
-        "রিসোর্স ও ডায়াগনস্টিক রপ্তানির জন্য {ui:settings_tab_general}-এর নিচে {ui:settings_category_about_app} {e-about} প্রসারিত করুন।",
-        "{ui:settings_category_about_app}-এ {ui:wear_watchface_button} {e-watch-face} যুক্ত ঘড়িতে Tourist ওয়াচ ফেস পাঠায়।"
+        "রিসোর্স ও ডায়াগনস্টিক রপ্তানির জন্য {ui:settings_tab_general}-এর নিচে {ui:settings_category_about_app} {e-about} প্রসারিত করুন। {ui:settings_category_about_app}-এ {ui:wear_watchface_button} {e-watch-face} যুক্ত ঘড়িতে Tourist ওয়াচ ফেস পাঠায়।"
       ],
       "elements": {
         "e-pages": {
@@ -350,6 +382,14 @@
         "e-units": {
           "one": "পরিমাপ ব্যবস্থা",
           "what": "মেট্রিক বা ইম্পেরিয়াল একক ফোন ও যুক্ত ঘড়ির পাঠগুলোতে প্রয়োগ হয়।"
+        },
+        "e-watch-zones": {
+          "one": "ওয়াচ ফেসের বোতাম",
+          "what": "{ui:settings_tab_general}-এর {ui:settings_watch_face_title} কার্ড Tourist ওয়াচ ফেসের ডায়ালের চারপাশের ছয়টি বোতাম অঞ্চল তালিকাভুক্ত করে: উপরে বাঁয়ে, উপরে ডানে, বাঁ বাইরের, বাঁ ভেতরের, ডান ভেতরের এবং ডান বাইরের। কোনো অঞ্চলে ট্যাপ করে তার তালিকা খুলুন এবং ঘড়িতে বোতামটি কী করবে তা বেছে নিন: Tourist-এর একটি প্রোগ্রাম খোলা ({ui:wear_face_slot_opt_tourist}, {ui:wear_face_slot_opt_water_flashlight}, {ui:wear_face_slot_opt_sos}, {ui:wear_face_slot_opt_stopwatch} বা {ui:wear_face_slot_opt_home}), সিস্টেমের কোনো মান দেখানো বা সিস্টেমের কোনো স্ক্রিন খোলা ({ui:wear_face_slot_opt_battery}, {ui:wear_face_slot_opt_date}, {ui:wear_face_slot_opt_next_alarm}, {ui:wear_face_slot_opt_alarms} বা {ui:wear_face_slot_opt_timer}), ঘড়ির স্ক্রিন গাঢ় পর্দায় ঢেকে দেওয়া ({ui:wear_face_slot_opt_screen_off}) অথবা খালি থাকা ({ui:wear_face_slot_opt_none})। নতুন ওয়াচ ফেস শুরু হয় বাঁ দিক থেকে নিচের তিনটি বোতামে ঘড়ির ব্যাটারি, তারিখ ও পরবর্তী অ্যালার্ম নিয়ে, নিচের বাকি বোতাম ও উপরে বাঁয়ের বোতামে কিছু না রেখে এবং উপরে ডানে {ui:wear_face_slot_opt_screen_off} নিয়ে। বেছে নেওয়া মান ফোনে সংরক্ষিত হয় এবং ঘড়িতে পাঠানো হয়; ঘড়ি দূরে থাকাকালীন করা পছন্দ ঘড়ি আবার নাগালে এলে সেখানে পৌঁছায়। ইনস্টল করা ওয়াচ ফেস নিজের বোতামগুলোই রাখে: ফেসটি ছুঁয়ে ধরে রাখুন, সম্পাদনা ট্যাপ করুন এবং কোনো অঞ্চলের জন্য {wear:wear_complication_face_slot_1_label} থেকে ৬ বেছে নিন, অথবা সব ডিফল্ট পেতে নতুন Tourist ওয়াচ ফেস যোগ করুন। {ui:wear_face_slot_opt_screen_off}-এর গাঢ় পর্দা দুবার ট্যাপ, চেপে ধরে রাখা বা ঘড়ির বোতামে শেষ হয়।"
+        },
+        "e-watch-clock": {
+          "one": "সময় দেখানোর ধরন",
+          "what": "বোতামগুলোর নিচে {ui:settings_watch_face_font} ওয়াচ ফেসে সময়ের অক্ষরশৈলী বেছে দেয় ২০টি বিকল্প থেকে - সিস্টেমের ডিফল্ট এবং ১৯টি অন্তর্ভুক্ত ফন্ট। {ui:settings_watch_face_seconds} সময়ের সঙ্গে সেকেন্ড যোগ করে। {ui:settings_watch_face_palette} ফেসের ঢেউ ও বিন্দুর রং ঠিক করে: {ui:settings_watch_face_palette_dynamic} রং মিশিয়ে দেয়, আর {ui:settings_watch_face_palette_green}, {ui:settings_watch_face_palette_pink} ও {ui:settings_watch_face_palette_blue} একটি রঙের পরিবারে থাকে। Tourist ঘড়ির অ্যাপ একই প্যালেটে নিজের পটভূমির ঢেউ আঁকে। ধরনটি বোতামগুলোর মতোই ঘড়িতে পৌঁছায়।"
         },
         "e-awake": {
           "one": "স্ক্রিন জাগ্রত রাখুন",
@@ -402,17 +442,17 @@
       ]
     },
     "de": {
-      "summary": "Farbthema, Sprache und Einheiten wählen.",
+      "summary": "Farbthema, Sprache, Einheiten und Zifferblatt wählen.",
       "lead": "Änderungen an Sprache, Einheiten und Wachhalten des Bildschirms greifen sofort; das Wechseln von {ui:color_theme} bittet um einen Neustart der App und kehrt hierher zurück. Wechseln Sie zwischen den Reitern {ui:settings_tab_general} und {ui:settings_tab_operations}.",
-      "alt": "Einstellungen mit den Reitern Allgemein und Verwaltung, Farbthema, Sprache, Animationen, Energiesparmodus, Einheiten und einklappbaren Karten.",
+      "alt": "Einstellungen mit den Reitern Allgemein und Verwaltung, Farbthema, Sprache, Animationen, Energiesparmodus, Einheiten, der Zifferblatt-Karte und einklappbaren Karten.",
       "order": [
         "Wechseln Sie zwischen den Reitern {ui:settings_tab_general} und {ui:settings_tab_operations} {e-pages}.",
         "Wählen Sie unter {ui:settings_tab_general} {ui:color_theme} {e-theme}, {ui:settings_language} {e-language}, {ui:pref_disable_animations_title} {e-disable-animations}, {ui:pref_power_saving_title} {e-power-saving} und {ui:settings_units} {e-units}.",
+        "Unter {ui:settings_tab_general} legt die Karte {ui:settings_watch_face_title} fest, was jede der sechs Tasten des Zifferblatts tut {e-watch-zones}. In derselben Karte wählen Sie {ui:settings_watch_face_font}, {ui:settings_watch_face_seconds} und {ui:settings_watch_face_palette} {e-watch-clock} für die Uhrzeit und die Wellen auf dem Zifferblatt.",
         "Öffnen Sie unter {ui:settings_tab_operations} {ui:stopwatch_settings_title} {e-stopwatch-settings} oder tippen Sie auf {ui:settings_add_home_widget_title} {e-add-widget}, um ein Widget anzuheften.",
         "Stellen Sie {ui:settings_awake} {e-awake} unter {ui:setting_group_system_apps_title} ein; das Hilfesymbol neben dem Titel öffnet die Erläuterung.",
         "Öffnen Sie {ui:settings_category_permissions} {e-permissions} in {ui:settings_category_about_app}, um jede Berechtigung zu prüfen oder zu erteilen.",
-        "Klappen Sie {ui:settings_category_about_app} {e-about} unten unter {ui:settings_tab_general} für Quellen und Diagnoseexport auf.",
-        "In {ui:settings_category_about_app} sendet {ui:wear_watchface_button} {e-watch-face} das Tourist-Zifferblatt an eine gekoppelte Uhr."
+        "Klappen Sie {ui:settings_category_about_app} {e-about} unten unter {ui:settings_tab_general} für Quellen und Diagnoseexport auf. In {ui:settings_category_about_app} sendet {ui:wear_watchface_button} {e-watch-face} das Tourist-Zifferblatt an eine gekoppelte Uhr."
       ],
       "elements": {
         "e-pages": {
@@ -430,6 +470,14 @@
         "e-units": {
           "one": "Maßsystem",
           "what": "Metrische oder imperiale Einheiten gelten für die Anzeigen auf Telefon und gekoppelter Uhr."
+        },
+        "e-watch-zones": {
+          "one": "Zifferblatt-Tasten",
+          "what": "Die Karte {ui:settings_watch_face_title} unter {ui:settings_tab_general} listet die sechs Tastenzonen rund um das Tourist-Zifferblatt auf: oben links, oben rechts, links außen, links innen, rechts innen und rechts außen. Tippen Sie auf eine Zone, um ihre Liste zu öffnen und zu wählen, was die Taste auf der Uhr tut: ein Tourist-Programm öffnen ({ui:wear_face_slot_opt_tourist}, {ui:wear_face_slot_opt_water_flashlight}, {ui:wear_face_slot_opt_sos}, {ui:wear_face_slot_opt_stopwatch} oder {ui:wear_face_slot_opt_home}), einen Systemwert anzeigen oder einen Systembildschirm öffnen ({ui:wear_face_slot_opt_battery}, {ui:wear_face_slot_opt_date}, {ui:wear_face_slot_opt_next_alarm}, {ui:wear_face_slot_opt_alarms} oder {ui:wear_face_slot_opt_timer}), den Uhrbildschirm mit einer dunklen Blende abdecken ({ui:wear_face_slot_opt_screen_off}) oder leer bleiben ({ui:wear_face_slot_opt_none}). Ein neues Zifferblatt beginnt mit Uhrakku, Datum und nächstem Wecker in den drei unteren Tasten von links, nichts in der anderen unteren und der oberen linken Taste und {ui:wear_face_slot_opt_screen_off} oben rechts. Die Wahl wird auf dem Telefon gespeichert und an die Uhr gesendet; eine Wahl, die bei abwesender Uhr getroffen wird, erreicht sie, sobald sie wieder in Reichweite ist. Ein bereits installiertes Zifferblatt behält seine Tasten: Berühren und halten Sie das Zifferblatt, tippen Sie auf Bearbeiten und wählen Sie für eine Zone {wear:wear_complication_face_slot_1_label} bis 6, oder fügen Sie ein neues Tourist-Zifferblatt hinzu, um alle Standardwerte zu erhalten. Die dunkle Blende von {ui:wear_face_slot_opt_screen_off} endet mit einem Doppeltipp, langem Drücken oder der Uhrtaste."
+        },
+        "e-watch-clock": {
+          "one": "Uhrzeitstil",
+          "what": "Unter den Tasten wählt {ui:settings_watch_face_font} die Schriftart der Uhrzeit auf dem Zifferblatt aus 20 Möglichkeiten - dem Systemstandard und 19 mitgelieferten Schriften. {ui:settings_watch_face_seconds} ergänzt die Uhrzeit um Sekunden. {ui:settings_watch_face_palette} legt die Farben der Wellen und Punkte auf dem Zifferblatt fest: {ui:settings_watch_face_palette_dynamic} mischt Farben, {ui:settings_watch_face_palette_green}, {ui:settings_watch_face_palette_pink} und {ui:settings_watch_face_palette_blue} bleiben bei einer Farbfamilie. Die Wear-OS-App zeichnet ihre eigenen Hintergrundwellen in derselben Palette. Der Stil erreicht die Uhr auf demselben Weg wie die Tasten."
         },
         "e-awake": {
           "one": "Bildschirm wach halten",
@@ -482,17 +530,17 @@
       ]
     },
     "es": {
-      "summary": "Elige tema de color, idioma y unidades.",
+      "summary": "Elige tema de color, idioma, unidades y esfera.",
       "lead": "Los cambios de idioma, unidades y pantalla activa se aplican de inmediato; cambiar {ui:color_theme} pide reiniciar la aplicación y vuelve aquí. Cambia entre las pestañas {ui:settings_tab_general} y {ui:settings_tab_operations}.",
-      "alt": "Ajustes con las pestañas General y Gestión, tema de color, idioma, animaciones, ahorro de energía, unidades y tarjetas plegables.",
+      "alt": "Ajustes con las pestañas General y Gestión, tema de color, idioma, animaciones, ahorro de energía, unidades, la tarjeta de la esfera y tarjetas plegables.",
       "order": [
         "Cambia entre las pestañas {ui:settings_tab_general} y {ui:settings_tab_operations} {e-pages}.",
         "En {ui:settings_tab_general}, elige {ui:color_theme} {e-theme}, {ui:settings_language} {e-language}, {ui:pref_disable_animations_title} {e-disable-animations}, {ui:pref_power_saving_title} {e-power-saving} y {ui:settings_units} {e-units}.",
+        "En {ui:settings_tab_general}, la tarjeta {ui:settings_watch_face_title} define qué hace cada uno de los seis botones de la esfera {e-watch-zones}. En la misma tarjeta, elige {ui:settings_watch_face_font}, {ui:settings_watch_face_seconds} y {ui:settings_watch_face_palette} {e-watch-clock} para la hora y las ondas de la esfera.",
         "En {ui:settings_tab_operations}, abre {ui:stopwatch_settings_title} {e-stopwatch-settings} o toca {ui:settings_add_home_widget_title} {e-add-widget} para fijar un widget.",
         "Configura {ui:settings_awake} {e-awake} en {ui:setting_group_system_apps_title} y toca el icono de ayuda junto al título para ver la explicación.",
         "Abre {ui:settings_category_permissions} {e-permissions} dentro de {ui:settings_category_about_app} para revisar o conceder todos los permisos.",
-        "Despliega {ui:settings_category_about_app} {e-about} al final de {ui:settings_tab_general} para recursos y exportación de diagnóstico.",
-        "En {ui:settings_category_about_app}, {ui:wear_watchface_button} {e-watch-face} envía la esfera Tourist a un reloj emparejado."
+        "Despliega {ui:settings_category_about_app} {e-about} al final de {ui:settings_tab_general} para recursos y exportación de diagnóstico. En {ui:settings_category_about_app}, {ui:wear_watchface_button} {e-watch-face} envía la esfera Tourist a un reloj emparejado."
       ],
       "elements": {
         "e-pages": {
@@ -510,6 +558,14 @@
         "e-units": {
           "one": "Sistema de medidas",
           "what": "Las unidades métricas o imperiales se aplican a las lecturas en el teléfono y el reloj emparejado."
+        },
+        "e-watch-zones": {
+          "one": "Botones de la esfera",
+          "what": "La tarjeta {ui:settings_watch_face_title} de {ui:settings_tab_general} enumera las seis zonas de botón alrededor del dial de la esfera Tourist: arriba a la izquierda, arriba a la derecha, exterior izquierda, interior izquierda, interior derecha y exterior derecha. Toca una zona para abrir su lista y elegir qué hace el botón en el reloj: abrir un programa de Tourist ({ui:wear_face_slot_opt_tourist}, {ui:wear_face_slot_opt_water_flashlight}, {ui:wear_face_slot_opt_sos}, {ui:wear_face_slot_opt_stopwatch} o {ui:wear_face_slot_opt_home}), mostrar un valor del sistema o abrir una pantalla del sistema ({ui:wear_face_slot_opt_battery}, {ui:wear_face_slot_opt_date}, {ui:wear_face_slot_opt_next_alarm}, {ui:wear_face_slot_opt_alarms} o {ui:wear_face_slot_opt_timer}), cubrir la pantalla del reloj con una cortina oscura ({ui:wear_face_slot_opt_screen_off}) o quedar vacío ({ui:wear_face_slot_opt_none}). Una esfera nueva empieza con la batería del reloj, la fecha y la próxima alarma en los tres botones inferiores desde la izquierda, nada en el otro botón inferior ni en el superior izquierdo, y {ui:wear_face_slot_opt_screen_off} arriba a la derecha. La elección se guarda en el teléfono y se envía al reloj; una elección hecha mientras el reloj está lejos le llega cuando vuelve a estar al alcance. Una esfera ya instalada conserva sus botones: mantén pulsada la esfera, toca Editar y elige el elemento de la zona ({wear:wear_complication_face_slot_1_label}, y así hasta el 6), o añade una esfera Tourist nueva para obtener todos los valores predeterminados. La cortina oscura de {ui:wear_face_slot_opt_screen_off} termina con un doble toque, una pulsación larga o el botón del reloj."
+        },
+        "e-watch-clock": {
+          "one": "Estilo de la hora",
+          "what": "Bajo los botones, {ui:settings_watch_face_font} elige el tipo de letra de la hora en la esfera entre 20 opciones: el predeterminado del sistema y 19 fuentes incluidas. {ui:settings_watch_face_seconds} añade los segundos a la hora. {ui:settings_watch_face_palette} define los colores de las ondas y los puntos de la esfera: {ui:settings_watch_face_palette_dynamic} mezcla colores, y {ui:settings_watch_face_palette_green}, {ui:settings_watch_face_palette_pink} y {ui:settings_watch_face_palette_blue} se ciñen a una sola familia de color. La app de reloj Tourist dibuja sus propias ondas de fondo con la misma paleta. El estilo llega al reloj igual que los botones."
         },
         "e-awake": {
           "one": "Mantener pantalla activa",
@@ -562,17 +618,17 @@
       ]
     },
     "fr": {
-      "summary": "Choisir le thème de couleur, la langue et les unités.",
+      "summary": "Choisir le thème de couleur, la langue, les unités et le cadran.",
       "lead": "Les changements de langue, d'unités et d'écran actif s'appliquent aussitôt ; changer {ui:color_theme} propose de redémarrer l'application et revient ici. Basculez entre les onglets {ui:settings_tab_general} et {ui:settings_tab_operations}.",
-      "alt": "Paramètres avec onglets Général et Gestion, thème de couleur, langue, animations, économie d'énergie, unités et cartes repliables.",
+      "alt": "Paramètres avec onglets Général et Gestion, thème de couleur, langue, animations, économie d'énergie, unités, carte du cadran et cartes repliables.",
       "order": [
         "Basculez entre les onglets {ui:settings_tab_general} et {ui:settings_tab_operations} {e-pages}.",
         "Sous {ui:settings_tab_general}, choisissez {ui:color_theme} {e-theme}, {ui:settings_language} {e-language}, {ui:pref_disable_animations_title} {e-disable-animations}, {ui:pref_power_saving_title} {e-power-saving} et {ui:settings_units} {e-units}.",
+        "Sous {ui:settings_tab_general}, la carte {ui:settings_watch_face_title} définit ce que fait chacun des six boutons du cadran {e-watch-zones}. Dans la même carte, choisissez {ui:settings_watch_face_font}, {ui:settings_watch_face_seconds} et {ui:settings_watch_face_palette} {e-watch-clock} pour l'heure et les vagues du cadran.",
         "Sous {ui:settings_tab_operations}, ouvrez {ui:stopwatch_settings_title} {e-stopwatch-settings} ou touchez {ui:settings_add_home_widget_title} {e-add-widget} pour épingler un widget.",
         "Réglez {ui:settings_awake} {e-awake} sous {ui:setting_group_system_apps_title} et touchez l'icône d'aide à côté du titre pour afficher l'explication.",
         "Ouvrez {ui:settings_category_permissions} {e-permissions} dans {ui:settings_category_about_app} pour vérifier ou accorder chaque autorisation.",
-        "Dépliez {ui:settings_category_about_app} {e-about} en bas de {ui:settings_tab_general} pour les ressources et l'export de diagnostic.",
-        "Dans {ui:settings_category_about_app}, {ui:wear_watchface_button} {e-watch-face} envoie le cadran Tourist vers une montre associée."
+        "Dépliez {ui:settings_category_about_app} {e-about} en bas de {ui:settings_tab_general} pour les ressources et l'export de diagnostic. Dans {ui:settings_category_about_app}, {ui:wear_watchface_button} {e-watch-face} envoie le cadran Tourist vers une montre associée."
       ],
       "elements": {
         "e-pages": {
@@ -590,6 +646,14 @@
         "e-units": {
           "one": "Système de mesure",
           "what": "Les unités métriques ou impériales s'appliquent aux mesures sur le téléphone et la montre associée."
+        },
+        "e-watch-zones": {
+          "one": "Boutons du cadran",
+          "what": "La carte {ui:settings_watch_face_title} sous {ui:settings_tab_general} liste les six zones de bouton autour du cadran Tourist : en haut à gauche, en haut à droite, extérieur gauche, intérieur gauche, intérieur droit et extérieur droit. Touchez une zone pour ouvrir sa liste et choisir ce que fait le bouton sur la montre : ouvrir un programme Tourist ({ui:wear_face_slot_opt_tourist}, {ui:wear_face_slot_opt_water_flashlight}, {ui:wear_face_slot_opt_sos}, {ui:wear_face_slot_opt_stopwatch} ou {ui:wear_face_slot_opt_home}), afficher une valeur système ou ouvrir un écran système ({ui:wear_face_slot_opt_battery}, {ui:wear_face_slot_opt_date}, {ui:wear_face_slot_opt_next_alarm}, {ui:wear_face_slot_opt_alarms} ou {ui:wear_face_slot_opt_timer}), couvrir l'écran de la montre d'un voile sombre ({ui:wear_face_slot_opt_screen_off}) ou rester vide ({ui:wear_face_slot_opt_none}). Un nouveau cadran démarre avec la batterie de la montre, la date et la prochaine alarme dans les trois boutons du bas en partant de la gauche, rien dans l'autre bouton du bas ni dans celui en haut à gauche, et {ui:wear_face_slot_opt_screen_off} en haut à droite. Le choix est enregistré sur le téléphone et envoyé à la montre ; un choix fait pendant que la montre est loin lui parvient dès qu'elle est de nouveau à portée. Un cadran déjà installé garde ses boutons : maintenez le doigt sur le cadran, touchez Modifier et choisissez {wear:wear_complication_face_slot_1_label} à 6 pour une zone, ou ajoutez un nouveau cadran Tourist pour obtenir toutes les valeurs par défaut. Le voile sombre de {ui:wear_face_slot_opt_screen_off} se termine par un double toucher, un appui prolongé ou le bouton de la montre."
+        },
+        "e-watch-clock": {
+          "one": "Style de l'heure",
+          "what": "Sous les boutons, {ui:settings_watch_face_font} choisit la police de l'heure sur le cadran parmi 20 possibilités : celle du système par défaut et 19 polices fournies. {ui:settings_watch_face_seconds} ajoute les secondes à l'heure. {ui:settings_watch_face_palette} fixe les couleurs des vagues et des points du cadran : {ui:settings_watch_face_palette_dynamic} mélange les couleurs, {ui:settings_watch_face_palette_green}, {ui:settings_watch_face_palette_pink} et {ui:settings_watch_face_palette_blue} restent dans une seule famille de couleurs. L'application montre Tourist dessine ses propres vagues de fond dans la même palette. Le style parvient à la montre comme les boutons."
         },
         "e-awake": {
           "one": "Garder l'écran allumé",
@@ -642,17 +706,17 @@
       ]
     },
     "hi": {
-      "summary": "रंग थीम, भाषा और इकाइयां चुनें।",
+      "summary": "रंग थीम, भाषा, इकाइयां और वॉच फ़ेस चुनें।",
       "lead": "भाषा, इकाइयों और स्क्रीन जागृत रखने के बदलाव तुरंत लागू होते हैं; {ui:color_theme} बदलने पर ऐप को रीस्टार्ट करने के लिए कहा जाता है और यह यहीं लौटता है। {ui:settings_tab_general} और {ui:settings_tab_operations} टैब के बीच बदलें।",
-      "alt": "सामान्य और प्रबंधन टैब, रंग थीम, भाषा, एनिमेशन, पावर सेविंग, इकाइयों और समेटे जाने वाले कार्ड वाली सेटिंग्स।",
+      "alt": "सामान्य और प्रबंधन टैब, रंग थीम, भाषा, एनिमेशन, पावर सेविंग, इकाइयों, वॉच फ़ेस कार्ड और समेटे जाने वाले कार्ड वाली सेटिंग्स।",
       "order": [
         "{ui:settings_tab_general} और {ui:settings_tab_operations} {e-pages} टैब के बीच बदलें।",
         "{ui:settings_tab_general} में {ui:color_theme} {e-theme}, {ui:settings_language} {e-language}, {ui:pref_disable_animations_title} {e-disable-animations}, {ui:pref_power_saving_title} {e-power-saving} और {ui:settings_units} {e-units} चुनें।",
+        "{ui:settings_tab_general} में {ui:settings_watch_face_title} कार्ड तय करता है कि वॉच फ़ेस के छह बटनों में से हर एक क्या करता है {e-watch-zones}। उसी कार्ड में वॉच फ़ेस पर समय और लहरों के लिए {ui:settings_watch_face_font}, {ui:settings_watch_face_seconds} और {ui:settings_watch_face_palette} {e-watch-clock} चुनें।",
         "{ui:settings_tab_operations} में {ui:stopwatch_settings_title} {e-stopwatch-settings} खोलें या विजेट पिन करने के लिए {ui:settings_add_home_widget_title} {e-add-widget} टैप करें।",
         "{ui:setting_group_system_apps_title} में {ui:settings_awake} {e-awake} सेट करें और विवरण के लिए शीर्षक के पास सहायता आइकन टैप करें।",
         "Tourist की हर अनुमति देखने या देने के लिए {ui:settings_category_about_app} में {ui:settings_category_permissions} {e-permissions} खोलें।",
-        "संसाधनों और डायग्नोस्टिक निर्यात के लिए {ui:settings_tab_general} के नीचे {ui:settings_category_about_app} {e-about} खोलें।",
-        "{ui:settings_category_about_app} में {ui:wear_watchface_button} {e-watch-face} पेयर की गई घड़ी पर Tourist वॉच फ़ेस भेजता है।"
+        "संसाधनों और डायग्नोस्टिक निर्यात के लिए {ui:settings_tab_general} के नीचे {ui:settings_category_about_app} {e-about} खोलें। {ui:settings_category_about_app} में {ui:wear_watchface_button} {e-watch-face} पेयर की गई घड़ी पर Tourist वॉच फ़ेस भेजता है।"
       ],
       "elements": {
         "e-pages": {
@@ -670,6 +734,14 @@
         "e-units": {
           "one": "माप प्रणाली",
           "what": "मीट्रिक या इंपीरियल इकाइयां फ़ोन और पेयर की गई घड़ी की रीडिंग पर लागू होती हैं।"
+        },
+        "e-watch-zones": {
+          "one": "वॉच फ़ेस के बटन",
+          "what": "{ui:settings_tab_general} में {ui:settings_watch_face_title} कार्ड Tourist वॉच फ़ेस के डायल के चारों ओर छह बटन क्षेत्र सूचीबद्ध करता है: ऊपर बायां, ऊपर दायां, बायां बाहरी, बायां भीतरी, दायां भीतरी और दायां बाहरी। किसी क्षेत्र पर टैप करके उसकी सूची खोलें और चुनें कि बटन घड़ी पर क्या करे: Tourist का कोई प्रोग्राम खोले ({ui:wear_face_slot_opt_tourist}, {ui:wear_face_slot_opt_water_flashlight}, {ui:wear_face_slot_opt_sos}, {ui:wear_face_slot_opt_stopwatch} या {ui:wear_face_slot_opt_home}), कोई सिस्टम मान दिखाए या सिस्टम स्क्रीन खोले ({ui:wear_face_slot_opt_battery}, {ui:wear_face_slot_opt_date}, {ui:wear_face_slot_opt_next_alarm}, {ui:wear_face_slot_opt_alarms} या {ui:wear_face_slot_opt_timer}), घड़ी की स्क्रीन को गहरे पर्दे से ढके ({ui:wear_face_slot_opt_screen_off}) या खाली रहे ({ui:wear_face_slot_opt_none})। नया फ़ेस बाईं ओर से नीचे के तीन बटनों में घड़ी की बैटरी, तारीख और अगला अलार्म, नीचे के बाकी बटन और ऊपर बाएं बटन में कुछ नहीं, तथा ऊपर दाएं {ui:wear_face_slot_opt_screen_off} के साथ शुरू होता है। चयन फ़ोन पर सहेजा जाता है और घड़ी को भेजा जाता है; घड़ी दूर रहते किया गया चयन घड़ी के पहुंच में लौटने पर उस तक पहुंचता है। पहले से इंस्टॉल वॉच फ़ेस अपने बटन बनाए रखता है: फ़ेस को छूकर रखें, संपादित करें पर टैप करें और किसी क्षेत्र के लिए {wear:wear_complication_face_slot_1_label} से 6 चुनें, या सभी डिफ़ॉल्ट पाने के लिए नया Tourist वॉच फ़ेस जोड़ें। {ui:wear_face_slot_opt_screen_off} का गहरा पर्दा डबल टैप, देर तक दबाने या घड़ी के बटन से हट जाता है।"
+        },
+        "e-watch-clock": {
+          "one": "समय की शैली",
+          "what": "बटनों के नीचे {ui:settings_watch_face_font} वॉच फ़ेस पर समय का टाइपफ़ेस 20 विकल्पों में से चुनता है - सिस्टम डिफ़ॉल्ट और ऐप के साथ आने वाले 19 फ़ॉन्ट। {ui:settings_watch_face_seconds} समय में सेकंड जोड़ता है। {ui:settings_watch_face_palette} फ़ेस पर लहरों और बिंदुओं के रंग तय करता है: {ui:settings_watch_face_palette_dynamic} रंग मिलाता है, जबकि {ui:settings_watch_face_palette_green}, {ui:settings_watch_face_palette_pink} और {ui:settings_watch_face_palette_blue} एक ही रंग-परिवार में रहते हैं। Tourist घड़ी ऐप अपनी पृष्ठभूमि की लहरें उसी पैलेट में बनाता है। शैली घड़ी तक उसी तरह पहुंचती है जैसे बटन।"
         },
         "e-awake": {
           "one": "स्क्रीन जागृत रखें",
@@ -722,17 +794,17 @@
       ]
     },
     "it": {
-      "summary": "Scegli tema colore, lingua e unità.",
+      "summary": "Scegli tema colore, lingua, unità e quadrante.",
       "lead": "Le modifiche a lingua, unità e schermo sempre attivo si applicano subito; cambiare {ui:color_theme} chiede di riavviare l'app e riporta qui. Passa tra le schede {ui:settings_tab_general} e {ui:settings_tab_operations}.",
-      "alt": "Impostazioni con schede Generali e Gestione, tema colore, lingua, animazioni, risparmio energetico, unità e schede comprimibili.",
+      "alt": "Impostazioni con schede Generali e Gestione, tema colore, lingua, animazioni, risparmio energetico, unità, scheda del quadrante e schede comprimibili.",
       "order": [
         "Passa tra le schede {ui:settings_tab_general} e {ui:settings_tab_operations} {e-pages}.",
         "In {ui:settings_tab_general}, scegli {ui:color_theme} {e-theme}, {ui:settings_language} {e-language}, {ui:pref_disable_animations_title} {e-disable-animations}, {ui:pref_power_saving_title} {e-power-saving} e {ui:settings_units} {e-units}.",
+        "In {ui:settings_tab_general}, la scheda {ui:settings_watch_face_title} imposta cosa fa ciascuno dei sei pulsanti del quadrante {e-watch-zones}. Nella stessa scheda, scegli {ui:settings_watch_face_font}, {ui:settings_watch_face_seconds} e {ui:settings_watch_face_palette} {e-watch-clock} per l'ora e le onde sul quadrante.",
         "In {ui:settings_tab_operations}, apri {ui:stopwatch_settings_title} {e-stopwatch-settings} o tocca {ui:settings_add_home_widget_title} {e-add-widget} per fissare un widget.",
         "Imposta {ui:settings_awake} {e-awake} sotto {ui:setting_group_system_apps_title} e tocca l'icona di guida accanto al titolo per aprire il suggerimento.",
         "Apri {ui:settings_category_permissions} {e-permissions} in {ui:settings_category_about_app} per rivedere o concedere ogni permesso.",
-        "Espandi {ui:settings_category_about_app} {e-about} in fondo a {ui:settings_tab_general} per risorse ed esportazione diagnostica.",
-        "In {ui:settings_category_about_app}, {ui:wear_watchface_button} {e-watch-face} invia il quadrante Tourist all'orologio associato."
+        "Espandi {ui:settings_category_about_app} {e-about} in fondo a {ui:settings_tab_general} per risorse ed esportazione diagnostica. In {ui:settings_category_about_app}, {ui:wear_watchface_button} {e-watch-face} invia il quadrante Tourist all'orologio associato."
       ],
       "elements": {
         "e-pages": {
@@ -750,6 +822,14 @@
         "e-units": {
           "one": "Sistema di misura",
           "what": "Le unità metriche o imperiali valgono per le letture su telefono e orologio associato."
+        },
+        "e-watch-zones": {
+          "one": "Pulsanti del quadrante",
+          "what": "La scheda {ui:settings_watch_face_title} in {ui:settings_tab_general} elenca le sei zone dei pulsanti intorno al quadrante Tourist: in alto a sinistra, in alto a destra, esterna sinistra, interna sinistra, interna destra ed esterna destra. Tocca una zona per aprire il suo elenco e scegliere cosa fa il pulsante sull'orologio: aprire un programma Tourist ({ui:wear_face_slot_opt_tourist}, {ui:wear_face_slot_opt_water_flashlight}, {ui:wear_face_slot_opt_sos}, {ui:wear_face_slot_opt_stopwatch} o {ui:wear_face_slot_opt_home}), mostrare un valore di sistema o aprire una schermata di sistema ({ui:wear_face_slot_opt_battery}, {ui:wear_face_slot_opt_date}, {ui:wear_face_slot_opt_next_alarm}, {ui:wear_face_slot_opt_alarms} o {ui:wear_face_slot_opt_timer}), coprire lo schermo dell'orologio con un velo scuro ({ui:wear_face_slot_opt_screen_off}) oppure restare vuoto ({ui:wear_face_slot_opt_none}). Un quadrante nuovo parte con la batteria dell'orologio, la data e la prossima sveglia nei tre pulsanti in basso da sinistra, niente nell'altro pulsante in basso e in quello in alto a sinistra, e {ui:wear_face_slot_opt_screen_off} in alto a destra. La scelta viene salvata sul telefono e inviata all'orologio; una scelta fatta mentre l'orologio è lontano lo raggiunge quando torna nel raggio d'azione. Un quadrante già installato mantiene i suoi pulsanti: tieni premuto il quadrante, tocca Modifica e scegli l'elemento della zona ({wear:wear_complication_face_slot_1_label} e così via fino al 6), oppure aggiungi un nuovo quadrante Tourist per ottenere tutti i valori predefiniti. Il velo scuro di {ui:wear_face_slot_opt_screen_off} termina con un doppio tocco, una pressione prolungata o il pulsante dell'orologio."
+        },
+        "e-watch-clock": {
+          "one": "Stile dell'ora",
+          "what": "Sotto i pulsanti, {ui:settings_watch_face_font} sceglie il carattere dell'ora sul quadrante tra 20 opzioni: quello predefinito del sistema e 19 caratteri inclusi. {ui:settings_watch_face_seconds} aggiunge i secondi all'ora. {ui:settings_watch_face_palette} imposta i colori delle onde e dei punti sul quadrante: {ui:settings_watch_face_palette_dynamic} mescola i colori, {ui:settings_watch_face_palette_green}, {ui:settings_watch_face_palette_pink} e {ui:settings_watch_face_palette_blue} restano in un'unica famiglia di colore. L'app Tourist per l'orologio disegna le proprie onde di sfondo con la stessa palette. Lo stile raggiunge l'orologio come i pulsanti."
         },
         "e-awake": {
           "one": "Tieni schermo acceso",
@@ -802,17 +882,17 @@
       ]
     },
     "pt": {
-      "summary": "Escolha o tema de cores, o idioma e as unidades.",
+      "summary": "Escolha o tema de cores, o idioma, as unidades e o mostrador.",
       "lead": "Alterações de idioma, unidades e tela sempre ativa entram em vigor na hora; mudar {ui:color_theme} pede para reiniciar o aplicativo e retorna para cá. Alterne entre as guias {ui:settings_tab_general} e {ui:settings_tab_operations}.",
-      "alt": "Configurações com as guias Geral e Gestão, tema de cores, idioma, animações, economia de energia, unidades e cartões recolhíveis.",
+      "alt": "Configurações com as guias Geral e Gestão, tema de cores, idioma, animações, economia de energia, unidades, o cartão do mostrador e cartões recolhíveis.",
       "order": [
         "Alterne entre as guias {ui:settings_tab_general} e {ui:settings_tab_operations} {e-pages}.",
         "Em {ui:settings_tab_general}, escolha {ui:color_theme} {e-theme}, {ui:settings_language} {e-language}, {ui:pref_disable_animations_title} {e-disable-animations}, {ui:pref_power_saving_title} {e-power-saving} e {ui:settings_units} {e-units}.",
+        "Em {ui:settings_tab_general}, o cartão {ui:settings_watch_face_title} define o que cada um dos seis botões do mostrador faz {e-watch-zones}. No mesmo cartão, escolha {ui:settings_watch_face_font}, {ui:settings_watch_face_seconds} e {ui:settings_watch_face_palette} {e-watch-clock} para a hora e as ondas do mostrador.",
         "Em {ui:settings_tab_operations}, abra {ui:stopwatch_settings_title} {e-stopwatch-settings} ou toque em {ui:settings_add_home_widget_title} {e-add-widget} para fixar um widget.",
         "Defina {ui:settings_awake} {e-awake} em {ui:setting_group_system_apps_title} e toque no ícone de ajuda ao lado do título para ver a explicação.",
         "Abra {ui:settings_category_permissions} {e-permissions} em {ui:settings_category_about_app} para revisar ou conceder todas as permissões.",
-        "Expanda {ui:settings_category_about_app} {e-about} no fim de {ui:settings_tab_general} para recursos e exportação de diagnóstico.",
-        "Em {ui:settings_category_about_app}, {ui:wear_watchface_button} {e-watch-face} envia o mostrador Tourist para um relógio pareado."
+        "Expanda {ui:settings_category_about_app} {e-about} no fim de {ui:settings_tab_general} para recursos e exportação de diagnóstico. Em {ui:settings_category_about_app}, {ui:wear_watchface_button} {e-watch-face} envia o mostrador Tourist para um relógio pareado."
       ],
       "elements": {
         "e-pages": {
@@ -830,6 +910,14 @@
         "e-units": {
           "one": "Sistema de medidas",
           "what": "Unidades métricas ou imperiais aplicam-se às leituras no telefone e no relógio pareado."
+        },
+        "e-watch-zones": {
+          "one": "Botões do mostrador",
+          "what": "O cartão {ui:settings_watch_face_title} em {ui:settings_tab_general} lista as seis zonas de botão em volta do mostrador Tourist: acima à esquerda, acima à direita, externa esquerda, interna esquerda, interna direita e externa direita. Toque em uma zona para abrir a lista dela e escolher o que o botão faz no relógio: abrir um programa do Tourist ({ui:wear_face_slot_opt_tourist}, {ui:wear_face_slot_opt_water_flashlight}, {ui:wear_face_slot_opt_sos}, {ui:wear_face_slot_opt_stopwatch} ou {ui:wear_face_slot_opt_home}), mostrar um valor do sistema ou abrir uma tela do sistema ({ui:wear_face_slot_opt_battery}, {ui:wear_face_slot_opt_date}, {ui:wear_face_slot_opt_next_alarm}, {ui:wear_face_slot_opt_alarms} ou {ui:wear_face_slot_opt_timer}), cobrir a tela do relógio com uma cortina escura ({ui:wear_face_slot_opt_screen_off}) ou ficar vazio ({ui:wear_face_slot_opt_none}). Um mostrador novo começa com a bateria do relógio, a data e o próximo alarme nos três botões inferiores a partir da esquerda, nada no outro botão inferior nem no superior esquerdo, e {ui:wear_face_slot_opt_screen_off} acima à direita. A escolha é salva no telefone e enviada ao relógio; uma escolha feita enquanto o relógio está longe chega a ele quando voltar ao alcance. Um mostrador já instalado mantém os botões que tem: mantenha o mostrador pressionado, toque em Editar e escolha {wear:wear_complication_face_slot_1_label} a 6 para uma zona, ou adicione um mostrador Tourist novo para obter todos os padrões. A cortina escura de {ui:wear_face_slot_opt_screen_off} termina com um toque duplo, um toque longo ou o botão do relógio."
+        },
+        "e-watch-clock": {
+          "one": "Estilo da hora",
+          "what": "Abaixo dos botões, {ui:settings_watch_face_font} escolhe a fonte da hora no mostrador entre 20 opções: a padrão do sistema e 19 fontes incluídas. {ui:settings_watch_face_seconds} acrescenta os segundos à hora. {ui:settings_watch_face_palette} define as cores das ondas e dos pontos do mostrador: {ui:settings_watch_face_palette_dynamic} mistura cores, e {ui:settings_watch_face_palette_green}, {ui:settings_watch_face_palette_pink} e {ui:settings_watch_face_palette_blue} ficam em uma só família de cor. O app Tourist para o relógio desenha as próprias ondas de fundo na mesma paleta. O estilo chega ao relógio como os botões."
         },
         "e-awake": {
           "one": "Manter tela ligada",
@@ -882,17 +970,17 @@
       ]
     },
     "ur": {
-      "summary": "رنگین تھیم، زبان اور اکائیاں منتخب کریں۔",
+      "summary": "رنگین تھیم، زبان، اکائیاں اور واچ فیس منتخب کریں۔",
       "lead": "زبان، اکائیوں اور اسکرین جاگتی رکھنے کی تبدیلیاں فوراً لاگو ہوتی ہیں؛ {ui:color_theme} بدلنے پر ایپ کو دوبارہ شروع کرنے کا کہا جاتا ہے اور یہ یہیں واپس آتی ہے۔ {ui:settings_tab_general} اور {ui:settings_tab_operations} ٹیبز کے درمیان بدلیں۔",
-      "alt": "عمومی اور انتظام ٹیبز، رنگین تھیم، زبان، اینیمیشنز، پاور سیونگ، اکائیوں اور سمٹنے والے کارڈز کے ساتھ ترتیبات۔",
+      "alt": "عمومی اور انتظام ٹیبز، رنگین تھیم، زبان، اینیمیشنز، پاور سیونگ، اکائیوں، واچ فیس کارڈ اور سمٹنے والے کارڈز کے ساتھ ترتیبات۔",
       "order": [
         "{ui:settings_tab_general} اور {ui:settings_tab_operations} {e-pages} ٹیبز کے درمیان بدلیں۔",
         "{ui:settings_tab_general} میں {ui:color_theme} {e-theme}، {ui:settings_language} {e-language}، {ui:pref_disable_animations_title} {e-disable-animations}، {ui:pref_power_saving_title} {e-power-saving} اور {ui:settings_units} {e-units} منتخب کریں۔",
+        "{ui:settings_tab_general} میں {ui:settings_watch_face_title} کارڈ طے کرتا ہے کہ واچ فیس کے چھ بٹنوں میں سے ہر ایک کیا کرے {e-watch-zones}۔ اسی کارڈ میں وقت اور واچ فیس کی لہروں کے لیے {ui:settings_watch_face_font}، {ui:settings_watch_face_seconds} اور {ui:settings_watch_face_palette} {e-watch-clock} منتخب کریں۔",
         "{ui:settings_tab_operations} میں {ui:stopwatch_settings_title} {e-stopwatch-settings} کھولیں یا وجٹ پن کرنے کے لیے {ui:settings_add_home_widget_title} {e-add-widget} پر ٹیپ کریں۔",
         "{ui:setting_group_system_apps_title} کے تحت {ui:settings_awake} {e-awake} سیٹ کریں اور وضاحت کے لیے عنوان کے ساتھ مدد آئیکن پر ٹیپ کریں۔",
         "Tourist کی ہر اجازت کا جائزہ لینے یا دینے کے لیے {ui:settings_category_about_app} میں {ui:settings_category_permissions} {e-permissions} کھولیں۔",
-        "وسائل اور تشخیصی برآمد کے لیے {ui:settings_tab_general} کے آخر میں {ui:settings_category_about_app} {e-about} پھیلائیں۔",
-        "{ui:settings_category_about_app} میں {ui:wear_watchface_button} {e-watch-face} جوڑی گئی گھڑی پر Tourist واچ فیس بھیجتا ہے۔"
+        "وسائل اور تشخیصی برآمد کے لیے {ui:settings_tab_general} کے آخر میں {ui:settings_category_about_app} {e-about} پھیلائیں۔ {ui:settings_category_about_app} میں {ui:wear_watchface_button} {e-watch-face} جوڑی گئی گھڑی پر Tourist واچ فیس بھیجتا ہے۔"
       ],
       "elements": {
         "e-pages": {
@@ -910,6 +998,14 @@
         "e-units": {
           "one": "پیمائش کا نظام",
           "what": "میٹرک یا امپیریل اکائیاں فون اور جوڑی گئی گھڑی کی ریڈنگز پر لاگو ہوتی ہیں۔"
+        },
+        "e-watch-zones": {
+          "one": "واچ فیس کے بٹن",
+          "what": "{ui:settings_tab_general} میں {ui:settings_watch_face_title} کارڈ Tourist واچ فیس کے ڈائل کے گرد چھ بٹن زونز کی فہرست دیتا ہے: اوپر بائیں، اوپر دائیں، بائیں بیرونی، بائیں اندرونی، دائیں اندرونی اور دائیں بیرونی۔ کسی زون پر ٹیپ کر کے اس کی فہرست کھولیں اور منتخب کریں کہ بٹن گھڑی پر کیا کرے: Tourist کا کوئی پروگرام کھولے ({ui:wear_face_slot_opt_tourist}، {ui:wear_face_slot_opt_water_flashlight}، {ui:wear_face_slot_opt_sos}، {ui:wear_face_slot_opt_stopwatch} یا {ui:wear_face_slot_opt_home})، سسٹم کی کوئی قدر دکھائے یا سسٹم اسکرین کھولے ({ui:wear_face_slot_opt_battery}، {ui:wear_face_slot_opt_date}، {ui:wear_face_slot_opt_next_alarm}، {ui:wear_face_slot_opt_alarms} یا {ui:wear_face_slot_opt_timer})، گھڑی کی اسکرین کو گہرے پردے سے ڈھانپے ({ui:wear_face_slot_opt_screen_off}) یا خالی رہے ({ui:wear_face_slot_opt_none})۔ نئی واچ فیس بائیں سے نچلے تین بٹنوں میں گھڑی کی بیٹری، تاریخ اور اگلا الارم لے کر، باقی نچلے بٹن اور اوپر بائیں بٹن میں کچھ نہ رکھ کر اور اوپر دائیں {ui:wear_face_slot_opt_screen_off} کے ساتھ شروع ہوتی ہے۔ انتخاب فون پر محفوظ ہوتا ہے اور گھڑی کو بھیجا جاتا ہے؛ گھڑی دور ہونے پر کیا گیا انتخاب گھڑی کے دوبارہ پہنچ میں آنے پر اس تک پہنچتا ہے۔ پہلے سے انسٹال واچ فیس اپنے بٹن برقرار رکھتی ہے: فیس کو چھو کر دبائے رکھیں، ترمیم پر ٹیپ کریں اور کسی زون کے لیے {wear:wear_complication_face_slot_1_label} سے 6 تک منتخب کریں، یا تمام ڈیفالٹس پانے کے لیے نئی Tourist واچ فیس شامل کریں۔ {ui:wear_face_slot_opt_screen_off} کا گہرا پردہ ڈبل ٹیپ، دیر تک دبانے یا گھڑی کے بٹن سے ختم ہوتا ہے۔"
+        },
+        "e-watch-clock": {
+          "one": "وقت کا انداز",
+          "what": "بٹنوں کے نیچے {ui:settings_watch_face_font} واچ فیس پر وقت کا فونٹ 20 انتخابات میں سے چنتا ہے - سسٹم ڈیفالٹ اور 19 شامل فونٹس۔ {ui:settings_watch_face_seconds} وقت میں سیکنڈ شامل کرتا ہے۔ {ui:settings_watch_face_palette} فیس پر لہروں اور نقطوں کے رنگ طے کرتا ہے: {ui:settings_watch_face_palette_dynamic} رنگ ملاتا ہے، جبکہ {ui:settings_watch_face_palette_green}، {ui:settings_watch_face_palette_pink} اور {ui:settings_watch_face_palette_blue} ایک ہی رنگ کے خاندان میں رہتے ہیں۔ Tourist گھڑی ایپ اسی پیلیٹ میں اپنی پس منظر کی لہریں بناتی ہے۔ انداز گھڑی تک اسی طرح پہنچتا ہے جیسے بٹن۔"
         },
         "e-awake": {
           "one": "اسکرین جاگتی رکھیں",
@@ -962,17 +1058,17 @@
       ]
     },
     "zh-Hans": {
-      "summary": "选择颜色主题、语言与单位。",
+      "summary": "选择颜色主题、语言、单位与表盘。",
       "lead": "语言、单位与保持屏幕常亮的更改会立即生效；更改 {ui:color_theme} 会提示重启应用并回到此处。可在 {ui:settings_tab_general} 与 {ui:settings_tab_operations} 选项卡之间切换。",
-      "alt": "设置界面，包含常规与管理选项卡、颜色主题、语言、动画、省电模式、单位与可折叠卡片。",
+      "alt": "设置界面，包含常规与管理选项卡、颜色主题、语言、动画、省电模式、单位、表盘卡片与可折叠卡片。",
       "order": [
         "在 {ui:settings_tab_general} 与 {ui:settings_tab_operations} {e-pages} 选项卡之间切换。",
         "在 {ui:settings_tab_general} 中选择 {ui:color_theme} {e-theme}、{ui:settings_language} {e-language}、{ui:pref_disable_animations_title} {e-disable-animations}、{ui:pref_power_saving_title} {e-power-saving} 和 {ui:settings_units} {e-units}。",
+        "在 {ui:settings_tab_general} 中，{ui:settings_watch_face_title} 卡片决定表盘六个按钮各自的功能 {e-watch-zones}。在同一张卡片中，为表盘上的时间和波纹选择 {ui:settings_watch_face_font}、{ui:settings_watch_face_seconds} 与 {ui:settings_watch_face_palette} {e-watch-clock}。",
         "在 {ui:settings_tab_operations} 中打开 {ui:stopwatch_settings_title} {e-stopwatch-settings}，或点击 {ui:settings_add_home_widget_title} {e-add-widget} 固定小组件。",
         "在 {ui:setting_group_system_apps_title} 中设置 {ui:settings_awake} {e-awake}，点击标题旁的帮助图标可查看说明。",
         "在 {ui:settings_category_about_app} 中打开 {ui:settings_category_permissions} {e-permissions} 查看或授予权限。",
-        "在 {ui:settings_tab_general} 底部展开 {ui:settings_category_about_app} {e-about} 查看相关资源和导出诊断信息。",
-        "在 {ui:settings_category_about_app} 中，{ui:wear_watchface_button} {e-watch-face} 可将 Tourist 表盘发送到已配对的手表。"
+        "在 {ui:settings_tab_general} 底部展开 {ui:settings_category_about_app} {e-about} 查看相关资源和导出诊断信息。在 {ui:settings_category_about_app} 中，{ui:wear_watchface_button} {e-watch-face} 可将 Tourist 表盘发送到已配对的手表。"
       ],
       "elements": {
         "e-pages": {
@@ -990,6 +1086,14 @@
         "e-units": {
           "one": "计量单位制",
           "what": "公制或英制单位将同时应用于手机和已配对手表上的读数。"
+        },
+        "e-watch-zones": {
+          "one": "表盘按钮",
+          "what": "{ui:settings_tab_general} 中的 {ui:settings_watch_face_title} 卡片列出 Tourist 表盘周围的六个按钮区域：左上、右上、左外、左内、右内和右外。点击某个区域可打开它的列表，选择该按钮在手表上的功能：打开 Tourist 程序（{ui:wear_face_slot_opt_tourist}、{ui:wear_face_slot_opt_water_flashlight}、{ui:wear_face_slot_opt_sos}、{ui:wear_face_slot_opt_stopwatch} 或 {ui:wear_face_slot_opt_home}），显示系统数值或打开系统界面（{ui:wear_face_slot_opt_battery}、{ui:wear_face_slot_opt_date}、{ui:wear_face_slot_opt_next_alarm}、{ui:wear_face_slot_opt_alarms} 或 {ui:wear_face_slot_opt_timer}），用深色遮罩盖住手表屏幕（{ui:wear_face_slot_opt_screen_off}），或保持为空（{ui:wear_face_slot_opt_none}）。新表盘初始为：左侧起的三个下方按钮依次为手表电量、日期和下一个闹钟，另一个下方按钮和左上按钮为空，右上为 {ui:wear_face_slot_opt_screen_off}。所做选择保存在手机上并发送到手表；手表不在身边时所做的选择，会在手表重新回到连接范围后送达。已安装的表盘保留它现有的按钮：长按表盘，点击“编辑”，再为某个区域选择 {wear:wear_complication_face_slot_1_label} 至 6，或添加一个全新的 Tourist 表盘以获得全部默认设置。{ui:wear_face_slot_opt_screen_off} 的深色遮罩可通过双击、长按或手表按钮结束。"
+        },
+        "e-watch-clock": {
+          "one": "时间样式",
+          "what": "按钮下方，{ui:settings_watch_face_font} 从 20 种字体中选择表盘上时间的字体：系统默认字体和 19 种内置字体。{ui:settings_watch_face_seconds} 会在时间中加入秒。{ui:settings_watch_face_palette} 设置表盘上波纹和圆点的颜色：{ui:settings_watch_face_palette_dynamic} 混合多种颜色，{ui:settings_watch_face_palette_green}、{ui:settings_watch_face_palette_pink} 和 {ui:settings_watch_face_palette_blue} 则保持在同一色系。Tourist 手表应用会用同一配色绘制自己的背景波纹。该样式送达手表的方式与按钮相同。"
         },
         "e-awake": {
           "one": "保持屏幕常亮",

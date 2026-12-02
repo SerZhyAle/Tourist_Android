@@ -1,6 +1,6 @@
 # Play listing - watch face, German
 
-Three Google Play store fields of `com.sza.tourist.watchface` for console locale `de-DE`. English master is [PLAY_LISTING_WATCHFACE.md](PLAY_LISTING_WATCHFACE.md); only shipped watch-face behaviour is stated (no code, no permission, no network access, complication slots start empty until configured on the watch).
+Three Google Play store fields of `com.sza.tourist.watchface` for console locale `de-DE`. English master is [PLAY_LISTING_WATCHFACE.md](PLAY_LISTING_WATCHFACE.md); only shipped watch-face behaviour is stated (no code, no permission, no network access; what the buttons and the clock style do with the Tourist app is promised only as far as this text says). Updated 2026-12-02 (TOURST-0133).
 
 ## Title
 
@@ -26,8 +26,11 @@ Im Always-on-Modus dimmt das Zifferblatt auf Umrisse von Zeit und Datum sowie ei
 Akkuleiste
 Ein schmaler Balken über der Uhrzeit zeigt die Ladung der Uhr: weiß, ab 25 Prozent bernsteinfarben, ab 10 Prozent rot und beim Laden grün mit hellem Rand.
 
-Sechs Felder
-Sechs runde Felder, zwei über der Zeit und vier am unteren Bogen, nehmen Komplikationen deiner Wahl aus dem Editor der Uhr auf. Ein leeres Feld zeichnet nichts.
+Sechs Tasten
+Sechs runde Felder, zwei über der Zeit und vier am unteren Bogen, funktionieren als Tasten. Mit der Tourist-App auf deiner Uhr startet ein neues Zifferblatt in drei davon mit dem Akkustand der Uhr, dem Datum und deinem nächsten Wecker und im Feld oben rechts mit „Bildschirm aus“. Was jede Taste zeigt, legst du in den Tourist-Einstellungen auf dem Telefon fest - ein Tourist-Programm, ein Systemwert oder ein Systembildschirm, oder nichts - oder du wählst die Anbieter selbst im Editor der Uhr. Ein Feld ohne Auswahl zeichnet nichts.
+
+Uhrenstil
+In den Tourist-Einstellungen auf dem Telefon wählst du die Schrift der Uhrzeit aus 20 Schriftarten, blendest die Sekunden ein und legst die Farbfamilie der Wellen fest. Die Tourist-App auf der Uhr wiederholt die Wellenfarben hinter ihren eigenen Bildschirmen.
 
 Öffnet Tourist
 Ein Tipp auf Zeit und Datum öffnet die installierte Tourist-App auf der Uhr.

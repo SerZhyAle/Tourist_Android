@@ -1,0 +1,45 @@
+{
+  "help": "settings",
+  "locale": "ur",
+  "version": "2.61.2020.336-DEBUG",
+  "capturedOn": "2026-12-02",
+  "layoutsSha256": "65b3f27d9415dd85f95fb6041e1bfca4fded4b5218fadf19c07e3119e37a5744",
+  "stringsSha256": "8001acbf7a48ab05bd5773b37e2ef1afb577c18d43c2d4417e701c26f3126b62",
+  "width": 1080,
+  "height": 1864,
+  "imageWidth": 540,
+  "imageHeight": 932,
+  "elements": {
+    "e-pages": {
+      "l": 0,
+      "t": 254,
+      "r": 540,
+      "b": 380
+    },
+    "e-theme": {
+      "l": 22,
+      "t": 777,
+      "r": 1058,
+      "b": 1025
+    },
+    "e-language": {
+      "l": 22,
+      "t": 529,
+      "r": 1058,
+      "b": 777
+    },
+    "e-units": {
+      "l": 22,
+      "t": 1442,
+      "r": 1058,
+      "b": 1690
+    },
+    "e-help": {
+      "l": 0,
+      "t": 128,
+      "r": 126,
+      "b": 254
+    }
+  },
+  "missing": []
+}

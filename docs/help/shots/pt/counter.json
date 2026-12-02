@@ -1,0 +1,63 @@
+{
+  "help": "counter",
+  "locale": "pt",
+  "version": "2.61.2020.336-DEBUG",
+  "capturedOn": "2026-12-02",
+  "layoutsSha256": "65b3f27d9415dd85f95fb6041e1bfca4fded4b5218fadf19c07e3119e37a5744",
+  "stringsSha256": "e5068e66137d7b68d221a80a7bd7f3b9c6c6fc94b1a42c29d47531b399f5a771",
+  "width": 1080,
+  "height": 1688,
+  "imageWidth": 540,
+  "imageHeight": 844,
+  "elements": {
+    "e-value": {
+      "l": 32,
+      "t": 328,
+      "r": 1048,
+      "b": 528
+    },
+    "e-plus-one": {
+      "l": 179,
+      "t": 674,
+      "r": 410,
+      "b": 989
+    },
+    "e-minus-one": {
+      "l": 32,
+      "t": 674,
+      "r": 158,
+      "b": 989
+    },
+    "e-extra-steps": {
+      "l": 32,
+      "t": 1010,
+      "r": 1048,
+      "b": 1136
+    },
+    "e-start": {
+      "l": 32,
+      "t": 1157,
+      "r": 354,
+      "b": 1283
+    },
+    "e-reset": {
+      "l": 375,
+      "t": 1157,
+      "r": 608,
+      "b": 1283
+    },
+    "e-history": {
+      "l": 32,
+      "t": 1325,
+      "r": 1048,
+      "b": 1513
+    },
+    "e-help": {
+      "l": 953,
+      "t": 148,
+      "r": 1080,
+      "b": 274
+    }
+  },
+  "missing": []
+}

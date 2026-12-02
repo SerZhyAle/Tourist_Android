@@ -67,6 +67,23 @@ object WearDataLayerPaths {
      */
     const val TOURIST_WEATHER = "/tourist/phone/tourist_weather"
 
+    /**
+     * Data Item, phone -> watch. Carries the clock style the phone's Settings picker chose: typeface,
+     * seconds and wave palette (S3557, TOURST-0133).
+     *
+     * State, not an event: the watch keeps only the latest style. Under the `/tourist/wear` prefix the
+     * watch listener manifest declares, and its own path so a choice reaches the face without riding the
+     * settings exchange. Mirrored verbatim in the other module's copy of this object.
+     */
+    const val CLOCK_STYLE = "/tourist/wear/clock_style"
+
+    /**
+     * Data Item, phone -> watch. Carries the six watch-face button choices (S3558, S4944, TOURST-0133).
+     *
+     * Its own path for [CLOCK_STYLE]'s reason. Mirrored verbatim in the other module's copy of this object.
+     */
+    const val FACE_SLOTS = "/tourist/wear/face_slots"
+
     // --- WearEventEnvelope.eventType constants ---
 
     /** eventType value for SETTINGS_PUSH envelopes. */
@@ -80,4 +97,10 @@ object WearDataLayerPaths {
 
     /** eventType value for TOURIST_WEATHER envelopes (S4152). */
     const val EVENT_TOURIST_WEATHER = "TOURIST_WEATHER"
+
+    /** eventType value for CLOCK_STYLE envelopes (S3557). */
+    const val EVENT_CLOCK_STYLE = "CLOCK_STYLE"
+
+    /** eventType value for FACE_SLOTS envelopes (S3558). */
+    const val EVENT_FACE_SLOTS = "FACE_SLOTS"
 }

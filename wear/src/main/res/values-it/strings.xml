@@ -214,4 +214,18 @@
     <string name="wear_power_saving_below">Sotto il %1$d%%</string>
     <string name="wear_power_saving_increase">Alza la soglia</string>
     <string name="wear_power_saving_decrease">Abbassa la soglia</string>
+    <!-- TOURIST-0133: the face-slot and clock-style complication providers (S3558, S3557) -->
+    <string name="wear_complication_clock_style_label">Stile dell\'orologio</string>
+    <string name="wear_complication_face_slot_1_label">Pulsante 1 del quadrante</string>
+    <string name="wear_complication_face_slot_2_label">Pulsante 2 del quadrante</string>
+    <string name="wear_complication_face_slot_3_label">Pulsante 3 del quadrante</string>
+    <string name="wear_complication_face_slot_4_label">Pulsante 4 del quadrante</string>
+    <string name="wear_complication_face_slot_5_label">Pulsante 5 del quadrante</string>
+    <string name="wear_complication_face_slot_6_label">Pulsante 6 del quadrante</string>
+    <string name="wear_complication_face_slot_battery">Batteria dell\'orologio</string>
+    <string name="wear_complication_face_slot_date">Data</string>
+    <string name="wear_complication_face_slot_next_alarm">Prossima sveglia</string>
+    <string name="wear_complication_face_slot_alarms">Sveglie</string>
+    <string name="wear_complication_face_slot_timer">Timer</string>
+    <string name="wear_complication_face_slot_value_a11y">%1$s: %2$s</string>
 </resources>

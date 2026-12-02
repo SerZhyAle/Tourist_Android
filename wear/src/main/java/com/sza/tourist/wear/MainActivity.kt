@@ -48,6 +48,7 @@ import com.sza.tourist.wear.domain.model.WearBackground
 import com.sza.tourist.wear.domain.model.WearColorScheme
 import com.sza.tourist.wear.domain.model.WearLaunchTarget
 import com.sza.tourist.wear.domain.model.readWearLaunchTarget
+import com.sza.tourist.wear.domain.model.readWearScreenOffRequest
 import com.sza.tourist.wear.domain.repository.WearInteractiveStateRepository
 import com.sza.tourist.wear.domain.repository.WearPreferencesRepository
 import com.sza.tourist.wear.domain.repository.WearStopwatchSessionRepository
@@ -115,6 +116,9 @@ data class WearLaunchEntry(
     val pendingTarget: StateFlow<WearLaunchTarget?>,
     /** Takes the target it handled, so a newer one that arrived mid-resolution is not cleared unhandled. */
     val onHandled: (WearLaunchTarget) -> Unit,
+    /** S4018: the watch face's screen-off button asked for the dark sheet and it is not raised yet. */
+    val screenOffRequested: StateFlow<Boolean>,
+    val onScreenOffHandled: () -> Unit,
 )
 
 private val SETTINGS_ROUTES = setOf(
@@ -192,6 +196,9 @@ class MainActivity : ComponentActivity() {
      */
     private val pendingLaunchTarget = MutableStateFlow<WearLaunchTarget?>(null)
 
+    /** S4018: held for the same reason as [pendingLaunchTarget] - the host that raises the sheet comes later. */
+    private val pendingScreenOff = MutableStateFlow(false)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -202,6 +209,7 @@ class MainActivity : ComponentActivity() {
         // would replay the jump the user already took - and again on every restore from Recents.
         if (savedInstanceState == null) {
             pendingLaunchTarget.value = launchTargetFrom(intent)
+            pendingScreenOff.value = screenOffRequestedBy(intent)
         }
 
         setContent {
@@ -243,7 +251,9 @@ class MainActivity : ComponentActivity() {
                     launchEntry = WearLaunchEntry(
                         resolveAddress = resolveLaunchAddress,
                         pendingTarget = pendingLaunchTarget,
-                        onHandled = { handled -> pendingLaunchTarget.compareAndSet(handled, null) }
+                        onHandled = { handled -> pendingLaunchTarget.compareAndSet(handled, null) },
+                        screenOffRequested = pendingScreenOff,
+                        onScreenOffHandled = { pendingScreenOff.value = false }
                     )
                 )
             }
@@ -262,6 +272,7 @@ class MainActivity : ComponentActivity() {
         // Only overwrite with a real target: tapping the launcher icon while a target is still waiting
         // delivers a bare MAIN intent, and that must not erase it.
         launchTargetFrom(intent)?.let { pendingLaunchTarget.value = it }
+        if (screenOffRequestedBy(intent)) pendingScreenOff.value = true
     }
 
     /**
@@ -276,6 +287,14 @@ class MainActivity : ComponentActivity() {
     } catch (e: BadParcelableException) {
         Timber.w(e, "Unreadable launch intent extras - treating as a plain launch")
         null
+    }
+
+    /** Same guard as [launchTargetFrom]: an unreadable bundle is an ordinary launch, not a dark sheet. */
+    private fun screenOffRequestedBy(intent: Intent): Boolean = try {
+        readWearScreenOffRequest(intent)
+    } catch (e: BadParcelableException) {
+        Timber.w(e, "Unreadable launch intent extras - no screen-off request")
+        false
     }
 }
 
@@ -305,7 +324,8 @@ fun WearApp(
         // S1981: scoped to this composable, not `rememberSaveable` or persistent storage - it
         // resets only when `WearApp` itself is recreated (a cold start), never on backgrounding/
         // foregrounding or in-app navigation back to Home (strategic 6 item 4).
-        var showBrandFrame by remember { mutableStateOf(true) }
+        // S4018: a launch that asked for the dark sheet skips the lit animation in front of it.
+        var showBrandFrame by remember { mutableStateOf(!launchEntry.screenOffRequested.value) }
         // S3186: null until the store answers - neither the walk nor the app is drawn on a guess.
         val onboardingNeeded by onboarding.needed.collectAsStateWithLifecycle<Boolean?>(initialValue = null)
         // Local latch: the stored flag is written asynchronously, and the walk must not reappear for
@@ -334,6 +354,23 @@ fun WearApp(
                 stopwatchSession = stopwatchSession,
                 launchEntry = launchEntry,
             )
+        }
+    }
+}
+
+/**
+ * S4018: raises the dark sheet once per screen-off request from the watch face, then clears the request.
+ *
+ * Waits for the first route: on a cold start the navigation host has no destination yet, and the route
+ * settling a frame later would lift a sheet raised before it.
+ */
+@Composable
+private fun ScreenOffRequestEffect(launchEntry: WearLaunchEntry, currentRoute: String?, onDim: () -> Unit) {
+    val screenOffRequested by launchEntry.screenOffRequested.collectAsStateWithLifecycle()
+    LaunchedEffect(screenOffRequested, currentRoute) {
+        if (screenOffRequested && currentRoute != null) {
+            onDim()
+            launchEntry.onScreenOffHandled()
         }
     }
 }
@@ -389,6 +426,13 @@ fun MainNavigation(
     // external launch (e.g. SOS from the phone or ongoing stopwatch tap) is never hidden under it.
     var dimmed by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(currentRoute) { dimmed = false }
+    // S4018: declared after the clearing effect so that, in the frame a route settles, the sheet the watch
+    // face asked for is raised after the route change lifted any older one - not lifted by it.
+    ScreenOffRequestEffect(
+        launchEntry = launchEntry,
+        currentRoute = currentRoute,
+        onDim = { dimmed = true }
+    )
 
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateFlow
         .collectAsStateWithLifecycle()

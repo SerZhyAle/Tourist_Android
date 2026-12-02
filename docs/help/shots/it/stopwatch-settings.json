@@ -1,0 +1,45 @@
+{
+  "help": "stopwatch-settings",
+  "locale": "it",
+  "version": "2.61.2020.336-DEBUG",
+  "capturedOn": "2026-12-02",
+  "layoutsSha256": "65b3f27d9415dd85f95fb6041e1bfca4fded4b5218fadf19c07e3119e37a5744",
+  "stringsSha256": "e3279a88e149bd3148cab7f89a3a13a696f9a2e1be33cec714fa21426d4c7782",
+  "width": 1080,
+  "height": 2400,
+  "imageWidth": 540,
+  "imageHeight": 1200,
+  "elements": {
+    "e-participants": {
+      "l": 86,
+      "t": 930,
+      "r": 994,
+      "b": 1085
+    },
+    "e-music": {
+      "l": 86,
+      "t": 1096,
+      "r": 994,
+      "b": 1228
+    },
+    "e-track": {
+      "l": 86,
+      "t": 1239,
+      "r": 994,
+      "b": 1365
+    },
+    "e-volume-keys": {
+      "l": 86,
+      "t": 1376,
+      "r": 994,
+      "b": 1546
+    },
+    "e-help": {
+      "l": 889,
+      "t": 750,
+      "r": 1015,
+      "b": 876
+    }
+  },
+  "missing": []
+}

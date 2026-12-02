@@ -1,55 +1,73 @@
 {
   "help": "dashboard",
   "locale": "en",
-  "version": "2.61.1171.551",
-  "capturedOn": "2026-11-17",
-  "layoutsSha256": "0732ddfc20e902bf0778317b57a84133aaacbb0a6d43b2efe3ab0c648f897342",
-  "stringsSha256": "2f8a6f9149ae4492518d6b5f857673997aa9b4e7d5a132b0dceba0f8bb825fb2",
+  "version": "2.61.2020.336-DEBUG",
+  "capturedOn": "2026-12-02",
+  "layoutsSha256": "65b3f27d9415dd85f95fb6041e1bfca4fded4b5218fadf19c07e3119e37a5744",
+  "stringsSha256": "d442f99ba548f961a3abee1f22751955b1be4760be6e12f0dcfeb3d85ff45079",
   "width": 1080,
   "height": 2400,
   "imageWidth": 540,
   "imageHeight": 1200,
   "elements": {
-    "e-hero": {
+    "e-lights": {
       "l": 21,
       "t": 307,
+      "r": 231,
+      "b": 433
+    },
+    "e-stopwatch": {
+      "l": 252,
+      "t": 307,
+      "r": 527,
+      "b": 433
+    },
+    "e-settings": {
+      "l": 548,
+      "t": 307,
+      "r": 788,
+      "b": 433
+    },
+    "e-hero": {
+      "l": 21,
+      "t": 455,
       "r": 1059,
-      "b": 755
+      "b": 903
     },
     "e-hero-reset": {
       "l": 943,
-      "t": 339,
+      "t": 487,
       "r": 1027,
-      "b": 423
+      "b": 571
     },
     "e-tiles": {
       "l": 0,
-      "t": 787,
+      "t": 935,
       "r": 1080,
       "b": 2400
     },
     "e-map": {
-      "l": 21,
+      "l": 58,
       "t": 2195,
-      "r": 212,
+      "r": 243,
       "b": 2321
     },
     "e-share": {
-      "l": 233,
+      "l": 254,
       "t": 2195,
-      "r": 443,
+      "r": 458,
       "b": 2321
     },
     "e-reset-trip": {
-      "l": 464,
+      "l": 469,
       "t": 2195,
-      "r": 737,
+      "r": 736,
       "b": 2321
     },
     "e-sos": {
-      "l": 758,
+      "l": 747,
       "t": 2195,
-      "r": 1039,
+      "r": 1022,
       "b": 2321
     },
     "e-help": {

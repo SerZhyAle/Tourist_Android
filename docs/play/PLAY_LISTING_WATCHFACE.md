@@ -6,10 +6,9 @@ The text of the three store fields of `com.sza.tourist.watchface` on Google Play
 Limits: title 30 characters, short description 80, full description 4000 (read in the console on 2026-11-13). Written
 from the face itself (`watchface/src/main/res/raw/watchface.xml`, `watchface/src/main/AndroidManifest.xml`, `gradle/libs.versions.toml`
 `min-sdk-watchface`) and the over-claim rules of S0012 section 2.1: only what the face draws and does in the package
-that ships is said; the face has no code, no permission and no network access; the slots start empty, because the kit's
-watch app serves no complication data (parity map: the complication sources and the phone battery report are
-absent-by-design), so nothing is promised of a slot's content, of a phone battery bar or of a style set from the phone.
-Store name "Tourist Watch Face": owner decision of 2026-11-13.
+that ships is said; the face has no code, no permission and no network access; what the buttons and the clock style do
+with the Tourist app is promised only as far as this text says. Store name "Tourist Watch Face": owner decision of
+2026-11-13. Updated 2026-12-02 (TOURST-0133).
 
 ## Title
 
@@ -35,8 +34,11 @@ In the always-on mode the face dims to the outline of the time and the date and 
 Battery bar
 A thin bar above the time shows the charge of your watch: white, amber at 25 percent and below, red at 10 percent and below, and green with a bright contour while the watch charges.
 
-Six slots
-Six round slots, two above the time and four along the lower arc, hold the complications of your choice. Pick each one in the watch face editor of your watch, from the providers installed on it. A slot with nothing chosen draws nothing.
+Six buttons
+Six round slots, two above the time and four along the lower arc, work as buttons. With the Tourist app on your watch, a new face starts with the watch battery, the date and your next alarm in three of them and Screen off in the top right one. Choose what each button shows in Tourist Settings on your phone - a Tourist program, a system value or a system screen, or nothing - or pick providers yourself in the watch face editor of your watch. A slot with nothing chosen draws nothing.
+
+Clock style
+In Tourist Settings on your phone choose the typeface of the time from 20 fonts, show the seconds and set the color family of the waves. The Tourist app on your watch repeats the wave colors behind its own screens.
 
 Opens Tourist
 A tap on the time and the date opens the Tourist app on the watch, when it is installed.
@@ -65,4 +67,6 @@ the watch-face half of `tools/store/render-store-assets.ps1`, made from one capt
 the feature graphic carries the product name only, so one file serves every listing language. Screenshots: Wear OS, 1:1,
 `docs/play/screenshots/watchface/01_watch_face.png` (454 x 454, the interactive face) and `02_watch_face_ambient.png`
 (454 x 454, the always-on face), the same two for every language. The App content answers are in
-[PLAY_DATA_SAFETY.md](PLAY_DATA_SAFETY.md), "Console record"; the console holds a copy of this text, never the master.
+[PLAY_DATA_SAFETY.md](PLAY_DATA_SAFETY.md), "Console record"; the console holds a copy of this text, never the master. The full description above was edited on 2026-12-02
+(TOURST-0133); the console still holds the text entered on 2026-11-17 until the next listing entry, and the counters above
+describe that earlier entry.

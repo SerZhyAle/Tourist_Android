@@ -57,19 +57,21 @@
         <!-- ========== clock style slot (S3557) ==========
              The face has no code, so the phone's clock style reaches it as data of this one slot: the
              watch app's WearClockStyleComplicationService answers RANGED_VALUE with
-               value  = seconds (0/1) + 2 x typeface (0 default, 1 condensed, 2 serif, 3 monospace,
-                        4 casual) + 10 x palette (0 DYNAMIC, 1 GREEN, 2 PINK, 3 BLUE)
-                        + 40 x backdrop (0 animation, 1 still, 2 none, 3 photo - the watch app's own backdrop,
+               value  = seconds (0/1) + 2 x typeface (0..31, the WearClockTypeface ordinal, S4562)
+                        + 64 x palette (0 DYNAMIC, 1 GREEN, 2 PINK, 3 BLUE)
+                        + 256 x backdrop (0 animation, 1 still, 2 none, 3 photo - the watch app's own backdrop,
                         S3707, S3708)
-                        + 400 x phoneBattery (0..100 discharging, 101..201 charging as 101 + percent,
+                        + 1024 x phoneBattery (0..100 discharging, 101..201 charging as 101 + percent,
                         255 stale or absent - S3764, S4039)
+               S4562: every weight divides the next one, so a lower field reads as code mod its span
+               with nothing above it stripped first; WearClockStyleFaceEncoder is the one statement.
                colors = dial, wave lane 1..4, particle
              and every value leaves the slot through a Reference (measured S3557 research 03). With no
              provider - Play watch build, debug id, app absent - the slot is EMPTY, the references keep
              their defaults and the face is the S1677 face. The slot is 1 px, draws nothing and is not
              customizable, so the editor never offers it. -->
         <ComplicationSlot x="239" y="2" width="2" height="2" slotId="5" displayName="slot_clock_style_label" supportedTypes="RANGED_VALUE EMPTY" isCustomizable="FALSE">
-            <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+            <DefaultProviderPolicy primaryProvider="com.sza.tourist.debug/com.sza.tourist.wear.complication.WearClockStyleComplicationService" primaryProviderType="RANGED_VALUE" secondaryProvider="com.sza.tourist/com.sza.tourist.wear.complication.WearClockStyleComplicationService" secondaryProviderType="RANGED_VALUE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
             <BoundingBox x="0" y="0" width="2" height="2" />
             <Complication type="RANGED_VALUE">
                 <PartDraw x="0" y="0" width="1" height="1" alpha="0">
@@ -116,23 +118,25 @@
         </ComplicationSlot>
 
         <!-- ========== backdrop (S3707, S4946) ==========
-             The face repeats the watch app's backdrop: the code's backdrop digit (code / 40) stops the
+             The face repeats the watch app's backdrop: the code's backdrop field ((code mod 1024) / 256) stops the
              wave lanes at digit 1 and hides waves and particles at digits 2 and 3 (S3708 photo). A code of -1 (no provider)
              clamps to 0, so a face nobody feeds keeps the S1677 motion.
              S3764: the style digits every decoder reads are now the mod idiom
-             (clamp(code, 0, 102159) - floor(clamp(code, 0, 102159) / 400) * 400), so the phone
-             battery band riding at x400 folds out; the leading clamp guards the -1 no-provider
+             (clamp(code, 0, 262143) - floor(clamp(code, 0, 262143) / 1024) * 1024), so the phone
+             battery band riding at x1024 folds out (S4562); the leading clamp guards the -1 no-provider
              default, whose floor would otherwise fold into a false style of 399 and freeze the sea.
              S4946: gated by <Condition> so [SECOND_MILLISECOND] transforms and <Gyro> sensor bindings exist
              only when backdrop == 0 AND the watch battery is above 25% (or charging). At yellow level
              (11..25% discharging) or backdrop == 1 (still), a static still frame renders with zero
-             animations and zero gyro; at red level (<= 10% discharging) or backdrop >= 2, nothing draws. -->
+             animations and zero gyro; at red level (<= 10% discharging) or backdrop >= 2, nothing draws.
+             The still frame sits outside the Condition, gated by an alpha Transform: as a Compare branch it
+             stayed blank after a live drop from the animated branch (0 lit px, drawn only after a face
+             reload), while alpha Transforms on [BATTERY_PERCENT] re-evaluate live on this face. -->
         <Group name="backdrop" x="0" y="0" width="480" height="480" alpha="255">
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <Condition>
                 <Expressions>
-                    <Expression name="animate_active"><![CDATA[([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25) && (clamp([REFERENCE.touristStyleCode], 0, 102159) - floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) * 400) < 40]]></Expression>
-                    <Expression name="still_active"><![CDATA[([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 10) && (clamp([REFERENCE.touristStyleCode], 0, 102159) - floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) * 400) < 80]]></Expression>
+                    <Expression name="animate_active"><![CDATA[([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25) && (clamp([REFERENCE.touristStyleCode], 0, 262143) - floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) * 1024) < 256]]></Expression>
                 </Expressions>
                 <Compare expression="animate_active">
                     <!-- ========== motion direction (S4019) ==========
@@ -348,8 +352,19 @@
 
                     </Group>
                 </Compare>
-                <Compare expression="still_active">
-                    <Group name="motion_dir_still" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5" angle="0">
+                <Default>
+                    <PartDraw x="0" y="0" width="1" height="1">
+                        <Rectangle x="0" y="0" width="1" height="1">
+                            <Fill color="#00000000" />
+                        </Rectangle>
+                    </PartDraw>
+                </Default>
+            </Condition>
+                    <!-- Visible exactly when the animated branch is off and the still one applies: backdrop digit 1
+                         while charging or above 10%, digit 0 at 11..25% discharging. Nested ternaries keep the
+                         attribute free of escaped && and <. -->
+                    <Group name="motion_dir_still" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5" angle="0" alpha="0">
+                        <Transform target="alpha" value="([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25) ? ((clamp([REFERENCE.touristStyleCode], 0, 262143) - floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) * 1024) >= 256 ? ((clamp([REFERENCE.touristStyleCode], 0, 262143) - floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) * 1024) >= 512 ? 0 : 255) : 0) : ([BATTERY_PERCENT] > 10 ? ((clamp([REFERENCE.touristStyleCode], 0, 262143) - floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) * 1024) >= 512 ? 0 : 255) : 0)" />
                         <Transform target="angle" value="360 * fract(([DAY_OF_YEAR] * 24 + [HOUR_0_23]) * 0.618034)" />
                         <Group name="waves_still" x="0" y="0" width="480" height="480" alpha="255">
                             <PartDraw x="0" y="0" width="480" height="480" tintColor="#ff0b82eb">
@@ -418,15 +433,6 @@
                             </PartDraw>
                         </Group>
                     </Group>
-                </Compare>
-                <Default>
-                    <PartDraw x="0" y="0" width="1" height="1">
-                        <Rectangle x="0" y="0" width="1" height="1">
-                            <Fill color="#00000000" />
-                        </Rectangle>
-                    </PartDraw>
-                </Default>
-            </Condition>
         </Group>
 
         <!-- ========== waves, ambient ========== -->
@@ -458,6 +464,10 @@
              S4039: while [BATTERY_CHARGING_STATUS] is true the fill is green #FF4CAF50 at any percent
              and the discharging thresholds sit in a nested Condition under the Default branch, so
              the verdict never depends on branch order (a Condition takes the first true Compare).
+             S4531: a permanent 1 px frame (70% white) outlines the whole 90x10 track, drawn before
+             the fill so the fill covers it on the filled part; at 100% the fill would otherwise hide
+             the track and the bar would show no full-scale extent. It stays inside the 90x10 bounds
+             and is lighter than the 2 px opaque charging contour below, which keeps the charging cue.
              The 90x10 track fits the 480x480 clip circle (farthest corner 238.3 px against the
              240 px radius) and mirrors the reference bar's translucent dark track. Hidden in
              ambient like every other secondary element: the always-on budget already holds the
@@ -619,7 +629,10 @@
             <!-- S3557: the interactive time follows the phone's clock gadget. Each branch draws white and
                  the group tint turns it into the phone's dial colour - a TimeText Font ignores a colour
                  Transform, a Group tint does not (research 03). The Default branch is the S1677 time,
-                 shown whenever no style arrived. -->
+                 shown whenever no style arrived.
+                 S4562: one branch per code mod 64 value - typeface (value / 2) in hh:mm (even) and hh:mm:ss
+                 (odd); each size is the largest that fits the widest reading in 437 px, measured by
+                 scripts/fonts/build-clock-fonts.py. A value with no branch (a future typeface) falls to Default. -->
             <Group name="dial_style" x="0" y="0" width="440" height="154" alpha="255" tintColor="#ffffffff">
                 <Variant mode="AMBIENT" target="alpha" value="0" />
                 <Transform target="tintColor" value="[REFERENCE.touristDialColor]" />
@@ -630,16 +643,46 @@
                     <Transform target="alpha" value="([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 10) ? 255 : 140" />
                     <Condition>
                         <Expressions>
-                            <Expression name="style0"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 10) * 10 == 0 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 10) * 10 == 1 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
-                            <Expression name="style1"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 10) * 10 == 1]]></Expression>
-                            <Expression name="style2"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 10) * 10 == 2 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 10) * 10 == 3 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
-                            <Expression name="style3"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 10) * 10 == 3]]></Expression>
-                            <Expression name="style4"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 10) * 10 == 4 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 10) * 10 == 5 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
-                            <Expression name="style5"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 10) * 10 == 5]]></Expression>
-                            <Expression name="style6"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 10) * 10 == 6 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 10) * 10 == 7 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
-                            <Expression name="style7"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 10) * 10 == 7]]></Expression>
-                            <Expression name="style8"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 10) * 10 == 8 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 10) * 10 == 9 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
-                            <Expression name="style9"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 10) * 10 == 9]]></Expression>
+                            <Expression name="style0"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 0 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 1 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
+                            <Expression name="style1"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 1]]></Expression>
+                            <Expression name="style2"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 2 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 3 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
+                            <Expression name="style3"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 3]]></Expression>
+                            <Expression name="style4"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 4 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 5 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
+                            <Expression name="style5"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 5]]></Expression>
+                            <Expression name="style6"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 6 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 7 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
+                            <Expression name="style7"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 7]]></Expression>
+                            <Expression name="style8"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 8 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 9 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
+                            <Expression name="style9"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 9]]></Expression>
+                            <Expression name="style10"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 10 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 11 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
+                            <Expression name="style11"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 11]]></Expression>
+                            <Expression name="style12"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 12 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 13 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
+                            <Expression name="style13"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 13]]></Expression>
+                            <Expression name="style14"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 14 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 15 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
+                            <Expression name="style15"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 15]]></Expression>
+                            <Expression name="style16"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 16 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 17 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
+                            <Expression name="style17"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 17]]></Expression>
+                            <Expression name="style18"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 18 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 19 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
+                            <Expression name="style19"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 19]]></Expression>
+                            <Expression name="style20"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 20 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 21 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
+                            <Expression name="style21"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 21]]></Expression>
+                            <Expression name="style22"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 22 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 23 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
+                            <Expression name="style23"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 23]]></Expression>
+                            <Expression name="style24"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 24 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 25 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
+                            <Expression name="style25"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 25]]></Expression>
+                            <Expression name="style26"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 26 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 27 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
+                            <Expression name="style27"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 27]]></Expression>
+                            <Expression name="style28"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 28 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 29 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
+                            <Expression name="style29"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 29]]></Expression>
+                            <Expression name="style30"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 30 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 31 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
+                            <Expression name="style31"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 31]]></Expression>
+                            <Expression name="style32"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 32 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 33 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
+                            <Expression name="style33"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 33]]></Expression>
+                            <Expression name="style34"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 34 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 35 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
+                            <Expression name="style35"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 35]]></Expression>
+                            <Expression name="style36"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 36 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 37 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
+                            <Expression name="style37"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 37]]></Expression>
+                            <Expression name="style38"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 38 || ([REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 39 && !([BATTERY_CHARGING_STATUS] || [BATTERY_PERCENT] > 25)))]]></Expression>
+                            <Expression name="style39"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && [REFERENCE.touristStyleCode] - floor([REFERENCE.touristStyleCode] / 64) * 64 == 39]]></Expression>
                         </Expressions>
                         <Compare expression="style0">
                             <DigitalClock x="0" y="0" width="440" height="154">
@@ -711,6 +754,216 @@
                                 </TimeText>
                             </DigitalClock>
                         </Compare>
+                        <Compare expression="style10">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_bebas" size="142" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style11">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm:ss" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_bebas" size="142" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style12">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_audiowide" size="110" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style13">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm:ss" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_audiowide" size="72" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style14">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_lobster" size="142" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style15">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm:ss" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_lobster" size="114" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style16">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_pacifico" size="142" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style17">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm:ss" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_pacifico" size="109" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style18">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_abril" size="142" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style19">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm:ss" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_abril" size="96" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style20">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_righteous" size="142" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style21">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm:ss" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_righteous" size="99" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style22">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_pixel" size="87" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style23">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm:ss" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_pixel" size="54" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style24">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_sharetech" size="142" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style25">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm:ss" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_sharetech" size="101" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style26">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_stencil" size="129" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style27">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm:ss" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_stencil" size="83" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style28">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_monoton" size="120" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style29">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm:ss" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_monoton" size="78" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style30">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_bungee" size="132" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style31">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm:ss" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_bungee" size="85" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style32">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_terminal" size="142" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style33">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm:ss" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_terminal" size="136" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style34">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_blackletter" size="142" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style35">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm:ss" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_blackletter" size="135" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style36">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_bangers" size="142" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style37">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm:ss" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_bangers" size="124" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style38">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_rubikmono" size="102" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
+                        <Compare expression="style39">
+                            <DigitalClock x="0" y="0" width="440" height="154">
+                                <TimeText format="hh:mm:ss" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
+                                    <Font family="tourist_clock_rubikmono" size="64" weight="BOLD" slant="NORMAL" color="#ffffffff" />
+                                </TimeText>
+                            </DigitalClock>
+                        </Compare>
                         <Default>
                             <DigitalClock x="0" y="0" width="440" height="154">
                                 <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="440" height="154">
@@ -746,16 +999,18 @@
              The paired phone's charge, bottom center below the icon arc (the bottom slots' lowest
              edge is y=433; the bar sits at y=446..456). A plain scene element - no slot - fed by the
              style slot's multiplexed code: the phone band decodes as
-             floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400): 0..100 is a discharging percent,
+             floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024): 0..100 is a discharging percent,
              101..201 a charging one (S4039, percent = band - 101), 202..254 is reserved and 255 is the
              stale sentinel. The fill's scaleX folds every band above 201 back to zero, so a stale,
-             reserved or never-received report renders the bare track (strategic §3.3's recorded
-             default) with no contour; the color Condition never shows, then, because the fill has
+             reserved or never-received report renders an empty track with no charging contour;
+             the color Condition never shows, then, because the fill has
              no width. Threshold colors
              follow the reference bar (ADR-2) and the 140x10 track fits the clip circle (farthest
-             corner 227.1 px against the 240 px radius). Hidden in ambient like the watch bar above. -->
+             corner 227.1 px against the 240 px radius). Hidden in ambient like the watch bar above.
+             S4943: both bars read alike, so this one carries the watch bar's permanent 1 px frame
+             (70% white, drawn before the fill); it stays on an empty track too. -->
         <Group name="phone_battery_bar" x="170" y="446" width="140" height="10" alpha="255">
-            <ScreenReader stringId="phone_battery_bar_reader"><Parameter expression="(floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) - 101 * clamp(floor(floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) / 101), 0, 1)) * (1 - clamp(floor(floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) / 202), 0, 1)) + 255 * clamp(floor(floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) / 202), 0, 1)" /></ScreenReader>
+            <ScreenReader stringId="phone_battery_bar_reader"><Parameter expression="(floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) - 101 * clamp(floor(floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) / 101), 0, 1)) * (1 - clamp(floor(floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) / 202), 0, 1)) + 255 * clamp(floor(floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) / 202), 0, 1)" /></ScreenReader>
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <PartDraw x="0" y="0" width="140" height="10">
                 <Rectangle x="0" y="0" width="140" height="10">
@@ -768,10 +1023,10 @@
                 </Rectangle>
             </PartDraw>
             <Group name="phone_battery_fill" x="0" y="0" width="140" height="10" pivotX="0">
-                <Transform target="scaleX" value="(floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) - 101 * clamp(floor(floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) / 101), 0, 1)) / 100 * (1 - clamp(floor(floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) / 202), 0, 1))" />
+                <Transform target="scaleX" value="(floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) - 101 * clamp(floor(floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) / 101), 0, 1)) / 100 * (1 - clamp(floor(floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) / 202), 0, 1))" />
                 <Condition>
                     <Expressions>
-                        <Expression name="charging"><![CDATA[floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) >= 101 && floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) <= 201]]></Expression>
+                        <Expression name="charging"><![CDATA[floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) >= 101 && floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) <= 201]]></Expression>
                     </Expressions>
                     <Compare expression="charging">
                         <PartDraw x="0" y="0" width="140" height="10">
@@ -783,8 +1038,8 @@
                     <Default>
                         <Condition>
                             <Expressions>
-                                <Expression name="low"><![CDATA[floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) <= 10]]></Expression>
-                                <Expression name="mid"><![CDATA[floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) > 10 && floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) <= 25]]></Expression>
+                                <Expression name="low"><![CDATA[floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) <= 10]]></Expression>
+                                <Expression name="mid"><![CDATA[floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) > 10 && floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) <= 25]]></Expression>
                             </Expressions>
                             <Compare expression="low">
                                 <PartDraw x="0" y="0" width="140" height="10">
@@ -812,10 +1067,10 @@
                 </Condition>
             </Group>
             <!-- S4039: contour of a fresh charging report, outside the scaled fill; stale and reserved
-                 bands (above 201) never match, so they keep the bare track. -->
+                 bands (above 201) never match, so they keep the plain frame. -->
             <Condition>
                 <Expressions>
-                    <Expression name="charging"><![CDATA[floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) >= 101 && floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) <= 201]]></Expression>
+                    <Expression name="charging"><![CDATA[floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) >= 101 && floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) <= 201]]></Expression>
                 </Expressions>
                 <Compare expression="charging">
                     <PartDraw x="0" y="0" width="140" height="10">
@@ -840,15 +1095,15 @@
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <Condition>
                 <Expressions>
-                    <Expression name="charging_lt20"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) >= 101 && floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) < 121]]></Expression>
-                    <Expression name="low"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) <= 10]]></Expression>
-                    <Expression name="mid_lt20"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) > 10 && floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) < 20]]></Expression>
+                    <Expression name="charging_lt20"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) >= 101 && floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) < 121]]></Expression>
+                    <Expression name="low"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) <= 10]]></Expression>
+                    <Expression name="mid_lt20"><![CDATA[[REFERENCE.touristStyleCode] >= 0 && floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) > 10 && floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) < 20]]></Expression>
                 </Expressions>
                 <Compare expression="charging_lt20">
                     <PartText x="0" y="0" width="16" height="12">
                         <Text align="END">
                             <Font family="SYNC_TO_DEVICE" size="10" weight="MEDIUM" slant="NORMAL" color="#FF4CAF50">
-                                <Template><![CDATA[%d]]><Parameter expression="floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400) - 101" /></Template>
+                                <Template><![CDATA[%d]]><Parameter expression="floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024) - 101" /></Template>
                             </Font>
                         </Text>
                     </PartText>
@@ -857,7 +1112,7 @@
                     <PartText x="0" y="0" width="16" height="12">
                         <Text align="END">
                             <Font family="SYNC_TO_DEVICE" size="10" weight="MEDIUM" slant="NORMAL" color="#FFF44336">
-                                <Template><![CDATA[%d]]><Parameter expression="floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400)" /></Template>
+                                <Template><![CDATA[%d]]><Parameter expression="floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024)" /></Template>
                             </Font>
                         </Text>
                     </PartText>
@@ -866,7 +1121,7 @@
                     <PartText x="0" y="0" width="16" height="12">
                         <Text align="END">
                             <Font family="SYNC_TO_DEVICE" size="10" weight="MEDIUM" slant="NORMAL" color="#FFFFC107">
-                                <Template><![CDATA[%d]]><Parameter expression="floor(clamp([REFERENCE.touristStyleCode], 0, 102159) / 400)" /></Template>
+                                <Template><![CDATA[%d]]><Parameter expression="floor(clamp([REFERENCE.touristStyleCode], 0, 262143) / 1024)" /></Template>
                             </Font>
                         </Text>
                     </PartText>
@@ -931,7 +1186,7 @@
 
         <ComplicationSlot x="48" y="304" width="87" height="87" slotId="1" displayName="slot_outer_left_label" supportedTypes="SHORT_TEXT MONOCHROMATIC_IMAGE EMPTY">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+            <DefaultProviderPolicy primaryProvider="com.sza.tourist.debug/com.sza.tourist.wear.complication.WearFaceSlot1ComplicationService" primaryProviderType="SHORT_TEXT" secondaryProvider="com.sza.tourist/com.sza.tourist.wear.complication.WearFaceSlot1ComplicationService" secondaryProviderType="SHORT_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
             <BoundingOval x="0" y="0" width="87" height="87" outlinePadding="2.0" />
             <Complication type="SHORT_TEXT">
                 <PartDraw x="0" y="0" width="87" height="87">
@@ -973,7 +1228,7 @@
 
         <ComplicationSlot x="148" y="346" width="87" height="87" slotId="2" displayName="slot_inner_left_label" supportedTypes="SHORT_TEXT EMPTY">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+            <DefaultProviderPolicy primaryProvider="com.sza.tourist.debug/com.sza.tourist.wear.complication.WearFaceSlot2ComplicationService" primaryProviderType="SHORT_TEXT" secondaryProvider="com.sza.tourist/com.sza.tourist.wear.complication.WearFaceSlot2ComplicationService" secondaryProviderType="SHORT_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
             <BoundingOval x="0" y="0" width="87" height="87" outlinePadding="2.0" />
             <Complication type="SHORT_TEXT">
                 <PartDraw x="0" y="0" width="87" height="87">
@@ -1001,7 +1256,7 @@
 
         <ComplicationSlot x="245" y="346" width="87" height="87" slotId="3" displayName="slot_inner_right_label" supportedTypes="SHORT_TEXT EMPTY">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+            <DefaultProviderPolicy primaryProvider="com.sza.tourist.debug/com.sza.tourist.wear.complication.WearFaceSlot3ComplicationService" primaryProviderType="SHORT_TEXT" secondaryProvider="com.sza.tourist/com.sza.tourist.wear.complication.WearFaceSlot3ComplicationService" secondaryProviderType="SHORT_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
             <BoundingOval x="0" y="0" width="87" height="87" outlinePadding="2.0" />
             <Complication type="SHORT_TEXT">
                 <PartDraw x="0" y="0" width="87" height="87">
@@ -1029,7 +1284,7 @@
 
         <ComplicationSlot x="345" y="304" width="87" height="87" slotId="4" displayName="slot_outer_right_label" supportedTypes="SMALL_IMAGE MONOCHROMATIC_IMAGE SHORT_TEXT EMPTY">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+            <DefaultProviderPolicy primaryProvider="com.sza.tourist.debug/com.sza.tourist.wear.complication.WearFaceSlot4ComplicationService" primaryProviderType="SHORT_TEXT" secondaryProvider="com.sza.tourist/com.sza.tourist.wear.complication.WearFaceSlot4ComplicationService" secondaryProviderType="SHORT_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
             <BoundingOval x="0" y="0" width="87" height="87" outlinePadding="2.0" />
             <Complication type="SMALL_IMAGE">
                 <PartDraw x="0" y="0" width="87" height="87">
@@ -1079,13 +1334,14 @@
             </Complication>
         </ComplicationSlot>
 
-        <!-- S3763: the top pair. Same 87 px button, mirrored about the dial's vertical centre, kept
+        <!-- S3763 / S4944: the top pair. Same 87 px button, mirrored about the dial's vertical centre, kept
              two pixels clear of the dial's Launch group (bottom edge y=110 against the group's
              y=112) and fully inside the 480x480 clip circle (farthest point 237 px from the face
-             centre against the 240 px radius). -->
+             centre against the 240 px radius). Bound to WearFaceSlot5 and WearFaceSlot6 so all six
+             visible watch-face buttons are configurable from the phone companion. -->
         <ComplicationSlot x="111" y="23" width="87" height="87" slotId="7" displayName="slot_top_left_label" supportedTypes="SHORT_TEXT MONOCHROMATIC_IMAGE EMPTY">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+            <DefaultProviderPolicy primaryProvider="com.sza.tourist.debug/com.sza.tourist.wear.complication.WearFaceSlot5ComplicationService" primaryProviderType="SHORT_TEXT" secondaryProvider="com.sza.tourist/com.sza.tourist.wear.complication.WearFaceSlot5ComplicationService" secondaryProviderType="SHORT_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
             <BoundingOval x="0" y="0" width="87" height="87" outlinePadding="2.0" />
             <Complication type="SHORT_TEXT">
                 <PartDraw x="0" y="0" width="87" height="87">
@@ -1125,14 +1381,12 @@
             </Complication>
         </ComplicationSlot>
 
-        <!-- S4018: the top-right button defaults to the watch app's screen-off provider, a glyph whose
-             tap opens the app under its dark sheet. Release component, as for the bottom four; both watch
-             flavors ship the provider since S4029. The policy type stays MONOCHROMATIC_IMAGE, the WFF
-             name; the provider's manifest must list it under its legacy tag ICON, or the platform
-             rejects the policy and the slot stays empty (S4018 sweep, 2026-10-03). -->
+        <!-- S4018 / S4944: the top-right button binds to WearFaceSlot6ComplicationService, whose default
+             option in both watch flavors is sys:SCREEN_OFF (a glyph whose tap opens the app under its dark
+             sheet) and which the wearer can reassign from the phone companion like the other five slots. -->
         <ComplicationSlot x="282" y="23" width="87" height="87" slotId="8" displayName="slot_top_right_label" supportedTypes="SHORT_TEXT MONOCHROMATIC_IMAGE EMPTY">
             <Variant mode="AMBIENT" target="alpha" value="0" />
-            <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+            <DefaultProviderPolicy primaryProvider="com.sza.tourist.debug/com.sza.tourist.wear.complication.WearFaceSlot6ComplicationService" primaryProviderType="SHORT_TEXT" secondaryProvider="com.sza.tourist/com.sza.tourist.wear.complication.WearFaceSlot6ComplicationService" secondaryProviderType="SHORT_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
             <BoundingOval x="0" y="0" width="87" height="87" outlinePadding="2.0" />
             <Complication type="SHORT_TEXT">
                 <PartDraw x="0" y="0" width="87" height="87">

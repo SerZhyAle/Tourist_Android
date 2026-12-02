@@ -1,6 +1,6 @@
 # Play listing - watch face, Hindi
 
-Three Google Play store fields of `com.sza.tourist.watchface` for console locale `hi-IN`. English master is [PLAY_LISTING_WATCHFACE.md](PLAY_LISTING_WATCHFACE.md); only shipped watch-face behaviour is stated (no code, no permission, no network access, complication slots start empty until configured on the watch).
+Three Google Play store fields of `com.sza.tourist.watchface` for console locale `hi-IN`. English master is [PLAY_LISTING_WATCHFACE.md](PLAY_LISTING_WATCHFACE.md); only shipped watch-face behaviour is stated (no code, no permission, no network access; what the buttons and the clock style do with the Tourist app is promised only as far as this text says). Updated 2026-12-02 (TOURST-0133).
 
 ## Title
 
@@ -26,8 +26,11 @@ Tourist Watch Face Wear OS 6 और नए के लिए एक डिजि�
 बैटरी बार
 समय के ऊपर पतली पट्टी घड़ी की बैटरी दिखाती है: सफ़ेद, 25% या कम पर एम्बर, 10% या कम पर लाल और चार्ज होते समय चमकदार किनारे सहित हरी।
 
-छह स्लॉट
-छह गोल स्लॉट, समय के ऊपर दो और निचले चाप पर चार, घड़ी के एडिटर से चुने गए कॉम्प्लिकेशन दिखाते हैं। खाली स्लॉट कुछ नहीं दिखाता।
+छह बटन
+छह गोल स्लॉट, समय के ऊपर दो और निचले चाप पर चार, बटन की तरह काम करते हैं। घड़ी पर Tourist ऐप होने पर नया वॉच फ़ेस तीन स्लॉट में घड़ी की बैटरी, तारीख़ और आपका अगला अलार्म तथा ऊपर दाएं स्लॉट में “स्क्रीन बंद” के साथ शुरू होता है। हर बटन क्या दिखाए, यह फ़ोन की Tourist सेटिंग्स में चुनें - Tourist का कोई प्रोग्राम, सिस्टम मान या सिस्टम स्क्रीन, या कुछ नहीं - या घड़ी के वॉच फ़ेस एडिटर में प्रोवाइडर ख़ुद चुनें। जिस स्लॉट में कुछ चुना न हो, वह कुछ नहीं दिखाता।
+
+घड़ी की शैली
+फ़ोन की Tourist सेटिंग्स में समय का फ़ॉन्ट 20 विकल्पों में से चुनें, सेकंड दिखाएं और लहरों का रंग-परिवार तय करें। घड़ी पर Tourist ऐप अपनी स्क्रीन के पीछे लहरों के वही रंग दोहराता है।
 
 Tourist खोलें
 समय और तारीख़ पर टैप करने से घड़ी पर इंस्टॉल Tourist ऐप खुलता है।

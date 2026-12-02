@@ -1,0 +1,48 @@
+package com.sza.tourist.wear.data.wear
+
+import android.content.ComponentName
+import android.content.Context
+import androidx.wear.watchface.complications.datasource.ComplicationDataSourceUpdateRequester
+import com.sza.tourist.wear.domain.repository.WearClockStyleRepository
+import com.sza.tourist.wear.domain.usecase.RequestWearComplicationRefreshUseCase
+import dagger.hilt.android.qualifiers.ApplicationContext
+import timber.log.Timber
+import java.io.IOException
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/**
+ * S3557: applies one clock-style packet from the phone.
+ *
+ * Its own class rather than a branch body in the listener service, because the write and the face
+ * refresh must outlive that service's callback.
+ */
+@Singleton
+class WearClockStyleReceiver @Inject constructor(
+    @ApplicationContext private val context: Context,
+    private val clockStyleRepository: WearClockStyleRepository
+) {
+
+    /**
+     * An unreadable packet is dropped and the stored style kept: losing one bad message must not
+     * reset a look the owner can only restore by choosing it on the phone again.
+     */
+    suspend fun handle(payload: ByteArray) {
+        val style = WearClockStyleCodec.decodeEnvelope(payload)
+        if (style == null) {
+            Timber.w("Dropped an unreadable clock style packet - keeping the stored style")
+            return
+        }
+        try {
+            clockStyleRepository.save(style)
+        } catch (e: IOException) {
+            Timber.w(e, "Failed to store the clock style - the watch keeps the previous one")
+            return
+        }
+        // Without this the face keeps the old style until its next poll, and the provider declares
+        // no polling at all - a choice on the phone has to show on the wrist at once.
+        for (service in RequestWearComplicationRefreshUseCase.WATCH_FACE_PROVIDERS) {
+            ComplicationDataSourceUpdateRequester.create(context, ComponentName(context, service)).requestUpdateAll()
+        }
+    }
+}

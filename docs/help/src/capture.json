@@ -7,7 +7,7 @@
   },
   "pages": {
     "dashboard": {
-      "start": ".MainActivity",
+      "start": ".ui.tourist.TouristInfoActivity",
       "geo": true,
       "wait": 6,
       "expect": "TouristInfoActivity",

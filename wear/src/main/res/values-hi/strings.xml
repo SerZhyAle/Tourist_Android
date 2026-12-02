@@ -214,4 +214,18 @@
     <string name="wear_power_saving_below">%1$d%% से नीचे</string>
     <string name="wear_power_saving_increase">सीमा बढ़ाएँ</string>
     <string name="wear_power_saving_decrease">सीमा घटाएँ</string>
+    <!-- TOURIST-0133: the face-slot and clock-style complication providers (S3558, S3557) -->
+    <string name="wear_complication_clock_style_label">घड़ी की शैली</string>
+    <string name="wear_complication_face_slot_1_label">वॉच फ़ेस बटन 1</string>
+    <string name="wear_complication_face_slot_2_label">वॉच फ़ेस बटन 2</string>
+    <string name="wear_complication_face_slot_3_label">वॉच फ़ेस बटन 3</string>
+    <string name="wear_complication_face_slot_4_label">वॉच फ़ेस बटन 4</string>
+    <string name="wear_complication_face_slot_5_label">वॉच फ़ेस बटन 5</string>
+    <string name="wear_complication_face_slot_6_label">वॉच फ़ेस बटन 6</string>
+    <string name="wear_complication_face_slot_battery">वॉच बैटरी</string>
+    <string name="wear_complication_face_slot_date">तारीख़</string>
+    <string name="wear_complication_face_slot_next_alarm">अगला अलार्म</string>
+    <string name="wear_complication_face_slot_alarms">अलार्म</string>
+    <string name="wear_complication_face_slot_timer">टाइमर</string>
+    <string name="wear_complication_face_slot_value_a11y">%1$s: %2$s</string>
 </resources>

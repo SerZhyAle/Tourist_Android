@@ -1,0 +1,73 @@
+{
+  "version": "2.61.1171.702",
+  "source": "commit 8830031b8cba97af3aa14096ce3c2b80430ac2e2",
+  "packages": {
+    "phone-store": {
+      "minSdk": 26,
+      "targetSdk": 36,
+      "nativeCode": [],
+      "requiredFeatures": []
+    },
+    "phone-noLegal": {
+      "minSdk": 26,
+      "targetSdk": 36,
+      "nativeCode": [],
+      "requiredFeatures": []
+    },
+    "wear-store": {
+      "minSdk": 28,
+      "targetSdk": 36,
+      "nativeCode": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "requiredFeatures": []
+    },
+    "wear-noLegal": {
+      "minSdk": 28,
+      "targetSdk": 36,
+      "nativeCode": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "requiredFeatures": []
+    },
+    "watchface": {
+      "minSdk": 36,
+      "targetSdk": 36,
+      "nativeCode": [],
+      "requiredFeatures": []
+    },
+    "phone-store-aab": {
+      "minSdk": 26,
+      "targetSdk": 36,
+      "nativeCode": [],
+      "requiredFeatures": []
+    },
+    "wear-store-aab": {
+      "minSdk": 28,
+      "targetSdk": 36,
+      "nativeCode": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "requiredFeatures": [
+        "android.hardware.type.watch"
+      ]
+    },
+    "watchface-aab": {
+      "minSdk": 36,
+      "targetSdk": 36,
+      "nativeCode": [],
+      "requiredFeatures": [
+        "android.hardware.type.watch"
+      ]
+    }
+  }
+}

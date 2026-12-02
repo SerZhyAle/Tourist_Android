@@ -1,9 +1,13 @@
 package com.sza.tourist.core.di
 
 import com.google.gson.Gson
+import com.sza.tourist.data.settings.WearClockStyleRepositoryImpl
+import com.sza.tourist.data.settings.WearFaceSlotsRepositoryImpl
 import com.sza.tourist.data.wear.WatchFaceInstallRepositoryImpl
 import com.sza.tourist.data.wear.WearableDataLayerRepositoryImpl
 import com.sza.tourist.domain.repository.WatchFaceInstallRepository
+import com.sza.tourist.domain.repository.WearClockStyleRepository
+import com.sza.tourist.domain.repository.WearFaceSlotsRepository
 import com.sza.tourist.domain.repository.WearableDataLayerRepository
 import dagger.Binds
 import dagger.Module
@@ -27,6 +31,20 @@ abstract class WearModule {
     abstract fun bindWearableDataLayerRepository(
         impl: WearableDataLayerRepositoryImpl,
     ): WearableDataLayerRepository
+
+    /** S3558: what each of the six watch face buttons is set to (TOURST-0133). */
+    @Binds
+    @Singleton
+    abstract fun bindWearFaceSlotsRepository(
+        impl: WearFaceSlotsRepositoryImpl,
+    ): WearFaceSlotsRepository
+
+    /** S3557: the clock style picked for the watch face and the watch app (TOURST-0133). */
+    @Binds
+    @Singleton
+    abstract fun bindWearClockStyleRepository(
+        impl: WearClockStyleRepositoryImpl,
+    ): WearClockStyleRepository
 
     /** S0066: the watch install offer and the watch face action; both editions carry the bridge. */
     @Binds

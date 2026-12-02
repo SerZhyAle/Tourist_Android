@@ -1,14 +1,14 @@
 {
   "help": "lights",
   "locale": "uk",
-  "version": "2.61.1171.551",
-  "capturedOn": "2026-11-17",
-  "layoutsSha256": "0732ddfc20e902bf0778317b57a84133aaacbb0a6d43b2efe3ab0c648f897342",
-  "stringsSha256": "45398883f2d409b531070569b4daf78344dd4b9a3d8c21d6bef3be3531c9fe9b",
+  "version": "2.61.2020.336-DEBUG",
+  "capturedOn": "2026-12-02",
+  "layoutsSha256": "65b3f27d9415dd85f95fb6041e1bfca4fded4b5218fadf19c07e3119e37a5744",
+  "stringsSha256": "e70470f82d6fb7b31f4c5825e762402efedb2cd448a52103fcc7ab9f9dd5978b",
   "width": 1080,
-  "height": 1200,
+  "height": 1096,
   "imageWidth": 540,
-  "imageHeight": 600,
+  "imageHeight": 548,
   "elements": {
     "e-water": {
       "l": 21,
@@ -32,7 +32,7 @@
       "l": 21,
       "t": 794,
       "r": 1059,
-      "b": 1027
+      "b": 926
     },
     "e-help": {
       "l": 953,

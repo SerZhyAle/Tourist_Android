@@ -490,9 +490,22 @@
           "nameRes": "settings_units"
         },
         {
+          "anchor": "e-watch-zones",
+          "view": "settings_group_watch_face",
+          "nameRes": "settings_watch_face_title",
+          "shot": false
+        },
+        {
+          "anchor": "e-watch-clock",
+          "view": "settings_watch_clock_font",
+          "nameRes": "settings_watch_face_font",
+          "shot": false
+        },
+        {
           "anchor": "e-awake",
           "view": "settings_awake",
-          "nameRes": "settings_awake"
+          "nameRes": "settings_awake",
+          "shot": false
         },
         {
           "anchor": "e-disable-animations",
@@ -576,6 +589,16 @@
       "anchor": "e-add-widget",
       "host": "com.sza.tourist.ui.settings.helpers.HomeWidgetSettingsHelper#showPickerDialog",
       "reason": "A list of home-screen widgets opened from the Settings Main page; that page explains the action under Add widget."
+    },
+    {
+      "id": "settings.watch-zone-picker",
+      "name": "Watch face button",
+      "nameRes": "settings_watch_face_title",
+      "form": "inherit",
+      "parent": "settings",
+      "anchor": "e-watch-zones",
+      "host": "com.sza.tourist.ui.settings.WatchFaceSettingsSection#pick",
+      "reason": "A sectioned list of what one watch face button can show, opened from a button row of the Watch face card on the Settings General page; that page explains the card under Watch face buttons."
     },
     {
       "id": "settings.permissions.special-rationale",

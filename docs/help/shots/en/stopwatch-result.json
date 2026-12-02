@@ -1,49 +1,49 @@
 {
   "help": "stopwatch-result",
   "locale": "en",
-  "version": "2.61.1171.551",
-  "capturedOn": "2026-11-17",
-  "layoutsSha256": "0732ddfc20e902bf0778317b57a84133aaacbb0a6d43b2efe3ab0c648f897342",
-  "stringsSha256": "2f8a6f9149ae4492518d6b5f857673997aa9b4e7d5a132b0dceba0f8bb825fb2",
+  "version": "2.61.2020.336-DEBUG",
+  "capturedOn": "2026-12-02",
+  "layoutsSha256": "65b3f27d9415dd85f95fb6041e1bfca4fded4b5218fadf19c07e3119e37a5744",
+  "stringsSha256": "d442f99ba548f961a3abee1f22751955b1be4760be6e12f0dcfeb3d85ff45079",
   "width": 1080,
   "height": 2400,
   "imageWidth": 540,
   "imageHeight": 1200,
   "elements": {
     "e-description": {
-      "l": 123,
+      "l": 86,
       "t": 894,
-      "r": 957,
+      "r": 994,
       "b": 1055
     },
     "e-note": {
-      "l": 123,
+      "l": 86,
       "t": 1066,
-      "r": 957,
+      "r": 994,
       "b": 1227
     },
     "e-preview": {
-      "l": 123,
+      "l": 86,
       "t": 1315,
-      "r": 957,
+      "r": 994,
       "b": 1538
     },
     "e-save": {
-      "l": 375,
+      "l": 511,
       "t": 1570,
-      "r": 690,
+      "r": 826,
       "b": 1717
     },
     "e-send": {
-      "l": 711,
+      "l": 868,
       "t": 1570,
-      "r": 944,
-      "b": 1717
+      "r": 994,
+      "b": 1696
     },
     "e-help": {
-      "l": 852,
+      "l": 889,
       "t": 736,
-      "r": 978,
+      "r": 1015,
       "b": 862
     }
   },

@@ -1,6 +1,6 @@
 # Play listing - watch face, Spanish (Latin America)
 
-Three Google Play store fields of `com.sza.tourist.watchface` for console locale `es-419`. English master is [PLAY_LISTING_WATCHFACE.md](PLAY_LISTING_WATCHFACE.md); only shipped watch-face behaviour is stated (no code, no permission, no network access, complication slots start empty until configured on the watch).
+Three Google Play store fields of `com.sza.tourist.watchface` for console locale `es-419`. English master is [PLAY_LISTING_WATCHFACE.md](PLAY_LISTING_WATCHFACE.md); only shipped watch-face behaviour is stated (no code, no permission, no network access; what the buttons and the clock style do with the Tourist app is promised only as far as this text says). Updated 2026-12-02 (TOURST-0133).
 
 ## Title
 
@@ -26,8 +26,11 @@ En el modo siempre activo la esfera se atenúa al contorno de hora y fecha y una
 Barra de batería
 Una barra fina sobre la hora muestra la carga del reloj: blanca, ámbar al 25 % o menos, roja al 10 % o menos y verde con borde brillante mientras carga.
 
-Seis ranuras
-Seis ranuras redondas, dos arriba y cuatro en el arco inferior, muestran las complicaciones que elijas en el editor del reloj entre los proveedores instalados. Si no eliges ninguna, no dibuja nada.
+Seis botones
+Seis ranuras redondas, dos arriba y cuatro en el arco inferior, funcionan como botones. Con la app Tourist en tu reloj, una esfera nueva empieza con la batería del reloj, la fecha y tu próxima alarma en tres de ellas y con «Pantalla apagada» en la de arriba a la derecha. Elige qué muestra cada botón en los Ajustes de Tourist en tu teléfono - un programa de Tourist, un valor o una pantalla del sistema, o nada - o elige tú los proveedores en el editor de esferas del reloj. Una ranura sin elección no dibuja nada.
+
+Estilo del reloj
+En los Ajustes de Tourist en tu teléfono elige la tipografía de la hora entre 20 fuentes, muestra los segundos y define la familia de color de las olas. La app Tourist del reloj repite los colores de las olas detrás de sus propias pantallas.
 
 Abre Tourist
 Un toque en la hora y fecha abre la app Tourist en el reloj cuando está instalada.

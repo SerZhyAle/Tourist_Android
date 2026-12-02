@@ -173,7 +173,7 @@
       "format": "png",
       "width": 512,
       "height": 512,
-      "sha256": "a67c953b8c78ebffd4b1f263399347a28aded88ec339365c3701f84e2bfdfb20",
+      "sha256": "bff8047621c6a2bce7dc54b4d98731b6bead696d867e9a53aac9c9f69de68d5c",
       "source": "a capture of the watch face itself (GOOGLE-PLAY rule 25, PRODUCT-IDENTITY rule 4): watchface/src/main/res/drawable/preview.png, cut by tools/store/render-store-assets.ps1",
       "licence": "MIT, the owner's own work (LICENSE)"
     },
@@ -183,7 +183,7 @@
       "format": "png",
       "width": 1024,
       "height": 500,
-      "sha256": "ac104e3b9d88980a26dfcfed23820b59d1e4e0e013b8d00f0869cd31ff2e4e91",
+      "sha256": "3de73c3298336bf0ec644b44d0b876e870ea99db3402b99be39fbc96eebcda3f",
       "source": "a capture of the watch face itself (GOOGLE-PLAY rule 25, PRODUCT-IDENTITY rule 4): watchface/src/main/res/drawable/preview.png, cut by tools/store/render-store-assets.ps1",
       "licence": "MIT, the owner's own work (LICENSE)"
     },
@@ -193,7 +193,7 @@
       "format": "png",
       "width": 48,
       "height": 48,
-      "sha256": "a502c6ea6613c97492b4f1a0315e8b1b369a5cd8725caa52b1d28ae0b5d986f0",
+      "sha256": "f5bd67e6654718b3507773269c1ebad90013e72f266acb8ed396886bf4d4ca10",
       "source": "a capture of the watch face itself (GOOGLE-PLAY rule 25, PRODUCT-IDENTITY rule 4): watchface/src/main/res/drawable/preview.png, cut by tools/store/render-store-assets.ps1",
       "licence": "MIT, the owner's own work (LICENSE)"
     },
@@ -203,7 +203,7 @@
       "format": "png",
       "width": 72,
       "height": 72,
-      "sha256": "0a12e7aac776adc4016cb137ff12b3ec89672fc4cf0399278fd34aeb265d962b",
+      "sha256": "3b7d0af854725693d67de08e7d295707da3ac37ababc3f261de84e98d2232db4",
       "source": "a capture of the watch face itself (GOOGLE-PLAY rule 25, PRODUCT-IDENTITY rule 4): watchface/src/main/res/drawable/preview.png, cut by tools/store/render-store-assets.ps1",
       "licence": "MIT, the owner's own work (LICENSE)"
     },
@@ -213,7 +213,7 @@
       "format": "png",
       "width": 96,
       "height": 96,
-      "sha256": "a43ec8254a8ca75d713d4856c9460eb60874cd1fd030ae7cb9040f786ca8760d",
+      "sha256": "f789dc43e4838af2b68817bf57104cc86290af2d7969448ddcfd86dfeabd60d8",
       "source": "a capture of the watch face itself (GOOGLE-PLAY rule 25, PRODUCT-IDENTITY rule 4): watchface/src/main/res/drawable/preview.png, cut by tools/store/render-store-assets.ps1",
       "licence": "MIT, the owner's own work (LICENSE)"
     },
@@ -223,7 +223,7 @@
       "format": "png",
       "width": 144,
       "height": 144,
-      "sha256": "2d7c4541e5f3074404d62cf0a6419728a7323fe702215e628da784fdabad615d",
+      "sha256": "caf7928da3c40227a41738f3f847dd4bc2821bddca89709b6bdc3a6cd7a76944",
       "source": "a capture of the watch face itself (GOOGLE-PLAY rule 25, PRODUCT-IDENTITY rule 4): watchface/src/main/res/drawable/preview.png, cut by tools/store/render-store-assets.ps1",
       "licence": "MIT, the owner's own work (LICENSE)"
     },
@@ -233,7 +233,7 @@
       "format": "png",
       "width": 192,
       "height": 192,
-      "sha256": "0831d1625e89d2255c992a5a6289e28419257436a19f39ef39f7260b9c2cbf00",
+      "sha256": "4a37568d26a89638a7230ab9744e873c0bd42d08c600be3a0584b87e6dc2a964",
       "source": "a capture of the watch face itself (GOOGLE-PLAY rule 25, PRODUCT-IDENTITY rule 4): watchface/src/main/res/drawable/preview.png, cut by tools/store/render-store-assets.ps1",
       "licence": "MIT, the owner's own work (LICENSE)"
     },
@@ -243,7 +243,7 @@
       "format": "png",
       "width": 480,
       "height": 480,
-      "sha256": "755547eb1e025fe856b8d29d16f3bc8049a46c75a6d560bafd9f110573e025fc",
+      "sha256": "a7a5ed535ac19b5f6ab10d6c24f0cd9d971b2a8b85c099df901fba819e4c5b0b",
       "source": "an emulator capture of the store variant of the face, the picker preview and the source of every face icon (render-store-assets.ps1, re-capture recipe)",
       "licence": "MIT, the owner's own work (LICENSE)"
     },

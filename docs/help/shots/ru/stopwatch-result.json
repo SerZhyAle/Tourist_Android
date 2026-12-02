@@ -1,50 +1,50 @@
 {
   "help": "stopwatch-result",
   "locale": "ru",
-  "version": "2.61.1171.551",
-  "capturedOn": "2026-11-17",
-  "layoutsSha256": "0732ddfc20e902bf0778317b57a84133aaacbb0a6d43b2efe3ab0c648f897342",
-  "stringsSha256": "ce0a72b934ce8575c6217921dfa847a3aacd4725de4b50db3f688132463fd693",
+  "version": "2.61.2020.336-DEBUG",
+  "capturedOn": "2026-12-02",
+  "layoutsSha256": "65b3f27d9415dd85f95fb6041e1bfca4fded4b5218fadf19c07e3119e37a5744",
+  "stringsSha256": "2a3bfc5a51a19039d81d54978494e1de1291bdfd745d6e09f4e53e8f6ddd51aa",
   "width": 1080,
   "height": 2400,
   "imageWidth": 540,
   "imageHeight": 1200,
   "elements": {
     "e-description": {
-      "l": 123,
-      "t": 821,
-      "r": 957,
-      "b": 982
+      "l": 86,
+      "t": 894,
+      "r": 994,
+      "b": 1055
     },
     "e-note": {
-      "l": 123,
-      "t": 993,
-      "r": 957,
-      "b": 1154
+      "l": 86,
+      "t": 1066,
+      "r": 994,
+      "b": 1227
     },
     "e-preview": {
-      "l": 123,
-      "t": 1242,
-      "r": 957,
-      "b": 1465
+      "l": 86,
+      "t": 1315,
+      "r": 994,
+      "b": 1538
     },
     "e-save": {
-      "l": 375,
-      "t": 1497,
-      "r": 772,
-      "b": 1644
+      "l": 387,
+      "t": 1570,
+      "r": 826,
+      "b": 1717
     },
     "e-send": {
-      "l": 123,
-      "t": 1665,
-      "r": 469,
-      "b": 1791
+      "l": 868,
+      "t": 1570,
+      "r": 994,
+      "b": 1696
     },
     "e-help": {
-      "l": 852,
-      "t": 663,
-      "r": 978,
-      "b": 789
+      "l": 889,
+      "t": 736,
+      "r": 1015,
+      "b": 862
     }
   },
   "missing": []

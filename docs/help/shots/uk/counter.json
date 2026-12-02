@@ -1,14 +1,14 @@
 {
   "help": "counter",
   "locale": "uk",
-  "version": "2.61.1171.551",
-  "capturedOn": "2026-11-17",
-  "layoutsSha256": "0732ddfc20e902bf0778317b57a84133aaacbb0a6d43b2efe3ab0c648f897342",
-  "stringsSha256": "45398883f2d409b531070569b4daf78344dd4b9a3d8c21d6bef3be3531c9fe9b",
+  "version": "2.61.2020.336-DEBUG",
+  "capturedOn": "2026-12-02",
+  "layoutsSha256": "65b3f27d9415dd85f95fb6041e1bfca4fded4b5218fadf19c07e3119e37a5744",
+  "stringsSha256": "e70470f82d6fb7b31f4c5825e762402efedb2cd448a52103fcc7ab9f9dd5978b",
   "width": 1080,
-  "height": 1536,
+  "height": 1688,
   "imageWidth": 540,
-  "imageHeight": 768,
+  "imageHeight": 844,
   "elements": {
     "e-value": {
       "l": 32,
@@ -17,40 +17,40 @@
       "b": 528
     },
     "e-plus-one": {
-      "l": 284,
+      "l": 179,
       "t": 674,
-      "r": 515,
-      "b": 838
+      "r": 410,
+      "b": 989
     },
     "e-minus-one": {
       "l": 32,
       "t": 674,
-      "r": 263,
-      "b": 838
+      "r": 158,
+      "b": 989
     },
     "e-extra-steps": {
       "l": 32,
-      "t": 859,
+      "t": 1010,
       "r": 1048,
-      "b": 985
+      "b": 1136
     },
     "e-start": {
       "l": 32,
-      "t": 1006,
+      "t": 1157,
       "r": 414,
-      "b": 1132
+      "b": 1283
     },
     "e-reset": {
       "l": 435,
-      "t": 1006,
+      "t": 1157,
       "r": 662,
-      "b": 1132
+      "b": 1283
     },
     "e-history": {
       "l": 32,
-      "t": 1174,
+      "t": 1325,
       "r": 1048,
-      "b": 1362
+      "b": 1513
     },
     "e-help": {
       "l": 953,

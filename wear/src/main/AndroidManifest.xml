@@ -149,7 +149,156 @@
                 android:value="0" />
         </service>
 
-        <!-- Wearable Data Layer: the phone's SOS start and stop (messages), its unit-system push and the
+        <!-- S3558 / TOURST-0133: one provider per watch-face slot (ADR-2); the face binds these class names,
+             so they must not be renamed. SHORT_TEXT only (ADR-3). A 600 s period rather than 0: a slot may
+             hold the battery, the date or the next alarm, which change without any event this app hears.
+             Both editions declare them: the choice is a kit program shortcut or a system value, so there is
+             no capability to withhold. -->
+        <service
+            android:name=".complication.WearFaceSlot1ComplicationService"
+            android:exported="true"
+            android:icon="@drawable/ic_tourist"
+            android:label="@string/wear_complication_face_slot_1_label"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+                android:value="SHORT_TEXT" />
+            <meta-data
+                android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+                android:value="600" />
+        </service>
+
+        <service
+            android:name=".complication.WearFaceSlot2ComplicationService"
+            android:exported="true"
+            android:icon="@drawable/ic_tourist"
+            android:label="@string/wear_complication_face_slot_2_label"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+                android:value="SHORT_TEXT" />
+            <meta-data
+                android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+                android:value="600" />
+        </service>
+
+        <service
+            android:name=".complication.WearFaceSlot3ComplicationService"
+            android:exported="true"
+            android:icon="@drawable/ic_tourist"
+            android:label="@string/wear_complication_face_slot_3_label"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+                android:value="SHORT_TEXT" />
+            <meta-data
+                android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+                android:value="600" />
+        </service>
+
+        <service
+            android:name=".complication.WearFaceSlot4ComplicationService"
+            android:exported="true"
+            android:icon="@drawable/ic_tourist"
+            android:label="@string/wear_complication_face_slot_4_label"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+                android:value="SHORT_TEXT" />
+            <meta-data
+                android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+                android:value="600" />
+        </service>
+
+        <service
+            android:name=".complication.WearFaceSlot5ComplicationService"
+            android:exported="true"
+            android:icon="@drawable/ic_tourist"
+            android:label="@string/wear_complication_face_slot_5_label"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+                android:value="SHORT_TEXT" />
+            <meta-data
+                android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+                android:value="600" />
+        </service>
+
+        <service
+            android:name=".complication.WearFaceSlot6ComplicationService"
+            android:exported="true"
+            android:icon="@drawable/ic_tourist"
+            android:label="@string/wear_complication_face_slot_6_label"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+                android:value="SHORT_TEXT" />
+            <meta-data
+                android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+                android:value="600" />
+        </service>
+
+        <!-- S3557 / TOURST-0133: the clock style for this product's watch face. RANGED_VALUE only,
+             because the face reads a number and a colour list from it (WearClockStyleFaceEncoder);
+             no update period, the clock-style receiver asks for an update on every new style. -->
+        <service
+            android:name=".complication.WearClockStyleComplicationService"
+            android:exported="true"
+            android:icon="@drawable/ic_tourist"
+            android:label="@string/wear_complication_clock_style_label"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+                android:value="RANGED_VALUE" />
+            <meta-data
+                android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+                android:value="0" />
+        </service>
+
+        <!-- S4018: the screen-off button. It serves the face's top-right choice, whose system values age
+             like the face slots', so it polls at the same 600 s.
+             SUPPORTED_TYPES takes the legacy tag names, so MonochromaticImageComplicationData is ICON:
+             the platform rejects "MONOCHROMATIC_IMAGE" here as an unknown type. -->
+        <service
+            android:name=".complication.WearScreenOffComplicationService"
+            android:exported="true"
+            android:icon="@drawable/ic_night_mode"
+            android:label="@string/wear_screen_off"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+                android:value="ICON,SHORT_TEXT" />
+            <meta-data
+                android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+                android:value="600" />
+        </service>
+
+        <!-- Wearable Data Layer: the phone's SOS start and stop (messages), its unit-system push, the clock
+             style and the six face-slot choices, and the
              Tourist weather answer (data items). The prefixes are this product's own (S0006); the paths
              are the mirrored constants of WearDataLayerPaths. Both editions declare it: an edition that
              withholds a capability refuses the command where it arrives (WatchWearListenerService). -->

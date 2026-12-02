@@ -55,6 +55,8 @@ internal class SettingsPages(
     private val powerDecision: StateFlow<PowerPolicyDecision>,
     private val onLocaleChanged: () -> Unit,
     private val onGetWatchFace: () -> Unit,
+    // TOURST-0133: the six watch face buttons and the clock style, drawn as a card of their own.
+    private val watchFace: WatchFaceSettingsSection,
 ) {
     private lateinit var theme: SettingsDropdownRow
     private lateinit var units: SettingsDropdownRow
@@ -150,7 +152,10 @@ internal class SettingsPages(
                 UnitSystem.entries.indexOf(settings.unitSystem)) { model.setUnitSystem(UnitSystem.entries[it]) }
             group.addView(units)
         })
-        body.addView(card("general.about", R.string.settings_category_about_app, R.drawable.ic_info, R.id.settings_group_about) { about ->
+        body.addView(card("general.watch_face", R.string.settings_watch_face_title, R.drawable.ic_watch, R.id.settings_group_watch_face) { group ->
+            watchFace.build(group)
+        })
+        body.addView(card("general.about",R.string.settings_category_about_app, R.drawable.ic_info, R.id.settings_group_about) { about ->
             aboutCard(about)
         })
     }

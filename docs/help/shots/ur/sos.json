@@ -1,0 +1,33 @@
+{
+  "help": "sos",
+  "locale": "ur",
+  "version": "2.61.2020.336-DEBUG",
+  "capturedOn": "2026-12-02",
+  "layoutsSha256": "65b3f27d9415dd85f95fb6041e1bfca4fded4b5218fadf19c07e3119e37a5744",
+  "stringsSha256": "8001acbf7a48ab05bd5773b37e2ef1afb577c18d43c2d4417e701c26f3126b62",
+  "width": 1080,
+  "height": 2400,
+  "imageWidth": 540,
+  "imageHeight": 1200,
+  "elements": {
+    "e-modes": {
+      "l": 100,
+      "t": 1256,
+      "r": 979,
+      "b": 1382
+    },
+    "e-stop": {
+      "l": 42,
+      "t": 1424,
+      "r": 401,
+      "b": 1655
+    },
+    "e-help": {
+      "l": 11,
+      "t": 139,
+      "r": 137,
+      "b": 265
+    }
+  },
+  "missing": []
+}

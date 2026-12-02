@@ -1,0 +1,45 @@
+{
+  "help": "lights",
+  "locale": "fr",
+  "version": "2.61.2020.336-DEBUG",
+  "capturedOn": "2026-12-02",
+  "layoutsSha256": "65b3f27d9415dd85f95fb6041e1bfca4fded4b5218fadf19c07e3119e37a5744",
+  "stringsSha256": "7e363b72a3626991d2b43834262440a79429529859e52d9653d5f04e99cb8480",
+  "width": 1080,
+  "height": 1096,
+  "imageWidth": 540,
+  "imageHeight": 548,
+  "elements": {
+    "e-water": {
+      "l": 21,
+      "t": 307,
+      "r": 1059,
+      "b": 455
+    },
+    "e-front": {
+      "l": 21,
+      "t": 466,
+      "r": 1059,
+      "b": 614
+    },
+    "e-torch": {
+      "l": 21,
+      "t": 625,
+      "r": 1059,
+      "b": 773
+    },
+    "e-shade": {
+      "l": 21,
+      "t": 794,
+      "r": 1059,
+      "b": 926
+    },
+    "e-help": {
+      "l": 953,
+      "t": 148,
+      "r": 1080,
+      "b": 274
+    }
+  },
+  "missing": []
+}

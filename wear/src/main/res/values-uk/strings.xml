@@ -214,4 +214,18 @@
     <string name="wear_power_saving_below">Нижче %1$d%%</string>
     <string name="wear_power_saving_increase">Підвищити поріг</string>
     <string name="wear_power_saving_decrease">Знизити поріг</string>
+    <!-- TOURIST-0133: the face-slot and clock-style complication providers (S3558, S3557) -->
+    <string name="wear_complication_clock_style_label">Стиль годинника</string>
+    <string name="wear_complication_face_slot_1_label">Кнопка циферблата 1</string>
+    <string name="wear_complication_face_slot_2_label">Кнопка циферблата 2</string>
+    <string name="wear_complication_face_slot_3_label">Кнопка циферблата 3</string>
+    <string name="wear_complication_face_slot_4_label">Кнопка циферблата 4</string>
+    <string name="wear_complication_face_slot_5_label">Кнопка циферблата 5</string>
+    <string name="wear_complication_face_slot_6_label">Кнопка циферблата 6</string>
+    <string name="wear_complication_face_slot_battery">Заряд годинника</string>
+    <string name="wear_complication_face_slot_date">Дата</string>
+    <string name="wear_complication_face_slot_next_alarm">Наступний будильник</string>
+    <string name="wear_complication_face_slot_alarms">Будильники</string>
+    <string name="wear_complication_face_slot_timer">Таймер</string>
+    <string name="wear_complication_face_slot_value_a11y">%1$s: %2$s</string>
 </resources>

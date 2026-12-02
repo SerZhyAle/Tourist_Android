@@ -41,6 +41,19 @@
     <item name="settings_operations_page" type="id" />
     <item name="settings_group_interface" type="id" />
     <item name="settings_group_about" type="id" />
+    <item name="settings_group_watch_face" type="id" />
+    <item name="settings_watch_face_overview" type="id" />
+    <item name="settings_watch_zone_top_left" type="id" />
+    <item name="settings_watch_zone_top_right" type="id" />
+    <item name="settings_watch_zone_outer_left" type="id" />
+    <item name="settings_watch_zone_inner_left" type="id" />
+    <item name="settings_watch_zone_inner_right" type="id" />
+    <item name="settings_watch_zone_outer_right" type="id" />
+    <item name="settings_watch_zone_picker" type="id" />
+    <item name="settings_watch_clock_style_title" type="id" />
+    <item name="settings_watch_clock_font" type="id" />
+    <item name="settings_watch_clock_seconds" type="id" />
+    <item name="settings_watch_clock_palette" type="id" />
     <item name="settings_group_programs" type="id" />
     <item name="settings_group_system" type="id" />
     <item name="settings_open_stopwatch_settings" type="id" />

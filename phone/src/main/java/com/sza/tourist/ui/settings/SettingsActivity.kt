@@ -54,6 +54,7 @@ class SettingsActivity : AppCompatActivity() {
     lateinit var powerStateObserver: PowerStateObserver
 
     private val model: SettingsViewModel by viewModels()
+    private val watchFaceModel: WearFaceSettingsViewModel by viewModels()
     private val pages = linkedMapOf<String, ScrollView>()
     private lateinit var content: FrameLayout
     private lateinit var tabs: TabLayout
@@ -88,6 +89,7 @@ class SettingsActivity : AppCompatActivity() {
             powerDecision = powerStateObserver.decision,
             onLocaleChanged = { appShortcutsManager.requestRefresh() },
             onGetWatchFace = { watchFaceInstall.install() },
+            watchFace = WatchFaceSettingsSection(this, watchFaceModel),
         )
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -129,7 +131,7 @@ class SettingsActivity : AppCompatActivity() {
 
     /** FastMediaSorter `activity_settings.xml` toolbarContainer: the title row, then the tab row. */
     private fun toolbarContainer(): LinearLayout {
-        val primary = MaterialColors.getColor(this, com.google.android.material.R.attr.colorPrimary, 0)
+        val primary = MaterialColors.getColor(this, androidx.appcompat.R.attr.colorPrimary, 0)
         val onPrimary = MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnPrimary, 0)
         val onPrimaryTint = ColorStateList.valueOf(onPrimary)
         val container = LinearLayout(this).apply {

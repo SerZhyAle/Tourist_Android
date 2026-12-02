@@ -76,6 +76,14 @@
         android:layout_marginTop="@dimen/margin_medium"
         android:gravity="end"
         android:orientation="horizontal">
+        <!-- The two text commands live in their own row that takes whatever the share icon leaves, so a long
+             caption wraps inside it and the icon keeps its full size (de, fr, ru, uk). -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end|center_vertical"
+            android:orientation="horizontal">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnStopwatchResultCancel"
@@ -91,6 +99,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/dialog_action_button_gap"
             android:text="@string/stopwatch_result_action_save" />
+        </LinearLayout>
 
         <!-- the third action is an icon-only share (the text label did not fit the row); the
              contentDescription keeps TalkBack reading the same word the button used to carry. -->

@@ -110,13 +110,12 @@
                     android:valueTo="15" />
             </LinearLayout>
 
-            <LinearLayout
-                android:gravity="center"
+            <!-- Wraps whole commands (BUTTONS 3-4): a long caption (de, fr, ru, uk) moves the last command to a
+                 second row instead of squeezing the settings button out of the screen. -->
+            <com.sza.tourist.ui.common.widget.CommandFlowLayout
                 android:id="@+id/stopwatchActionBar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:baselineAligned="false"
-                android:orientation="horizontal"
                 android:padding="@dimen/margin_small">
 
                 <com.google.android.material.button.MaterialButton
@@ -166,7 +165,7 @@
                     app:icon="@drawable/ic_settings"
                     app:iconGravity="textStart"
                     app:iconPadding="0dp" />
-            </LinearLayout>
+            </com.sza.tourist.ui.common.widget.CommandFlowLayout>
         </LinearLayout>
     </FrameLayout>
 </LinearLayout>

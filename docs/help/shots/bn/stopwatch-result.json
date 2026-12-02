@@ -1,0 +1,51 @@
+{
+  "help": "stopwatch-result",
+  "locale": "bn",
+  "version": "2.61.2020.336-DEBUG",
+  "capturedOn": "2026-12-02",
+  "layoutsSha256": "65b3f27d9415dd85f95fb6041e1bfca4fded4b5218fadf19c07e3119e37a5744",
+  "stringsSha256": "7e88b5c13b9570d9e163acc1def15f5a768a88cf038df86eb8880167a8158119",
+  "width": 1080,
+  "height": 2400,
+  "imageWidth": 540,
+  "imageHeight": 1200,
+  "elements": {
+    "e-description": {
+      "l": 86,
+      "t": 873,
+      "r": 994,
+      "b": 1034
+    },
+    "e-note": {
+      "l": 86,
+      "t": 1045,
+      "r": 994,
+      "b": 1206
+    },
+    "e-preview": {
+      "l": 86,
+      "t": 1299,
+      "r": 994,
+      "b": 1550
+    },
+    "e-save": {
+      "l": 442,
+      "t": 1582,
+      "r": 826,
+      "b": 1738
+    },
+    "e-send": {
+      "l": 868,
+      "t": 1582,
+      "r": 994,
+      "b": 1708
+    },
+    "e-help": {
+      "l": 889,
+      "t": 715,
+      "r": 1015,
+      "b": 841
+    }
+  },
+  "missing": []
+}

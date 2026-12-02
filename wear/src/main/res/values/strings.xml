@@ -214,4 +214,18 @@
     <string name="wear_power_saving_below">Below %1$d%%</string>
     <string name="wear_power_saving_increase">Raise the threshold</string>
     <string name="wear_power_saving_decrease">Lower the threshold</string>
+    <!-- TOURIST-0133: the face-slot and clock-style complication providers (S3558, S3557) -->
+    <string name="wear_complication_clock_style_label">Clock style</string>
+    <string name="wear_complication_face_slot_1_label">Watch face button 1</string>
+    <string name="wear_complication_face_slot_2_label">Watch face button 2</string>
+    <string name="wear_complication_face_slot_3_label">Watch face button 3</string>
+    <string name="wear_complication_face_slot_4_label">Watch face button 4</string>
+    <string name="wear_complication_face_slot_5_label">Watch face button 5</string>
+    <string name="wear_complication_face_slot_6_label">Watch face button 6</string>
+    <string name="wear_complication_face_slot_battery">Watch battery</string>
+    <string name="wear_complication_face_slot_date">Date</string>
+    <string name="wear_complication_face_slot_next_alarm">Next alarm</string>
+    <string name="wear_complication_face_slot_alarms">Alarms</string>
+    <string name="wear_complication_face_slot_timer">Timer</string>
+    <string name="wear_complication_face_slot_value_a11y">%1$s: %2$s</string>
 </resources>

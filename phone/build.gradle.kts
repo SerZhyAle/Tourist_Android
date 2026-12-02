@@ -77,6 +77,8 @@ dependencies {
     implementation(libs.androidx.wear.remote.interactions)
     implementation(libs.androidx.concurrent.futures.ktx)
     implementation(libs.gson)
+    // DataStore: the watch-face slot and clock-style stores of TOURST-0133, as FastMediaSorter's app module.
+    implementation(libs.androidx.datastore.preferences)
 
     implementation(libs.timber)
 

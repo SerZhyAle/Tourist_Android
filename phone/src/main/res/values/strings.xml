@@ -424,4 +424,63 @@
     <string name="collapsible_section_state_collapsed">Collapsed</string>
     <string name="tooltip_prevent_sleep_title">Prevent Sleep</string>
     <string name="tooltip_prevent_sleep_message">Keeps instrument screens awake while open until power-saving mode activates. Prevents the device from sleeping or dimming; touch-lock behavior of the water flashlight is unchanged.</string>
+    <!-- TOURIST-0133: the Settings card of the watch face - six button zones and the clock style (S3558, S3557) -->
+    <string name="settings_watch_face_title">Watch face</string>
+    <string name="settings_watch_face_overview">Six button zones sit around the dial. Tapping the center time opens the watch app; the battery bar at the top and the background waves are display-only. A watch face that is already installed keeps the buttons it has: touch and hold the watch face, tap Edit and choose Watch face button 1 to 6 for a zone, or add a fresh Tourist watch face to get every default.</string>
+    <string name="wear_face_slot_top_left">Top left button</string>
+    <string name="wear_face_slot_top_right">Top right button</string>
+    <string name="wear_face_slot_outer_left">Left outer button</string>
+    <string name="wear_face_slot_inner_left">Left inner button</string>
+    <string name="wear_face_slot_inner_right">Right inner button</string>
+    <string name="wear_face_slot_outer_right">Right outer button</string>
+    <string name="wear_face_slot_section_watch_programs">Watch programs</string>
+    <string name="wear_face_slot_section_system">System</string>
+    <string name="wear_face_slot_section_none">No button</string>
+    <string name="wear_face_slot_opt_tourist">Tourist</string>
+    <string name="wear_face_slot_opt_water_flashlight">Water flashlight</string>
+    <string name="wear_face_slot_opt_sos">SOS</string>
+    <string name="wear_face_slot_opt_stopwatch">Stopwatch</string>
+    <string name="wear_face_slot_opt_home">Home screen</string>
+    <string name="wear_face_slot_opt_battery">Battery</string>
+    <string name="wear_face_slot_opt_date">Date</string>
+    <string name="wear_face_slot_opt_next_alarm">Next alarm</string>
+    <string name="wear_face_slot_opt_alarms">Alarms</string>
+    <string name="wear_face_slot_opt_timer">Timer</string>
+    <string name="wear_face_slot_opt_screen_off">Screen off</string>
+    <string name="wear_face_slot_opt_none">Empty</string>
+    <string name="wear_face_slot_behavior_shortcut">Shows icon - tap opens this screen on the watch</string>
+    <string name="wear_face_slot_behavior_system_readout">Shows icon and live value - no tap action</string>
+    <string name="wear_face_slot_behavior_next_alarm">Shows icon and alarm time - tap opens system Alarms</string>
+    <string name="wear_face_slot_behavior_system_screen">Shows icon - tap opens the system clock screen</string>
+    <string name="wear_face_slot_behavior_screen_off">Shows icon - tap covers the watch screen with a dark overlay</string>
+    <string name="wear_face_slot_behavior_none">Hidden on the watch face - no tap action</string>
+    <string name="settings_watch_face_clock_style_title">Clock style</string>
+    <string name="settings_watch_face_font">Clock font</string>
+    <string name="settings_watch_face_seconds">Show seconds</string>
+    <string name="settings_watch_face_seconds_desc">Draws the seconds beside the minutes on the watch face.</string>
+    <string name="settings_watch_face_palette">Wave palette</string>
+    <string name="settings_watch_face_palette_dynamic">Dynamic (multicolor)</string>
+    <string name="settings_watch_face_palette_green">Greenish</string>
+    <string name="settings_watch_face_palette_pink">Pinkish</string>
+    <string name="settings_watch_face_palette_blue">Blueish</string>
+    <string name="settings_watch_face_font_default">System default</string>
+    <string name="settings_watch_face_font_condensed">Condensed</string>
+    <string name="settings_watch_face_font_serif">Serif</string>
+    <string name="settings_watch_face_font_monospace">Monospace</string>
+    <string name="settings_watch_face_font_casual">Casual</string>
+    <string name="wear_face_font_bebas" translatable="false">Bebas Neue</string>
+    <string name="wear_face_font_audiowide" translatable="false">Audiowide</string>
+    <string name="wear_face_font_lobster" translatable="false">Lobster</string>
+    <string name="wear_face_font_pacifico" translatable="false">Pacifico</string>
+    <string name="wear_face_font_abril" translatable="false">Abril Fatface</string>
+    <string name="wear_face_font_righteous" translatable="false">Righteous</string>
+    <string name="wear_face_font_pixel" translatable="false">Press Start 2P</string>
+    <string name="wear_face_font_sharetech" translatable="false">Share Tech Mono</string>
+    <string name="wear_face_font_stencil" translatable="false">Black Ops One</string>
+    <string name="wear_face_font_monoton" translatable="false">Monoton</string>
+    <string name="wear_face_font_bungee" translatable="false">Bungee</string>
+    <string name="wear_face_font_terminal" translatable="false">VT323</string>
+    <string name="wear_face_font_blackletter" translatable="false">UnifrakturMaguntia</string>
+    <string name="wear_face_font_bangers" translatable="false">Bangers</string>
+    <string name="wear_face_font_rubikmono" translatable="false">Rubik Mono One</string>
 </resources>

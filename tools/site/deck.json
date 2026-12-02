@@ -417,7 +417,7 @@
           {
             "id": "watch",
             "t": "Phone and watch together",
-            "x": "<p>The Wear OS app brings the Tourist dashboard with the compass, speed, the trip, steps and the weather from your phone, SOS, the water flashlight and the stopwatch to your wrist, with or without the phone nearby. The Tourist watch face is a separate package for the watch.</p>"
+            "x": "<p>The Wear OS app brings the Tourist dashboard with the compass, speed, the trip, steps and the weather from your phone, SOS, the water flashlight and the stopwatch to your wrist, with or without the phone nearby. The Tourist watch face is a separate package for the watch. Its six buttons and its clock style are set from Settings on the phone.</p>"
           }
         ],
         "guidesTitle": "Guides",
@@ -573,7 +573,7 @@
           },
           {
             "t": "p",
-            "x": "The Tourist watch app for Wear OS brings the <strong>Tourist</strong> dashboard, the <strong>Water flashlight</strong>, <strong>SOS</strong> and the <strong>Stopwatch</strong> to your wrist, with or without the phone nearby. SOS started on the phone starts on the paired watch, and the other way round. The Tourist watch face is a separate package."
+            "x": "The Tourist watch app for Wear OS brings the <strong>Tourist</strong> dashboard, the <strong>Water flashlight</strong>, <strong>SOS</strong> and the <strong>Stopwatch</strong> to your wrist, with or without the phone nearby. SOS started on the phone starts on the paired watch, and the other way round. The Tourist watch face is a separate package. Its six buttons and its clock style are set on the phone: open <strong>Settings</strong> and use the <strong>Watch face</strong> card."
           },
           {
             "t": "h2",
@@ -804,7 +804,7 @@
           {
             "id": "watch",
             "t": "Телефон и часы вместе",
-            "x": "<p>Приложение для Wear OS приносит на запястье панель Tourist с компасом, скоростью, поездкой, шагами и погодой с телефона, SOS, водный фонарь и секундомер - с телефоном рядом или без него. Циферблат Tourist - отдельный пакет для часов.</p>"
+            "x": "<p>Приложение для Wear OS приносит на запястье панель Tourist с компасом, скоростью, поездкой, шагами и погодой с телефона, SOS, водный фонарь и секундомер - с телефоном рядом или без него. Циферблат Tourist - отдельный пакет для часов. Шесть его кнопок и стиль часов задаются в разделе «Настройки» на телефоне.</p>"
           }
         ],
         "guidesTitle": "Руководства",
@@ -960,7 +960,7 @@
           },
           {
             "t": "p",
-            "x": "Приложение Tourist для Wear OS приносит на запястье панель <strong>Турист</strong>, <strong>водный фонарь</strong>, <strong>SOS</strong> и <strong>секундомер</strong> - с телефоном рядом или без него. SOS, запущенный на телефоне, запускается на сопряжённых часах, и наоборот. Циферблат Tourist - отдельный пакет."
+            "x": "Приложение Tourist для Wear OS приносит на запястье панель <strong>Турист</strong>, <strong>водный фонарь</strong>, <strong>SOS</strong> и <strong>секундомер</strong> - с телефоном рядом или без него. SOS, запущенный на телефоне, запускается на сопряжённых часах, и наоборот. Циферблат Tourist - отдельный пакет. Шесть его кнопок и стиль часов настраиваются на телефоне: откройте <strong>Настройки</strong> и воспользуйтесь карточкой <strong>Циферблат</strong>."
           },
           {
             "t": "h2",
@@ -1191,7 +1191,7 @@
           {
             "id": "watch",
             "t": "Телефон і годинник разом",
-            "x": "<p>Застосунок для Wear OS приносить на зап'ясток панель Tourist із компасом, швидкістю, подорожжю, кроками й погодою з телефона, SOS, водний ліхтар і секундомір - із телефоном поруч чи без нього. Циферблат Tourist - окремий пакет для годинника.</p>"
+            "x": "<p>Застосунок для Wear OS приносить на зап'ясток панель Tourist із компасом, швидкістю, подорожжю, кроками й погодою з телефона, SOS, водний ліхтар і секундомір - із телефоном поруч чи без нього. Циферблат Tourist - окремий пакет для годинника. Шість його кнопок і стиль годинника задаються в розділі «Налаштування» на телефоні.</p>"
           }
         ],
         "guidesTitle": "Посібники",
@@ -1347,7 +1347,7 @@
           },
           {
             "t": "p",
-            "x": "Застосунок Tourist для Wear OS приносить на зап'ясток панель <strong>Турист</strong>, <strong>водний ліхтар</strong>, <strong>SOS</strong> і <strong>секундомір</strong> - із телефоном поруч чи без нього. SOS, запущений на телефоні, запускається на спареному годиннику, і навпаки. Циферблат Tourist - окремий пакет."
+            "x": "Застосунок Tourist для Wear OS приносить на зап'ясток панель <strong>Турист</strong>, <strong>водний ліхтар</strong>, <strong>SOS</strong> і <strong>секундомір</strong> - із телефоном поруч чи без нього. SOS, запущений на телефоні, запускається на спареному годиннику, і навпаки. Циферблат Tourist - окремий пакет. Шість його кнопок і стиль годинника налаштовуються на телефоні: відкрийте <strong>Налаштування</strong> і скористайтеся карткою <strong>Циферблат</strong>."
           },
           {
             "t": "h2",
@@ -1578,7 +1578,7 @@
           {
             "id": "watch",
             "t": "الهاتف والساعة معا",
-            "x": "<p>يجلب تطبيق Wear OS إلى معصمك لوحة Tourist مع البوصلة والسرعة والرحلة والخطوات والطقس من هاتفك، إضافة إلى SOS ومصباح الماء وساعة الإيقاف، مع وجود الهاتف قريبا أو بدونه. واجهة ساعة Tourist حزمة مستقلة للساعة.</p>"
+            "x": "<p>يجلب تطبيق Wear OS إلى معصمك لوحة Tourist مع البوصلة والسرعة والرحلة والخطوات والطقس من هاتفك، إضافة إلى SOS ومصباح الماء وساعة الإيقاف، مع وجود الهاتف قريبا أو بدونه. واجهة ساعة Tourist حزمة مستقلة للساعة. تُضبط أزرارها الستة ونمط عرض الوقت فيها من الإعدادات على الهاتف.</p>"
           }
         ],
         "guidesTitle": "الأدلة",
@@ -1734,7 +1734,7 @@
           },
           {
             "t": "p",
-            "x": "يجلب تطبيق Tourist لنظام Wear OS إلى معصمك لوحة <strong>سائح</strong> و<strong>مصباح الماء</strong> و<strong>SOS</strong> و<strong>ساعة الإيقاف</strong>، مع وجود الهاتف قريبا أو بدونه. إشارة SOS التي تبدأ على الهاتف تبدأ على الساعة المقترنة والعكس بالعكس. واجهة ساعة Tourist حزمة مستقلة."
+            "x": "يجلب تطبيق Tourist لنظام Wear OS إلى معصمك لوحة <strong>سائح</strong> و<strong>مصباح الماء</strong> و<strong>SOS</strong> و<strong>ساعة الإيقاف</strong>، مع وجود الهاتف قريبا أو بدونه. إشارة SOS التي تبدأ على الهاتف تبدأ على الساعة المقترنة والعكس بالعكس. واجهة ساعة Tourist حزمة مستقلة. تُضبط أزرارها الستة ونمط عرض الوقت فيها على الهاتف: افتح <strong>الإعدادات</strong> واستخدم بطاقة <strong>واجهة الساعة</strong>."
           },
           {
             "t": "h2",
@@ -1965,7 +1965,7 @@
           {
             "id": "watch",
             "t": "ফোন ও ঘড়ি একসাথে",
-            "x": "<p>Wear OS অ্যাপ কম্পাস, গতি, ট্রিপ, পদক্ষেপ ও ফোনের আবহাওয়াসহ Tourist ড্যাশবোর্ড এবং SOS, ওয়াটার টর্চ ও স্টপওয়াচ আপনার কব্জিতে নিয়ে আসে, ফোন কাছে থাকুক বা না থাকুক। Tourist ওয়াচ ফেস ঘড়ির জন্য আলাদা প্যাকেজ।</p>"
+            "x": "<p>Wear OS অ্যাপ কম্পাস, গতি, ট্রিপ, পদক্ষেপ ও ফোনের আবহাওয়াসহ Tourist ড্যাশবোর্ড এবং SOS, ওয়াটার টর্চ ও স্টপওয়াচ আপনার কব্জিতে নিয়ে আসে, ফোন কাছে থাকুক বা না থাকুক। Tourist ওয়াচ ফেস ঘড়ির জন্য আলাদা প্যাকেজ। এর ছয়টি বোতাম ও সময় দেখানোর ধরন ফোনের সেটিংস থেকে ঠিক করা হয়।</p>"
           }
         ],
         "guidesTitle": "নির্দেশিকা",
@@ -2121,7 +2121,7 @@
           },
           {
             "t": "p",
-            "x": "Wear OS-এর Tourist ঘড়ির অ্যাপ আপনার কব্জিতে <strong>পর্যটক</strong> ড্যাশবোর্ড, <strong>ওয়াটার টর্চ</strong>, <strong>SOS</strong> ও <strong>স্টপওয়াচ</strong> নিয়ে আসে, ফোন কাছে থাকুক বা না থাকুক। ফোনে শুরু করা SOS জোড়া ঘড়িতেও শুরু হয়, আবার উল্টোটাও। Tourist ওয়াচ ফেস একটি আলাদা প্যাকেজ।"
+            "x": "Wear OS-এর Tourist ঘড়ির অ্যাপ আপনার কব্জিতে <strong>পর্যটক</strong> ড্যাশবোর্ড, <strong>ওয়াটার টর্চ</strong>, <strong>SOS</strong> ও <strong>স্টপওয়াচ</strong> নিয়ে আসে, ফোন কাছে থাকুক বা না থাকুক। ফোনে শুরু করা SOS জোড়া ঘড়িতেও শুরু হয়, আবার উল্টোটাও। Tourist ওয়াচ ফেস একটি আলাদা প্যাকেজ। এর ছয়টি বোতাম ও সময় দেখানোর ধরন ফোনে ঠিক করা হয়: <strong>সেটিংস</strong> খুলে <strong>ওয়াচ ফেস</strong> কার্ড ব্যবহার করুন।"
           },
           {
             "t": "h2",
@@ -2352,7 +2352,7 @@
           {
             "id": "watch",
             "t": "Telefon und Uhr zusammen",
-            "x": "<p>Die Wear-OS-App bringt das Tourist-Dashboard mit Kompass, Geschwindigkeit, Strecke, Schritten und Wetter vom Telefon sowie SOS, Wasserlampe und Stoppuhr ans Handgelenk, mit oder ohne Telefon in der Nähe. Das Zifferblatt ist ein eigenes Paket für die Uhr.</p>"
+            "x": "<p>Die Wear-OS-App bringt das Tourist-Dashboard mit Kompass, Geschwindigkeit, Strecke, Schritten und Wetter vom Telefon sowie SOS, Wasserlampe und Stoppuhr ans Handgelenk, mit oder ohne Telefon in der Nähe. Das Zifferblatt ist ein eigenes Paket für die Uhr. Seine sechs Tasten und die Darstellung der Uhrzeit werden in den Einstellungen auf dem Telefon festgelegt.</p>"
           }
         ],
         "guidesTitle": "Anleitungen",
@@ -2508,7 +2508,7 @@
           },
           {
             "t": "p",
-            "x": "Die Tourist-Uhr-App für Wear OS bringt das Dashboard <strong>Tourist</strong>, <strong>Wasserlampe</strong>, <strong>SOS</strong> und <strong>Stoppuhr</strong> ans Handgelenk, mit oder ohne Telefon in der Nähe. Ein auf dem Telefon gestartetes SOS startet auf der gekoppelten Uhr und umgekehrt. Das Zifferblatt ist ein eigenes Paket."
+            "x": "Die Tourist-Uhr-App für Wear OS bringt das Dashboard <strong>Tourist</strong>, <strong>Wasserlampe</strong>, <strong>SOS</strong> und <strong>Stoppuhr</strong> ans Handgelenk, mit oder ohne Telefon in der Nähe. Ein auf dem Telefon gestartetes SOS startet auf der gekoppelten Uhr und umgekehrt. Das Zifferblatt ist ein eigenes Paket. Seine sechs Tasten und die Darstellung der Uhrzeit werden auf dem Telefon eingestellt: Öffnen Sie <strong>Einstellungen</strong> und nutzen Sie die Karte <strong>Zifferblatt</strong>."
           },
           {
             "t": "h2",
@@ -2739,7 +2739,7 @@
           {
             "id": "watch",
             "t": "Teléfono y reloj juntos",
-            "x": "<p>La app Wear OS lleva a tu muñeca el panel Tourist con brújula, velocidad, recorrido, pasos y clima del teléfono, SOS, linterna de agua y cronómetro, con o sin el teléfono cerca. La esfera Tourist es un paquete separado.</p>"
+            "x": "<p>La app Wear OS lleva a tu muñeca el panel Tourist con brújula, velocidad, recorrido, pasos y clima del teléfono, SOS, linterna de agua y cronómetro, con o sin el teléfono cerca. La esfera Tourist es un paquete separado. Sus seis botones y el estilo de la hora se ajustan desde Ajustes en el teléfono.</p>"
           }
         ],
         "guidesTitle": "Guías",
@@ -2895,7 +2895,7 @@
           },
           {
             "t": "p",
-            "x": "La app Wear OS lleva a tu muñeca el panel <strong>Turista</strong>, <strong>Linterna de agua</strong>, <strong>SOS</strong> y <strong>Cronómetro</strong>, con o sin teléfono cerca. SOS en el teléfono arranca en el reloj emparejado y viceversa. La esfera Tourist es un paquete aparte."
+            "x": "La app Wear OS lleva a tu muñeca el panel <strong>Turista</strong>, <strong>Linterna de agua</strong>, <strong>SOS</strong> y <strong>Cronómetro</strong>, con o sin teléfono cerca. SOS en el teléfono arranca en el reloj emparejado y viceversa. La esfera Tourist es un paquete aparte. Sus seis botones y el estilo de la hora se ajustan en el teléfono: abre <strong>Ajustes</strong> y usa la tarjeta <strong>Esfera</strong>."
           },
           {
             "t": "h2",
@@ -3126,7 +3126,7 @@
           {
             "id": "watch",
             "t": "Téléphone et montre ensemble",
-            "x": "<p>L'app Wear OS apporte au poignet le tableau de bord Tourist avec boussole, vitesse, trajet, pas et météo du téléphone, ainsi que SOS, lampe d'eau et chronomètre, avec ou sans téléphone proche. Le cadran Tourist est un paquet séparé.</p>"
+            "x": "<p>L'app Wear OS apporte au poignet le tableau de bord Tourist avec boussole, vitesse, trajet, pas et météo du téléphone, ainsi que SOS, lampe d'eau et chronomètre, avec ou sans téléphone proche. Le cadran Tourist est un paquet séparé. Ses six boutons et le style de l'heure se règlent depuis Paramètres sur le téléphone.</p>"
           }
         ],
         "guidesTitle": "Guides",
@@ -3282,7 +3282,7 @@
           },
           {
             "t": "p",
-            "x": "L'app Wear OS apporte au poignet le tableau de bord <strong>Touriste</strong>, <strong>Lampe d'eau</strong>, <strong>SOS</strong> et <strong>Chronomètre</strong>, avec ou sans téléphone proche. Un SOS lancé sur téléphone démarre sur la montre appairée et inversement. Le cadran Tourist est un paquet séparé."
+            "x": "L'app Wear OS apporte au poignet le tableau de bord <strong>Touriste</strong>, <strong>Lampe d'eau</strong>, <strong>SOS</strong> et <strong>Chronomètre</strong>, avec ou sans téléphone proche. Un SOS lancé sur téléphone démarre sur la montre appairée et inversement. Le cadran Tourist est un paquet séparé. Ses six boutons et le style de l'heure se règlent sur le téléphone : ouvrez <strong>Paramètres</strong> et utilisez la carte <strong>Cadran</strong>."
           },
           {
             "t": "h2",
@@ -3513,7 +3513,7 @@
           {
             "id": "watch",
             "t": "फ़ोन और घड़ी साथ में",
-            "x": "<p>Wear OS ऐप आपकी कलाई पर फ़ोन से कंपास, गति, ट्रिप, कदम व मौसम के साथ Tourist डैशबोर्ड, SOS, वॉटर टॉर्च और स्टॉपवॉच लाता है, फ़ोन पास हो या न हो। Tourist वॉच फ़ेस अलग पैकेज है।</p>"
+            "x": "<p>Wear OS ऐप आपकी कलाई पर फ़ोन से कंपास, गति, ट्रिप, कदम व मौसम के साथ Tourist डैशबोर्ड, SOS, वॉटर टॉर्च और स्टॉपवॉच लाता है, फ़ोन पास हो या न हो। Tourist वॉच फ़ेस अलग पैकेज है। इसके छह बटन और समय की शैली फ़ोन की सेटिंग्स से तय किए जाते हैं।</p>"
           }
         ],
         "guidesTitle": "मार्गदर्शिकाएं",
@@ -3669,7 +3669,7 @@
           },
           {
             "t": "p",
-            "x": "Wear OS के लिए Tourist घड़ी ऐप कलाई पर <strong>पर्यटक</strong> डैशबोर्ड, <strong>वॉटर टॉर्च</strong>, <strong>SOS</strong> और <strong>स्टॉपवॉच</strong> लाता है, फ़ोन पास हो या न हो। फ़ोन पर शुरू किया गया SOS पेयर घड़ी पर चलता है और घड़ी से फ़ोन पर। Tourist वॉच फ़ेस अलग पैकेज है।"
+            "x": "Wear OS के लिए Tourist घड़ी ऐप कलाई पर <strong>पर्यटक</strong> डैशबोर्ड, <strong>वॉटर टॉर्च</strong>, <strong>SOS</strong> और <strong>स्टॉपवॉच</strong> लाता है, फ़ोन पास हो या न हो। फ़ोन पर शुरू किया गया SOS पेयर घड़ी पर चलता है और घड़ी से फ़ोन पर। Tourist वॉच फ़ेस अलग पैकेज है। इसके छह बटन और समय की शैली फ़ोन पर तय किए जाते हैं: <strong>सेटिंग्स</strong> खोलें और <strong>वॉच फ़ेस</strong> कार्ड का उपयोग करें।"
           },
           {
             "t": "h2",
@@ -3900,7 +3900,7 @@
           {
             "id": "watch",
             "t": "Telefono e orologio insieme",
-            "x": "<p>L'app Wear OS porta al polso il pannello Tourist con bussola, velocità, percorso, passi e meteo dal telefono, SOS, torcia d'acqua e cronometro, con o senza telefono vicino. Il quadrante Tourist è un pacchetto separato.</p>"
+            "x": "<p>L'app Wear OS porta al polso il pannello Tourist con bussola, velocità, percorso, passi e meteo dal telefono, SOS, torcia d'acqua e cronometro, con o senza telefono vicino. Il quadrante Tourist è un pacchetto separato. I suoi sei pulsanti e lo stile dell'ora si impostano da Impostazioni sul telefono.</p>"
           }
         ],
         "guidesTitle": "Guide",
@@ -4056,7 +4056,7 @@
           },
           {
             "t": "p",
-            "x": "L'app Wear OS porta al polso il pannello <strong>Turista</strong>, <strong>Torcia d'acqua</strong>, <strong>SOS</strong> e <strong>Cronometro</strong>, con o senza telefono vicino. SOS avviato sul telefono parte sull'orologio associato e viceversa. Il quadrante Tourist è un pacchetto separato."
+            "x": "L'app Wear OS porta al polso il pannello <strong>Turista</strong>, <strong>Torcia d'acqua</strong>, <strong>SOS</strong> e <strong>Cronometro</strong>, con o senza telefono vicino. SOS avviato sul telefono parte sull'orologio associato e viceversa. Il quadrante Tourist è un pacchetto separato. I suoi sei pulsanti e lo stile dell'ora si impostano sul telefono: apri <strong>Impostazioni</strong> e usa la scheda <strong>Quadrante</strong>."
           },
           {
             "t": "h2",
@@ -4287,7 +4287,7 @@
           {
             "id": "watch",
             "t": "Celular e relógio juntos",
-            "x": "<p>O app Wear OS leva ao pulso o painel Tourist com bússola, velocidade, percurso, passos e clima do celular, SOS, lanterna de água e cronômetro, com ou sem o celular perto. O mostrador Tourist é um pacote separado.</p>"
+            "x": "<p>O app Wear OS leva ao pulso o painel Tourist com bússola, velocidade, percurso, passos e clima do celular, SOS, lanterna de água e cronômetro, com ou sem o celular perto. O mostrador Tourist é um pacote separado. Os seis botões do mostrador e o estilo da hora são definidos em Configurações, no celular.</p>"
           }
         ],
         "guidesTitle": "Guias",
@@ -4443,7 +4443,7 @@
           },
           {
             "t": "p",
-            "x": "O app Wear OS leva ao pulso o painel <strong>Turista</strong>, <strong>Lanterna de água</strong>, <strong>SOS</strong> e <strong>Cronômetro</strong>, com ou sem celular perto. SOS ligado no celular inicia no relógio pareado e vice-versa. O mostrador Tourist é um pacote separado."
+            "x": "O app Wear OS leva ao pulso o painel <strong>Turista</strong>, <strong>Lanterna de água</strong>, <strong>SOS</strong> e <strong>Cronômetro</strong>, com ou sem celular perto. SOS ligado no celular inicia no relógio pareado e vice-versa. O mostrador Tourist é um pacote separado. Os seis botões do mostrador e o estilo da hora são definidos no celular: abra <strong>Configurações</strong> e use o cartão <strong>Mostrador</strong>."
           },
           {
             "t": "h2",
@@ -4674,7 +4674,7 @@
           {
             "id": "watch",
             "t": "فون اور گھڑی ساتھ ساتھ",
-            "x": "<p>Wear OS ایپ آپ کی کلائی پر فون سے کمپاس، رفتار، سفر، قدم اور موسم کے ساتھ Tourist ڈیش بورڈ، SOS، واٹر ٹارچ اور اسٹاپ واچ لاتی ہے، فون قریب ہو یا نہ ہو۔ Tourist واچ فیس الگ پیکج ہے۔</p>"
+            "x": "<p>Wear OS ایپ آپ کی کلائی پر فون سے کمپاس، رفتار، سفر، قدم اور موسم کے ساتھ Tourist ڈیش بورڈ، SOS، واٹر ٹارچ اور اسٹاپ واچ لاتی ہے، فون قریب ہو یا نہ ہو۔ Tourist واچ فیس الگ پیکج ہے۔ اس کے چھ بٹن اور وقت کا انداز فون کی ترتیبات سے طے کیے جاتے ہیں۔</p>"
           }
         ],
         "guidesTitle": "رہنما",
@@ -4830,7 +4830,7 @@
           },
           {
             "t": "p",
-            "x": "Wear OS کے لیے Tourist گھڑی ایپ کلائی پر <strong>سیاح</strong> ڈیش بورڈ، <strong>واٹر ٹارچ</strong>، <strong>SOS</strong> اور <strong>اسٹاپ واچ</strong> لاتی ہے، فون قریب ہو یا نہ ہو۔ فون پر شروع کیا گیا SOS منسلک گھڑی پر بھی چلتا ہے اور الٹ بھی۔ Tourist واچ فیس الگ پیکج ہے۔"
+            "x": "Wear OS کے لیے Tourist گھڑی ایپ کلائی پر <strong>سیاح</strong> ڈیش بورڈ، <strong>واٹر ٹارچ</strong>، <strong>SOS</strong> اور <strong>اسٹاپ واچ</strong> لاتی ہے، فون قریب ہو یا نہ ہو۔ فون پر شروع کیا گیا SOS منسلک گھڑی پر بھی چلتا ہے اور الٹ بھی۔ Tourist واچ فیس الگ پیکج ہے۔ اس کے چھ بٹن اور وقت کا انداز فون پر طے کیے جاتے ہیں: <strong>ترتیبات</strong> کھولیں اور <strong>واچ فیس</strong> کارڈ استعمال کریں۔"
           },
           {
             "t": "h2",
@@ -5061,7 +5061,7 @@
           {
             "id": "watch",
             "t": "手机与手表协同",
-            "x": "<p>Wear OS 应用将带有指南针、速度、行程、步数和手机天气的 Tourist 仪表盘以及 SOS、水下手电和秒表带到腕上，无论手机是否在身边。Tourist 表盘为独立安装包。</p>"
+            "x": "<p>Wear OS 应用将带有指南针、速度、行程、步数和手机天气的 Tourist 仪表盘以及 SOS、水下手电和秒表带到腕上，无论手机是否在身边。Tourist 表盘为独立安装包。其六个按钮和时间样式可在手机的设置中调整。</p>"
           }
         ],
         "guidesTitle": "指南",
@@ -5217,7 +5217,7 @@
           },
           {
             "t": "p",
-            "x": "Wear OS 手表端 Tourist 应用将<strong>旅行者</strong>仪表盘、<strong>水下手电</strong>、<strong>SOS</strong>和<strong>秒表</strong>带到腕上，无需手机常伴身旁。手机端发起的 SOS 会联动配对手表，反之亦然。Tourist 表盘为单独安装包。"
+            "x": "Wear OS 手表端 Tourist 应用将<strong>旅行者</strong>仪表盘、<strong>水下手电</strong>、<strong>SOS</strong>和<strong>秒表</strong>带到腕上，无需手机常伴身旁。手机端发起的 SOS 会联动配对手表，反之亦然。Tourist 表盘为单独安装包。其六个按钮和时间样式均在手机上设置：打开<strong>设置</strong>，使用<strong>表盘</strong>卡片。"
           },
           {
             "t": "h2",

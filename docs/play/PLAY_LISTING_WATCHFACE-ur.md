@@ -1,6 +1,6 @@
 # Play listing - watch face, Urdu
 
-Three Google Play store fields of `com.sza.tourist.watchface` for console locale `ur`. English master is [PLAY_LISTING_WATCHFACE.md](PLAY_LISTING_WATCHFACE.md); only shipped watch-face behaviour is stated (no code, no permission, no network access, complication slots start empty until configured on the watch).
+Three Google Play store fields of `com.sza.tourist.watchface` for console locale `ur`. English master is [PLAY_LISTING_WATCHFACE.md](PLAY_LISTING_WATCHFACE.md); only shipped watch-face behaviour is stated (no code, no permission, no network access; what the buttons and the clock style do with the Tourist app is promised only as far as this text says). Updated 2026-12-02 (TOURST-0133).
 
 ## Title
 
@@ -26,8 +26,11 @@ Tourist Watch Face Wear OS 6 اور جدید کے لیے ڈیجیٹل واچ ف�
 بیٹری بار
 وقت کے اوپر باریک پٹی گھڑی کی چارج دکھاتی ہے: سفید، 25 فیصد یا کم پر امبر، 10 فیصد یا کم پر سرخ اور چارج ہوتے وقت روشن کنارے کے ساتھ سبز۔
 
-چھ سلاٹس
-چھ گول سلاٹس، وقت کے اوپر دو اور نچلی قوس پر چار، گھڑی کے ایڈیٹر سے منتخب کردہ کمپلی کیشنز رکھتے ہیں۔ خالی سلاٹ کچھ نہیں دکھاتا۔
+چھ بٹن
+چھ گول سلاٹس، وقت کے اوپر دو اور نچلی قوس پر چار، بٹن کے طور پر کام کرتے ہیں۔ گھڑی پر Tourist ایپ ہو تو نیا واچ فیس ان میں سے تین میں گھڑی کی بیٹری، تاریخ اور آپ کا اگلا الارم اور اوپر دائیں سلاٹ میں “اسکرین بند” کے ساتھ شروع ہوتا ہے۔ ہر بٹن کیا دکھائے، یہ فون کی Tourist ترتیبات میں منتخب کریں - Tourist کا کوئی پروگرام، سسٹم کی قدر یا سسٹم اسکرین، یا کچھ نہیں - یا گھڑی کے واچ فیس ایڈیٹر میں پرووائیڈرز خود منتخب کریں۔ جس سلاٹ میں کچھ منتخب نہ ہو وہ کچھ نہیں دکھاتا۔
+
+گھڑی کا انداز
+فون کی Tourist ترتیبات میں وقت کا فونٹ 20 فونٹس میں سے منتخب کریں، سیکنڈز دکھائیں اور لہروں کے رنگوں کا خاندان طے کریں۔ گھڑی پر Tourist ایپ اپنی اسکرینوں کے پیچھے لہروں کے وہی رنگ دہراتی ہے۔
 
 Tourist کھولیں
 وقت اور تاریخ پر ٹیپ کرنے سے گھڑی پر انسٹال Tourist ایپ کھلتی ہے۔

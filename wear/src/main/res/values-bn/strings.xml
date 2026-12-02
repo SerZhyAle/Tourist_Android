@@ -214,4 +214,18 @@
     <string name="wear_power_saving_below">%1$d%% এর নিচে</string>
     <string name="wear_power_saving_increase">সীমা বাড়ান</string>
     <string name="wear_power_saving_decrease">সীমা কমান</string>
+    <!-- TOURIST-0133: the face-slot and clock-style complication providers (S3558, S3557) -->
+    <string name="wear_complication_clock_style_label">ঘড়ির স্টাইল</string>
+    <string name="wear_complication_face_slot_1_label">ওয়াচ ফেসের বোতাম ১</string>
+    <string name="wear_complication_face_slot_2_label">ওয়াচ ফেসের বোতাম ২</string>
+    <string name="wear_complication_face_slot_3_label">ওয়াচ ফেসের বোতাম ৩</string>
+    <string name="wear_complication_face_slot_4_label">ওয়াচ ফেসের বোতাম ৪</string>
+    <string name="wear_complication_face_slot_5_label">ওয়াচ ফেসের বোতাম ৫</string>
+    <string name="wear_complication_face_slot_6_label">ওয়াচ ফেসের বোতাম ৬</string>
+    <string name="wear_complication_face_slot_battery">ঘড়ির ব্যাটারি</string>
+    <string name="wear_complication_face_slot_date">তারিখ</string>
+    <string name="wear_complication_face_slot_next_alarm">পরবর্তী অ্যালার্ম</string>
+    <string name="wear_complication_face_slot_alarms">অ্যালার্ম</string>
+    <string name="wear_complication_face_slot_timer">টাইমার</string>
+    <string name="wear_complication_face_slot_value_a11y">%1$s: %2$s</string>
 </resources>

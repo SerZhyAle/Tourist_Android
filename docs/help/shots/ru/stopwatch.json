@@ -1,10 +1,10 @@
 {
   "help": "stopwatch",
   "locale": "ru",
-  "version": "2.61.1171.551",
-  "capturedOn": "2026-11-17",
-  "layoutsSha256": "0732ddfc20e902bf0778317b57a84133aaacbb0a6d43b2efe3ab0c648f897342",
-  "stringsSha256": "ce0a72b934ce8575c6217921dfa847a3aacd4725de4b50db3f688132463fd693",
+  "version": "2.61.2020.336-DEBUG",
+  "capturedOn": "2026-12-02",
+  "layoutsSha256": "65b3f27d9415dd85f95fb6041e1bfca4fded4b5218fadf19c07e3119e37a5744",
+  "stringsSha256": "2a3bfc5a51a19039d81d54978494e1de1291bdfd745d6e09f4e53e8f6ddd51aa",
   "width": 1080,
   "height": 2400,
   "imageWidth": 540,
@@ -25,25 +25,25 @@
     "e-start-all": {
       "l": 11,
       "t": 2053,
-      "r": 387,
+      "r": 433,
       "b": 2179
     },
     "e-reset-all": {
-      "l": 408,
+      "l": 454,
       "t": 2053,
-      "r": 726,
+      "r": 817,
       "b": 2179
     },
     "e-result": {
-      "l": 747,
-      "t": 2053,
-      "r": 1006,
-      "b": 2179
-    },
-    "e-settings": {
       "l": 11,
       "t": 2200,
-      "r": 148,
+      "r": 315,
+      "b": 2326
+    },
+    "e-settings": {
+      "l": 336,
+      "t": 2200,
+      "r": 509,
       "b": 2326
     },
     "e-help": {

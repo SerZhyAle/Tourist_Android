@@ -214,4 +214,18 @@
     <string name="wear_power_saving_below">%1$d%% سے کم</string>
     <string name="wear_power_saving_increase">حد بڑھائیں</string>
     <string name="wear_power_saving_decrease">حد گھٹائیں</string>
+    <!-- TOURIST-0133: the face-slot and clock-style complication providers (S3558, S3557) -->
+    <string name="wear_complication_clock_style_label">گھڑی کا انداز</string>
+    <string name="wear_complication_face_slot_1_label">واچ فیس بٹن 1</string>
+    <string name="wear_complication_face_slot_2_label">واچ فیس بٹن 2</string>
+    <string name="wear_complication_face_slot_3_label">واچ فیس بٹن 3</string>
+    <string name="wear_complication_face_slot_4_label">واچ فیس بٹن 4</string>
+    <string name="wear_complication_face_slot_5_label">واچ فیس بٹن 5</string>
+    <string name="wear_complication_face_slot_6_label">واچ فیس بٹن 6</string>
+    <string name="wear_complication_face_slot_battery">واچ کی بیٹری</string>
+    <string name="wear_complication_face_slot_date">تاریخ</string>
+    <string name="wear_complication_face_slot_next_alarm">اگلا الارم</string>
+    <string name="wear_complication_face_slot_alarms">الارم</string>
+    <string name="wear_complication_face_slot_timer">ٹائمر</string>
+    <string name="wear_complication_face_slot_value_a11y">%1$s: %2$s</string>
 </resources>

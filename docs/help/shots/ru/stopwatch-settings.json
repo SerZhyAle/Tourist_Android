@@ -1,44 +1,44 @@
 {
   "help": "stopwatch-settings",
   "locale": "ru",
-  "version": "2.61.1171.551",
-  "capturedOn": "2026-11-17",
-  "layoutsSha256": "0732ddfc20e902bf0778317b57a84133aaacbb0a6d43b2efe3ab0c648f897342",
-  "stringsSha256": "ce0a72b934ce8575c6217921dfa847a3aacd4725de4b50db3f688132463fd693",
+  "version": "2.61.2020.336-DEBUG",
+  "capturedOn": "2026-12-02",
+  "layoutsSha256": "65b3f27d9415dd85f95fb6041e1bfca4fded4b5218fadf19c07e3119e37a5744",
+  "stringsSha256": "2a3bfc5a51a19039d81d54978494e1de1291bdfd745d6e09f4e53e8f6ddd51aa",
   "width": 1080,
   "height": 2400,
   "imageWidth": 540,
   "imageHeight": 1200,
   "elements": {
     "e-participants": {
-      "l": 123,
-      "t": 806,
-      "r": 957,
-      "b": 961
+      "l": 86,
+      "t": 868,
+      "r": 994,
+      "b": 1023
     },
     "e-music": {
-      "l": 123,
-      "t": 972,
-      "r": 957,
-      "b": 1205
+      "l": 86,
+      "t": 1034,
+      "r": 994,
+      "b": 1166
     },
     "e-track": {
-      "l": 123,
-      "t": 1216,
-      "r": 957,
-      "b": 1342
+      "l": 86,
+      "t": 1177,
+      "r": 994,
+      "b": 1303
     },
     "e-volume-keys": {
-      "l": 123,
-      "t": 1353,
-      "r": 957,
-      "b": 1670
+      "l": 86,
+      "t": 1314,
+      "r": 994,
+      "b": 1565
     },
     "e-help": {
-      "l": 852,
-      "t": 626,
-      "r": 978,
-      "b": 752
+      "l": 889,
+      "t": 710,
+      "r": 1015,
+      "b": 836
     }
   },
   "missing": []

@@ -7,6 +7,7 @@ import com.google.android.gms.wearable.DataMapItem
 import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.WearableListenerService
 import com.sza.tourist.wear.MainActivity
+import com.sza.tourist.wear.di.ApplicationScope
 import com.sza.tourist.wear.domain.capability.WearRestrictedCapabilities
 import com.sza.tourist.wear.domain.model.SosMode
 import com.sza.tourist.wear.domain.model.WearDestinationId
@@ -14,6 +15,8 @@ import com.sza.tourist.wear.domain.model.WearLaunchTarget
 import com.sza.tourist.wear.domain.model.writeTo
 import com.sza.tourist.wear.domain.sos.SosSyncBus
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -22,10 +25,11 @@ import javax.inject.Inject
  * that carries the unit system.
  *
  * Trimmed to the kit. FastMediaSorter's listener also routes the network-source, stream, file-transfer,
- * playback, listening, camera, cast, clipboard, screenshot, clock-style, face-slot, phone-battery,
- * exchange and resource-pass traffic of surfaces this product does not carry, and observes the phone
- * companion capability to drain pending voice notes. None of those paths is declared by this product's
- * manifest filter, so the platform never delivers them here.
+ * playback, listening, camera, cast, clipboard, screenshot, phone-battery, exchange and resource-pass
+ * traffic of surfaces this product does not carry, and observes the phone companion capability to drain
+ * pending voice notes. None of those paths is declared by this product's manifest filter, so the platform
+ * never delivers them here. The clock style and the six face-slot choices (TOURST-0133) are carried: each
+ * has its own path under the declared `/tourist/wear` prefix and its own receiver.
  *
  * The tourist weather the phone answers with (`TOURIST_WEATHER`) is not handled here either: the source
  * listener ignores it, and the weather repository reads that Data Item itself.
@@ -45,6 +49,18 @@ class WatchWearListenerService : WearableListenerService() {
     // S4029: the listener is declared in both editions now, so a command whose screen an edition
     // withholds is refused here as well - a hidden route does not stop a Data Layer message.
     @Inject lateinit var capabilities: WearRestrictedCapabilities
+
+    // S3557: Lazy for S2626's reason - only a clock-style packet needs the store and the face refresh.
+    @Inject lateinit var clockStyleReceiver: dagger.Lazy<WearClockStyleReceiver>
+
+    // S3558: Lazy for the same reason - only a face-slots packet needs the store and the refresh.
+    @Inject lateinit var faceSlotsReceiver: dagger.Lazy<WearFaceSlotsReceiver>
+
+    // S2915: the receivers' writes and face refreshes must outlive this callback. The platform destroys
+    // this service shortly after it returns, so the work runs on the application-owned scope.
+    @Inject
+    @ApplicationScope
+    lateinit var applicationScope: CoroutineScope
 
     /**
      * Brings the SOS destination to the front. A seam for the JVM test of the routing below, which has
@@ -70,11 +86,27 @@ class WatchWearListenerService : WearableListenerService() {
     internal fun dispatchDataItem(path: String?, payloadBytes: ByteArray) {
         when (path) {
             WearDataLayerPaths.SETTINGS_PUSH -> handleSettingsPush(payloadBytes)
+            WearDataLayerPaths.CLOCK_STYLE -> handleClockStyle(payloadBytes)
+            WearDataLayerPaths.FACE_SLOTS -> handleFaceSlots(payloadBytes)
         }
     }
 
     private fun handleSettingsPush(payloadBytes: ByteArray) {
         settingsPushResponder.get().respond(payloadBytes)
+    }
+
+    /** S3557: on the application scope for S2915's reason - the write outlives this callback. */
+    private fun handleClockStyle(payloadBytes: ByteArray) {
+        applicationScope.launch {
+            clockStyleReceiver.get().handle(payloadBytes)
+        }
+    }
+
+    /** S3558: on the application scope for S2915's reason - the write outlives this callback. */
+    private fun handleFaceSlots(payloadBytes: ByteArray) {
+        applicationScope.launch {
+            faceSlotsReceiver.get().handle(payloadBytes)
+        }
     }
 
     override fun onMessageReceived(event: MessageEvent) {

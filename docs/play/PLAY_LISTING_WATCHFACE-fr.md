@@ -1,6 +1,6 @@
 # Play listing - watch face, French
 
-Three Google Play store fields of `com.sza.tourist.watchface` for console locale `fr-FR`. English master is [PLAY_LISTING_WATCHFACE.md](PLAY_LISTING_WATCHFACE.md); only shipped watch-face behaviour is stated (no code, no permission, no network access, complication slots start empty until configured on the watch).
+Three Google Play store fields of `com.sza.tourist.watchface` for console locale `fr-FR`. English master is [PLAY_LISTING_WATCHFACE.md](PLAY_LISTING_WATCHFACE.md); only shipped watch-face behaviour is stated (no code, no permission, no network access; what the buttons and the clock style do with the Tourist app is promised only as far as this text says). Updated 2026-12-02 (TOURST-0133).
 
 ## Title
 
@@ -26,8 +26,11 @@ En mode permanent, le cadran s'assombrit sur le contour de l'heure et de la date
 Barre de batterie
 Une fine barre au-dessus de l'heure indique la charge de la montre : blanche, ambre à 25 % ou moins, rouge à 10 % ou moins, et verte avec contour vif pendant la charge.
 
-Six emplacements
-Six emplacements ronds, deux au-dessus de l'heure et quatre en bas, accueillent les complications choisies dans l'éditeur de la montre. Un emplacement vide n'affiche rien.
+Six boutons
+Six emplacements ronds, deux au-dessus de l'heure et quatre en bas, fonctionnent comme des boutons. Avec l'app Tourist sur votre montre, un nouveau cadran démarre avec la batterie de la montre, la date et votre prochaine alarme dans trois d'entre eux, et avec « Écran éteint » dans celui en haut à droite. Choisissez ce que montre chaque bouton dans les Paramètres de Tourist sur votre téléphone - un programme Tourist, une valeur ou un écran système, ou rien - ou choisissez vous-même les fournisseurs dans l'éditeur de la montre. Un emplacement sans choix n'affiche rien.
+
+Style de l'horloge
+Dans les Paramètres de Tourist sur votre téléphone, choisissez la police de l'heure parmi 20 polices, affichez les secondes et réglez la famille de couleurs des vagues. L'app Tourist de la montre reprend les couleurs des vagues derrière ses propres écrans.
 
 Ouvre Tourist
 Un appui sur l'heure et la date ouvre l'app Tourist sur la montre si elle est installée.

@@ -84,7 +84,10 @@ try {
         # The help build on a scratch copy of its inputs. The mapped pages are removed from the copy first, so a page the
         # build could not write is told apart from a page that is merely unchanged.
         New-Item -ItemType Directory -Force -Path $scratch | Out-Null
-        foreach ($d in 'tools\help', 'docs\help', 'phone\src\main\assets\help') {
+        # assets\identity\glyphs: the build inlines each element's glyph from the vendored identity set; a copy without it
+        # rebuilt every page with an element glyph missing, so each looked stale (2026-12-02, TOURST-0094).
+        foreach ($d in 'tools\help', 'docs\help', 'phone\src\main\assets\help', 'assets\identity\glyphs') {
+            if (-not (Test-Path -LiteralPath (Join-Path $Root $d) -PathType Container)) { continue }
             $target = Join-Path $scratch $d
             New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
             Copy-Item -Recurse -LiteralPath (Join-Path $Root $d) -Destination $target
