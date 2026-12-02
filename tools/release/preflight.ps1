@@ -177,6 +177,29 @@ try {
         Remove-Item $tar
         Add-Check 'source' 'PASS' $script:SourceLabel
     }
+
+    # Local-only gate inputs (TOURST-0111, REPO-LAYOUT 0.12 rule 8): untracked since 2026-11-28, so neither a commit nor a
+    # snapshot carries them, yet the family gate, the contract and docs checks and the stamp reads below need them. They are
+    # copied from this working copy into the judged scratch tree only where the judged source lacks them. None is part of any
+    # package; the check row names how many were carried.
+    $localOnlyInputs = @('CLAUDE.md', 'AGENTS.md', '.sza-canon.json', '.sza-profile.json', 'docs\contracts',
+        'docs\DOCUMENT_REGISTRY.jsonl', 'dev', '.claude\rules', 'tools\harness.ps1')
+    $carriedLocal = 0
+    foreach ($relative in $localOnlyInputs) {
+        $from = Join-Path $script:RepoRoot $relative
+        if (-not (Test-Path -LiteralPath $from)) { continue }
+        $files = if (Test-Path -LiteralPath $from -PathType Container) { @(Get-ChildItem -LiteralPath $from -Recurse -File) } else { @(Get-Item -LiteralPath $from) }
+        foreach ($file in $files) {
+            $rel = $file.FullName.Substring($script:RepoRoot.Length).TrimStart('\', '/')
+            $dest = Join-Path $src $rel
+            if (Test-Path -LiteralPath $dest) { continue }
+            $null = New-Item -ItemType Directory -Force -Path (Split-Path $dest -Parent)
+            Copy-Item -LiteralPath $file.FullName -Destination $dest
+            $carriedLocal++
+        }
+    }
+    Add-Check 'local-inputs' $(if ($carriedLocal) { 'PASS' } else { 'OPEN' }) "$carriedLocal local-only governance files carried from the working copy into the judged tree (gate inputs, in no package)"
+
     Set-Content (Join-Path $src 'local.properties') ("sdk.dir=" + ((Get-SdkRoot) -replace '\\', '\\' -replace ':', '\:')) -Encoding ascii
 
     # --- drift ----------------------------------------------------------------------------------
