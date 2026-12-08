@@ -6,6 +6,7 @@ import com.google.android.gms.wearable.DataMapItem
 import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.WearableListenerService
 import com.sza.tourist.core.di.ApplicationScope
+import com.sza.tourist.domain.repository.PhoneBatteryReportSender
 import com.sza.tourist.ui.sos.SosCommandFromWatchHandler
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
@@ -34,14 +35,24 @@ class PhoneWearListenerService : WearableListenerService() {
     lateinit var wearTouristWeatherRequestHandler: WearTouristWeatherRequestHandler
 
     @Inject
+    lateinit var wearWatchBatteryReceiver: WearWatchBatteryReceiver
+
+    @Inject
+    lateinit var phoneBatteryReportSender: PhoneBatteryReportSender
+
+    @Inject
     @ApplicationScope
     lateinit var applicationScope: CoroutineScope
 
     override fun onMessageReceived(event: MessageEvent) {
         // Probe of S0008: the device pass reads this line to tell that the message reached the phone.
-        Timber.d("TOURST-0008: phone received a Data Layer message at ${event.path}")
-        applicationScope.launch {
-            sosCommandFromWatchHandler.handle(event.path, event.data)
+        when (event.path) {
+            WearDataLayerPaths.PHONE_BATTERY_REQUEST -> applicationScope.launch {
+                phoneBatteryReportSender.pushNow()
+            }
+            else -> applicationScope.launch {
+                sosCommandFromWatchHandler.handle(event.path, event.data)
+            }
         }
     }
 
@@ -64,6 +75,7 @@ class PhoneWearListenerService : WearableListenerService() {
             WearDataLayerPaths.TOURIST_WEATHER_REQUEST -> applicationScope.launch {
                 wearTouristWeatherRequestHandler.handle(payloadBytes)
             }
+            WearDataLayerPaths.WATCH_BATTERY -> wearWatchBatteryReceiver.handle(payloadBytes)
         }
     }
 }

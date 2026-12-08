@@ -23,14 +23,15 @@
 </header>
 <figure class="shot">
   <div class="frame">
-    <img class="on-dark" src="img/stopwatch-result-dark.jpg" width="540" height="1200" alt="Das Fenster Stoppuhr-Ergebnis &#252;ber der Stoppuhr: die Felder Beschreibung und Notiz, der Text Vorschau mit den Zeiten, die Schaltfl&#228;chen Abbrechen und In Datei speichern, die Symbolschaltfl&#228;che Teilen und die Hilfe-Schaltfl&#228;che im Titel.">
+    <img class="on-dark" src="img/stopwatch-result-dark.jpg" width="540" height="1200" alt="Das Fenster Stoppuhr-Ergebnis &#252;ber der Stoppuhr: die Felder Beschreibung und Notiz, der Text Vorschau mit den Zeiten und die Kopier-Symbolschaltfl&#228;che neben seiner &#220;berschrift, die Schaltfl&#228;chen Abbrechen und In Datei speichern, die Symbolschaltfl&#228;che Teilen und die Hilfe-Schaltfl&#228;che im Titel.">
     <img class="on-light" src="img/stopwatch-result-light.jpg" width="540" height="1200" alt="">
-      <a class="pin" style="--x:85.04%;--y:40.6%" href="#e-description" aria-label="1, Beschreibung">1</a>
-      <a class="pin" style="--x:85.04%;--y:47.77%" href="#e-note" aria-label="2, Notiz">2</a>
-      <a class="pin" style="--x:85.04%;--y:59.44%" href="#e-preview" aria-label="3, Vorschau">3</a>
-      <a class="pin" style="--x:58.38%;--y:68.48%" href="#e-save" aria-label="4, In Datei speichern">4</a>
-      <a class="pin" style="--x:86.2%;--y:68.04%" href="#e-send" aria-label="5, Teilen">5</a>
-      <a class="pin" style="--x:88.15%;--y:33.29%" href="#e-help" aria-label="6, Hilfe (F1)">6</a>
+      <a class="pin" style="--x:85.04%;--y:39.06%" href="#e-description" aria-label="1, Beschreibung">1</a>
+      <a class="pin" style="--x:85.04%;--y:46.23%" href="#e-note" aria-label="2, Notiz">2</a>
+      <a class="pin" style="--x:85.04%;--y:61.02%" href="#e-preview" aria-label="3, Vorschau">3</a>
+      <a class="pin" style="--x:86.2%;--y:53.54%" href="#e-copy" aria-label="4, Ergebnis kopieren">4</a>
+      <a class="pin" style="--x:58.38%;--y:70.06%" href="#e-save" aria-label="5, In Datei speichern">5</a>
+      <a class="pin" style="--x:86.2%;--y:69.62%" href="#e-send" aria-label="6, Teilen">6</a>
+      <a class="pin" style="--x:88.15%;--y:31.75%" href="#e-help" aria-label="7, Hilfe (F1)">7</a>
   </div>
   <figcaption>Demodaten. W&#228;hlen Sie eine Nummer, um mehr &#252;ber diesen Teil des Fensters zu lesen.</figcaption>
 </figure>
@@ -38,7 +39,7 @@
 <ol class="order">
   <li>Geben Sie eine Beschreibung <a class="ref" href="#e-description">1</a> und optional eine Notiz <a class="ref" href="#e-note">2</a> ein. Beide sind freiwillig; ein leeres Feld wird ausgelassen.</li>
   <li>Lesen Sie die Vorschau <a class="ref" href="#e-preview">3</a>. Genau dieser Text wird gespeichert oder geteilt, passen Sie also die Felder oben bei Bedarf an.</li>
-  <li>Tippen Sie auf <a class="ref" href="#e-save">4</a>, um den Text als Datei im Ordner Downloads zu speichern, oder auf <a class="ref" href="#e-send">5</a>, um ihn &#252;ber das System-Teilen-Men&#252; an eine andere App zu &#252;bergeben.</li>
+  <li>Tippen Sie auf <a class="ref" href="#e-save">5</a>, um den Text als Datei im Ordner Dokumente (oder Download, falls Dokumente nicht beschreibbar ist) zu speichern, auf <a class="ref" href="#e-send">6</a>, um ihn &#252;ber das System-Teilen-Men&#252; an eine andere App zu &#252;bergeben, oder auf <a class="ref" href="#e-copy">4</a>, um ihn in die Zwischenablage zu legen, wobei das Fenster offen bleibt.</li>
   <li>Dr&#252;cken Sie <b>Abbrechen</b>, Zur&#252;ck oder <kbd>Esc</kbd>, um das Fenster ohne Speichern oder Teilen zu schlie&#223;en; die Stoppuhr bleibt unver&#228;ndert.</li>
 </ol>
 <h2>Die Elemente</h2>
@@ -77,20 +78,31 @@
       <div class="note"><span class="tag">Tipp</span><p>Sie k&#246;nnen Text in der Vorschau markieren und kopieren.</p></div>
     </div>
   </details>
-  <details class="el" id="e-save">
-    <summary><span class="mk">4</span><span><span class="name">In Datei speichern</span><span class="one">Speichert den Text als Datei in Downloads.</span></span></summary>
+  <details class="el" id="e-copy">
+    <summary><span class="mk">4</span><span><span class="name">Ergebnis kopieren</span><span class="one">Kopiert den Ergebnistext.</span></span></summary>
     <div class="full">
-      <p>Schreibt die Vorschau als einfache Textdatei in den Ordner Downloads; der Dateiname beginnt mit Tourist_stopwatch und enth&#228;lt Datum und Uhrzeit.</p>
+      <p>Legt den genauen Text der Vorschau in die Zwischenablage. Das Fenster bleibt offen, Sie k&#246;nnen ihn also weiterhin speichern oder teilen.</p>
+      <dl class="facts">
+        <dt>Warum</dt><dd>Um die Zeiten in eine Nachricht oder Notiz einzuf&#252;gen, ohne eine Datei zu speichern.</dd>
+        <dt>Weiter</dt><dd>F&#252;gen Sie den Text an beliebiger Stelle ein. Android 13 und neuer zeigt eine eigene Vorschau der Zwischenablage; &#228;ltere Versionen zeigen eine kurze Meldung <b>In die Zwischenablage kopiert</b>.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Nichts r&#252;ckg&#228;ngig zu machen: Die Zwischenablage beh&#228;lt den Text, bis etwas anderes kopiert wird.</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-save">
+    <summary><span class="mk">5</span><span><span class="name">In Datei speichern</span><span class="one">Speichert den Text als Datei in Dokumente.</span></span></summary>
+    <div class="full">
+      <p>Schreibt die Vorschau als einfache Textdatei in den Ordner Dokumente (oder Download, falls Dokumente nicht beschreibbar ist); der Dateiname beginnt mit text_ und enth&#228;lt Datum, Uhrzeit und das Label stopwatch.</p>
       <dl class="facts">
         <dt>Warum</dt><dd>Um ein Protokoll des Laufs auf dem Telefon aufzubewahren.</dd>
-        <dt>Weiter</dt><dd>Das Fenster schlie&#223;t und eine kurze Meldung nennt die gespeicherte Datei oder informiert &#252;ber einen Fehler.</dd>
-        <dt>R&#252;ckg&#228;ngig</dt><dd>Erneutes Speichern legt eine weitere Datei an. Nicht mehr ben&#246;tigte Dateien bleiben in Downloads, bis Sie sie dort l&#246;schen.</dd>
+        <dt>Weiter</dt><dd>Das Fenster schlie&#223;t und eine kurze Meldung nennt den Ordner und die gespeicherte Datei oder informiert &#252;ber einen Fehler.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Erneutes Speichern legt eine weitere Datei an, ohne fr&#252;here zu &#252;berschreiben. Nicht mehr ben&#246;tigte Dateien bleiben im in der Meldung genannten Ordner, bis Sie sie dort l&#246;schen.</dd>
         <dt>Tastenk&#252;rzel</dt><dd><kbd>Enter</kbd> auf einer angeschlossenen Tastatur speichert, sofern keine Schaltfl&#228;che im Fenster fokussiert ist.</dd>
       </dl>
     </div>
   </details>
   <details class="el" id="e-send">
-    <summary><span class="mk">5</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18,16.08c-0.76,0 -1.44,0.3 -1.96,0.77L8.91,12.7c0.05,-0.23 0.09,-0.46 0.09,-0.7s-0.04,-0.47 -0.09,-0.7l7.05,-4.11c0.54,0.5 1.25,0.81 2.04,0.81 1.66,0 3,-1.34 3,-3s-1.34,-3 -3,-3 -3,1.34 -3,3c0,0.24 0.04,0.47 0.09,0.7L8.04,9.81C7.5,9.31 6.79,9 6,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3c0.79,0 1.5,-0.31 2.04,-0.81l7.12,4.16c-0.05,0.21 -0.08,0.43 -0.08,0.65 0,1.61 1.31,2.92 2.92,2.92 1.61,0 2.92,-1.31 2.92,-2.92s-1.31,-2.92 -2.92,-2.92z" fill="currentColor"/></svg><span class="name">Teilen</span><span class="one">&#220;bergibt den Text an eine andere App.</span></span></summary>
+    <summary><span class="mk">6</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18,16.08c-0.76,0 -1.44,0.3 -1.96,0.77L8.91,12.7c0.05,-0.23 0.09,-0.46 0.09,-0.7s-0.04,-0.47 -0.09,-0.7l7.05,-4.11c0.54,0.5 1.25,0.81 2.04,0.81 1.66,0 3,-1.34 3,-3s-1.34,-3 -3,-3 -3,1.34 -3,3c0,0.24 0.04,0.47 0.09,0.7L8.04,9.81C7.5,9.31 6.79,9 6,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3c0.79,0 1.5,-0.31 2.04,-0.81l7.12,4.16c-0.05,0.21 -0.08,0.43 -0.08,0.65 0,1.61 1.31,2.92 2.92,2.92 1.61,0 2.92,-1.31 2.92,-2.92s-1.31,-2.92 -2.92,-2.92z" fill="currentColor"/></svg><span class="name">Teilen</span><span class="one">&#220;bergibt den Text an eine andere App.</span></span></summary>
     <div class="full">
       <p>&#214;ffnet das System-Teilen-Men&#252; mit der Vorschau als Text; dort w&#228;hlen Sie die Ziel-App. Der Text wird erst gesendet, wenn Sie eine App w&#228;hlen.</p>
       <dl class="facts">
@@ -101,7 +113,7 @@
     </div>
   </details>
   <details class="el" id="e-help">
-    <summary><span class="mk">6</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">Hilfe (F1)</span><span class="one">&#214;ffnet diese Seite.</span></span></summary>
+    <summary><span class="mk">7</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">Hilfe (F1)</span><span class="one">&#214;ffnet diese Seite.</span></span></summary>
     <div class="full">
       <p>Das Fragezeichen in der Titelleiste des Fensters &#246;ffnet diese Seite.</p>
       <dl class="facts">
@@ -118,7 +130,7 @@
   <li><a href="index.html"><b>Hilfe&#252;bersicht</b><small>Zur&#252;ck f&#252;hrt wieder zum vorherigen Bildschirm.</small></a></li>
 </ul>
 <footer class="help-foot">
-  <span>Erfasst mit Tourist 2.61.2021.154-DEBUG, 2026-12-02.</span>
+  <span>Erfasst mit Tourist 2.61.2082.110-DEBUG, 2026-12-08.</span>
   <a href="index.html">Hilfe&#252;bersicht</a>
 </footer>
 </main>

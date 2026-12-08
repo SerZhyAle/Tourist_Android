@@ -11,8 +11,16 @@ application id - the phone app and the Wear OS app - plus a watch face.
 It is an independent product: it shares no application code with the other products of the family, only
 the published contracts.
 
-Website, with a guide and support, in 13 languages (`en`, `ar`, `bn`, `de`, `es`, `fr`, `hi`, `it`, `pt`, `ru`, `uk`, `ur`, `zh-Hans`):
+Website, with a guide, What's new, install trust guide and support, in 13 languages (`en`, `ar`, `bn`, `de`, `es`, `fr`, `hi`, `it`, `pt`, `ru`, `uk`, `ur`, `zh-Hans`):
 [serzhyale.github.io/Tourist_Android](https://serzhyale.github.io/Tourist_Android/).
+
+## Install and changelog
+
+Signed `noLegal` sideload APKs for phone and Wear OS ship with `.sha256` checksums on
+[GitHub Releases](https://github.com/SerZhyAle/Tourist_Android/releases/latest). For Android unknown-apps and Play
+Protect prompts when installing outside Google Play, see the
+[sideload install trust guide](https://serzhyale.github.io/Tourist_Android/trust.html). Per-version release notes live
+in [CHANGELOG.md](CHANGELOG.md) and on [What's new](https://serzhyale.github.io/Tourist_Android/whats-new.html).
 
 ## Status
 

@@ -64,6 +64,7 @@ import com.sza.tourist.wear.ui.apps.tourist.TouristScreen
 import com.sza.tourist.wear.ui.apps.tourist.TouristViewModel
 import com.sza.tourist.wear.ui.apps.tourist.counter.TouristCounterScreen
 import com.sza.tourist.wear.ui.apps.waterflashlight.WaterFlashlightScreen
+import com.sza.tourist.wear.ui.battery.WearBatteryStatusScreen
 import com.sza.tourist.wear.ui.brand.BrandFrameScreen
 import com.sza.tourist.wear.ui.common.KeepScreenOnEffect
 import com.sza.tourist.wear.ui.common.LocalWearDateTimeFormatter
@@ -200,6 +201,10 @@ class MainActivity : ComponentActivity() {
     private val pendingScreenOff = MutableStateFlow(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // TOURST-0147 (FastMediaSorter S4950): the launch theme's splash picture is for the starting
+        // window only. The theme has to be replaced before the window is created, or the icon would stay
+        // behind the app UI.
+        setTheme(R.style.Theme_TouristWear)
         super.onCreate(savedInstanceState)
 
         Timber.d("MainActivity created")
@@ -659,6 +664,17 @@ private fun NavGraphBuilder.programRoutes(
     composable(WearRoutes.STOPWATCH) {
         // S2825: holding the menu control leaves the stopwatch.
         WearStopwatchScreen(onLeave = { navController.popBackStack() })
+    }
+
+    // S5265: watch and paired phone battery drain and remaining-time screen.
+    composable(WearRoutes.BATTERY_STATUS) {
+        WithBackAffordance(
+            navController = navController,
+            dimmed = dimmed,
+            onDim = onDim,
+        ) {
+            WearBatteryStatusScreen()
+        }
     }
 
     // S2995 / S0064: the dashboard reads steps and location in both editions, and heart rate and body

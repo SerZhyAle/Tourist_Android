@@ -12,6 +12,7 @@ on:
     paths:
       - 'site/**'
       - 'tools/site/**'
+      - 'CHANGELOG.md'
       - 'phone/src/main/assets/help/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:

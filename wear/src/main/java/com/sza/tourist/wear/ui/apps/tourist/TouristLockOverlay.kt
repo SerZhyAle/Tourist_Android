@@ -62,7 +62,6 @@ fun TouristLockOverlay(
     TouchLockSystemExitEffect(onLeave = currentUnlock)
 
     LaunchedEffect(Unit) {
-        Timber.d("TOURST-0103: tourist lock overlay shown, invisible to accessibility")
     }
 
     // S4876: OnBackPressedDispatcher carries no InputDevice origin, so swallowing it prevents wet-glass

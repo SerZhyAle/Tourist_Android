@@ -34,9 +34,62 @@ function Stop-Verify([string]$Message) {
 }
 
 $deckPath = Join-Path $PSScriptRoot 'deck.json'
+$manifestPath = Join-Path $PSScriptRoot 'release-manifest.json'
+$changelogPath = Join-Path $Root 'CHANGELOG.md'
 $tomlPath = Join-Path $Root 'gradle/libs.versions.toml'
-foreach ($p in @($deckPath, $tomlPath)) { if (-not (Test-Path -LiteralPath $p)) { Stop-Verify "missing $p" } }
+foreach ($p in @($deckPath, $manifestPath, $changelogPath, $tomlPath)) { if (-not (Test-Path -LiteralPath $p)) { Stop-Verify "missing $p" } }
 $deck = [IO.File]::ReadAllText($deckPath, $utf8) | ConvertFrom-Json
+$manifest = [IO.File]::ReadAllText($manifestPath, $utf8) | ConvertFrom-Json
+if ([string]$manifest.version -notmatch '^\d\.\d{2}\.\d{4}\.\d{3}$') { Stop-Verify "invalid manifest version '$($manifest.version)'" }
+if ([string]$manifest.tag -ne "v$($manifest.version)") { Stop-Verify "manifest tag '$($manifest.tag)' does not match version '$($manifest.version)'" }
+if ([string]$manifest.date -notmatch '^\d{4}-\d{2}-\d{2}$') { Stop-Verify "invalid manifest date '$($manifest.date)'" }
+if ([string]$manifest.firstPublishedDate -notmatch '^\d{4}-\d{2}-\d{2}$') { Stop-Verify "invalid manifest firstPublishedDate '$($manifest.firstPublishedDate)'" }
+foreach ($ak in @('phone', 'wear')) {
+    $a = $manifest.assets.$ak
+    if (-not $a -or [int64]$a.size -le 0 -or [string]$a.sha256 -notmatch '^[0-9a-f]{64}$' -or -not $a.url -or -not $a.sha256Url) {
+        Stop-Verify "invalid manifest asset '$ak'"
+    }
+}
+
+# ---- parse CHANGELOG.md (Keep a Changelog; skip [Unreleased]) ----
+$changelogEntries = New-Object System.Collections.Generic.List[object]
+$curEntry = $null
+$curCat = $null
+foreach ($rawLine in [IO.File]::ReadAllLines($changelogPath, $utf8)) {
+    if ($rawLine -match '^## \[Unreleased\]') { $curEntry = $null; $curCat = $null; continue }
+    if ($rawLine -match '^## \[(\d+\.\d{2}\.\d{4}\.\d{3})\] - (\d{4}-\d{2}-\d{2})\s*$') {
+        $curEntry = [ordered]@{
+            version    = $Matches[1]
+            date       = $Matches[2]
+            categories = [ordered]@{}
+        }
+        $changelogEntries.Add($curEntry)
+        $curCat = $null
+        continue
+    }
+    if ($null -eq $curEntry) { continue }
+    if ($rawLine -match '^### (Added|Changed|Fixed|Removed)\s*$') {
+        $curCat = $Matches[1]
+        if (-not $curEntry.categories.Contains($curCat)) {
+            $curEntry.categories[$curCat] = New-Object System.Collections.Generic.List[string]
+        }
+        continue
+    }
+    if ($null -ne $curCat -and $rawLine -match '^- (.+)$') {
+        $curEntry.categories[$curCat].Add($Matches[1].Trim())
+        continue
+    }
+    if ($null -ne $curCat -and $curEntry.categories[$curCat].Count -gt 0 -and $rawLine -match '^\s{2,}(\S.*)$') {
+        $idx = $curEntry.categories[$curCat].Count - 1
+        $curEntry.categories[$curCat][$idx] = $curEntry.categories[$curCat][$idx] + ' ' + $Matches[1].Trim()
+    }
+}
+if ($changelogEntries.Count -eq 0) { Stop-Verify 'CHANGELOG.md contains no dated release section' }
+$topVersions = @($changelogEntries | Select-Object -First 2 | ForEach-Object { $_.version })
+if ($manifest.version -notin $topVersions) {
+    Stop-Verify "manifest version $($manifest.version) is not among the newest two entries of CHANGELOG.md ($($topVersions -join ', '))"
+}
+
 $base = $deck.site.base
 $locKeys = @('en', 'ar', 'bn', 'de', 'es', 'fr', 'hi', 'it', 'pt', 'ru', 'uk', 'ur', 'zh-Hans')
 $langRowMeta = @(
@@ -97,24 +150,51 @@ function Get-GroupHref([string]$From, [string]$Group, [string]$Loc) {
 }
 function Get-HelpHref([string]$From, [string]$Loc) { return (Get-Rel $From "help/$Loc") + '/' }
 function Enc([string]$s) { return [System.Net.WebUtility]::HtmlEncode($s) }
+function ConvertTo-ChangelogHtml([string]$Line) {
+    $rx = [regex]'`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\((https://[^)\s]+)\)'
+    $sb = New-Object System.Text.StringBuilder
+    $pos = 0
+    foreach ($m in $rx.Matches($Line)) {
+        if ($m.Index -gt $pos) { [void]$sb.Append((Enc $Line.Substring($pos, $m.Index - $pos))) }
+        if ($m.Groups[1].Success) {
+            [void]$sb.Append("<code>$(Enc $m.Groups[1].Value)</code>")
+        }
+        elseif ($m.Groups[2].Success) {
+            [void]$sb.Append("<b>$(Enc $m.Groups[2].Value)</b>")
+        }
+        else {
+            [void]$sb.Append("<a rel=""noopener"" href=""$($m.Groups[4].Value)"">$(Enc $m.Groups[3].Value)</a>")
+        }
+        $pos = $m.Index + $m.Length
+    }
+    if ($pos -lt $Line.Length) { [void]$sb.Append((Enc $Line.Substring($pos))) }
+    return $sb.ToString()
+}
 
 # ---- placeholders of the deck ----
 function Expand-Deck([string]$Text, [string]$From, [string]$Loc) {
     $ui = $deck.locales.$Loc.ui
     $map = @{
-        'home'    = { Get-LandingHref $From $Loc }
-        'guide'   = { Get-GroupHref $From 'guide' $Loc }
-        'support' = { Get-GroupHref $From 'support' $Loc }
-        'privacy' = { Get-GroupHref $From 'privacy' $Loc }
-        'help'    = { Get-HelpHref $From $Loc }
-        'repo'   = { $deck.site.repo }
-        'issues'  = { $deck.site.issues }
-        'hub'     = { $deck.site.hub }
-        'github'  = { $deck.site.github }
-        'mail'    = { $deck.site.mail }
-        'minPhone' = { Format-Api $levels.minPhone $ui.apiFmt }
-        'minWear'  = { Format-Api $levels.minWear $ui.apiFmt }
-        'minFace'  = { Format-Api $levels.minFace $ui.apiFmt }
+        'home'           = { Get-LandingHref $From $Loc }
+        'guide'          = { Get-GroupHref $From 'guide' $Loc }
+        'support'        = { Get-GroupHref $From 'support' $Loc }
+        'privacy'        = { Get-GroupHref $From 'privacy' $Loc }
+        'trust'          = { Get-GroupHref $From 'trust' $Loc }
+        'changelog'      = { Get-GroupHref $From 'changelog' $Loc }
+        'help'           = { Get-HelpHref $From $Loc }
+        'repo'           = { $deck.site.repo }
+        'issues'         = { $deck.site.issues }
+        'hub'            = { $deck.site.hub }
+        'github'         = { $deck.site.github }
+        'mail'           = { $deck.site.mail }
+        'releasesLatest' = { $manifest.latestUrl }
+        'releaseVersion' = { $manifest.version }
+        'releaseDate'    = { $manifest.date }
+        'phoneApkName'   = { $manifest.assets.phone.name }
+        'wearApkName'    = { $manifest.assets.wear.name }
+        'minPhone'       = { Format-Api $levels.minPhone $ui.apiFmt }
+        'minWear'        = { Format-Api $levels.minWear $ui.apiFmt }
+        'minFace'        = { Format-Api $levels.minFace $ui.apiFmt }
     }
     return [regex]::Replace($Text, '\{\{(\w+)\}\}', {
             param($m)
@@ -264,7 +344,7 @@ function New-Header([string]$From, [string]$Loc, [string]$Group) {
     $ui = $deck.locales.$Loc.ui
     $prefix = if ($Loc -eq 'en') { '' } else { '../' }
     $nav = New-Object System.Collections.Generic.List[string]
-    foreach ($g in @('guide', 'support', 'privacy')) {
+    foreach ($g in @('guide', 'changelog', 'support', 'privacy')) {
         $cur = if ($g -eq $Group) { ' aria-current="page"' } else { '' }
         $nav.Add("<a href=""$(Get-GroupHref $From $g $Loc)""$cur>$(Enc $ui.$g)</a>")
     }
@@ -302,6 +382,8 @@ function New-Footer([string]$From, [string]$Loc, [bool]$Grid) {
     $nav = @(
         "<a href=""$(Get-LandingHref $From $Loc)"">$(Enc $ui.home)</a>"
         "<a href=""$(Get-GroupHref $From 'guide' $Loc)"">$(Enc $ui.guide)</a>"
+        "<a href=""$(Get-GroupHref $From 'changelog' $Loc)"">$(Enc $ui.changelog)</a>"
+        "<a href=""$(Get-GroupHref $From 'trust' $Loc)"">$(Enc $ui.trust)</a>"
         "<a href=""$(Get-GroupHref $From 'support' $Loc)"">$(Enc $ui.support)</a>"
         "<a href=""$(Get-GroupHref $From 'privacy' $Loc)"">$(Enc $ui.privacy)</a>"
     ) -join ' &middot; '
@@ -389,6 +471,26 @@ function New-Landing([string]$Loc) {
         }) -join "`n"
     $expand = "    <div class=""btn-row"">`n      <button type=""button"" class=""btn btn-ghost"" data-expand=""all"">$(Enc $ui.expandAll)</button>`n      <button type=""button"" class=""btn btn-ghost"" data-expand=""none"">$(Enc $ui.collapseAll)</button>`n    </div>"
 
+    $ctaButtons = New-Object System.Collections.Generic.List[string]
+    if ($manifest.channels.play.live -eq $true) {
+        $ctaButtons.Add("      <a class=""btn btn-primary"" rel=""noopener"" href=""$($manifest.channels.play.url)"">$(Enc $ui.googlePlay)</a>")
+        $ctaButtons.Add("      <a class=""btn"" rel=""noopener"" href=""$($manifest.assets.phone.url)"">$(Enc "$($ui.downloadPhone) $($manifest.version)")</a>")
+        $ctaButtons.Add("      <a class=""btn"" rel=""noopener"" href=""$($manifest.assets.wear.url)"">$(Enc "$($ui.downloadWear) $($manifest.version)")</a>")
+    }
+    else {
+        $ctaButtons.Add("      <a class=""btn btn-primary"" rel=""noopener"" href=""$($manifest.assets.phone.url)"">$(Enc "$($ui.downloadPhone) $($manifest.version)")</a>")
+        $ctaButtons.Add("      <a class=""btn"" rel=""noopener"" href=""$($manifest.assets.wear.url)"">$(Enc "$($ui.downloadWear) $($manifest.version)")</a>")
+    }
+    $ctaButtons.Add("      <a class=""btn btn-ghost"" rel=""noopener"" href=""$($manifest.latestUrl)"">$(Enc $ui.allReleases)</a>")
+    $ctaButtons.Add("      <a class=""btn btn-ghost"" href=""$(Get-GroupHref $path 'trust' $Loc)"">$(Enc $ui.installTrustCta)</a>")
+    $ctaButtons.Add("      <a class=""btn btn-ghost"" rel=""noopener"" href=""$($deck.site.repo)"">$(Enc $d.sourceLabel)</a>")
+
+    $assetItems = foreach ($row in @(@{ label = $ui.phoneApk; a = $manifest.assets.phone }, @{ label = $ui.wearApk; a = $manifest.assets.wear })) {
+        $mbVal = ([Math]::Round(([double]$row.a.size / 1MB), 1)).ToString('0.0', [Globalization.CultureInfo]::InvariantCulture)
+        $mbText = $ui.sizeMbFmt.Replace('{0}', $mbVal)
+        "      <li><b>$(Enc $row.label)</b>: <code>$(Enc $row.a.name)</code> ($(Enc $mbText)) &middot; <a rel=""noopener"" href=""$($row.a.sha256Url)"">$(Enc $ui.sha256Label)</a> <code class=""release-hash"">$($row.a.sha256)</code></li>"
+    }
+
     $main = @"
 <main class="container" id="main">
 $(New-NoscriptLangLinks $path $group)
@@ -419,8 +521,13 @@ $shots
     <h2 id="get-h">$(Enc $d.getTitle)</h2>
     <p class="whatfor">$(Enc $d.getText)</p>
     <div class="btn-row channels">
-      <a class="btn btn-primary" rel="noopener" href="$($deck.site.repo)">$(Enc $d.sourceLabel)</a>
-      <a class="btn btn-ghost" href="$(Get-GroupHref $path 'guide' $Loc)">$(Enc $d.guidesLabel)</a>
+$($ctaButtons -join "`n")
+    </div>
+    <div class="release-facts">
+      <p class="release-meta">$(Enc $ui.releaseVersion): <a rel="noopener" href="$($manifest.releaseUrl)">$(Enc $manifest.version)</a> &middot; $(Enc $ui.releaseDate): <time datetime="$($manifest.date)">$($manifest.date)</time> &middot; <a href="$(Get-GroupHref $path 'changelog' $Loc)">$(Enc $ui.changelog)</a></p>
+      <ul class="release-assets">
+$($assetItems -join "`n")
+      </ul>
     </div>
     <h3>$(Enc $d.stepsTitle)</h3>
     <ol class="quickstart">
@@ -450,11 +557,19 @@ $det
         'alternateName'       = $deck.site.storeName
         'description'         = $d.description
         'url'                 = (Get-PageUrl $path)
+        'downloadUrl'         = $manifest.latestUrl
+        'softwareVersion'     = $manifest.version
+        'datePublished'       = $manifest.firstPublishedDate
+        'dateModified'        = $manifest.date
         'applicationCategory' = 'TravelApplication'
         'operatingSystem'     = 'Android, Wear OS'
+        'isAccessibleForFree' = $true
+        'offers'              = [ordered]@{ '@type' = 'Offer'; 'price' = '0'; 'priceCurrency' = 'USD' }
         'inLanguage'          = $locKeys
         'image'               = "${base}assets/icon-512.png"
-        'author'              = [ordered]@{ '@type' = 'Person'; 'name' = $deck.site.author; 'url' = $deck.site.hub }
+        'softwareHelp'        = (Get-PageUrl (Get-PagePath 'guide' $Loc))
+        'releaseNotes'        = (Get-PageUrl (Get-PagePath 'changelog' $Loc))
+        'author'              = [ordered]@{ '@type' = 'Person'; 'name' = $deck.site.author; 'url' = $deck.site.hub; 'sameAs' = $deck.site.github }
         'license'             = "$($deck.site.repo)/blob/main/LICENSE"
     }
     New-Page -Group $group -Loc $Loc -Title $d.title -Description $d.description -Main $main -JsonLd $ld -Grid $true -Forward ($Loc -eq 'en')
@@ -493,6 +608,62 @@ $toc$blocks
     New-Page -Group $Group -Loc $Loc -Title $d.title -Description $d.description -Main $main -JsonLd $ld -Grid $false -Forward $false
 }
 
+function New-Changelog([string]$Loc) {
+    $group = 'changelog'
+    $path = Get-PagePath $group $Loc
+    $d = $deck.locales.$Loc.changelog
+    $ui = $deck.locales.$Loc.ui
+    $catMap = @{
+        'Added'   = $ui.changelogAdded
+        'Changed' = $ui.changelogChanged
+        'Fixed'   = $ui.changelogFixed
+        'Removed' = $ui.changelogRemoved
+    }
+    $sections = New-Object System.Collections.Generic.List[string]
+    foreach ($entry in $changelogEntries) {
+        $ver = [string]$entry.version
+        $dt = [string]$entry.date
+        $tagUrl = "$($deck.site.repo)/releases/tag/v$ver"
+        $catHtml = New-Object System.Collections.Generic.List[string]
+        foreach ($catKey in $entry.categories.Keys) {
+            $items = @($entry.categories[$catKey] | ForEach-Object { "<li>$(ConvertTo-ChangelogHtml $_)</li>" })
+            $catHtml.Add("<h3>$(Enc $catMap[$catKey])</h3>`n<ul>`n$($items -join "`n")`n</ul>")
+        }
+        $sections.Add(@"
+  <section class="release-entry" id="v$ver">
+    <h2><a rel="noopener" href="$tagUrl">v$ver</a> <time class="release-date" datetime="$dt">$dt</time></h2>
+$($catHtml -join "`n")
+  </section>
+"@)
+    }
+    $attr = if ($Loc -ne 'en') { ' lang="en" dir="ltr"' } else { '' }
+    $main = @"
+<main class="container" id="main">
+$(New-NoscriptLangLinks $path $group)
+  <article class="policy-card doc">
+<h1>$(Enc $d.h1)</h1>
+<p class="lead">$(Expand-Deck $d.lead $path $Loc)</p>
+<p class="release-note">$(Enc $ui.changelogEnNote)</p>
+<div class="changelog-entries"$attr>
+$($sections -join "`n")
+</div>
+<p><a rel="noopener" href="$($manifest.latestUrl)">$(Enc $ui.allReleases)</a> &middot; <a href="$(Get-GroupHref $path 'trust' $Loc)">$(Enc $ui.installTrustCta)</a></p>
+  </article>
+</main>
+"@
+    $ld = [ordered]@{
+        '@context'    = 'https://schema.org'
+        '@type'       = 'WebPage'
+        'name'        = $d.title
+        'description' = $d.description
+        'url'         = (Get-PageUrl $path)
+        'inLanguage'  = $Loc
+        'dateModified'= $manifest.date
+        'isPartOf'    = [ordered]@{ '@type' = 'WebSite'; 'name' = $deck.site.brand; 'url' = $base }
+    }
+    New-Page -Group $group -Loc $Loc -Title $d.title -Description $d.description -Main $main -JsonLd $ld -Grid $false -Forward $false
+}
+
 # ---- parity: the three locales are one set of pages written whole (DOC-EXTERNAL-QUALITY rule 3) ----
 # The deck keeps the locales side by side, so the mechanical check is structural: every locale has the keys, the
 # blocks (type and list length) and the ids that English has. A section added to one locale only stops the build.
@@ -521,6 +692,8 @@ foreach ($k in $locKeys) {
     New-Landing $k
     New-Doc 'guide' $k
     New-Doc 'support' $k
+    New-Doc 'trust' $k
+    New-Changelog $k
 }
 $copies.Add(@{ From = 'docs/github/social-preview-1280x640.png'; To = 'site/assets/social-1280x640.png' })
 

@@ -15,13 +15,17 @@ import androidx.wear.watchface.complications.datasource.ComplicationRequest
 import androidx.wear.watchface.complications.datasource.SuspendingComplicationDataSourceService
 import com.sza.tourist.wear.MainActivity
 import com.sza.tourist.wear.R
+import com.sza.tourist.wear.data.wear.WatchBatteryReportSender
 import com.sza.tourist.wear.domain.capability.WearRestrictedCapabilities
+import com.sza.tourist.wear.domain.model.WearDestinationId
 import com.sza.tourist.wear.domain.model.WearFaceSlots
 import com.sza.tourist.wear.domain.model.WearFaceSystemItem
 import com.sza.tourist.wear.domain.model.WearLaunchTarget
 import com.sza.tourist.wear.domain.model.markWearScreenOffRequest
 import com.sza.tourist.wear.domain.model.writeTo
 import com.sza.tourist.wear.domain.repository.WearFaceSlotsRepository
+import com.sza.tourist.wear.domain.repository.WearPhoneBatteryRepository
+import com.sza.tourist.wear.util.rethrowIfCancellation
 import dagger.Lazy
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
@@ -58,6 +62,12 @@ abstract class BaseWearFaceSlotComplicationService : SuspendingComplicationDataS
     @Inject
     lateinit var capabilities: WearRestrictedCapabilities
 
+    @Inject
+    lateinit var phoneBatteryRepository: Lazy<WearPhoneBatteryRepository>
+
+    @Inject
+    lateinit var watchBatteryReportSender: Lazy<WatchBatteryReportSender>
+
     /** 1-based, as the wire keys are. */
     protected abstract val slot: Int
 
@@ -67,6 +77,11 @@ abstract class BaseWearFaceSlotComplicationService : SuspendingComplicationDataS
 
     override suspend fun onComplicationRequest(request: ComplicationRequest): ComplicationData {
         if (request.complicationType != ComplicationType.SHORT_TEXT) return NoDataComplicationData()
+        return slotShortText()
+    }
+
+    /** The slot's current choice as short text, or no data when that choice draws nothing. */
+    protected suspend fun slotShortText(): ComplicationData {
         val repository = withContext(Dispatchers.IO) {
             Timber.d("S4941: face slot $slot built on ${Thread.currentThread().name}")
             faceSlotsRepository.get()
@@ -77,17 +92,21 @@ abstract class BaseWearFaceSlotComplicationService : SuspendingComplicationDataS
             is WearFaceSlotPlan.Shortcut -> shortcutData(plan)
             is WearFaceSlotPlan.System -> systemData(plan)
             is WearFaceSlotPlan.ScreenOff -> screenOffData(plan)
+            is WearFaceSlotPlan.Battery -> batteryData(plan)
+            WearFaceSlotPlan.Date -> dateData()
         }
     }
 
     override fun getPreviewData(type: ComplicationType): ComplicationData? {
         if (type != ComplicationType.SHORT_TEXT) return null
         val plan = WearFaceSlotContentResolver.planFor(WearFaceSlots.DEFAULT.optionFor(slot))
-        val icon = when (plan) {
+        val icon: Int? = when (plan) {
             WearFaceSlotPlan.Blank -> R.drawable.ic_open_in_new
             is WearFaceSlotPlan.Shortcut -> plan.icon
             is WearFaceSlotPlan.System -> plan.icon
             is WearFaceSlotPlan.ScreenOff -> plan.icon
+            is WearFaceSlotPlan.Battery -> plan.icon
+            WearFaceSlotPlan.Date -> null
         }
         return shortText(PREVIEW_TEXT, getString(R.string.app_name), icon, tapIntent = null)
     }
@@ -108,6 +127,50 @@ abstract class BaseWearFaceSlotComplicationService : SuspendingComplicationDataS
         // ComplicationText.EMPTY the same way) and the face draws nothing beside the icon.
         val tap = appTapIntent(WearLaunchTarget.Destination(plan.destination))
         return shortText(text = "", description = getString(label), icon = plan.icon, tapIntent = tap)
+    }
+
+    private suspend fun batteryData(plan: WearFaceSlotPlan.Battery): ComplicationData {
+        val (watchText, phoneReport) = withContext(Dispatchers.IO) {
+            val watchValue = systemReader.get().valueText(WearFaceSystemItem.BATTERY)
+            val phone = phoneBatteryRepository.get().report.first()
+            watchValue?.removeSuffix("%")?.toIntOrNull()?.let { percent ->
+                runCatching { watchBatteryReportSender.get().pushIfDue(percent) }
+                    .onFailure { it.rethrowIfCancellation() }
+            }
+            watchValue to phone
+        }
+        if (watchText == null) return NoDataComplicationData()
+        val nowMs = System.currentTimeMillis()
+        val freshPhone = phoneReport?.takeIf {
+            nowMs - it.timestampMs in 0..WearPhoneBatteryRepository.STALE_AFTER_MS
+        }
+        val phoneText = freshPhone?.let { "${it.percent}%" }
+            ?: getString(R.string.wear_battery_slot_phone_unknown)
+        val description = getString(
+            R.string.wear_complication_face_slot_battery_dual_a11y,
+            watchText,
+            phoneText
+        )
+        val tap = appTapIntent(WearLaunchTarget.Destination(WearDestinationId.BATTERY_STATUS))
+        return shortText(
+            text = watchText,
+            description = description,
+            icon = plan.icon,
+            tapIntent = tap,
+            title = phoneText
+        )
+    }
+
+    private suspend fun dateData(): ComplicationData {
+        // Off the main thread: the calendar handler lookup is a package-manager IPC.
+        val (handler, value) = withContext(Dispatchers.IO) {
+            val reader = systemReader.get()
+            reader.calendarHandlerIntentFor() to reader.valueText(WearFaceSystemItem.DATE)
+        }
+        if (value == null) return NoDataComplicationData()
+        val label = getString(R.string.wear_complication_face_slot_date)
+        val description = getString(R.string.wear_complication_face_slot_value_a11y, label, value)
+        return shortText(value, description, icon = null, handler?.let(::pendingActivity))
     }
 
     private suspend fun systemData(plan: WearFaceSlotPlan.System): ComplicationData {
@@ -132,14 +195,22 @@ abstract class BaseWearFaceSlotComplicationService : SuspendingComplicationDataS
     private fun shortText(
         text: String,
         description: String,
-        @DrawableRes icon: Int,
-        tapIntent: PendingIntent?
+        @DrawableRes icon: Int?,
+        tapIntent: PendingIntent?,
+        title: String? = null
     ): ComplicationData {
-        val image = Icon.createWithResource(this, icon)
         val builder = ShortTextComplicationData.Builder(
             text = PlainComplicationText.Builder(text).build(),
             contentDescription = PlainComplicationText.Builder(description).build()
-        ).setMonochromaticImage(MonochromaticImage.Builder(image).setAmbientImage(image).build())
+        )
+        // A null icon leaves the slot text-only, the shape the date slot ships (S5266).
+        if (icon != null) {
+            val image = Icon.createWithResource(this, icon)
+            builder.setMonochromaticImage(MonochromaticImage.Builder(image).setAmbientImage(image).build())
+        }
+        if (title != null) {
+            builder.setTitle(PlainComplicationText.Builder(title).build())
+        }
         if (tapIntent != null) {
             builder.setTapAction(tapIntent)
         }

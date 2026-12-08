@@ -19,22 +19,22 @@
 <header class="hero">
   <p class="kicker">Screen help</p>
   <h1><img class="help-head" src="../tourist-mark.svg" width="48" height="48" alt="Tourist">SOS emergency signal</h1>
-  <p class="lead">The signal <b>starts as soon as this screen opens</b>: a siren and a flashing light repeat the Morse SOS pattern. To end it, press <b>Stop signal</b> or leave the screen with Back. It sounds and blinks, and a paired watch signals too; it sends no SMS, makes no call and contacts no one.</p>
+  <p class="lead">The signal <b>starts when you press </b>Start signal<b>**: a siren and a flashing light repeat the Morse SOS pattern. The button then reads </b>Stop signal**; press it, or leave the screen with Back, to end the signal. It sounds and blinks, and a paired watch signals too; it sends no SMS, makes no call and contacts no one - the screen says so under the SOS sign.</p>
 </header>
 <figure class="shot">
   <div class="frame">
-    <img class="on-dark" src="img/sos-dark.jpg" width="540" height="1200" alt="The SOS emergency signal screen: the SOS sign, the modes Sound and light, Sound only and Light only, the large Stop signal button and the Help button in the top-right corner.">
+    <img class="on-dark" src="img/sos-dark.jpg" width="540" height="1200" alt="The SOS emergency signal screen: the SOS sign with the line that the signal contacts no one, the modes Sound and light, Sound only and Light only, the flashing-light warning under them, the large Start signal button and the Help button in the top-right corner.">
     <img class="on-light" src="img/sos-light.jpg" width="540" height="1200" alt="">
-      <a class="pin" style="--x:88.56%;--y:54.75%" href="#e-modes" aria-label="1, Signal mode">1</a>
-      <a class="pin" style="--x:77.92%;--y:63.94%" href="#e-stop" aria-label="2, Stop signal">2</a>
+      <a class="pin" style="--x:88.56%;--y:54.33%" href="#e-modes" aria-label="1, Signal mode">1</a>
+      <a class="pin" style="--x:77.55%;--y:69.6%" href="#e-stop" aria-label="2, Start signal">2</a>
       <a class="pin" style="--x:93.15%;--y:8.42%" href="#e-help" aria-label="3, Help (F1)">3</a>
   </div>
   <figcaption>Demo content. Select a number to read about that part of the screen.</figcaption>
 </figure>
 <h2>In this order</h2>
 <ol class="order">
-  <li>Open the screen only when you want the signal. It starts at once, in the mode you used last (<b>Sound and light</b> the first time), and a paired watch is asked to signal too.</li>
-  <li>Pick another mode with <a class="ref" href="#e-modes">1</a> if you need one: the running signal changes at once and the choice is kept for next time.</li>
+  <li>Open the screen: nothing sounds or flashes yet. The mode you used last is chosen (<b>Sound and light</b> the first time); press <a class="ref" href="#e-stop">2</a> to start the signal, and a paired watch is asked to signal too. A signal started on the watch opens this screen already running.</li>
+  <li>Pick another mode with <a class="ref" href="#e-modes">1</a> if you need one: the choice is kept for next time, and while the signal runs it changes at once.</li>
   <li>You can leave the screen or lock the phone: the signal goes on in the background. If notifications are allowed for the app, its notification has its own <b>Stop signal</b> button.</li>
   <li>To end the signal press <a class="ref" href="#e-stop">2</a> or leave the screen with Back: the phone stops, a paired watch is asked to stop too, and the screen closes.</li>
   <li>If you do not stop it, the phone ends its own signal after 30 minutes to spare the battery and the flash; the count starts again whenever the signal is started or its mode changes. Open the screen again to signal again.</li>
@@ -48,23 +48,23 @@
       <p>Three buttons, one chosen at a time: <b>Sound and light</b> runs the siren and the light together, <b>Sound only</b> the siren alone, <b>Light only</b> the light alone - the camera flash and the flashing screen.</p>
       <dl class="facts">
         <dt>Why</dt><dd>Pick <b>Light only</b> where a siren would draw the wrong attention, and <b>Sound only</b> to keep the flash and the flashing screen off.</dd>
-        <dt>Next</dt><dd>The running signal changes at once, the choice is kept for next time, and a paired watch is asked to follow.</dd>
+        <dt>Next</dt><dd>The choice is kept for next time. While the signal runs it changes at once, and a paired watch is asked to follow.</dd>
         <dt>Undo</dt><dd>Tap another button to change it back.</dd>
       </dl>
-      <div class="note"><span class="tag">Tip</span><p>The siren uses the alarm volume, which the phone raises to the maximum while the signal runs and puts back when it stops. On a phone without a flash the flashing screen is the light.</p></div>
+      <div class="note"><span class="tag">Tip</span><p>Light modes flash brightly and fast: if flashing light can trigger seizures for you or people nearby, choose <b>Sound only</b>; the screen says so under the modes. The siren uses the alarm volume, which the phone raises to the maximum while the signal runs and puts back when it stops. A phone without a flash, or one whose camera another app is using, says so in red under the modes and flashes the screen instead; if the siren cannot start, the screen says so and <b>Sound only</b> is dimmed.</p></div>
     </div>
   </details>
   <details class="el" id="e-stop">
-    <summary><span class="mk">2</span><span><span class="name">Stop signal</span><span class="one">Ends the signal on the phone and the watch.</span></span></summary>
+    <summary><span class="mk">2</span><span><span class="name">Start signal</span><span class="one">Starts the signal, then ends it on the phone and the watch.</span></span></summary>
     <div class="full">
-      <p>A large button that stops the siren and the light, asks a paired watch to stop too, and closes the screen.</p>
+      <p>A large button that reads <b>Start signal</b> while the screen is idle and <b>Stop signal</b> while the signal runs. Start begins the siren and the light in the chosen mode and asks a paired watch to signal too; Stop ends them, asks the watch to stop, and closes the screen.</p>
       <dl class="facts">
         <dt>Why</dt><dd>It is larger than the other buttons, so that a cold or wet hand can find it.</dd>
-        <dt>Next</dt><dd>You are back where you came from, and the alarm volume is set back to what it was.</dd>
+        <dt>Next</dt><dd>After Start the signal runs and the button reads <b>Stop signal</b>. After Stop you are back where you came from, and the alarm volume is set back to what it was.</dd>
         <dt>Undo</dt><dd>A stopped signal does not resume; open the screen again to start a new one.</dd>
         <dt>Shortcut</dt><dd>On a keyboard or D-pad the button has the focus when the screen opens; <kbd>Enter</kbd> presses it.</dd>
       </dl>
-      <div class="note"><span class="tag">Tip</span><p>Back does the same as this button. Going to the home screen or locking the phone does not: the signal goes on, and with notifications allowed for the app its notification has the same <b>Stop signal</b> button. Stopping on the watch stops the phone&#39;s signal too. A signal started on the watch asks the phone to signal as well; if Android refuses to start it in the background, the notification <b>SOS started on the watch</b> offers it - tap it.</p></div>
+      <div class="note"><span class="tag">Tip</span><p>While the signal runs, Back does the same as this button; on an idle screen Back just closes it. Going to the home screen or locking the phone does not stop a running signal: it goes on, and with notifications allowed for the app its notification has the same <b>Stop signal</b> button. Stopping on the watch stops the phone&#39;s signal too. A signal started on the watch asks the phone to signal as well; if Android refuses to start it in the background, the notification <b>SOS started on the watch</b> offers it - tap it.</p></div>
     </div>
   </details>
   <details class="el" id="e-help">
@@ -87,7 +87,7 @@
         <dt>Next</dt><dd>The signal runs until a watch button is pressed. When the phone starts SOS, the watch is asked to signal too, and stopping either device stops both.</dd>
         <dt>Undo</dt><dd>A watch button stops the signal and closes the screen. Touches and turns of the bezel or crown do not, on purpose: a wet wrist must not end it.</dd>
       </dl>
-      <div class="note"><span class="tag">Tip</span><p>The hint <b>Pick what to signal with</b> stands before a mode is chosen, and <b>Press a button to stop</b> while the signal runs.</p></div>
+      <div class="note"><span class="tag">Tip</span><p>The hint <b>Pick what to signal with</b> stands before a mode is chosen, and <b>Press a button to stop</b> while the signal runs. Under the modes the watch warns that the light modes flash brightly (<b>Light modes flash brightly. Avoid them if flashing light can trigger seizures.</b>) and that no emergency service is called (<b>Sound and light only. No emergency service is called.</b>); if the siren cannot start, it says <b>Sound unavailable on this watch. Light still works.</b> and <b>Sound only</b> is dimmed.</p></div>
     </div>
   </details>
 </div>
@@ -98,7 +98,7 @@
   <li><a href="index.html"><b>Help index</b><small>Back returns to the screen you came from.</small></a></li>
 </ul>
 <footer class="help-foot">
-  <span>Captured against Tourist 2.61.2021.154-DEBUG, 2026-12-02.</span>
+  <span>Captured against Tourist 2.61.2082.110-DEBUG, 2026-12-08.</span>
   <a href="index.html">Help index</a>
 </footer>
 </main>

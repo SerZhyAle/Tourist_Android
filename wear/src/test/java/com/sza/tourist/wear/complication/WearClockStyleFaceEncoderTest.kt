@@ -1,10 +1,12 @@
 package com.sza.tourist.wear.complication
 
+import com.sza.tourist.wear.domain.model.PhoneBatteryReport
 import com.sza.tourist.wear.domain.model.WearAnimationPalette
 import com.sza.tourist.wear.domain.model.WearBackground
 import com.sza.tourist.wear.domain.model.WearClockStyle
 import com.sza.tourist.wear.domain.model.WearClockTypeface
 import com.sza.tourist.wear.domain.model.WearFaceBackdrop
+import com.sza.tourist.wear.domain.repository.WearPhoneBatteryRepository
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -20,18 +22,42 @@ class WearClockStyleFaceEncoderTest {
     private val base = WearClockStyle.DEFAULT.copy(sentAt = 1_700_000_000_000L)
 
     @Test
-    fun `the phone band this product always sends is the stale sentinel and folds out of every style digit`() {
-        // TOURST-0133: no phone battery report reaches this watch, so the band is always BAND_STALE, which the
-        // face reads as the bare track. Every style code below 1024 must leave that band readable.
-        val band = WearClockStyleFaceEncoder.BAND_STALE
-        assertEquals(255, band)
-        for (styleDigits in 0..1023) {
-            val code = styleDigits + WearClockStyleFaceEncoder.PHONE_BAND_WEIGHT * band
+    fun `the phone band encodes discharging, charging and stale reports above every style digit`() {
+        val nowMs = 10_000_000L
+        assertEquals(WearClockStyleFaceEncoder.BAND_STALE, WearClockStyleFaceEncoder.phoneBatteryBand(null, nowMs))
+        assertEquals(
+            WearClockStyleFaceEncoder.BAND_STALE,
+            WearClockStyleFaceEncoder.phoneBatteryBand(
+                PhoneBatteryReport(percent = 50, isCharging = false, timestampMs = nowMs - WearPhoneBatteryRepository.STALE_AFTER_MS - 1L),
+                nowMs
+            )
+        )
+        assertEquals(
+            0,
+            WearClockStyleFaceEncoder.phoneBatteryBand(PhoneBatteryReport(percent = 0, isCharging = false, timestampMs = nowMs), nowMs)
+        )
+        assertEquals(
+            100,
+            WearClockStyleFaceEncoder.phoneBatteryBand(PhoneBatteryReport(percent = 100, isCharging = false, timestampMs = nowMs), nowMs)
+        )
+        assertEquals(
+            101,
+            WearClockStyleFaceEncoder.phoneBatteryBand(PhoneBatteryReport(percent = 0, isCharging = true, timestampMs = nowMs), nowMs)
+        )
+        assertEquals(
+            201,
+            WearClockStyleFaceEncoder.phoneBatteryBand(PhoneBatteryReport(percent = 100, isCharging = true, timestampMs = nowMs), nowMs)
+        )
 
-            assertTrue(code in WearClockStyleFaceEncoder.CODE_MIN..WearClockStyleFaceEncoder.CODE_MAX)
-            val decodedBand = code.coerceIn(0, 262143) / 1024
-            assertEquals(band, decodedBand)
-            assertEquals(styleDigits, code - decodedBand * 1024)
+        for (band in listOf(0, 100, 101, 201, WearClockStyleFaceEncoder.BAND_STALE)) {
+            for (styleDigits in 0..1023) {
+                val code = styleDigits + WearClockStyleFaceEncoder.PHONE_BAND_WEIGHT * band
+
+                assertTrue(code in WearClockStyleFaceEncoder.CODE_MIN..WearClockStyleFaceEncoder.CODE_MAX)
+                val decodedBand = code.coerceIn(0, 262143) / 1024
+                assertEquals(band, decodedBand)
+                assertEquals(styleDigits, code - decodedBand * 1024)
+            }
         }
     }
 

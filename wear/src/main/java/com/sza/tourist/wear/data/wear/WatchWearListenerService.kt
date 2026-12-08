@@ -56,6 +56,12 @@ class WatchWearListenerService : WearableListenerService() {
     // S3558: Lazy for the same reason - only a face-slots packet needs the store and the refresh.
     @Inject lateinit var faceSlotsReceiver: dagger.Lazy<WearFaceSlotsReceiver>
 
+    // S3764 / S3990 / S5265: Lazy - only a phone-battery packet needs the store and complication refresh.
+    @Inject lateinit var phoneBatteryReportReceiver: dagger.Lazy<PhoneBatteryReportReceiver>
+
+    // S5265: Lazy - only an on-demand battery refresh request needs the estimator and DataClient.
+    @Inject lateinit var watchBatteryReportSender: dagger.Lazy<WatchBatteryReportSender>
+
     // S2915: the receivers' writes and face refreshes must outlive this callback. The platform destroys
     // this service shortly after it returns, so the work runs on the application-owned scope.
     @Inject
@@ -88,6 +94,7 @@ class WatchWearListenerService : WearableListenerService() {
             WearDataLayerPaths.SETTINGS_PUSH -> handleSettingsPush(payloadBytes)
             WearDataLayerPaths.CLOCK_STYLE -> handleClockStyle(payloadBytes)
             WearDataLayerPaths.FACE_SLOTS -> handleFaceSlots(payloadBytes)
+            WearDataLayerPaths.PHONE_BATTERY -> handlePhoneBattery(payloadBytes)
         }
     }
 
@@ -109,15 +116,25 @@ class WatchWearListenerService : WearableListenerService() {
         }
     }
 
+    /** S3764 / S5265: on the application scope for S2915's reason - the write outlives this callback. */
+    private fun handlePhoneBattery(payloadBytes: ByteArray) {
+        applicationScope.launch {
+            phoneBatteryReportReceiver.get().handle(payloadBytes)
+        }
+    }
+
     override fun onMessageReceived(event: MessageEvent) {
         // Probe of S0008: the device pass reads this line to tell that the message reached the watch.
-        Timber.d("TOURST-0008: watch received a Data Layer message at ${event.path}")
         when (event.path) {
             WearDataLayerPaths.SOS_START_FROM_PHONE -> startSosFromPhone(event.data)
 
             WearDataLayerPaths.SOS_STOP_FROM_PHONE -> {
                 Timber.i("SOS: the phone asks this watch to stop signalling")
                 sosSyncBus.requestStop()
+            }
+
+            WearDataLayerPaths.WATCH_BATTERY_REQUEST -> applicationScope.launch {
+                watchBatteryReportSender.get().pushNow()
             }
 
             else -> Timber.d("WatchWearListenerService: unhandled message path ${event.path}")

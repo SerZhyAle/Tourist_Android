@@ -23,14 +23,15 @@
 </header>
 <figure class="shot">
   <div class="frame">
-    <img class="on-dark" src="img/stopwatch-result-dark.jpg" width="540" height="1200" alt="秒表上方的 秒表结果 窗口：说明 和 备注 输入框、带计时的 预览 文本、取消 和 保存到文件 按钮、分享 图标按钮以及标题栏上的帮助按钮。">
+    <img class="on-dark" src="img/stopwatch-result-dark.jpg" width="540" height="1200" alt="秒表上方的 秒表结果 窗口：说明 和 备注 输入框、带计时的 预览 文本及其标题旁的复制图标按钮、取消 和 保存到文件 按钮、分享 图标按钮以及标题栏上的帮助按钮。">
     <img class="on-light" src="img/stopwatch-result-light.jpg" width="540" height="1200" alt="">
-      <a class="pin" style="--x:85.04%;--y:39.56%" href="#e-description" aria-label="1, 说明">1</a>
-      <a class="pin" style="--x:85.04%;--y:46.73%" href="#e-note" aria-label="2, 备注">2</a>
-      <a class="pin" style="--x:85.04%;--y:59.5%" href="#e-preview" aria-label="3, 预览">3</a>
-      <a class="pin" style="--x:61.9%;--y:69.52%" href="#e-save" aria-label="4, 保存到文件">4</a>
-      <a class="pin" style="--x:86.2%;--y:69.08%" href="#e-send" aria-label="5, 分享">5</a>
-      <a class="pin" style="--x:88.15%;--y:32.25%" href="#e-help" aria-label="6, 帮助 (F1)">6</a>
+      <a class="pin" style="--x:85.04%;--y:38.06%" href="#e-description" aria-label="1, 说明">1</a>
+      <a class="pin" style="--x:85.04%;--y:45.23%" href="#e-note" aria-label="2, 备注">2</a>
+      <a class="pin" style="--x:85.04%;--y:61%" href="#e-preview" aria-label="3, 预览">3</a>
+      <a class="pin" style="--x:86.2%;--y:52.54%" href="#e-copy" aria-label="4, 复制结果">4</a>
+      <a class="pin" style="--x:61.9%;--y:71.02%" href="#e-save" aria-label="5, 保存到文件">5</a>
+      <a class="pin" style="--x:86.2%;--y:70.58%" href="#e-send" aria-label="6, 分享">6</a>
+      <a class="pin" style="--x:88.15%;--y:30.75%" href="#e-help" aria-label="7, 帮助 (F1)">7</a>
   </div>
   <figcaption>演示内容。选择编号以查看窗口对应部分的说明。</figcaption>
 </figure>
@@ -38,7 +39,7 @@
 <ol class="order">
   <li>输入描述 <a class="ref" href="#e-description">1</a>，并按需填写备注 <a class="ref" href="#e-note">2</a>。两项均为可选，留空的字段不会写入文本。</li>
   <li>查看预览 <a class="ref" href="#e-preview">3</a>。保存或分享的正是这段内容，如需调整请修改上方输入框直到满意为止。</li>
-  <li>按 <a class="ref" href="#e-save">4</a> 将文本写入 Downloads 文件夹中的文件，或按 <a class="ref" href="#e-send">5</a> 通过系统分享面板交给其他应用。</li>
+  <li>按 <a class="ref" href="#e-save">5</a> 将文本写入 Documents 文件夹中的文件（若 Documents 不可写则保存到 Download），按 <a class="ref" href="#e-send">6</a> 通过系统分享面板交给其他应用，或按 <a class="ref" href="#e-copy">4</a> 将其复制到剪贴板并保持窗口打开。</li>
   <li>按 <b>取消</b>、返回键或 <kbd>Esc</kbd> 可不保存也不分享直接关闭窗口；秒表保持原样。</li>
 </ol>
 <h2>界面元素</h2>
@@ -77,20 +78,31 @@
       <div class="note"><span class="tag">提示</span><p>您可以在预览中选中并复制文本。</p></div>
     </div>
   </details>
-  <details class="el" id="e-save">
-    <summary><span class="mk">4</span><span><span class="name">保存到文件</span><span class="one">将文本保存为 Downloads 中的文件。</span></span></summary>
+  <details class="el" id="e-copy">
+    <summary><span class="mk">4</span><span><span class="name">复制结果</span><span class="one">复制结果文本。</span></span></summary>
     <div class="full">
-      <p>把预览写成纯文本文件存入 Downloads 文件夹；文件名以 Tourist_stopwatch 开头，包含日期与时间。</p>
+      <p>将预览中的准确文本复制到剪贴板。窗口保持打开，您仍可保存或分享。</p>
+      <dl class="facts">
+        <dt>用途</dt><dd>无需保存文件，即可将计时结果粘贴到消息或笔记中。</dd>
+        <dt>后续</dt><dd>可将文本粘贴到任意位置。Android 13 及更高版本会显示系统自带的剪贴板预览；较旧版本会显示简短提示 <b>已复制到剪贴板</b>。</dd>
+        <dt>撤销</dt><dd>无需撤销：剪贴板会一直保留该文本，直到复制了其他内容。</dd>
+      </dl>
+    </div>
+  </details>
+  <details class="el" id="e-save">
+    <summary><span class="mk">5</span><span><span class="name">保存到文件</span><span class="one">将文本保存为 Documents 中的文件。</span></span></summary>
+    <div class="full">
+      <p>把预览写成纯文本文件存入 Documents 文件夹（若 Documents 不可写则存入 Download）；文件名以 text_ 开头，包含日期、时间与 stopwatch 标签。</p>
       <dl class="facts">
         <dt>用途</dt><dd>用于在手机上保留本次计时的记录。</dd>
-        <dt>后续</dt><dd>窗口关闭并弹出简短提示，说明已保存的文件名或保存失败。</dd>
-        <dt>撤销</dt><dd>再次保存会生成一个新文件。不需要的文件会留在 Downloads 中，直到您前去删除。</dd>
+        <dt>后续</dt><dd>窗口关闭并弹出简短提示，说明文件夹与已保存的文件名，或提示保存失败。</dd>
+        <dt>撤销</dt><dd>再次保存会生成一个新文件，不会覆盖已有文件。不需要的文件会留在提示所示的文件夹中，直到您前去删除。</dd>
         <dt>快捷键</dt><dd>外接键盘上，只要窗口内的按钮没有获得焦点，按 <kbd>Enter</kbd> 即可保存。</dd>
       </dl>
     </div>
   </details>
   <details class="el" id="e-send">
-    <summary><span class="mk">5</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18,16.08c-0.76,0 -1.44,0.3 -1.96,0.77L8.91,12.7c0.05,-0.23 0.09,-0.46 0.09,-0.7s-0.04,-0.47 -0.09,-0.7l7.05,-4.11c0.54,0.5 1.25,0.81 2.04,0.81 1.66,0 3,-1.34 3,-3s-1.34,-3 -3,-3 -3,1.34 -3,3c0,0.24 0.04,0.47 0.09,0.7L8.04,9.81C7.5,9.31 6.79,9 6,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3c0.79,0 1.5,-0.31 2.04,-0.81l7.12,4.16c-0.05,0.21 -0.08,0.43 -0.08,0.65 0,1.61 1.31,2.92 2.92,2.92 1.61,0 2.92,-1.31 2.92,-2.92s-1.31,-2.92 -2.92,-2.92z" fill="currentColor"/></svg><span class="name">分享</span><span class="one">将文本交给其他应用。</span></span></summary>
+    <summary><span class="mk">6</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18,16.08c-0.76,0 -1.44,0.3 -1.96,0.77L8.91,12.7c0.05,-0.23 0.09,-0.46 0.09,-0.7s-0.04,-0.47 -0.09,-0.7l7.05,-4.11c0.54,0.5 1.25,0.81 2.04,0.81 1.66,0 3,-1.34 3,-3s-1.34,-3 -3,-3 -3,1.34 -3,3c0,0.24 0.04,0.47 0.09,0.7L8.04,9.81C7.5,9.31 6.79,9 6,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3c0.79,0 1.5,-0.31 2.04,-0.81l7.12,4.16c-0.05,0.21 -0.08,0.43 -0.08,0.65 0,1.61 1.31,2.92 2.92,2.92 1.61,0 2.92,-1.31 2.92,-2.92s-1.31,-2.92 -2.92,-2.92z" fill="currentColor"/></svg><span class="name">分享</span><span class="one">将文本交给其他应用。</span></span></summary>
     <div class="full">
       <p>以预览文本打开系统分享面板，在其中选择接收应用。只有在您选定应用后文本才会传出。</p>
       <dl class="facts">
@@ -101,7 +113,7 @@
     </div>
   </details>
   <details class="el" id="e-help">
-    <summary><span class="mk">6</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">帮助 (F1)</span><span class="one">打开本页。</span></span></summary>
+    <summary><span class="mk">7</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z" fill="currentColor"/></svg><span class="name">帮助 (F1)</span><span class="one">打开本页。</span></span></summary>
     <div class="full">
       <p>窗口标题栏上的问号图标会打开本帮助页面。</p>
       <dl class="facts">
@@ -118,7 +130,7 @@
   <li><a href="index.html"><b>帮助目录</b><small>返回键可回到之前的屏幕。</small></a></li>
 </ul>
 <footer class="help-foot">
-  <span>截取自 游客 2.61.2021.154-DEBUG，2026-12-02。</span>
+  <span>截取自 游客 2.61.2082.110-DEBUG，2026-12-08。</span>
   <a href="index.html">帮助目录</a>
 </footer>
 </main>

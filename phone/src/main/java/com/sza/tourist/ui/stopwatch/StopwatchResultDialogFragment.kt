@@ -2,13 +2,13 @@ package com.sza.tourist.ui.stopwatch
 
 import android.app.Dialog
 import android.os.Bundle
-import android.widget.Toast
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.sza.tourist.R
+import com.sza.tourist.core.clipboard.copyTextToClipboard
 import com.sza.tourist.core.format.QuantityFormatter
 import com.sza.tourist.core.share.SharePayload
 import com.sza.tourist.core.share.SystemShareInvoker
@@ -19,16 +19,13 @@ import com.sza.tourist.domain.model.stopwatch.StopwatchParticipant
 import com.sza.tourist.domain.model.stopwatch.StopwatchScreenState
 import com.sza.tourist.domain.unit.UnitSystemProvider
 import com.sza.tourist.help.HelpUi
+import com.sza.tourist.ui.common.export.ToolTextExportManager
 import com.sza.tourist.ui.dialog.DialogKeyboardDelegate
-import com.sza.tourist.ui.stopwatch.helpers.StopwatchResultFileWriter
 import com.sza.tourist.ui.stopwatch.helpers.StopwatchResultLabels
 import com.sza.tourist.ui.stopwatch.helpers.StopwatchResultRenderer
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import timber.log.Timber
 import javax.inject.Inject
 
 /**
@@ -50,6 +47,9 @@ class StopwatchResultDialogFragment : DialogFragment() {
 
     @Inject
     lateinit var unitSystemProvider: UnitSystemProvider
+
+    @Inject
+    lateinit var toolTextExport: ToolTextExportManager
 
     private var _binding: DialogStopwatchResultBinding? = null
     private val binding get() = requireNotNull(_binding) { "Binding is only valid while the dialog exists" }
@@ -79,6 +79,7 @@ class StopwatchResultDialogFragment : DialogFragment() {
         binding.btnStopwatchResultCancel.setOnClickListener { dialog.dismiss() }
         binding.btnStopwatchResultSave.setOnClickListener { saveToFile(dialog) }
         binding.btnStopwatchResultSend.setOnClickListener { sendToShareSheet(dialog) }
+        binding.btnStopwatchResultCopy.setOnClickListener { copyResult() }
         renderPreview()
         return dialog
     }
@@ -139,23 +140,16 @@ class StopwatchResultDialogFragment : DialogFragment() {
 
     private fun saveToFile(dialog: Dialog) {
         if (saveJob?.isActive == true) return
-        val content = renderResult()
-        val appContext = requireContext().applicationContext
+        val export = toolTextExport.export(renderResult(), EXPORT_LABEL, R.string.stopwatch_result_save_failed)
         saveJob = lifecycleScope.launch {
-            val outcome = withContext(Dispatchers.IO) {
-                StopwatchResultFileWriter.writeToDownloads(appContext, content)
-            }
-            outcome.fold(
-                onSuccess = { fileName ->
-                    toast(getString(R.string.stopwatch_result_saved, fileName))
-                },
-                onFailure = { error ->
-                    Timber.w(error, "Stopwatch result could not be written to Downloads")
-                    toast(getString(R.string.stopwatch_result_save_failed))
-                },
-            )
+            export.join()
             dialog.dismiss()
         }
+    }
+
+    /** Copies exactly what the preview shows and leaves the dialog open for a further action. */
+    private fun copyResult() {
+        requireContext().copyTextToClipboard(getString(R.string.stopwatch_result_title), renderResult())
     }
 
     private fun sendToShareSheet(dialog: Dialog) {
@@ -167,10 +161,6 @@ class StopwatchResultDialogFragment : DialogFragment() {
         dialog.dismiss()
     }
 
-    private fun toast(message: String) {
-        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
-    }
-
     companion object {
         const val TAG = "StopwatchResultDialog"
 
@@ -178,6 +168,7 @@ class StopwatchResultDialogFragment : DialogFragment() {
         private const val KEY_STARTED_AT = "stopwatch_result_started_at"
         private const val KEY_LAPS_PREFIX = "stopwatch_result_laps_"
         private const val NO_START = Long.MIN_VALUE
+        private const val EXPORT_LABEL = "stopwatch"
 
         private fun freeze(state: StopwatchScreenState, nowMillis: Long): StopwatchScreenState {
             val stopped = state.visibleParticipants.map { participant ->

@@ -51,7 +51,7 @@ class AppShortcutsManager @Inject constructor(
         val staticCount = ShortcutManagerCompat.getShortcuts(context, ShortcutManagerCompat.FLAG_MATCH_MANIFEST).size
         val slots = DynamicShortcutBudget.dynamicSlots(platformMax, staticCount)
         val candidates = kitDescriptors.map { it.toCandidate(context) }
-        val ranked = DynamicShortcutBudget.rankWithinBudget(candidates, emptyList(), slots) { it.id }
+        val ranked = DynamicShortcutBudget.rankByRecency(candidates, emptyList(), slots) { it.id }
         val shortcuts = ranked.mapIndexed { rank, candidate -> candidate.toShortcut(rank) }
         try {
             ShortcutManagerCompat.setDynamicShortcuts(context, shortcuts)
@@ -159,7 +159,17 @@ internal object DynamicShortcutBudget {
     /** The platform counts manifest shortcuts against the same per-activity limit and refuses the whole call. */
     fun dynamicSlots(platformMax: Int, staticCount: Int): Int = (platformMax - staticCount).coerceAtLeast(0)
 
-    /** Primary entries keep their order; fallback entries only fill what the primary list left empty. */
-    fun <T> rankWithinBudget(journal: List<T>, fallback: List<T>, slots: Int, idOf: (T) -> String): List<T> =
-        (journal + fallback).distinctBy(idOf).take(slots)
+    /**
+     * S5143 (ADR-5): [leading] keeps its order and its places; the rest are ordered by time of use, newest first,
+     * and an object two sources both offer keeps only its latest entry.
+     */
+    fun <T> rankByRecency(leading: List<T>, recents: List<Pair<T, Long>>, slots: Int, idOf: (T) -> String): List<T> {
+        val leadingIds = leading.mapTo(mutableSetOf(), idOf)
+        val newestFirst = recents
+            .sortedByDescending { it.second }
+            .map { it.first }
+            .filterNot { idOf(it) in leadingIds }
+            .distinctBy(idOf)
+        return (leading + newestFirst).take(slots)
+    }
 }

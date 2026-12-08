@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "repo": "SerZhyAle/Tourist_Android",
+  "version": "2.61.2021.513",
+  "tag": "v2.61.2021.513",
+  "publishedAt": "2026-12-02T15:14:45Z",
+  "date": "2026-12-02",
+  "firstPublishedDate": "2026-12-02",
+  "releaseUrl": "https://github.com/SerZhyAle/Tourist_Android/releases/tag/v2.61.2021.513",
+  "latestUrl": "https://github.com/SerZhyAle/Tourist_Android/releases/latest",
+  "assets": {
+    "phone": {
+      "name": "Tourist-phone-2.61.2021.513.apk",
+      "url": "https://github.com/SerZhyAle/Tourist_Android/releases/download/v2.61.2021.513/Tourist-phone-2.61.2021.513.apk",
+      "size": 14357339,
+      "sha256": "3033e77fcc1883f17e51d34d6911666240f6ed20eb2c63249a9186e862e6ea06",
+      "sha256Url": "https://github.com/SerZhyAle/Tourist_Android/releases/download/v2.61.2021.513/Tourist-phone-2.61.2021.513.apk.sha256"
+    },
+    "wear": {
+      "name": "Tourist-wear-2.61.2021.513.apk",
+      "url": "https://github.com/SerZhyAle/Tourist_Android/releases/download/v2.61.2021.513/Tourist-wear-2.61.2021.513.apk",
+      "size": 4078467,
+      "sha256": "efc07dd05d3ff34430dc6072e0d216f4f6cf2ba3d900ff1f5a9f0a5d8a01e38b",
+      "sha256Url": "https://github.com/SerZhyAle/Tourist_Android/releases/download/v2.61.2021.513/Tourist-wear-2.61.2021.513.apk.sha256"
+    }
+  },
+  "channels": {
+    "github": {
+      "live": true,
+      "latestUrl": "https://github.com/SerZhyAle/Tourist_Android/releases/latest"
+    },
+    "play": {
+      "live": false,
+      "url": "https://play.google.com/store/apps/details?id=com.sza.tourist",
+      "watchfaceLive": false,
+      "watchfaceUrl": "https://play.google.com/store/apps/details?id=com.sza.tourist.watchface"
+    }
+  }
+}

@@ -20,7 +20,13 @@ internal object WearLaunchRoutes {
      */
     fun routeFor(destination: WearDestinationId): String {
         val program = appIdFor(destination)
-        return if (program != null) programRouteFor(program) else WearRoutes.HOME
+        if (program != null) {
+            return programRouteFor(program)
+        }
+        return when (destination) {
+            WearDestinationId.BATTERY_STATUS -> WearRoutes.BATTERY_STATUS
+            else -> WearRoutes.HOME
+        }
     }
 
     /**

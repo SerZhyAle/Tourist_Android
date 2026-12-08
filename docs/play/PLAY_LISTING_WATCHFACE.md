@@ -8,7 +8,7 @@ from the face itself (`watchface/src/main/res/raw/watchface.xml`, `watchface/src
 `min-sdk-watchface`) and the over-claim rules of S0012 section 2.1: only what the face draws and does in the package
 that ships is said; the face has no code, no permission and no network access; what the buttons and the clock style do
 with the Tourist app is promised only as far as this text says. Store name "Tourist Watch Face": owner decision of
-2026-11-13. Updated 2026-12-02 (TOURST-0133).
+2026-11-13. Updated 2026-12-07 (TOURST-0154).
 
 ## Title
 
@@ -32,10 +32,10 @@ Always-on
 In the always-on mode the face dims to the outline of the time and the date and one thin wave line, to spare the battery.
 
 Battery bar
-A thin bar above the time shows the charge of your watch: white, amber at 25 percent and below, red at 10 percent and below, and green with a bright contour while the watch charges.
+A thin bar above the time shows the charge of your watch: white, amber at 25 percent and below, red at 10 percent and below, and green with a bright contour while the watch charges. A matching thin bar beneath the time shows the charge of your paired phone when connected to the Tourist app on your phone.
 
 Six buttons
-Six round slots, two above the time and four along the lower arc, work as buttons. With the Tourist app on your watch, a new face starts with the watch battery, the date and your next alarm in three of them and Screen off in the top right one. Choose what each button shows in Tourist Settings on your phone - a Tourist program, a system value or a system screen, or nothing - or pick providers yourself in the watch face editor of your watch. A slot with nothing chosen draws nothing.
+Six round slots, two above the time and four along the lower arc, work as buttons. With the Tourist app on your watch, a new face starts with the battery slot, the date and your next alarm in three of them and Screen off in the top right one. When assigned to Battery, the slot shows your watch and paired phone battery percentages stacked (or -- when phone data is unavailable) and opens the battery runtime screen on tap. Choose what each button shows in Tourist Settings on your phone - a Tourist program, a system value or a system screen, or nothing - or pick providers yourself in the watch face editor of your watch. A slot with nothing chosen draws nothing.
 
 Clock style
 In Tourist Settings on your phone choose the typeface of the time from 20 fonts, show the seconds and set the color family of the waves. The Tourist app on your watch repeats the wave colors behind its own screens.

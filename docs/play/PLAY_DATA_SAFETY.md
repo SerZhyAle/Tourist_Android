@@ -178,6 +178,15 @@ Console record (2026-11-19, S0054 pass 14, on the owner's order "произве�
 - **Location permissions:** still absent from App content (Need attention empty, 11 Actioned, none of them location) and Policy
   status reads "No issues found"; the 722-character text above stays ready, deadline `2027-01-27`.
 
+Console record (2026-12-05, S0054, entered in the owner's Chrome on the owner's go of the same day):
+- **Location permissions:** surfaced in Need attention (`ACCESS_FINE_LOCATION`; the console shows the compliance deadline as
+  Jan 28, 2027). Use case ticked: `Live tracking` alone (Play Help answer 17033915: continuous real-time monitoring and display
+  of location). Precise location reason: the 722-character text above, field value SHA-256 prefix `921e2d06268ce527`, equal to
+  the block above. Saved; App content then read "You're all caught up". Nothing was sent for review: the "Go to Publishing
+  overview?" dialog was answered "Not now", and the change sits under "Changes not yet submitted for review".
+- **Review state:** the Publishing overview of both apps still lists the production batch of 2026-12-02 under "Changes in
+  review" (managed publishing on).
+
 ### `com.sza.tourist.watchface` (app 4973503680609248842, "Tourist Watch Face")
 
 Every App content item saved ("You're all caught up"): privacy policy as above; Sign in details No; ads No; advertising

@@ -49,4 +49,7 @@ object WearRoutes {
      * About moved inside the Settings subtree as `SettingsRoutes.ABOUT`.
      */
     const val SETTINGS = "settings"
+
+    /** S5265: watch and paired phone battery runtime screen, opened from the face Battery slot. */
+    const val BATTERY_STATUS = "battery_status"
 }

@@ -39,10 +39,14 @@ class WearLaunchRoutesTest {
     }
 
     @Test
-    fun `the home destination lands on the start route and belongs to no program`() {
+    fun `the home and battery status destinations resolve without a program`() {
         assertNull(appIdFor(WearDestinationId.HOME))
         assertEquals(WearRoutes.HOME, WearLaunchRoutes.routeFor(WearDestinationId.HOME))
         assertNull(WearLaunchRoutes.appIdForRoute(WearRoutes.HOME))
+
+        assertNull(appIdFor(WearDestinationId.BATTERY_STATUS))
+        assertEquals(WearRoutes.BATTERY_STATUS, WearLaunchRoutes.routeFor(WearDestinationId.BATTERY_STATUS))
+        assertNull(WearLaunchRoutes.appIdForRoute(WearRoutes.BATTERY_STATUS))
     }
 
     @Test

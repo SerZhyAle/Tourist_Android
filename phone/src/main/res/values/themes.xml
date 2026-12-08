@@ -376,7 +376,17 @@
         <item name="titleTextAppearance">@style/TextAppearance.Tourist.Bar.Title</item>
     </style>
 
+    <style name="ThemeOverlay.Tourist.Toolbar.Primary" parent="ThemeOverlay.Material3.ActionBar">
+        <!-- Keep vector menu icons (e.g. ic_help_outline) high-contrast on primary bars;
+             toolbar popup menus inherit the surface theme. -->
+        <item name="colorControlNormal">?attr/colorOnPrimary</item>
+        <item name="actionMenuTextColor">?attr/colorOnPrimary</item>
+        <item name="android:textColorPrimary">?attr/colorOnPrimary</item>
+        <item name="actionBarItemBackground">@drawable/toolbar_action_item_focus_selector</item>
+    </style>
+
     <style name="Widget.Tourist.Toolbar.Primary">
+        <item name="materialThemeOverlay">@style/ThemeOverlay.Tourist.Toolbar.Primary</item>
         <item name="android:background">?attr/colorPrimary</item>
         <item name="navigationIconTint">?attr/colorOnPrimary</item>
         <item name="titleTextColor">?attr/colorOnPrimary</item>
@@ -393,4 +403,11 @@
     <style name="TextAppearance.Tourist.Bar.Title" parent="TextAppearance.Material3.TitleLarge" />
 
     <style name="TextAppearance.Tourist.CompassHeading" parent="TextAppearance.Material3.DisplaySmall" />
+
+    <!-- FastMediaSorter S5141 (carried by TOURST-0148): the SOS screen's notice lines. -->
+    <style name="TextAppearance.Tourist.HelperText" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="TextAppearance.Tourist.Dialog.Body" parent="TextAppearance.Material3.BodyMedium" />
 </resources>

@@ -24,6 +24,7 @@ import com.sza.tourist.wear.domain.capability.WearRestrictedCapabilities
 import com.sza.tourist.wear.domain.repository.WearTouristRepository
 import com.sza.tourist.wear.domain.tourist.TouristMetricType
 import com.sza.tourist.wear.domain.tourist.WearCadenceMeter
+import com.sza.tourist.wear.domain.tourist.WearCardinalPoint
 import com.sza.tourist.wear.domain.tourist.WearElevationSource
 import com.sza.tourist.wear.domain.tourist.WearPressureSample
 import com.sza.tourist.wear.domain.tourist.WearSolarCalculator
@@ -57,9 +58,6 @@ private const val MILLIS_PER_SECOND = 1_000.0
 private const val ROTATION_MATRIX_SIZE = 9
 private const val ORIENTATION_ANGLES_SIZE = 3
 private const val FULL_ROTATION_DEGREES = 360.0
-private const val CARDINAL_OFFSET_DEGREES = 22.5f
-private const val CARDINAL_SECTOR_DEGREES = 45f
-private const val CARDINAL_SECTORS_COUNT = 8
 private const val TEMPERATURE_TOKEN = "temperature"
 // Plausible skin/ambient temperature bounds in °C: rejects unconfigured emulator sentinels (-1e30) and NaN.
 private const val MIN_PLAUSIBLE_TEMPERATURE_C = -60f
@@ -173,7 +171,6 @@ class AndroidWearTouristRepository @Inject constructor(
 
     private fun initialState(sensorManager: SensorManager?): WearTouristState {
         val environment = environmentSensors.capabilities(sensorManager)
-        Timber.d("TOURST-0064: watch dashboard opened, bodySensorReadings=${capabilities.offersBodySensorReadings}")
         return withTrip(WearTouristState(), tripTracker.snapshot.value, tripTracker.slopePercent()).copy(
             focusedMetric = TouristMetricType.SPEED,
             stepCount = sessionSteps.get(),
@@ -344,7 +341,6 @@ class AndroidWearTouristRepository @Inject constructor(
     ) {
         if (!hasLocationPermission() || locationManager == null) return
         val fineGranted = hasFineLocationPermission()
-        Timber.d("TOURST-0085: watch location granted=true fine=%s", fineGranted)
         val providers = if (fineGranted) {
             listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER)
         } else {
@@ -401,7 +397,7 @@ class AndroidWearTouristRepository @Inject constructor(
                         SensorManager.getOrientation(rotationMatrix, orientationAngles)
                         val degrees = (Math.toDegrees(orientationAngles[0].toDouble()) + FULL_ROTATION_DEGREES) %
                             FULL_ROTATION_DEGREES
-                        val cardinal = degreeToCardinal(degrees.toFloat())
+                        val cardinal = WearCardinalPoint.fromDegrees(degrees.toFloat())
                         updateAndEmit {
                             it.copy(
                                 azimuthDegrees = degrees.toFloat(),
@@ -545,12 +541,5 @@ class AndroidWearTouristRepository @Inject constructor(
             context,
             heartRatePermission(),
         ) == PackageManager.PERMISSION_GRANTED
-    }
-
-    private fun degreeToCardinal(degrees: Float): String {
-        val directions = arrayOf("N", "NE", "E", "SE", "S", "SW", "W", "NW")
-        val index = ((degrees + CARDINAL_OFFSET_DEGREES) / CARDINAL_SECTOR_DEGREES)
-            .toInt() % CARDINAL_SECTORS_COUNT
-        return directions[index]
     }
 }

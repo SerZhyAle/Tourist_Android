@@ -22,6 +22,9 @@ enum class WearDestinationId {
     /** S2825: the watch stopwatch, addressable as a shortcut like every program above. */
     STOPWATCH,
 
+    /** S5265: watch and paired phone battery drain and remaining-time screen. */
+    BATTERY_STATUS,
+
     /**
      * S2511: the app's own home screen, the program list.
      *

@@ -28,13 +28,10 @@ class WearFaceSlotContentResolverTest {
     @Test
     fun `system ids map to their value, tap action and handler need`() {
         assertEquals(
-            WearFaceSlotPlan.System(R.drawable.ic_complication_battery, WearFaceSystemItem.BATTERY, null, false),
+            WearFaceSlotPlan.Battery(R.drawable.ic_complication_battery),
             plan("sys:BATTERY")
         )
-        assertEquals(
-            WearFaceSlotPlan.System(R.drawable.ic_complication_date, WearFaceSystemItem.DATE, null, false),
-            plan("sys:DATE")
-        )
+        assertEquals(WearFaceSlotPlan.Date, plan("sys:DATE"))
         assertEquals(
             WearFaceSlotPlan.System(
                 R.drawable.ic_complication_alarm,

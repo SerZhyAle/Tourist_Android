@@ -43,6 +43,9 @@
     <dimen name="settings_switch_margin_end">10dp</dimen>
     <dimen name="settings_help_icon_size">@dimen/icon_tier_24</dimen>
     <dimen name="settings_help_icon_margin">4dp</dimen>
+    <!-- S5185: a 48dp help target around the 24dp glyph - inner padding, and the outset that keeps the glyph in place. -->
+    <dimen name="settings_help_target_inset">12dp</dimen>
+    <dimen name="settings_help_target_outset">-12dp</dimen>
     <dimen name="collapsible_section_title_text_size">16sp</dimen>
     <dimen name="settings_padding_vertical">12dp</dimen>
     <dimen name="tourist_card_corner_radius">16dp</dimen>

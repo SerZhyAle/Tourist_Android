@@ -57,6 +57,7 @@ class ResolveWearLaunchAddressUseCase @Inject constructor(
 
         // The store-safe surface: no permission, no user content, no device data.
         WearDestinationId.STOPWATCH,
+        WearDestinationId.BATTERY_STATUS,
         WearDestinationId.HOME -> true
     }
 }

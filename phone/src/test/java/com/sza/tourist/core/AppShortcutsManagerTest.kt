@@ -17,32 +17,59 @@ class AppShortcutsManagerTest {
     }
 
     @Test
-    fun `journal order wins and fallback only fills the remaining places`() {
-        val ranked = DynamicShortcutBudget.rankWithinBudget(
-            journal = listOf("route_sos", "route_water_flashlight"),
-            fallback = listOf("route_front_flashlight", "route_stopwatch"),
+    fun `leading entries keep their places ahead of every recent`() {
+        val ranked = DynamicShortcutBudget.rankByRecency(
+            leading = listOf("route_sos"),
+            recents = listOf("route_counter" to 10L, "route_stopwatch" to 30L),
             slots = 3,
-        ) { it }
-
-        assertEquals(listOf("route_sos", "route_water_flashlight", "route_front_flashlight"), ranked)
-    }
-
-    @Test
-    fun `a shortcut present in both sources is published once at its primary rank`() {
-        val ranked = DynamicShortcutBudget.rankWithinBudget(
-            journal = listOf("route_sos", "route_stopwatch"),
-            fallback = listOf("route_sos", "route_counter"),
-            slots = 5,
         ) { it }
 
         assertEquals(listOf("route_sos", "route_stopwatch", "route_counter"), ranked)
     }
 
     @Test
+    fun `an object offered by two sources is published once at its latest time`() {
+        val ranked = DynamicShortcutBudget.rankByRecency(
+            leading = emptyList(),
+            recents = listOf("route_stopwatch" to 5L, "route_counter" to 20L, "route_stopwatch" to 40L),
+            slots = 5,
+        ) { it }
+
+        assertEquals(listOf("route_stopwatch", "route_counter"), ranked)
+    }
+
+    @Test
+    fun `no kind holds a quota - newer entries of one kind push out an older one of another`() {
+        val ranked = DynamicShortcutBudget.rankByRecency(
+            leading = emptyList(),
+            recents = listOf(
+                "resource_1" to 1L,
+                "recent_stream_a" to 4L,
+                "recent_stream_b" to 3L,
+                "recent_stream_c" to 2L,
+            ),
+            slots = 3,
+        ) { it }
+
+        assertEquals(listOf("recent_stream_a", "recent_stream_b", "recent_stream_c"), ranked)
+    }
+
+    @Test
+    fun `a recent already leading is not published twice`() {
+        val ranked = DynamicShortcutBudget.rankByRecency(
+            leading = listOf("route_sos"),
+            recents = listOf("route_sos" to 99L, "route_counter" to 1L),
+            slots = 5,
+        ) { it }
+
+        assertEquals(listOf("route_sos", "route_counter"), ranked)
+    }
+
+    @Test
     fun `nothing beyond the budget is built`() {
-        val ranked = DynamicShortcutBudget.rankWithinBudget(
-            journal = listOf("a", "b", "c"),
-            fallback = listOf("d"),
+        val ranked = DynamicShortcutBudget.rankByRecency(
+            leading = listOf("a"),
+            recents = listOf("b" to 1L),
             slots = 0,
         ) { it }
 

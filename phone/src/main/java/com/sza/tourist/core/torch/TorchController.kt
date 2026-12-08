@@ -18,9 +18,10 @@ import javax.inject.Singleton
 @Singleton
 class TorchController @Inject constructor() {
 
-    // Best-effort torch state. The camera framework has no torch-state getter, and a TorchCallback would
-    // be an unbalanced process-lifetime listener, so a toggle tracks state locally. An external torch
-    // change can desync this by one tap, which self-corrects on the next toggle.
+    // The camera framework has no torch-state getter, so this mirrors the state the camera reported:
+    // setTorch writes it after a successful call, reportTorchState after a change made elsewhere. The
+    // callback that feeds reportTorchState lives in FlashlightShortcutNotifier and is balanced to the
+    // entry being shown - a process-lifetime listener here would outlive every subscriber.
     @Volatile
     private var torchEnabled = false
 
@@ -33,8 +34,8 @@ class TorchController @Inject constructor() {
 
     /**
      * The shade shortcut renders "lit" or "dark" and this is the only place that knows which.
-     * Read-only on purpose - the state is still written by [setTorch] alone, and a subscriber that
-     * needs it to be authoritative registers its own torch callback for as long as it is showing.
+     * Read-only on purpose - the state is written by [setTorch] and [reportTorchState] only, and a
+     * subscriber that needs it to be authoritative registers its own torch callback while it is showing.
      */
     val isTorchOn: Boolean get() = torchEnabled
 
@@ -69,6 +70,20 @@ class TorchController @Inject constructor() {
                 if (it.isCameraGone()) flashCameraId = null
             }.getOrDefault(false)
         }
+    }
+
+    /**
+     * S5171: a torch change made outside this controller (quick settings, another app) must reach the state
+     * the next toggle starts from, or the first tap re-requests the state the torch is already in.
+     */
+    fun reportTorchState(enabled: Boolean) {
+        torchEnabled = enabled
+    }
+
+    /** S5141: whether a flash unit exists at all, readable before any torch call is made. */
+    fun hasFlashUnit(context: Context): Boolean {
+        val cameraManager = context.getSystemService(Context.CAMERA_SERVICE) as? CameraManager
+        return cameraManager?.let(::resolveFlashCameraId) != null
     }
 
     private fun resolveFlashCameraId(manager: CameraManager): String? =

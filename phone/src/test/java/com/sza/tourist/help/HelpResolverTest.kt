@@ -54,7 +54,7 @@ class HelpResolverTest {
 
     @Test
     fun `an element with its own entry sends the key to that entry`() {
-        val target = HelpResolver.resolveHost(map, "com.sza.tourist.ui.sos.SosActivity", focusedViewEntry = "btnSosStop")
+        val target = HelpResolver.resolveHost(map, "com.sza.tourist.ui.sos.SosActivity", focusedViewEntry = "btnSosStartStop")
         assertEquals(HelpTarget("sos", "sos", "e-stop"), target)
         // A focused view without an entry of its own goes to the top of the page.
         assertEquals(

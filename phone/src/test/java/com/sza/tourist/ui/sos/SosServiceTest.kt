@@ -26,8 +26,10 @@ class SosServiceTest {
         val service = controller.get()
         val sound: SosSoundGenerator = mockk(relaxed = true)
         val torch: SosTorchManager = mockk(relaxed = true)
+        val clock: SosSignalClock = mockk(relaxed = true)
         service.soundGenerator = sound
         service.torchManager = torch
+        service.signalClock = clock
 
         // ALL engages both sound and light.
         service.onStartCommand(
@@ -76,5 +78,7 @@ class SosServiceTest {
         assertNull(SosService.active.value)
         verify(exactly = 2) { sound.stop(service) }
         verify(exactly = 2) { torch.stop(service) }
+        // The next signal starts its own cycle (S5141): destroy resets the shared clock exactly once.
+        verify(exactly = 1) { clock.reset() }
     }
 }

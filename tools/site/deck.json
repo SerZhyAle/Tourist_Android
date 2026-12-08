@@ -1,5 +1,5 @@
 {
-  "$comment": "Copy deck of the product site (S0026 W1, TOURST-0142). The only source of the landing, guide and support pages in all 13 portfolio locales (en, ar, bn, de, es, fr, hi, it, pt, ru, uk, ur, zh-Hans); tools/site/build-site.ps1 renders them and tools/site/check-site.ps1 holds the result. Values are HTML fragments except where a key says text. Placeholders: {{home}} {{guide}} {{support}} {{privacy}} (relative to the page, in its locale), {{repo}} {{issues}} {{hub}} {{github}} {{mail}} (absolute), {{minPhone}} {{minWear}} {{minFace}} (read from gradle/libs.versions.toml). Every text is a present-tense shipped fact (canon invariant 17); the over-claim lines of S0012 section 2.1 bind it.",
+  "$comment": "Copy deck of the product site (S0026 W1, TOURST-0142, TOURST-0153). The only source of the landing, guide, support, trust and changelog pages in all 13 portfolio locales (en, ar, bn, de, es, fr, hi, it, pt, ru, uk, ur, zh-Hans); tools/site/build-site.ps1 renders them from this deck, tools/site/release-manifest.json and CHANGELOG.md, and tools/site/check-site.ps1 holds the result. Values are HTML fragments except where a key says text. Placeholders: {{home}} {{guide}} {{support}} {{privacy}} {{trust}} {{changelog}} {{help}} (relative to the page, in its locale), {{repo}} {{issues}} {{hub}} {{github}} {{mail}} {{releasesLatest}} {{releaseVersion}} {{releaseDate}} {{phoneApkName}} {{wearApkName}}, {{minPhone}} {{minWear}} {{minFace}}. Every text is a present-tense shipped fact (canon invariant 17); the over-claim lines of S0012 section 2.1 bind it.",
   "site": {
     "base": "https://serzhyale.github.io/Tourist_Android/",
     "repo": "https://github.com/SerZhyAle/Tourist_Android",
@@ -10,7 +10,8 @@
     "author": "Serhii Zhyhunenko",
     "year": "2026",
     "brand": "Tourist",
-    "storeName": "Tourist: Hiking Kit"
+    "storeName": "Tourist: Hiking Kit",
+    "releasesLatest": "https://github.com/SerZhyAle/Tourist_Android/releases/latest"
   },
   "pages": [
     {
@@ -63,6 +64,40 @@
       "pt": "pt/support.html",
       "ur": "ur/support.html",
       "zh-Hans": "zh-Hans/support.html"
+    },
+    {
+      "id": "trust",
+      "generated": true,
+      "en": "trust.html",
+      "ar": "ar/trust.html",
+      "bn": "bn/trust.html",
+      "de": "de/trust.html",
+      "es": "es/trust.html",
+      "fr": "fr/trust.html",
+      "hi": "hi/trust.html",
+      "it": "it/trust.html",
+      "pt": "pt/trust.html",
+      "ru": "ru/trust.html",
+      "uk": "uk/trust.html",
+      "ur": "ur/trust.html",
+      "zh-Hans": "zh-Hans/trust.html"
+    },
+    {
+      "id": "changelog",
+      "generated": true,
+      "en": "whats-new.html",
+      "ar": "ar/whats-new.html",
+      "bn": "bn/whats-new.html",
+      "de": "de/whats-new.html",
+      "es": "es/whats-new.html",
+      "fr": "fr/whats-new.html",
+      "hi": "hi/whats-new.html",
+      "it": "it/whats-new.html",
+      "pt": "pt/whats-new.html",
+      "ru": "ru/whats-new.html",
+      "uk": "uk/whats-new.html",
+      "ur": "ur/whats-new.html",
+      "zh-Hans": "zh-Hans/whats-new.html"
     },
     {
       "id": "privacy",
@@ -217,6 +252,25 @@
       }
     },
     {
+      "tool": "StreamsPlayer",
+      "url": "https://serzhyale.github.io/StreamsPlayer_Android/",
+      "type": {
+        "en": "Android and Wear OS stream player",
+        "ru": "Проигрыватель потоков для Android и Wear OS",
+        "uk": "Програвач потоків для Android і Wear OS",
+        "ar": "مشغل البث لنظام Android وWear OS",
+        "bn": "Android ও Wear OS স্ট্রিম প্লেয়ার",
+        "de": "Stream-Player für Android und Wear OS",
+        "es": "Reproductor de streams para Android y Wear OS",
+        "fr": "Lecteur de flux pour Android et Wear OS",
+        "hi": "Android और Wear OS स्ट्रीम प्लेयर",
+        "it": "Lettore di flussi per Android e Wear OS",
+        "pt": "Reprodutor de streams para Android e Wear OS",
+        "ur": "Android اور Wear OS اسٹریم پلیئر",
+        "zh-Hans": "Android 与 Wear OS 流媒体播放器"
+      }
+    },
+    {
       "tool": "OneClickRunner",
       "url": "https://serzhyale.github.io/OneClickRunner/",
       "type": {
@@ -274,6 +328,25 @@
       }
     },
     {
+      "tool": "Filler",
+      "url": "https://serzhyale.github.io/Filler_Android/",
+      "type": {
+        "en": "Android and Wear OS storage filler",
+        "ru": "Заполнитель хранилища для Android и Wear OS",
+        "uk": "Заповнювач сховища для Android і Wear OS",
+        "ar": "أداة ملء التخزين لـ Android وWear OS",
+        "bn": "Android ও Wear OS স্টোরেজ ফিলার",
+        "de": "Speicherfüller für Android und Wear OS",
+        "es": "Rellenador de almacenamiento para Android y Wear OS",
+        "fr": "Remplisseur de stockage Android et Wear OS",
+        "hi": "Android और Wear OS स्टोरेज फिलर",
+        "it": "Riempitore di archiviazione Android e Wear OS",
+        "pt": "Preenchedor de armazenamento Android e Wear OS",
+        "ur": "Android اور Wear OS اسٹوریج فلر",
+        "zh-Hans": "Android 与 Wear OS 存储填充工具"
+      }
+    },
+    {
       "tool": "SZA (hub)",
       "url": "https://sza.od.ua",
       "type": {
@@ -314,7 +387,26 @@
         "contents": "On this page",
         "apiFmt": "Android {0} (API level {1})",
         "moreTools": "More tools by SZA",
-        "shotsLabel": "Captures of the phone and the watch"
+        "shotsLabel": "Captures of the phone and the watch",
+        "changelog": "What's new",
+        "trust": "Install trust",
+        "downloadPhone": "Download Phone APK",
+        "downloadWear": "Download Wear OS APK",
+        "allReleases": "GitHub Releases",
+        "googlePlay": "Google Play",
+        "installTrustCta": "Install guide & trust",
+        "releaseVersion": "Version",
+        "releaseDate": "Released",
+        "phoneApk": "Phone APK",
+        "wearApk": "Wear OS APK",
+        "sizeMbFmt": "{0} MB",
+        "sha256Label": "SHA-256",
+        "changelogAdded": "Added",
+        "changelogChanged": "Changed",
+        "changelogFixed": "Fixed",
+        "changelogRemoved": "Removed",
+        "changelogViewRelease": "Release on GitHub",
+        "changelogEnNote": "Each entry comes from the repository changelog, one dated section per release."
       },
       "landing": {
         "title": "Tourist: Hiking Kit for Android and Wear OS",
@@ -377,7 +469,7 @@
           }
         ],
         "getTitle": "Get it",
-        "getText": "Tourist is open source under the MIT licence. The source of the phone app, the Wear OS app and the watch face is public.",
+        "getText": "Install Tourist from the signed sideload APKs on GitHub Releases (with SHA-256 checksums) or read the MIT-licensed source code. Phone and watch apps must come from the same channel to pair.",
         "sourceLabel": "Source code",
         "guidesLabel": "Guides",
         "stepsTitle": "Your first minute",
@@ -420,7 +512,7 @@
           }
         ],
         "guidesTitle": "Guides",
-        "guidesText": "<p>The <a href=\"{{guide}}\">guide</a> takes the tools one task at a time. <a href=\"{{support}}\">Support</a> says where to ask and what to include. The <a href=\"{{privacy}}\">privacy policy</a> lists what the apps read, store and send. Help is also built into every screen of the phone app and works offline, and the same <a href=\"{{help}}\">help pages</a> are on this site.</p>",
+        "guidesText": "<p>The <a href=\"{{guide}}\">guide</a> takes the tools one task at a time. <a href=\"{{changelog}}\">What's new</a> lists every release, and the <a href=\"{{trust}}\">install trust guide</a> explains Android sideload prompts. <a href=\"{{support}}\">Support</a> says where to ask and what to include. The <a href=\"{{privacy}}\">privacy policy</a> lists what the apps read, store and send. Help is also built into every screen of the phone app and works offline, and the same <a href=\"{{help}}\">help pages</a> are on this site.</p>",
         "detailsTitle": "Details and honest caveats",
         "details": [
           {
@@ -678,6 +770,91 @@
             "x": "What the apps read, store and send is in the <a href=\"{{privacy}}\">privacy policy</a>. The code is in the <a rel=\"noopener\" href=\"{{repo}}\">repository</a>."
           }
         ]
+      },
+      "trust": {
+        "title": "Install trust & sideloading - Tourist",
+        "description": "What Android prompts appear when installing Tourist APKs outside Google Play, why they appear, exact taps, and what the app never does.",
+        "h1": "Installing Tourist outside Google Play",
+        "lead": "Installing the signed APK from GitHub Releases triggers standard Android security prompts. Here is what they say, why they appear, what to tap and what Tourist never does.",
+        "blocks": [
+          {
+            "t": "h2",
+            "id": "what",
+            "x": "What the warning is"
+          },
+          {
+            "t": "p",
+            "x": "When you open a downloaded APK on Android, the system or Play Protect may show one or both of these dialogs:"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "\"For your security, your phone currently isn't allowed to install unknown apps from this source\" (or \"Install unknown apps\").",
+              "\"Unrecognized app\" or \"Blocked by Play Protect\" when scanning an independent APK."
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "why",
+            "x": "Why it appears"
+          },
+          {
+            "t": "p",
+            "x": "Tourist distributes signed <code>noLegal</code> APKs on GitHub Releases as an open-source release outside Google Play."
+          },
+          {
+            "t": "ul",
+            "x": [
+              "Android disables APK installs from web browsers and file managers by default until you allow that app for one install.",
+              "Play Protect warns on standalone APKs from independent developers while install reputation accrues over time; the warning does not mean the package is broken.",
+              "Every release APK on GitHub is signed with Tourist's own release certificate (SHA-256 <code>3D:95:92:5B:0B:58:C5:CE:D4:5B:84:33:D8:BC:18:8A:84:D5:54:30:E4:74:CE:88:22:20:30:7F:22:77:B3:7A</code>) and ships with a <code>.sha256</code> file. Phone and watch packages must come from the same channel to pair."
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "steps",
+            "x": "What to tap"
+          },
+          {
+            "t": "ol",
+            "x": [
+              "On the unknown-apps prompt, tap <b>Settings</b>, switch on <b>Allow from this source</b> for the browser or file manager you opened the APK from, go back and tap <b>Install</b>. Switch that toggle back off afterwards.",
+              "If Play Protect asks to confirm an unrecognized app, tap <b>More details</b> and then <b>Install anyway</b> for this single APK, leaving Play Protect enabled.",
+              "Before installing, you can compare the downloaded file's SHA-256 hash against its <code>.sha256</code> file on <a rel=\"noopener\" href=\"{{releasesLatest}}\">GitHub Releases</a>.",
+              "To install on a Wear OS watch, switch on ADB debugging temporarily on the watch, run <code>adb install {{wearApkName}}</code> from a computer, and switch ADB debugging off again."
+            ]
+          },
+          {
+            "t": "note",
+            "tag": "The point",
+            "x": "Tourist never asks for root access, device-administrator rights or accessibility services; every runtime permission uses Android's standard prompt and can be revoked in system settings. Never switch off Play Protect or device protection."
+          },
+          {
+            "t": "h2",
+            "id": "never",
+            "x": "What the app never does"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "The developer receives none of your data: no account, no analytics, no crash reporting and no advertising SDK.",
+              "Location is never read in the background; it is read only while a Tourist screen is open, and the only automatic network request is the optional weather lookup to Open-Meteo.",
+              "The camera permission only switches the flash LED on and off; Tourist never takes photos, video or audio recordings.",
+              "SOS sends no SMS and makes no phone call; it only sounds, flashes and reaches your own paired watch.",
+              "Tourist never reads your contacts, messages, photos or the data of other apps."
+            ]
+          },
+          {
+            "t": "p",
+            "x": "See the <a href=\"{{privacy}}\">privacy policy</a> for every permission and <a href=\"{{support}}\">Support</a> if you need help."
+          }
+        ]
+      },
+      "changelog": {
+        "title": "What's new - Tourist",
+        "description": "Dated release notes for Tourist for Android, Wear OS and Watch Face, rendered from the repository changelog.",
+        "h1": "What's new in Tourist",
+        "lead": "Dated changes per release, rendered from CHANGELOG.md. Install packages live on <a rel=\"noopener\" href=\"{{releasesLatest}}\">GitHub Releases</a>."
       }
     },
     "ru": {
@@ -700,7 +877,26 @@
         "contents": "На этой странице",
         "apiFmt": "Android {0} (уровень API {1})",
         "moreTools": "Другие инструменты SZA",
-        "shotsLabel": "Снимки экрана телефона и часов"
+        "shotsLabel": "Снимки экрана телефона и часов",
+        "changelog": "Что нового",
+        "trust": "Установка APK",
+        "downloadPhone": "Скачать APK для телефона",
+        "downloadWear": "Скачать APK для Wear OS",
+        "allReleases": "Релизы на GitHub",
+        "googlePlay": "Google Play",
+        "installTrustCta": "Инструкция по установке APK",
+        "releaseVersion": "Версия",
+        "releaseDate": "Дата выпуска",
+        "phoneApk": "APK для телефона",
+        "wearApk": "APK для Wear OS",
+        "sizeMbFmt": "{0} МБ",
+        "sha256Label": "SHA-256",
+        "changelogAdded": "Добавлено",
+        "changelogChanged": "Изменено",
+        "changelogFixed": "Исправлено",
+        "changelogRemoved": "Удалено",
+        "changelogViewRelease": "Релиз на GitHub",
+        "changelogEnNote": "Записи ниже публикуются напрямую из файла CHANGELOG.md репозитория (на английском языке), по одному датированному разделу на выпуск."
       },
       "landing": {
         "title": "Tourist: набор для похода на Android и Wear OS",
@@ -763,7 +959,7 @@
           }
         ],
         "getTitle": "Получить",
-        "getText": "Tourist - программа с открытым исходным кодом под лицензией MIT. Исходный код приложения для телефона, приложения для Wear OS и циферблата открыт.",
+        "getText": "Установите Tourist из подписанных APK в релизах на GitHub (с контрольными суммами SHA-256) или изучите открытый исходный код под лицензией MIT. Для сопряжения телефон и часы должны быть из одного канала.",
         "sourceLabel": "Исходный код",
         "guidesLabel": "Руководства",
         "stepsTitle": "Ваша первая минута",
@@ -806,7 +1002,7 @@
           }
         ],
         "guidesTitle": "Руководства",
-        "guidesText": "<p><a href=\"{{guide}}\">Руководство</a> разбирает инструменты по одной задаче. <a href=\"{{support}}\">Поддержка</a> говорит, куда обратиться и что указать. <a href=\"{{privacy}}\">Политика конфиденциальности</a> перечисляет, что приложения читают, хранят и отправляют. Справка также встроена в каждый экран приложения для телефона и работает без сети, а те же <a href=\"{{help}}\">страницы справки</a> есть на этом сайте.</p>",
+        "guidesText": "<p><a href=\"{{guide}}\">Руководство</a> разбирает инструменты по одной задаче. На странице <a href=\"{{changelog}}\">Что нового</a> собраны заметки о выпусках, а руководство по <a href=\"{{trust}}\">установке APK</a> объясняет системные запросы Android. <a href=\"{{support}}\">Поддержка</a> говорит, куда обратиться и что указать. <a href=\"{{privacy}}\">Политика конфиденциальности</a> перечисляет, что приложения читают, хранят и отправляют. Справка также встроена в каждый экран приложения для телефона и работает без сети, а те же <a href=\"{{help}}\">страницы справки</a> есть на этом сайте.</p>",
         "detailsTitle": "Подробности и честные оговорки",
         "details": [
           {
@@ -1064,6 +1260,91 @@
             "x": "Что приложения читают, хранят и отправляют, описано в <a href=\"{{privacy}}\">политике конфиденциальности</a>. Код - в <a rel=\"noopener\" href=\"{{repo}}\">репозитории</a>."
           }
         ]
+      },
+      "trust": {
+        "title": "Установка APK и безопасность - Tourist",
+        "description": "Какие предупреждения Android появляются при установке APK Tourist вне Google Play, почему они возникают, что нажимать и чего приложение не делает.",
+        "h1": "Установка Tourist вне Google Play",
+        "lead": "При установке подписанного APK из релизов GitHub Android показывает стандартные системные запросы. Ниже указано, что они означают, что нажать и чего Tourist никогда не делает.",
+        "blocks": [
+          {
+            "t": "h2",
+            "id": "what",
+            "x": "Какое предупреждение появляется"
+          },
+          {
+            "t": "p",
+            "x": "При открытии скачанного APK на Android система или Play Защита могут показать один или оба диалога:"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "\"В целях безопасности вашему телефону запрещена установка неизвестных приложений из этого источника\" (\"Установка неизвестных приложений\").",
+              "\"Неизвестное приложение\" или \"Заблокировано Play Защитой\" при проверке отдельного APK."
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "why",
+            "x": "Почему оно появляется"
+          },
+          {
+            "t": "p",
+            "x": "Tourist распространяет подписанные APK варианта <code>noLegal</code> в релизах GitHub как независимый открытый выпуск вне Google Play."
+          },
+          {
+            "t": "ul",
+            "x": [
+              "Android по умолчанию запрещает браузерам и файловым менеджерам устанавливать APK, пока вы явно не разрешите это на время установки.",
+              "Play Защита предупреждает о standalone-APK от независимых разработчиков, пока репутация выпуска накапливается со временем; это штатная проверка, а не ошибка файла.",
+              "Каждый APK в релизах GitHub подписан собственным сертификатом выпуска Tourist (SHA-256 <code>3D:95:92:5B:0B:58:C5:CE:D4:5B:84:33:D8:BC:18:8A:84:D5:54:30:E4:74:CE:88:22:20:30:7F:22:77:B3:7A</code>) и сопровождается файлом <code>.sha256</code>. Для сопряжения телефон и часы должны быть из одного канала."
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "steps",
+            "x": "Что нажимать"
+          },
+          {
+            "t": "ol",
+            "x": [
+              "В запросе о неизвестных приложениях нажмите <b>Настройки</b>, включите <b>Разрешить установку из этого источника</b> для браузера или файлового менеджера, вернитесь назад и нажмите <b>Установить</b>. После установки отключите этот переключатель обратно.",
+              "Если Play Защита просит подтвердить установку, нажмите <b>Подробнее</b>, затем <b>Всё равно установить</b> только для этого файла, не отключая саму Play Защиту.",
+              "Перед установкой можно сверить хэш SHA-256 скачанного APK с файлом <code>.sha256</code> в <a rel=\"noopener\" href=\"{{releasesLatest}}\">релизах GitHub</a>.",
+              "Для установки на часы Wear OS временно включите отладку по ADB на часах, выполните <code>adb install {{wearApkName}}</code> с компьютера и затем отключите отладку."
+            ]
+          },
+          {
+            "t": "note",
+            "tag": "Важно",
+            "x": "Tourist никогда не запрашивает root-права, права администратора устройства или службы специальных возможностей; все разрешения запрашиваются стандартным окном Android и отзываются в настройках. Никогда не отключайте Play Защиту."
+          },
+          {
+            "t": "h2",
+            "id": "never",
+            "x": "Чего приложение никогда не делает"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "Разработчик не получает никаких ваших данных: нет учётных записей, аналитики, отчётов о сбоях и рекламных SDK.",
+              "Геопозиция никогда не считывается в фоне - только пока открыт экран Tourist; единственный сетевой запрос уходит в Open-Meteo за прогнозом погоды.",
+              "Разрешение камеры нужно только для включения фонарика вспышки; Tourist не снимает фото, видео и звук.",
+              "SOS не отправляет SMS и не совершает звонков: сигнал только звучит, мигает и передаётся на сопряжённые часы.",
+              "Tourist не читает контакты, сообщения, фотографии и данные других приложений."
+            ]
+          },
+          {
+            "t": "p",
+            "x": "Полный перечень разрешений - в <a href=\"{{privacy}}\">политике конфиденциальности</a>, а вопросы можно задать в <a href=\"{{support}}\">поддержке</a>."
+          }
+        ]
+      },
+      "changelog": {
+        "title": "Что нового - Tourist",
+        "description": "Датированные заметки о выпусках Tourist для Android, Wear OS и циферблата из файла CHANGELOG.md репозитория.",
+        "h1": "Что нового в Tourist",
+        "lead": "Изменения по датам и версиям из CHANGELOG.md. Пакеты для установки доступны в <a rel=\"noopener\" href=\"{{releasesLatest}}\">релизах GitHub</a>."
       }
     },
     "uk": {
@@ -1086,7 +1367,26 @@
         "contents": "На цій сторінці",
         "apiFmt": "Android {0} (рівень API {1})",
         "moreTools": "Інші інструменти SZA",
-        "shotsLabel": "Знімки екрана телефона й годинника"
+        "shotsLabel": "Знімки екрана телефона й годинника",
+        "changelog": "Що нового",
+        "trust": "Встановлення APK",
+        "downloadPhone": "Завантажити APK для телефона",
+        "downloadWear": "Завантажити APK для Wear OS",
+        "allReleases": "Релізи на GitHub",
+        "googlePlay": "Google Play",
+        "installTrustCta": "Інструкція зі встановлення APK",
+        "releaseVersion": "Версія",
+        "releaseDate": "Дата випуску",
+        "phoneApk": "APK для телефона",
+        "wearApk": "APK для Wear OS",
+        "sizeMbFmt": "{0} МБ",
+        "sha256Label": "SHA-256",
+        "changelogAdded": "Додано",
+        "changelogChanged": "Змінено",
+        "changelogFixed": "Виправлено",
+        "changelogRemoved": "Вилучено",
+        "changelogViewRelease": "Реліз на GitHub",
+        "changelogEnNote": "Записи нижче публікуються напряму з файла CHANGELOG.md репозиторію (англійською мовою), по одному датованому розділу на випуск."
       },
       "landing": {
         "title": "Tourist: набір для походу на Android і Wear OS",
@@ -1149,7 +1449,7 @@
           }
         ],
         "getTitle": "Отримати",
-        "getText": "Tourist - програма з відкритим вихідним кодом за ліцензією MIT. Вихідний код застосунку для телефона, застосунку для Wear OS і циферблата відкритий.",
+        "getText": "Встановіть Tourist із підписаних APK у релізах на GitHub (із контрольними сумами SHA-256) або перегляньте відкритий вихідний код за ліцензією MIT. Для з'єднання телефон і годинник мають походити з одного каналу.",
         "sourceLabel": "Вихідний код",
         "guidesLabel": "Посібники",
         "stepsTitle": "Ваша перша хвилина",
@@ -1192,7 +1492,7 @@
           }
         ],
         "guidesTitle": "Посібники",
-        "guidesText": "<p><a href=\"{{guide}}\">Посібник</a> розбирає інструменти по одному завданню. <a href=\"{{support}}\">Підтримка</a> каже, куди звернутися й що вказати. <a href=\"{{privacy}}\">Політика конфіденційності</a> перелічує, що застосунки читають, зберігають і надсилають. Довідка також вбудована в кожен екран застосунку для телефона й працює без мережі, а ті самі <a href=\"{{help}}\">сторінки довідки</a> є на цьому сайті.</p>",
+        "guidesText": "<p><a href=\"{{guide}}\">Посібник</a> розбирає інструменти по одному завданню. На сторінці <a href=\"{{changelog}}\">Що нового</a> зібрано нотатки про випуски, а посібник зі <a href=\"{{trust}}\">встановлення APK</a> пояснює системні запити Android. <a href=\"{{support}}\">Підтримка</a> каже, куди звернутися й що вказати. <a href=\"{{privacy}}\">Політика конфіденційності</a> перелічує, що застосунки читають, зберігають і надсилають. Довідка також вбудована в кожен екран застосунку для телефона й працює без мережі, а ті самі <a href=\"{{help}}\">сторінки довідки</a> є на цьому сайті.</p>",
         "detailsTitle": "Подробиці та чесні застереження",
         "details": [
           {
@@ -1450,6 +1750,91 @@
             "x": "Що застосунки читають, зберігають і надсилають, описано в <a href=\"{{privacy}}\">політиці конфіденційності</a>. Код - у <a rel=\"noopener\" href=\"{{repo}}\">репозиторії</a>."
           }
         ]
+      },
+      "trust": {
+        "title": "Встановлення APK і безпека - Tourist",
+        "description": "Які системні запити Android з'являються під час встановлення APK Tourist поза Google Play, чому вони виникають, що натискати й чого застосунок не робить.",
+        "h1": "Встановлення Tourist поза Google Play",
+        "lead": "Під час встановлення підписаного APK з релізів GitHub Android показує стандартні запити безпеки. Нижче пояснено, що вони означають, що натискати й чого Tourist ніколи не робить.",
+        "blocks": [
+          {
+            "t": "h2",
+            "id": "what",
+            "x": "Яке попередження з'являється"
+          },
+          {
+            "t": "p",
+            "x": "Коли ви відкриваєте завантажений APK на Android, система або Play Захист можуть показати одне або обидва вікна:"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "\"З міркувань безпеки вашому телефону заборонено встановлювати невідомі додатки з цього джерела\" (\"Встановлення невідомих додатків\").",
+              "\"Невідомий додаток\" або \"Заблоковано Play Захистом\" під час перевірки окремого APK."
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "why",
+            "x": "Чому воно з'являється"
+          },
+          {
+            "t": "p",
+            "x": "Tourist поширює підписані APK варіанта <code>noLegal</code> у релізах GitHub як відкритий незалежний випуск поза Google Play."
+          },
+          {
+            "t": "ul",
+            "x": [
+              "Android типово вимикає встановлення APK з браузерів і файлових менеджерів, доки ви явно не дозволите його на час інсталяції.",
+              "Play Захист попереджає про окремі APK незалежних розробників, поки репутація файлу накопичується з часом; це звичайна перевірка, а не пошкодження пакунка.",
+              "Кожен APK у релізах GitHub підписано власним сертифікатом випуску Tourist (SHA-256 <code>3D:95:92:5B:0B:58:C5:CE:D4:5B:84:33:D8:BC:18:8A:84:D5:54:30:E4:74:CE:88:22:20:30:7F:22:77:B3:7A</code>) і доповнено файлом <code>.sha256</code>. Для сполучення телефон і годинник мають походити з одного каналу."
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "steps",
+            "x": "Що натискати"
+          },
+          {
+            "t": "ol",
+            "x": [
+              "У запиті про невідомі додатки натисніть <b>Налаштування</b>, увімкніть <b>Дозволити з цього джерела</b> для браузера чи файлового менеджера, поверніться й натисніть <b>Встановити</b>. Потім вимкніть цей дозвіл назад.",
+              "Якщо Play Захист просить підтвердження, натисніть <b>Докладніше</b>, а потім <b>Усе одно встановити</b> лише для цього файла, не вимикаючи сам Play Захист.",
+              "Перед встановленням можна звірити геш SHA-256 APK із файлом <code>.sha256</code> у <a rel=\"noopener\" href=\"{{releasesLatest}}\">релізах GitHub</a>.",
+              "Щоб встановити на годинник Wear OS, тимчасово увімкніть налагодження ADB на годиннику, виконайте <code>adb install {{wearApkName}}</code> з комп'ютера й вимкніть ADB після завершення."
+            ]
+          },
+          {
+            "t": "note",
+            "tag": "Важливо",
+            "x": "Tourist ніколи не запитує root-прав, прав адміністратора пристрою чи служб доступності; усі дозволи працюють через стандартні вікна Android і відкликаються в налаштуваннях. Ніколи не вимикайте Play Захист."
+          },
+          {
+            "t": "h2",
+            "id": "never",
+            "x": "Чого застосунок ніколи не робить"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "Розробник не отримує жодних ваших даних: немає облікових записів, аналітики, звітів про збої та рекламних SDK.",
+              "Геопозиція ніколи не зчитується у фоні - лише поки відкрито екран Tourist; єдиний мережевий запит іде до Open-Meteo по прогноз погоди.",
+              "Дозвіл камери лише вмикає та вимикає спалах ліхтарика; Tourist не робить фото, відео чи аудіозаписів.",
+              "SOS не надсилає SMS і не телефонує: сигнал лише звучить, блимає і передається на сполучений годинник.",
+              "Tourist не читає контакти, повідомлення, фотографії та дані інших застосунків."
+            ]
+          },
+          {
+            "t": "p",
+            "x": "Повний перелік дозволів наведено в <a href=\"{{privacy}}\">політиці конфіденційності</a>, а запитання приймає сторінка <a href=\"{{support}}\">підтримки</a>."
+          }
+        ]
+      },
+      "changelog": {
+        "title": "Що нового - Tourist",
+        "description": "Датовані нотатки про випуски Tourist для Android, Wear OS і циферблата з файла CHANGELOG.md репозиторію.",
+        "h1": "Що нового в Tourist",
+        "lead": "Зміни за датами й версіями з CHANGELOG.md. Пакунки для встановлення доступні в <a rel=\"noopener\" href=\"{{releasesLatest}}\">релізах GitHub</a>."
       }
     },
     "ar": {
@@ -1472,7 +1857,26 @@
         "contents": "في هذه الصفحة",
         "apiFmt": "Android {0} (مستوى API {1})",
         "moreTools": "المزيد من أدوات SZA",
-        "shotsLabel": "لقطات الهاتف والساعة"
+        "shotsLabel": "لقطات الهاتف والساعة",
+        "changelog": "ما الجديد",
+        "trust": "تثبيت APK",
+        "downloadPhone": "تنزيل APK للهاتف",
+        "downloadWear": "تنزيل APK لساعة Wear OS",
+        "allReleases": "إصدارات GitHub",
+        "googlePlay": "Google Play",
+        "installTrustCta": "دليل تثبيت APK والأمان",
+        "releaseVersion": "الإصدار",
+        "releaseDate": "تاريخ الإصدار",
+        "phoneApk": "APK للهاتف",
+        "wearApk": "APK لـ Wear OS",
+        "sizeMbFmt": "{0} MB",
+        "sha256Label": "SHA-256",
+        "changelogAdded": "المضاف",
+        "changelogChanged": "المعدل",
+        "changelogFixed": "المصلح",
+        "changelogRemoved": "المحذوف",
+        "changelogViewRelease": "الإصدار على GitHub",
+        "changelogEnNote": "تعرض السجلات أدناه مباشرة من ملف سجل التغييرات CHANGELOG.md في المستودع باللغة الإنجليزية، قسم مؤرخ لكل إصدار."
       },
       "landing": {
         "title": "Tourist: عدة رحلات لنظامي Android وWear OS",
@@ -1535,7 +1939,7 @@
           }
         ],
         "getTitle": "احصل عليه",
-        "getText": "Tourist مفتوح المصدر بموجب رخصة MIT. الكود المصدري لتطبيق الهاتف وتطبيق Wear OS وواجهة الساعة متاح للعامة.",
+        "getText": "ثبّت Tourist من حزم APK الموقعة في إصدارات GitHub (مع بصمات SHA-256) أو اطّلع على الشفرة المصدرية المفتوحة برخصة MIT. يجب أن يكون تطبيقا الهاتف والساعة من القناة نفسها ليتم الاقتران.",
         "sourceLabel": "الكود المصدري",
         "guidesLabel": "الأدلة",
         "stepsTitle": "دقيقتك الأولى",
@@ -1578,7 +1982,7 @@
           }
         ],
         "guidesTitle": "الأدلة",
-        "guidesText": "<p>يتناول <a href=\"{{guide}}\">الدليل</a> الأدوات مهمة تلو أخرى. يوضح <a href=\"{{support}}\">الدعم</a> أين تسأل وماذا ترفق. تسرد <a href=\"{{privacy}}\">سياسة الخصوصية</a> ما تقرأه التطبيقات وتخزنه وترسله. المساعدة مدمجة أيضا في كل شاشة من تطبيق الهاتف وتعمل دون إنترنت، ونفس <a href=\"{{help}}\">صفحات المساعدة</a> موجودة على هذا الموقع.</p>",
+        "guidesText": "<p>يتناول <a href=\"{{guide}}\">الدليل</a> الأدوات مهمة تلو أخرى. تعرض صفحة <a href=\"{{changelog}}\">ما الجديد</a> سجل الإصدارات، ويشرح دليل <a href=\"{{trust}}\">تثبيت APK</a> رسائل Android. يوضح <a href=\"{{support}}\">الدعم</a> أين تسأل وماذا ترفق. تسرد <a href=\"{{privacy}}\">سياسة الخصوصية</a> ما تقرأه التطبيقات وتخزنه وترسله. المساعدة مدمجة أيضا في كل شاشة من تطبيق الهاتف وتعمل دون إنترنت، ونفس <a href=\"{{help}}\">صفحات المساعدة</a> موجودة على هذا الموقع.</p>",
         "detailsTitle": "التفاصيل والملاحظات الصريحة",
         "details": [
           {
@@ -1836,6 +2240,91 @@
             "x": "ما تقرؤه التطبيقات وتخزنه وترسله موجود في <a href=\"{{privacy}}\">سياسة الخصوصية</a>. الكود موجود في <a rel=\"noopener\" href=\"{{repo}}\">المستودع</a>."
           }
         ]
+      },
+      "trust": {
+        "title": "تثبيت APK والأمان - Tourist",
+        "description": "تنبيهات Android عند تثبيت Tourist خارج Google Play وسبب ظهورها والخطوات المطلوبة وما لا يفعله التطبيق.",
+        "h1": "تثبيت Tourist خارج Google Play",
+        "lead": "تثبيت حزمة APK الموقعة من إصدارات GitHub يعرض تنبيهات أمان قياسية في Android. إليك معناها وما يجب النقر عليه وما لا يفعله Tourist أبدا.",
+        "blocks": [
+          {
+            "t": "h2",
+            "id": "what",
+            "x": "ما هو التحذير"
+          },
+          {
+            "t": "p",
+            "x": "عند فتح ملف APK منزّل على Android قد يظهر أحد التنبيهين التاليين:"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "\"For your security, your phone currently isn't allowed to install unknown apps from this source\" (لأمانك، لا يُسمح لهاتفك حاليا بتثبيت تطبيقات غير معروفة من هذا المصدر).",
+              "\"Unrecognized app\" / \"Blocked by Play Protect\" (تطبيق غير معروف / محظور بواسطة Play Protect)."
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "why",
+            "x": "لماذا يظهر"
+          },
+          {
+            "t": "p",
+            "x": "يوفّر Tourist حزم APK موقعة لإصدار <code>noLegal</code> عبر GitHub Releases خارج Google Play."
+          },
+          {
+            "t": "ul",
+            "x": [
+              "يعطّل Android تثبيت ملفات APK من المتصفح أو مدير الملفات افتراضيا حتى تمنح الإذن لذلك التطبيق.",
+              "يعرض Play Protect تحذيرا للحزم المستقلة ريثما تكتسب سمعة مع مرور الوقت، ولا يعني ذلك وجود عطل في الحزمة.",
+              "كل حزمة APK على GitHub موقعة بشهادة Tourist الخاصة (SHA-256 <code>3D:95:92:5B:0B:58:C5:CE:D4:5B:84:33:D8:BC:18:8A:84:D5:54:30:E4:74:CE:88:22:20:30:7F:22:77:B3:7A</code>) مع ملف <code>.sha256</code> للتحقق. يجب أن يكون الهاتف والساعة من القناة نفسها."
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "steps",
+            "x": "ماذا تضغط"
+          },
+          {
+            "t": "ol",
+            "x": [
+              "في نافذة التطبيقات غير المعروفة اضغط <b>Settings</b> (الإعدادات)، فعّل <b>Allow from this source</b> (السماح من هذا المصدر)، ثم ارجع واضغط <b>Install</b> (تثبيت) وأوقف الخيار بعد الانتهاء.",
+              "إذا ظهر تنبيه Play Protect فاضغط <b>More details</b> (مزيد من التفاصيل) ثم <b>Install anyway</b> (التثبيت على أي حال) لهذا الملف فقط دون تعطيل Play Protect.",
+              "يمكنك مطابقة بصمة SHA-256 للحزمة مع ملف <code>.sha256</code> في <a rel=\"noopener\" href=\"{{releasesLatest}}\">إصدارات GitHub</a>.",
+              "لتطبيق ساعة Wear OS فعّل تصحيح ADB مؤقتا على الساعة ونفّذ <code>adb install {{wearApkName}}</code> ثم أوقف التصحيح."
+            ]
+          },
+          {
+            "t": "note",
+            "tag": "مهم",
+            "x": "لا يطلب Tourist صلاحيات root أو مسؤول الجهاز أو خدمات تسهيل الاستخدام؛ جميع الأذونات قياسية ويمكن سحبها من الإعدادات. لا تعطل Play Protect أبدا."
+          },
+          {
+            "t": "h2",
+            "id": "never",
+            "x": "ما لا يفعله التطبيق أبدا"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "لا يجمع المطور أي بيانات: لا حسابات، لا تحليلات، لا تقارير أعطال ولا إعلانات.",
+              "لا يقرأ الموقع في الخلفية مطلقا، والطلب الشبكي الوحيد يتجه إلى Open-Meteo للطقس.",
+              "إذن الكاميرا يشغل الفلاش فقط؛ لا يلتقط صورا ولا فيديو ولا صوتا.",
+              "ميزة SOS لا ترسل رسائل SMS ولا تجري مكالمات، بل تصدر صوتا ووميضا وتصل لساعتك المقترنة فقط.",
+              "لا يقرأ جهات الاتصال أو الرسائل أو الصور أو بيانات التطبيقات الأخرى."
+            ]
+          },
+          {
+            "t": "p",
+            "x": "راجع <a href=\"{{privacy}}\">سياسة الخصوصية</a> وصفحة <a href=\"{{support}}\">الدعم</a> للتفاصيل."
+          }
+        ]
+      },
+      "changelog": {
+        "title": "ما الجديد - Tourist",
+        "description": "ملاحظات الإصدار المؤرخة لتطبيق Tourist لنظامي Android وWear OS وواجهة الساعة من سجل التغييرات.",
+        "h1": "ما الجديد في Tourist",
+        "lead": "سجل التغييرات المؤرخ لكل إصدار من CHANGELOG.md. حزم التثبيت متاحة في <a rel=\"noopener\" href=\"{{releasesLatest}}\">إصدارات GitHub</a>."
       }
     },
     "bn": {
@@ -1858,7 +2347,26 @@
         "contents": "এই পৃষ্ঠায়",
         "apiFmt": "Android {0} (API লেভেল {1})",
         "moreTools": "SZA-র আরও টুল",
-        "shotsLabel": "ফোন ও ঘড়ির স্ক্রিনশট"
+        "shotsLabel": "ফোন ও ঘড়ির স্ক্রিনশট",
+        "changelog": "নতুন কী",
+        "trust": "APK ইনস্টল নির্দেশিকা",
+        "downloadPhone": "ফোন APK ডাউনলোড",
+        "downloadWear": "Wear OS APK ডাউনলোড",
+        "allReleases": "GitHub রিলিজ",
+        "googlePlay": "Google Play",
+        "installTrustCta": "APK ইনস্টল ও নিরাপত্তা গাইড",
+        "releaseVersion": "সংস্করণ",
+        "releaseDate": "প্রকাশের তারিখ",
+        "phoneApk": "ফোন APK",
+        "wearApk": "Wear OS APK",
+        "sizeMbFmt": "{0} MB",
+        "sha256Label": "SHA-256",
+        "changelogAdded": "যুক্ত হয়েছে",
+        "changelogChanged": "পরিবর্তিত",
+        "changelogFixed": "সংশোধিত",
+        "changelogRemoved": "সরানো হয়েছে",
+        "changelogViewRelease": "GitHub রিলিজ",
+        "changelogEnNote": "নিচের নোটগুলো রিপোজিটরির CHANGELOG.md থেকে ইংরেজিতে প্রকাশিত হয়, প্রতিটি সংস্করণের জন্য একটি তারিখযুক্ত অংশ।"
       },
       "landing": {
         "title": "Tourist: Android ও Wear OS হাইকিং কিট",
@@ -1921,7 +2429,7 @@
           }
         ],
         "getTitle": "সংগ্রহ করুন",
-        "getText": "Tourist MIT লাইসেন্সের অধীনে ওপেন সোর্স। ফোন অ্যাপ, Wear OS অ্যাপ ও ওয়াচ ফেসের সোর্স কোড সবার জন্য উন্মুক্ত।",
+        "getText": "GitHub রিলিজ থেকে স্বাক্ষরিত APK (SHA-256 চেকসামসহ) ইনস্টল করুন বা MIT লাইসেন্সের ওপেন সোর্স কোড দেখুন। পেয়ার করার জন্য ফোন ও ঘড়ির অ্যাপ একই চ্যানেল থেকে নিতে হবে।",
         "sourceLabel": "সোর্স কোড",
         "guidesLabel": "নির্দেশিকা",
         "stepsTitle": "আপনার প্রথম মিনিট",
@@ -1964,7 +2472,7 @@
           }
         ],
         "guidesTitle": "নির্দেশিকা",
-        "guidesText": "<p><a href=\"{{guide}}\">নির্দেশিকা</a> ধাপে ধাপে প্রতিটি টুল ব্যাখ্যা করে। কোথায় জিজ্ঞাসা করবেন এবং কী যুক্ত করবেন তা <a href=\"{{support}}\">সহায়তা</a> জানায়। অ্যাপগুলো কী পড়ে, সংরক্ষণ করে ও পাঠায় তা <a href=\"{{privacy}}\">গোপনীয়তা নীতিতে</a> আছে। ফোন অ্যাপের প্রতিটি স্ক্রিনে অফলাইন সহায়তা রয়েছে এবং সেই একই <a href=\"{{help}}\">সহায়তা পৃষ্ঠাগুলো</a> এই সাইটেও আছে।</p>",
+        "guidesText": "<p><a href=\"{{guide}}\">নির্দেশিকা</a> ধাপে ধাপে প্রতিটি টুল ব্যাখ্যা করে। <a href=\"{{changelog}}\">নতুন কী</a> পাতায় প্রতিটি রিলিজের তালিকা আছে এবং <a href=\"{{trust}}\">APK ইনস্টল নির্দেশিকা</a> Android-এর সতর্কবার্তা ব্যাখ্যা করে। কোথায় জিজ্ঞাসা করবেন তা <a href=\"{{support}}\">সহায়তা</a> জানায়। <a href=\"{{privacy}}\">গোপনীয়তা নীতিতে</a> কী পড়া, সংরক্ষণ ও পাঠানো হয় তা আছে। ফোন অ্যাপের প্রতিটি স্ক্রিনে অফলাইন সহায়তা রয়েছে এবং সেই একই <a href=\"{{help}}\">সহায়তা পৃষ্ঠাগুলো</a> এই সাইটেও আছে।</p>",
         "detailsTitle": "বিস্তারিত ও সৎ সতর্কতা",
         "details": [
           {
@@ -2222,6 +2730,91 @@
             "x": "অ্যাপগুলো কী পড়ে, সংরক্ষণ করে ও পাঠায় তা <a href=\"{{privacy}}\">গোপনীয়তা নীতিতে</a> আছে। কোড <a rel=\"noopener\" href=\"{{repo}}\">রিপোজিটরিতে</a> রয়েছে।"
           }
         ]
+      },
+      "trust": {
+        "title": "APK ইনস্টল ও নিরাপত্তা - Tourist",
+        "description": "Google Play-র বাইরে Tourist APK ইনস্টল করার সময় Android-এর সতর্কবার্তা, কারণ, করণীয় এবং অ্যাপ যা কখনো করে না।",
+        "h1": "Google Play-র বাইরে Tourist ইনস্টল",
+        "lead": "GitHub Releases থেকে স্বাক্ষরিত APK ইনস্টল করলে Android-এর নিরাপত্তা বার্তা দেখা যায়। নিচে এর কারণ ও ধাপ দেওয়া হলো।",
+        "blocks": [
+          {
+            "t": "h2",
+            "id": "what",
+            "x": "সতর্কবার্তাটি কী"
+          },
+          {
+            "t": "p",
+            "x": "Android-এ ডাউনলোড করা APK খুললে নিচের এক বা দুটি ডায়ালগ দেখা যেতে পারে:"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "\"For your security, your phone currently isn't allowed to install unknown apps from this source\" (নিরাপত্তার জন্য এই উৎস থেকে অজানা অ্যাপ ইনস্টল অনুমোদিত নয়)।",
+              "\"Unrecognized app\" / \"Blocked by Play Protect\" (অপরিচিত অ্যাপ / Play Protect দ্বারা অবরুদ্ধ)।"
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "why",
+            "x": "কেন এটি দেখা যায়"
+          },
+          {
+            "t": "p",
+            "x": "Google Play-র বাইরে ওপেন-সোর্স রিলিজ হিসেবে Tourist GitHub-এ স্বাক্ষরিত <code>noLegal</code> APK প্রকাশ করে।"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "Android ডিফল্টভাবে ব্রাউজার বা ফাইল ম্যানেজার থেকে APK ইনস্টল বন্ধ রাখে যতক্ষণ না আপনি অনুমতি দেন।",
+              "স্বতন্ত্র ডেভেলপারের APK-এর রেপুটেশন তৈরি না হওয়া পর্যন্ত Play Protect সতর্কতা দেখায়; এটি ফাইলের ত্রুটি নয়।",
+              "GitHub-এর প্রতিটি APK Tourist-এর সার্টিফিকেটে স্বাক্ষরিত (SHA-256 <code>3D:95:92:5B:0B:58:C5:CE:D4:5B:84:33:D8:BC:18:8A:84:D5:54:30:E4:74:CE:88:22:20:30:7F:22:77:B3:7A</code>) এবং <code>.sha256</code> ফাইলসহ আসে। পেয়ার করতে ফোন ও ঘড়ি একই চ্যানেলের হতে হবে।"
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "steps",
+            "x": "কোথায় ট্যাপ করবেন"
+          },
+          {
+            "t": "ol",
+            "x": [
+              "অজানা অ্যাপের বার্তায় <b>Settings</b> (সেটিংস) চাপুন, <b>Allow from this source</b> (এই উৎস থেকে অনুমতি দিন) চালু করুন, ফিরে এসে <b>Install</b> চাপুন এবং পরে বন্ধ করুন।",
+              "Play Protect দেখালে <b>More details</b> (বিস্তারিত) ও পরে <b>Install anyway</b> (তবুও ইনস্টল করুন) চাপুন; Play Protect বন্ধ করবেন না।",
+              "<a rel=\"noopener\" href=\"{{releasesLatest}}\">GitHub Releases</a>-এর <code>.sha256</code> ফাইলের সাথে APK-এর SHA-256 মিলিয়ে নিতে পারেন।",
+              "Wear OS ঘড়ির জন্য ঘড়িতে সাময়িকভাবে ADB ডিবাগিং চালু করে <code>adb install {{wearApkName}}</code> চালান এবং পরে বন্ধ করুন।"
+            ]
+          },
+          {
+            "t": "note",
+            "tag": "গুরুত্বপূর্ণ",
+            "x": "Tourist কখনো root, ডিভাইস-অ্যাডমিন বা অ্যাক্সেসিবিলিটি অধিকার চায় না; সব অনুমতি Android-এর সাধারণ ডায়ালগে নেওয়া হয়। কখনো Play Protect বন্ধ করবেন না।"
+          },
+          {
+            "t": "h2",
+            "id": "never",
+            "x": "অ্যাপ যা কখনো করে না"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "ডেভেলপার কোনো ডেটা পায় না: কোনো অ্যাকাউন্ট, অ্যানালিটিক্স বা বিজ্ঞাপন নেই।",
+              "ব্যাকগ্রাউন্ডে কখনো লোকেশন পড়া হয় না; কেবল Open-Meteo আবহাওয়ার জন্য নেটওয়ার্ক ব্যবহৃত হয়।",
+              "ক্যামেরা অনুমতি কেবল ফ্ল্যাশ লাইট জ্বালায়; কোনো ছবি, ভিডিও বা অডিও রেকর্ড করে না।",
+              "SOS কোনো SMS পাঠায় না বা কল করে না; কেবল শব্দ, আলো ও জোড়া লাগানো ঘড়িতে সংকেত দেয়।",
+              "কন্টাক্ট, বার্তা, ছবি বা অন্য অ্যাপের ডেটা পড়ে না।"
+            ]
+          },
+          {
+            "t": "p",
+            "x": "সব অনুমতির বিবরণ <a href=\"{{privacy}}\">গোপনীয়তা নীতি</a> এবং <a href=\"{{support}}\">সহায়তা</a> পাতায় দেখুন।"
+          }
+        ]
+      },
+      "changelog": {
+        "title": "নতুন কী - Tourist",
+        "description": "Android, Wear OS এবং ওয়াচ ফেসের জন্য Tourist-এর তারিখযুক্ত রিলিজ নোট, CHANGELOG.md থেকে তৈরি।",
+        "h1": "Tourist-এ নতুন কী",
+        "lead": "CHANGELOG.md থেকে প্রতিটি সংস্করণের তারিখযুক্ত পরিবর্তন। ইনস্টলযোগ্য ফাইল <a rel=\"noopener\" href=\"{{releasesLatest}}\">GitHub রিলিজে</a> পাওয়া যাবে।"
       }
     },
     "de": {
@@ -2244,7 +2837,26 @@
         "contents": "Auf dieser Seite",
         "apiFmt": "Android {0} (API-Level {1})",
         "moreTools": "Weitere SZA-Tools",
-        "shotsLabel": "Aufnahmen von Telefon und Uhr"
+        "shotsLabel": "Aufnahmen von Telefon und Uhr",
+        "changelog": "Neuigkeiten",
+        "trust": "APK-Installation",
+        "downloadPhone": "Telefon-APK laden",
+        "downloadWear": "Wear-OS-APK laden",
+        "allReleases": "GitHub-Releases",
+        "googlePlay": "Google Play",
+        "installTrustCta": "Installations- und Sicherheitshinweise",
+        "releaseVersion": "Version",
+        "releaseDate": "Veröffentlicht",
+        "phoneApk": "Telefon-APK",
+        "wearApk": "Wear-OS-APK",
+        "sizeMbFmt": "{0} MB",
+        "sha256Label": "SHA-256",
+        "changelogAdded": "Hinzugefügt",
+        "changelogChanged": "Geändert",
+        "changelogFixed": "Behoben",
+        "changelogRemoved": "Entfernt",
+        "changelogViewRelease": "Release auf GitHub",
+        "changelogEnNote": "Die folgenden Einträge stammen direkt aus der englischen Datei CHANGELOG.md des Repositorys, ein datierter Abschnitt pro Version."
       },
       "landing": {
         "title": "Tourist: Wanderausrüstung für Android und Wear OS",
@@ -2307,7 +2919,7 @@
           }
         ],
         "getTitle": "Holen",
-        "getText": "Tourist ist Open Source unter der MIT-Lizenz. Der Quellcode der Telefon-App, der Wear-OS-App und des Zifferblatts ist öffentlich.",
+        "getText": "Installiere Tourist über die signierten APK-Pakete der GitHub-Releases (mit SHA-256-Prüfsummen) oder lies den offenen Quellcode unter MIT-Lizenz. Telefon- und Uhr-App müssen zum Koppeln aus demselben Kanal stammen.",
         "sourceLabel": "Quellcode",
         "guidesLabel": "Anleitungen",
         "stepsTitle": "Deine erste Minute",
@@ -2350,7 +2962,7 @@
           }
         ],
         "guidesTitle": "Anleitungen",
-        "guidesText": "<p>Die <a href=\"{{guide}}\">Anleitung</a> erklärt die Werkzeuge Aufgabe für Aufgabe. Der <a href=\"{{support}}\">Support</a> sagt, wo du fragen kannst und was dazugehört. Die <a href=\"{{privacy}}\">Datenschutzerklärung</a> listet auf, was die Apps lesen, speichern und senden. Hilfe ist zudem in jedem Bildschirm der Telefon-App offline eingebaut, und dieselben <a href=\"{{help}}\">Hilfeseiten</a> stehen hier auf der Website.</p>",
+        "guidesText": "<p>Die <a href=\"{{guide}}\">Anleitung</a> erklärt die Werkzeuge Aufgabe für Aufgabe. Unter <a href=\"{{changelog}}\">Neuigkeiten</a> stehen alle Versionen, und die Hinweise zur <a href=\"{{trust}}\">APK-Installation</a> erklären die Android-Meldungen. Der <a href=\"{{support}}\">Support</a> sagt, wo du fragen kannst. Die <a href=\"{{privacy}}\">Datenschutzerklärung</a> listet auf, was die Apps lesen, speichern und senden. Hilfe ist auch offline eingebaut, und dieselben <a href=\"{{help}}\">Hilfeseiten</a> stehen hier.</p>",
         "detailsTitle": "Details und ehrliche Hinweise",
         "details": [
           {
@@ -2608,6 +3220,91 @@
             "x": "Was die Apps lesen, speichern und senden, steht in der <a href=\"{{privacy}}\">Datenschutzerklärung</a>. Der Code liegt im <a rel=\"noopener\" href=\"{{repo}}\">Repository</a>."
           }
         ]
+      },
+      "trust": {
+        "title": "APK-Installation & Sicherheit - Tourist",
+        "description": "Welche Android-Hinweise beim Installieren von Tourist außerhalb von Google Play erscheinen, warum sie kommen und was die App nie tut.",
+        "h1": "Tourist außerhalb von Google Play installieren",
+        "lead": "Beim Installieren der signierten APK von GitHub Releases zeigt Android übliche Sicherheitshinweise. Hier steht, was sie bedeuten und was zu tippen ist.",
+        "blocks": [
+          {
+            "t": "h2",
+            "id": "what",
+            "x": "Welche Meldung erscheint"
+          },
+          {
+            "t": "p",
+            "x": "Beim Öffnen einer geladenen APK zeigt Android oder Play Protect gegebenenfalls eines dieser Fenster:"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "\"For your security, your phone currently isn't allowed to install unknown apps from this source\" (Unbekannte Apps aus dieser Quelle nicht zulässig).",
+              "\"Unrecognized app\" / \"Blocked by Play Protect\" (Unbekannte App / Von Play Protect blockiert)."
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "why",
+            "x": "Warum die Meldung erscheint"
+          },
+          {
+            "t": "p",
+            "x": "Tourist stellt auf GitHub Releases signierte <code>noLegal</code>-APKs als freie Open-Source-Version außerhalb von Google Play bereit."
+          },
+          {
+            "t": "ul",
+            "x": [
+              "Android blockiert APK-Installationen aus Browsern und Dateimanagern standardmäßig, bis du sie für eine App freigibst.",
+              "Play Protect warnt bei unabhängigen APKs, solange sich erst eine Installationsreputation aufbaut; das bedeutet keinen Defekt.",
+              "Jede APK auf GitHub ist mit dem eigenen Zertifikat von Tourist signiert (SHA-256 <code>3D:95:92:5B:0B:58:C5:CE:D4:5B:84:33:D8:BC:18:8A:84:D5:54:30:E4:74:CE:88:22:20:30:7F:22:77:B3:7A</code>) und bringt eine <code>.sha256</code>-Datei mit. Telefon und Uhr müssen zum Koppeln aus demselben Kanal stammen."
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "steps",
+            "x": "Was zu tippen ist"
+          },
+          {
+            "t": "ol",
+            "x": [
+              "Tippe im Hinweis auf <b>Settings</b> (Einstellungen), aktiviere <b>Allow from this source</b> (Dieser Quelle vertrauen), gehe zurück auf <b>Install</b> (Installieren) und schalte den Schalter danach wieder aus.",
+              "Bei einer Play-Protect-Meldung tippe auf <b>More details</b> (Weitere Details) und <b>Install anyway</b> (Trotzdem installieren), ohne Play Protect abzuschalten.",
+              "Vor dem Start kannst du die SHA-256-Prüfsumme mit der <code>.sha256</code>-Datei auf <a rel=\"noopener\" href=\"{{releasesLatest}}\">GitHub Releases</a> abgleichen.",
+              "Für die Wear-OS-Uhr aktiviere kurz ADB-Debugging auf der Uhr, führe <code>adb install {{wearApkName}}</code> aus und deaktiviere ADB danach wieder."
+            ]
+          },
+          {
+            "t": "note",
+            "tag": "Hinweis",
+            "x": "Tourist verlangt nie Root, Geräteadministratorrechte oder Bedienungshilfen; jede Berechtigung nutzt den normalen Android-Dialog. Deaktiviere niemals Play Protect."
+          },
+          {
+            "t": "h2",
+            "id": "never",
+            "x": "Was die App niemals tut"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "Der Entwickler erhält keinerlei Daten: kein Konto, keine Analyse, keine Absturzberichte, keine Werbung.",
+              "Der Standort wird nie im Hintergrund gelesen; nur der optionale Wetterabruf geht an Open-Meteo.",
+              "Die Kamera-Berechtigung schaltet nur die Taschenlampen-LED; es werden keine Fotos, Videos oder Töne aufgenommen.",
+              "SOS sendet keine SMS und tätigt keine Anrufe; es gibt nur Ton, Lichtsignal und Weitergabe an die gekoppelte Uhr.",
+              "Tourist liest keine Kontakte, Nachrichten, Fotos oder Daten anderer Apps."
+            ]
+          },
+          {
+            "t": "p",
+            "x": "Alle Details stehen in der <a href=\"{{privacy}}\">Datenschutzerklärung</a> und beim <a href=\"{{support}}\">Support</a>."
+          }
+        ]
+      },
+      "changelog": {
+        "title": "Neuigkeiten - Tourist",
+        "description": "Datierte Versionshinweise für Tourist auf Android, Wear OS und Watch Face aus der Datei CHANGELOG.md.",
+        "h1": "Neuigkeiten in Tourist",
+        "lead": "Datierte Änderungen je Version aus CHANGELOG.md. Installationspakete stehen unter <a rel=\"noopener\" href=\"{{releasesLatest}}\">GitHub-Releases</a>."
       }
     },
     "es": {
@@ -2630,7 +3327,26 @@
         "contents": "En esta página",
         "apiFmt": "Android {0} (nivel de API {1})",
         "moreTools": "Más herramientas de SZA",
-        "shotsLabel": "Capturas del teléfono y del reloj"
+        "shotsLabel": "Capturas del teléfono y del reloj",
+        "changelog": "Novedades",
+        "trust": "Instalación APK",
+        "downloadPhone": "Descargar APK teléfono",
+        "downloadWear": "Descargar APK Wear OS",
+        "allReleases": "Lanzamientos en GitHub",
+        "googlePlay": "Google Play",
+        "installTrustCta": "Guía de instalación y seguridad",
+        "releaseVersion": "Versión",
+        "releaseDate": "Publicado",
+        "phoneApk": "APK teléfono",
+        "wearApk": "APK Wear OS",
+        "sizeMbFmt": "{0} MB",
+        "sha256Label": "SHA-256",
+        "changelogAdded": "Añadido",
+        "changelogChanged": "Cambiado",
+        "changelogFixed": "Corregido",
+        "changelogRemoved": "Eliminado",
+        "changelogViewRelease": "Lanzamiento en GitHub",
+        "changelogEnNote": "Las notas siguientes proceden directamente del archivo CHANGELOG.md del repositorio en inglés, una sección fechada por versión."
       },
       "landing": {
         "title": "Tourist: kit de senderismo para Android y Wear OS",
@@ -2693,7 +3409,7 @@
           }
         ],
         "getTitle": "Obtener",
-        "getText": "Tourist es código abierto bajo licencia MIT. El código fuente de la app de teléfono, la de Wear OS y la esfera del reloj es público.",
+        "getText": "Instala Tourist desde los APK firmados en GitHub Releases (con sumas SHA-256) o consulta el código fuente abierto bajo licencia MIT. El teléfono y el reloj deben venir del mismo canal para emparejarse.",
         "sourceLabel": "Código fuente",
         "guidesLabel": "Guías",
         "stepsTitle": "Tu primer minuto",
@@ -2736,7 +3452,7 @@
           }
         ],
         "guidesTitle": "Guías",
-        "guidesText": "<p>La <a href=\"{{guide}}\">guía</a> explica cada herramienta tarea por tarea. <a href=\"{{support}}\">Soporte</a> indica dónde preguntar y qué incluir. La <a href=\"{{privacy}}\">política de privacidad</a> detalla qué leen, guardan y envían las apps. La ayuda también está integrada sin conexión en cada pantalla y estas mismas <a href=\"{{help}}\">páginas de ayuda</a> están aquí.</p>",
+        "guidesText": "<p>La <a href=\"{{guide}}\">guía</a> explica cada herramienta tarea por tarea. <a href=\"{{changelog}}\">Novedades</a> lista cada versión y la guía de <a href=\"{{trust}}\">instalación APK</a> explica los avisos de Android. <a href=\"{{support}}\">Soporte</a> indica dónde preguntar y qué incluir. La <a href=\"{{privacy}}\">política de privacidad</a> detalla qué leen, guardan y envían las apps. La ayuda también está integrada sin conexión y estas mismas <a href=\"{{help}}\">páginas de ayuda</a> están aquí.</p>",
         "detailsTitle": "Detalles y advertencias honestas",
         "details": [
           {
@@ -2994,6 +3710,91 @@
             "x": "Qué leen, guardan y envían las apps está en la <a href=\"{{privacy}}\">política de privacidad</a>. El código está en el <a rel=\"noopener\" href=\"{{repo}}\">repositorio</a>."
           }
         ]
+      },
+      "trust": {
+        "title": "Instalación APK y confianza - Tourist",
+        "description": "Avisos de Android al instalar el APK de Tourist fuera de Google Play, por qué aparecen, qué tocar y qué no hace nunca la app.",
+        "h1": "Instalar Tourist fuera de Google Play",
+        "lead": "Al abrir el APK firmado de GitHub Releases, Android muestra avisos de seguridad estándar. Aquí explicamos qué dicen, por qué salen y qué tocar.",
+        "blocks": [
+          {
+            "t": "h2",
+            "id": "what",
+            "x": "Qué aviso aparece"
+          },
+          {
+            "t": "p",
+            "x": "Al instalar un APK descargado en Android pueden aparecer uno o ambos cuadros:"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "\"For your security, your phone currently isn't allowed to install unknown apps from this source\" (Por tu seguridad, no se permite instalar apps desconocidas desde esta fuente).",
+              "\"Unrecognized app\" / \"Blocked by Play Protect\" (App no reconocida / Bloqueada por Play Protect)."
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "why",
+            "x": "Por qué aparece"
+          },
+          {
+            "t": "p",
+            "x": "Tourist publica APK firmados <code>noLegal</code> en GitHub Releases como distribución abierta fuera de Google Play."
+          },
+          {
+            "t": "ul",
+            "x": [
+              "Android bloquea por defecto las instalaciones desde navegadores o gestores de archivos hasta que das permiso temporal.",
+              "Play Protect avisa en APK independientes mientras se forma su reputación con el tiempo; no indica un fallo del archivo.",
+              "Cada APK en GitHub lleva la firma propia de Tourist (SHA-256 <code>3D:95:92:5B:0B:58:C5:CE:D4:5B:84:33:D8:BC:18:8A:84:D5:54:30:E4:74:CE:88:22:20:30:7F:22:77:B3:7A</code>) y su archivo <code>.sha256</code>. Teléfono y reloj deben venir del mismo canal para emparejarse."
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "steps",
+            "x": "Qué tocar"
+          },
+          {
+            "t": "ol",
+            "x": [
+              "En el aviso de fuentes desconocidas toca <b>Settings</b> (Ajustes), activa <b>Allow from this source</b> (Permitir desde esta fuente), vuelve y toca <b>Install</b> (Instalar); desactívalo después.",
+              "Si aparece Play Protect, toca <b>More details</b> (Más detalles) y luego <b>Install anyway</b> (Instalar de todos modos) sin desactivar Play Protect.",
+              "Puedes verificar el resumen SHA-256 del APK con el archivo <code>.sha256</code> en <a rel=\"noopener\" href=\"{{releasesLatest}}\">GitHub Releases</a>.",
+              "Para Wear OS, activa temporalmente la depuración ADB en el reloj, ejecuta <code>adb install {{wearApkName}}</code> y vuelve a apagarla."
+            ]
+          },
+          {
+            "t": "note",
+            "tag": "Importante",
+            "x": "Tourist nunca pide acceso root, administrador del dispositivo ni accesibilidad; cada permiso usa el diálogo normal de Android. Nunca desactives Play Protect."
+          },
+          {
+            "t": "h2",
+            "id": "never",
+            "x": "Lo que la app nunca hace"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "El desarrollador no recibe datos: sin cuenta, sin analítica, sin informes de fallos ni anuncios.",
+              "Nunca lee la ubicación en segundo plano; solo consulta el tiempo opcional a Open-Meteo.",
+              "El permiso de cámara solo enciende el flash LED; no toma fotos, vídeo ni audio.",
+              "SOS no envía SMS ni realiza llamadas; solo suena, parpadea y llega a tu reloj emparejado.",
+              "No lee contactos, mensajes, fotos ni datos de otras aplicaciones."
+            ]
+          },
+          {
+            "t": "p",
+            "x": "Consulta la <a href=\"{{privacy}}\">política de privacidad</a> o <a href=\"{{support}}\">Soporte</a> si necesitas ayuda."
+          }
+        ]
+      },
+      "changelog": {
+        "title": "Novedades - Tourist",
+        "description": "Notas fechadas de cada versión de Tourist para Android, Wear OS y esfera del reloj desde CHANGELOG.md.",
+        "h1": "Novedades en Tourist",
+        "lead": "Cambios fechados por versión desde CHANGELOG.md. Los paquetes instalables están en <a rel=\"noopener\" href=\"{{releasesLatest}}\">GitHub Releases</a>."
       }
     },
     "fr": {
@@ -3016,7 +3817,26 @@
         "contents": "Sur cette page",
         "apiFmt": "Android {0} (niveau d'API {1})",
         "moreTools": "Autres outils SZA",
-        "shotsLabel": "Captures du téléphone et de la montre"
+        "shotsLabel": "Captures du téléphone et de la montre",
+        "changelog": "Nouveautés",
+        "trust": "Installation APK",
+        "downloadPhone": "Télécharger APK téléphone",
+        "downloadWear": "Télécharger APK Wear OS",
+        "allReleases": "Publications GitHub",
+        "googlePlay": "Google Play",
+        "installTrustCta": "Guide d'installation et sécurité",
+        "releaseVersion": "Version",
+        "releaseDate": "Publié",
+        "phoneApk": "APK téléphone",
+        "wearApk": "APK Wear OS",
+        "sizeMbFmt": "{0} Mo",
+        "sha256Label": "SHA-256",
+        "changelogAdded": "Ajouté",
+        "changelogChanged": "Modifié",
+        "changelogFixed": "Corrigé",
+        "changelogRemoved": "Supprimé",
+        "changelogViewRelease": "Publication sur GitHub",
+        "changelogEnNote": "Les notes ci-dessous proviennent directement du fichier CHANGELOG.md du dépôt en anglais, une section datée par version."
       },
       "landing": {
         "title": "Tourist : kit de randonnée pour Android et Wear OS",
@@ -3079,7 +3899,7 @@
           }
         ],
         "getTitle": "Obtenir",
-        "getText": "Tourist est open source sous licence MIT. Le code source de l'app téléphone, de l'app Wear OS et du cadran est public.",
+        "getText": "Installez Tourist depuis les APK signés sur GitHub Releases (avec sommes SHA-256) ou consultez le code source ouvert sous licence MIT. Le téléphone et la montre doivent venir du même canal pour s'appairer.",
         "sourceLabel": "Code source",
         "guidesLabel": "Guides",
         "stepsTitle": "Votre première minute",
@@ -3122,7 +3942,7 @@
           }
         ],
         "guidesTitle": "Guides",
-        "guidesText": "<p>Le <a href=\"{{guide}}\">guide</a> détaille les outils tâche par tâche. Le <a href=\"{{support}}\">support</a> indique où écrire et quoi joindre. La <a href=\"{{privacy}}\">politique de confidentialité</a> liste ce que les apps lisent, stockent et envoient. L'aide est aussi intégrée hors ligne à chaque écran du téléphone et ces mêmes <a href=\"{{help}}\">pages d'aide</a> sont sur ce site.</p>",
+        "guidesText": "<p>Le <a href=\"{{guide}}\">guide</a> détaille les outils tâche par tâche. <a href=\"{{changelog}}\">Nouveautés</a> liste chaque version et le guide d'<a href=\"{{trust}}\">installation APK</a> explique les invites Android. Le <a href=\"{{support}}\">support</a> indique où écrire. La <a href=\"{{privacy}}\">politique de confidentialité</a> liste ce que les apps lisent, stockent et envoient. L'aide est aussi intégrée hors ligne et ces mêmes <a href=\"{{help}}\">pages d'aide</a> sont sur ce site.</p>",
         "detailsTitle": "Détails et précisions honnêtes",
         "details": [
           {
@@ -3380,6 +4200,91 @@
             "x": "Ce que les apps lisent, stockent et envoient est dans la <a href=\"{{privacy}}\">politique de confidentialité</a>. Le code est dans le <a rel=\"noopener\" href=\"{{repo}}\">dépôt</a>."
           }
         ]
+      },
+      "trust": {
+        "title": "Installation APK et sécurité - Tourist",
+        "description": "Alertes Android lors de l'installation de Tourist hors de Google Play, pourquoi elles s'affichent, quoi toucher et ce que l'app ne fait jamais.",
+        "h1": "Installer Tourist hors de Google Play",
+        "lead": "L'installation de l'APK signé depuis GitHub Releases déclenche les invites de sécurité Android habituelles. Voici leur sens et les gestes à suivre.",
+        "blocks": [
+          {
+            "t": "h2",
+            "id": "what",
+            "x": "Quel avertissement s'affiche"
+          },
+          {
+            "t": "p",
+            "x": "À l'ouverture d'un APK téléchargé sur Android, l'un ou les deux messages suivants peuvent apparaître:"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "\"For your security, your phone currently isn't allowed to install unknown apps from this source\" (Pour votre sécurité, votre téléphone n'est pas autorisé à installer d'apps inconnues depuis cette source).",
+              "\"Unrecognized app\" / \"Blocked by Play Protect\" (Application non reconnue / Bloquée par Play Protect)."
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "why",
+            "x": "Pourquoi il s'affiche"
+          },
+          {
+            "t": "p",
+            "x": "Tourist publie sur GitHub Releases des APK signés <code>noLegal</code> en version ouverte hors de Google Play."
+          },
+          {
+            "t": "ul",
+            "x": [
+              "Android bloque par défaut l'installation d'APK depuis un navigateur ou un gestionnaire de fichiers tant que vous ne l'autorisez pas.",
+              "Play Protect avertit pour les APK indépendants tant que leur réputation s'établit; ce n'est pas une erreur du paquet.",
+              "Chaque APK sur GitHub est signé avec le certificat propre de Tourist (SHA-256 <code>3D:95:92:5B:0B:58:C5:CE:D4:5B:84:33:D8:BC:18:8A:84:D5:54:30:E4:74:CE:88:22:20:30:7F:22:77:B3:7A</code>) avec son fichier <code>.sha256</code>. Téléphone et montre doivent venir du même canal pour s'appairer."
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "steps",
+            "x": "Quoi toucher"
+          },
+          {
+            "t": "ol",
+            "x": [
+              "Sur l'alerte de source inconnue, touchez <b>Settings</b> (Paramètres), activez <b>Allow from this source</b> (Autoriser cette source), revenez toucher <b>Install</b> (Installer), puis désactivez l'option ensuite.",
+              "Si Play Protect s'affiche, touchez <b>More details</b> (Plus de détails) puis <b>Install anyway</b> (Installer quand même), tout en laissant Play Protect actif.",
+              "Vous pouvez comparer l'empreinte SHA-256 de l'APK avec le fichier <code>.sha256</code> sur <a rel=\"noopener\" href=\"{{releasesLatest}}\">GitHub Releases</a>.",
+              "Pour Wear OS, activez temporairement le débogage ADB sur la montre, exécutez <code>adb install {{wearApkName}}</code> puis désactivez-le."
+            ]
+          },
+          {
+            "t": "note",
+            "tag": "À retenir",
+            "x": "Tourist ne demande jamais d'accès root, administrateur d'appareil ni d'accessibilité; chaque permission passe par la boîte standard Android. Ne désactivez jamais Play Protect."
+          },
+          {
+            "t": "h2",
+            "id": "never",
+            "x": "Ce que l'app ne fait jamais"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "Le développeur ne reçoit aucune donnée: aucun compte, aucune mesure, aucun rapport de plantage ni publicité.",
+              "La position n'est jamais lue en arrière-plan; seule la météo optionnelle interroge Open-Meteo.",
+              "La permission caméra pilote uniquement le flash LED; aucune photo, vidéo ni audio n'est enregistré.",
+              "SOS n'envoie aucun SMS et ne passe aucun appel; il sonne, clignote et alerte votre montre appairée.",
+              "Tourist ne lit ni contacts, ni messages, ni photos, ni les données d'autres apps."
+            ]
+          },
+          {
+            "t": "p",
+            "x": "Voir la <a href=\"{{privacy}}\">politique de confidentialité</a> et le <a href=\"{{support}}\">support</a>."
+          }
+        ]
+      },
+      "changelog": {
+        "title": "Nouveautés - Tourist",
+        "description": "Notes datées de chaque version de Tourist pour Android, Wear OS et cadran, générées depuis CHANGELOG.md.",
+        "h1": "Nouveautés dans Tourist",
+        "lead": "Changements datés par version issus de CHANGELOG.md. Les paquets sont disponibles sur <a rel=\"noopener\" href=\"{{releasesLatest}}\">GitHub Releases</a>."
       }
     },
     "hi": {
@@ -3402,7 +4307,26 @@
         "contents": "इस पृष्ठ पर",
         "apiFmt": "Android {0} (API स्तर {1})",
         "moreTools": "SZA के अन्य टूल",
-        "shotsLabel": "फ़ोन और घड़ी के स्क्रीनशॉट"
+        "shotsLabel": "फ़ोन और घड़ी के स्क्रीनशॉट",
+        "changelog": "नया क्या है",
+        "trust": "APK इंस्टॉल गाइड",
+        "downloadPhone": "फ़ोन APK डाउनलोड",
+        "downloadWear": "Wear OS APK डाउनलोड",
+        "allReleases": "GitHub रिलीज़",
+        "googlePlay": "Google Play",
+        "installTrustCta": "APK इंस्टॉल और सुरक्षा गाइड",
+        "releaseVersion": "संस्करण",
+        "releaseDate": "जारी तिथि",
+        "phoneApk": "फ़ोन APK",
+        "wearApk": "Wear OS APK",
+        "sizeMbFmt": "{0} MB",
+        "sha256Label": "SHA-256",
+        "changelogAdded": "जोड़ा गया",
+        "changelogChanged": "बदला गया",
+        "changelogFixed": "सुधारा गया",
+        "changelogRemoved": "हटाया गया",
+        "changelogViewRelease": "GitHub पर रिलीज़",
+        "changelogEnNote": "नीचे दिए गए विवरण रिपॉज़िटरी की अंग्रेज़ी CHANGELOG.md फ़ाइल से लिए गए हैं, हर संस्करण के लिए एक दिनांकित अनुभाग।"
       },
       "landing": {
         "title": "Tourist: Android और Wear OS हाइकिंग किट",
@@ -3465,7 +4389,7 @@
           }
         ],
         "getTitle": "प्राप्त करें",
-        "getText": "Tourist MIT लाइसेंस के तहत ओपन सोर्स है। फ़ोन ऐप, Wear OS ऐप और वॉच फ़ेस का सोर्स कोड सार्वजनिक है।",
+        "getText": "GitHub रिलीज़ से हस्ताक्षरित APK (SHA-256 चेकसम के साथ) इंस्टॉल करें या MIT लाइसेंस के तहत खुला स्रोत कोड देखें। पेयरिंग के लिए फ़ोन और घड़ी ऐप एक ही चैनल से होने चाहिए।",
         "sourceLabel": "सोर्स कोड",
         "guidesLabel": "मार्गदर्शिकाएं",
         "stepsTitle": "आपका पहला मिनट",
@@ -3508,7 +4432,7 @@
           }
         ],
         "guidesTitle": "मार्गदर्शिकाएं",
-        "guidesText": "<p><a href=\"{{guide}}\">मार्गदर्शिका</a> हर टूल को एक-एक कार्य से समझाती है। <a href=\"{{support}}\">सहायता</a> बताती है कि कहां पूछें और क्या लिखें। <a href=\"{{privacy}}\">गोपनीयता नीति</a> बताती है कि ऐप्स क्या पढ़ते, सहेजते और भेजते हैं। फ़ोन ऐप की हर स्क्रीन में ऑफ़लाइन सहायता जुड़ी है और वही <a href=\"{{help}}\">सहायता पृष्ठ</a> इस साइट पर हैं।</p>",
+        "guidesText": "<p><a href=\"{{guide}}\">मार्गदर्शिका</a> हर टूल को एक-एक कार्य से समझाती है। <a href=\"{{changelog}}\">नया क्या है</a> में हर रिलीज़ की सूची है और <a href=\"{{trust}}\">APK इंस्टॉल गाइड</a> Android चेतावनियों को समझाती है। <a href=\"{{support}}\">सहायता</a> बताती है कि कहां पूछें। <a href=\"{{privacy}}\">गोपनीयता नीति</a> बताती है कि ऐप्स क्या पढ़ते, सहेजते और भेजते हैं। फ़ोन ऐप में ऑफ़लाइन सहायता जुड़ी है और वही <a href=\"{{help}}\">सहायता पृष्ठ</a> इस साइट पर हैं।</p>",
         "detailsTitle": "विवरण और ईमानदार चेतावनियां",
         "details": [
           {
@@ -3766,6 +4690,91 @@
             "x": "ऐप्स क्या पढ़ते, सहेजते और भेजते हैं यह <a href=\"{{privacy}}\">गोपनीयता नीति</a> में है। कोड <a rel=\"noopener\" href=\"{{repo}}\">रिपॉज़िटरी</a> में है।"
           }
         ]
+      },
+      "trust": {
+        "title": "APK इंस्टॉल और भरोसा - Tourist",
+        "description": "Google Play के बाहर Tourist APK इंस्टॉल करते समय दिखने वाली Android चेतावनियां, कारण, सही चरण और ऐप जो कभी नहीं करता।",
+        "h1": "Google Play के बाहर Tourist इंस्टॉल करें",
+        "lead": "GitHub Releases से हस्ताक्षरित APK इंस्टॉल करने पर Android की मानक सुरक्षा चेतावनियां दिखती हैं। यहां उनका अर्थ और सही चरण दिए हैं।",
+        "blocks": [
+          {
+            "t": "h2",
+            "id": "what",
+            "x": "चेतावनी क्या है"
+          },
+          {
+            "t": "p",
+            "x": "Android पर डाउनलोड की गई APK खोलने पर इनमें से एक या दोनों संवाद दिख सकते हैं:"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "\"For your security, your phone currently isn't allowed to install unknown apps from this source\" (सुरक्षा के लिए इस स्रोत से अज्ञात ऐप्स इंस्टॉल करने की अनुमति नहीं है)।",
+              "\"Unrecognized app\" / \"Blocked by Play Protect\" (अपरिचित ऐप / Play Protect द्वारा अवरुद्ध)।"
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "why",
+            "x": "यह क्यों दिखती है"
+          },
+          {
+            "t": "p",
+            "x": "Tourist Google Play के बाहर ओपन-सोर्स रिलीज़ के रूप में GitHub पर हस्ताक्षरित <code>noLegal</code> APK देता है।"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "जब तक आप अनुमति न दें, Android ब्राउज़र या फ़ाइल मैनेजर से APK इंस्टॉल को बंद रखता है।",
+              "स्वतंत्र डेवलपर की APK के लिए प्रतिष्ठा बनने तक Play Protect चेतावनी दिखाता है; इसका अर्थ फ़ाइल का खराब होना नहीं है।",
+              "GitHub की हर APK Tourist के अपने प्रमाणपत्र (SHA-256 <code>3D:95:92:5B:0B:58:C5:CE:D4:5B:84:33:D8:BC:18:8A:84:D5:54:30:E4:74:CE:88:22:20:30:7F:22:77:B3:7A</code>) से हस्ताक्षरित है और साथ में <code>.sha256</code> फ़ाइल देती है। पेयरिंग के लिए फ़ोन और घड़ी एक ही चैनल से होने चाहिए।"
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "steps",
+            "x": "क्या दबाएं"
+          },
+          {
+            "t": "ol",
+            "x": [
+              "अज्ञात ऐप्स संवाद में <b>Settings</b> (सेटिंग्स) दबाएं, <b>Allow from this source</b> (इस स्रोत से अनुमति दें) चालू करें, वापस जाकर <b>Install</b> दबाएं और बाद में इसे बंद कर दें।",
+              "Play Protect दिखने पर <b>More details</b> (अधिक विवरण) और फिर <b>Install anyway</b> (फिर भी इंस्टॉल करें) दबाएं; Play Protect बंद न करें।",
+              "<a rel=\"noopener\" href=\"{{releasesLatest}}\">GitHub Releases</a> पर <code>.sha256</code> फ़ाइल से APK का SHA-256 मिलान कर सकते हैं।",
+              "Wear OS घड़ी के लिए घड़ी पर अस्थायी रूप से ADB डीबगिंग चालू कर <code>adb install {{wearApkName}}</code> चलाएं और फिर बंद कर दें।"
+            ]
+          },
+          {
+            "t": "note",
+            "tag": "जरूरी बात",
+            "x": "Tourist कभी root, डिवाइस एडमिन या एक्सेसिबिलिटी अधिकार नहीं मांगता; सभी अनुमतियां मानक Android संवाद से आती हैं। कभी भी Play Protect बंद न करें।"
+          },
+          {
+            "t": "h2",
+            "id": "never",
+            "x": "ऐप जो कभी नहीं करता"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "डेवलपर को कोई डेटा नहीं मिलता: कोई खाता, एनालिटिक्स या विज्ञापन SDK नहीं।",
+              "बैकग्राउंड में लोकेशन कभी नहीं पढ़ी जाती; केवल वैकल्पिक मौसम Open-Meteo को भेजा जाता है।",
+              "कैमरा अनुमति केवल फ्लैश लाइट जलाती है; कोई फ़ोटो, वीडियो या ऑडियो रिकॉर्ड नहीं होता।",
+              "SOS कोई SMS नहीं भेजता और कोई कॉल नहीं करता; यह केवल ध्वनि, रोशनी और जुड़ी घड़ी तक जाता है।",
+              "संपर्क, संदेश, फ़ोटो या अन्य ऐप्स का डेटा कभी नहीं पढ़ा जाता।"
+            ]
+          },
+          {
+            "t": "p",
+            "x": "सभी विवरण <a href=\"{{privacy}}\">गोपनीयता नीति</a> और <a href=\"{{support}}\">सहायता</a> में देखें।"
+          }
+        ]
+      },
+      "changelog": {
+        "title": "नया क्या है - Tourist",
+        "description": "Android, Wear OS और वॉच फ़ेस के लिए Tourist के दिनांकित रिलीज़ नोट्स, CHANGELOG.md से निर्मित।",
+        "h1": "Tourist में नया क्या है",
+        "lead": "CHANGELOG.md से हर संस्करण के दिनांकित बदलाव। इंस्टॉल करने योग्य फ़ाइलें <a rel=\"noopener\" href=\"{{releasesLatest}}\">GitHub रिलीज़</a> पर हैं।"
       }
     },
     "it": {
@@ -3788,7 +4797,26 @@
         "contents": "In questa pagina",
         "apiFmt": "Android {0} (livello API {1})",
         "moreTools": "Altri strumenti SZA",
-        "shotsLabel": "Schermate del telefono e dell'orologio"
+        "shotsLabel": "Schermate del telefono e dell'orologio",
+        "changelog": "Novità",
+        "trust": "Installazione APK",
+        "downloadPhone": "Scarica APK telefono",
+        "downloadWear": "Scarica APK Wear OS",
+        "allReleases": "Release su GitHub",
+        "googlePlay": "Google Play",
+        "installTrustCta": "Guida installazione e sicurezza",
+        "releaseVersion": "Versione",
+        "releaseDate": "Pubblicato",
+        "phoneApk": "APK telefono",
+        "wearApk": "APK Wear OS",
+        "sizeMbFmt": "{0} MB",
+        "sha256Label": "SHA-256",
+        "changelogAdded": "Aggiunto",
+        "changelogChanged": "Modificato",
+        "changelogFixed": "Corretto",
+        "changelogRemoved": "Rimosso",
+        "changelogViewRelease": "Release su GitHub",
+        "changelogEnNote": "Le voci seguenti provengono direttamente dal file CHANGELOG.md del repository in inglese, una sezione datata per versione."
       },
       "landing": {
         "title": "Tourist: kit escursionismo per Android e Wear OS",
@@ -3851,7 +4879,7 @@
           }
         ],
         "getTitle": "Ottieni",
-        "getText": "Tourist è open source sotto licenza MIT. Il codice sorgente dell'app telefono, dell'app Wear OS e del quadrante è pubblico.",
+        "getText": "Installa Tourist dagli APK firmati su GitHub Releases (con checksum SHA-256) o leggi il codice sorgente aperto con licenza MIT. Telefono e orologio devono provenire dallo stesso canale per associarsi.",
         "sourceLabel": "Codice sorgente",
         "guidesLabel": "Guide",
         "stepsTitle": "Il tuo primo minuto",
@@ -3894,7 +4922,7 @@
           }
         ],
         "guidesTitle": "Guide",
-        "guidesText": "<p>La <a href=\"{{guide}}\">guida</a> spiega gli strumenti attività per attività. <a href=\"{{support}}\">Supporto</a> indica dove scrivere e cosa allegare. L'<a href=\"{{privacy}}\">informativa privacy</a> elenca cosa le app leggono, archiviano e inviano. La guida è integrata offline in ogni schermata e le stesse <a href=\"{{help}}\">pagine di aiuto</a> sono su questo sito.</p>",
+        "guidesText": "<p>La <a href=\"{{guide}}\">guida</a> spiega gli strumenti attività per attività. <a href=\"{{changelog}}\">Novità</a> elenca ogni versione e la guida all'<a href=\"{{trust}}\">installazione APK</a> spiega gli avvisi Android. <a href=\"{{support}}\">Supporto</a> indica dove scrivere. L'<a href=\"{{privacy}}\">informativa privacy</a> elenca cosa le app leggono, archiviano e inviano. La guida è integrata offline e le stesse <a href=\"{{help}}\">pagine di aiuto</a> sono su questo sito.</p>",
         "detailsTitle": "Dettagli e avvertenze oneste",
         "details": [
           {
@@ -4152,6 +5180,91 @@
             "x": "Cosa leggono, salvano e inviano le app è nell'<a href=\"{{privacy}}\">informativa privacy</a>. Il codice è nel <a rel=\"noopener\" href=\"{{repo}}\">repository</a>."
           }
         ]
+      },
+      "trust": {
+        "title": "Installazione APK e sicurezza - Tourist",
+        "description": "Avvisi Android all'installazione dell'APK Tourist fuori da Google Play, perché compaiono, cosa toccare e cosa l'app non fa mai.",
+        "h1": "Installare Tourist fuori da Google Play",
+        "lead": "L'installazione dell'APK firmato da GitHub Releases mostra i normali avvisi di sicurezza Android. Ecco cosa indicano e cosa toccare.",
+        "blocks": [
+          {
+            "t": "h2",
+            "id": "what",
+            "x": "Quale avviso compare"
+          },
+          {
+            "t": "p",
+            "x": "Aprendo un APK scaricato su Android possono apparire una o entrambe le finestre:"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "\"For your security, your phone currently isn't allowed to install unknown apps from this source\" (Per la tua sicurezza, il telefono non è autorizzato a installare app sconosciute da questa origine).",
+              "\"Unrecognized app\" / \"Blocked by Play Protect\" (App non riconosciuta / Bloccata da Play Protect)."
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "why",
+            "x": "Perché compare"
+          },
+          {
+            "t": "p",
+            "x": "Tourist distribuisce APK firmati <code>noLegal</code> su GitHub Releases come rilascio open source fuori da Google Play."
+          },
+          {
+            "t": "ul",
+            "x": [
+              "Android blocca per impostazione predefinita le installazioni da browser o gestori file finché non le consenti.",
+              "Play Protect avvisa sugli APK indipendenti mentre si forma la reputazione nel tempo; non significa che il pacchetto sia danneggiato.",
+              "Ogni APK su GitHub è firmato con il certificato Tourist (SHA-256 <code>3D:95:92:5B:0B:58:C5:CE:D4:5B:84:33:D8:BC:18:8A:84:D5:54:30:E4:74:CE:88:22:20:30:7F:22:77:B3:7A</code>) e include il file <code>.sha256</code>. Telefono e orologio devono provenire dallo stesso canale per associarsi."
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "steps",
+            "x": "Cosa toccare"
+          },
+          {
+            "t": "ol",
+            "x": [
+              "Nell'avviso sulle app sconosciute tocca <b>Settings</b> (Impostazioni), attiva <b>Allow from this source</b> (Consenti da questa origine), torna indietro, tocca <b>Install</b> (Installa) e poi disattivalo.",
+              "Se Play Protect chiede conferma, tocca <b>More details</b> (Altri dettagli) e poi <b>Install anyway</b> (Installa comunque), lasciando Play Protect attivo.",
+              "Puoi confrontare l'hash SHA-256 dell'APK con il file <code>.sha256</code> su <a rel=\"noopener\" href=\"{{releasesLatest}}\">GitHub Releases</a>.",
+              "Per Wear OS attiva temporaneamente il debug ADB sull'orologio, esegui <code>adb install {{wearApkName}}</code> e poi disattivalo."
+            ]
+          },
+          {
+            "t": "note",
+            "tag": "Nota",
+            "x": "Tourist non chiede mai permessi root, amministratore dispositivo o accessibilità; ogni permesso usa i normali dialoghi Android. Non disattivare mai Play Protect."
+          },
+          {
+            "t": "h2",
+            "id": "never",
+            "x": "Cosa l'app non fa mai"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "Lo sviluppatore non riceve dati: nessun account, nessuna analisi, nessun report di crash né pubblicità.",
+              "La posizione non viene mai letta in background; solo il meteo facoltativo contatta Open-Meteo.",
+              "Il permesso fotocamera attiva solo il flash LED; non scatta foto né registra video o audio.",
+              "SOS non invia SMS e non effettua chiamate; suona, lampeggia e raggiunge solo l'orologio associato.",
+              "Non legge contatti, messaggi, foto o dati di altre app."
+            ]
+          },
+          {
+            "t": "p",
+            "x": "Leggi l'<a href=\"{{privacy}}\">informativa privacy</a> o visita <a href=\"{{support}}\">Supporto</a>."
+          }
+        ]
+      },
+      "changelog": {
+        "title": "Novità - Tourist",
+        "description": "Note di rilascio datate per Tourist su Android, Wear OS e quadrante, generate da CHANGELOG.md.",
+        "h1": "Novità in Tourist",
+        "lead": "Modifiche datate per versione da CHANGELOG.md. I pacchetti installabili sono su <a rel=\"noopener\" href=\"{{releasesLatest}}\">GitHub Releases</a>."
       }
     },
     "pt": {
@@ -4174,7 +5287,26 @@
         "contents": "Nesta página",
         "apiFmt": "Android {0} (nível de API {1})",
         "moreTools": "Mais ferramentas SZA",
-        "shotsLabel": "Capturas do celular e do relógio"
+        "shotsLabel": "Capturas do celular e do relógio",
+        "changelog": "Novidades",
+        "trust": "Instalação APK",
+        "downloadPhone": "Baixar APK celular",
+        "downloadWear": "Baixar APK Wear OS",
+        "allReleases": "Lançamentos no GitHub",
+        "googlePlay": "Google Play",
+        "installTrustCta": "Guia de instalação e segurança",
+        "releaseVersion": "Versão",
+        "releaseDate": "Publicado",
+        "phoneApk": "APK celular",
+        "wearApk": "APK Wear OS",
+        "sizeMbFmt": "{0} MB",
+        "sha256Label": "SHA-256",
+        "changelogAdded": "Adicionado",
+        "changelogChanged": "Alterado",
+        "changelogFixed": "Corrigido",
+        "changelogRemoved": "Removido",
+        "changelogViewRelease": "Lançamento no GitHub",
+        "changelogEnNote": "As notas abaixo vêm diretamente do arquivo CHANGELOG.md do repositório em inglês, uma seção datada por versão."
       },
       "landing": {
         "title": "Tourist: kit de trilha para Android e Wear OS",
@@ -4237,7 +5369,7 @@
           }
         ],
         "getTitle": "Obter",
-        "getText": "Tourist é código aberto sob licença MIT. O código-fonte do app de celular, do app Wear OS e do mostrador é público.",
+        "getText": "Instale o Tourist pelos APKs assinados no GitHub Releases (com somas SHA-256) ou leia o código-fonte aberto sob licença MIT. Celular e relógio devem vir do mesmo canal para parear.",
         "sourceLabel": "Código-fonte",
         "guidesLabel": "Guias",
         "stepsTitle": "Seu primeiro minuto",
@@ -4280,7 +5412,7 @@
           }
         ],
         "guidesTitle": "Guias",
-        "guidesText": "<p>O <a href=\"{{guide}}\">guia</a> mostra as ferramentas tarefa por tarefa. O <a href=\"{{support}}\">suporte</a> diz onde perguntar e o que incluir. A <a href=\"{{privacy}}\">política de privacidade</a> lista o que os apps leem, guardam e enviam. A ajuda também está offline em cada tela e as mesmas <a href=\"{{help}}\">páginas de ajuda</a> ficam neste site.</p>",
+        "guidesText": "<p>O <a href=\"{{guide}}\">guia</a> mostra as ferramentas tarefa por tarefa. <a href=\"{{changelog}}\">Novidades</a> lista cada versão e o guia de <a href=\"{{trust}}\">instalação APK</a> explica os avisos do Android. O <a href=\"{{support}}\">suporte</a> diz onde perguntar. A <a href=\"{{privacy}}\">política de privacidade</a> lista o que os apps leem, guardam e enviam. A ajuda também está offline e as mesmas <a href=\"{{help}}\">páginas de ajuda</a> ficam neste site.</p>",
         "detailsTitle": "Detalhes e avisos honestos",
         "details": [
           {
@@ -4538,6 +5670,91 @@
             "x": "O que os apps leem, guardam e enviam está na <a href=\"{{privacy}}\">política de privacidade</a>. O código fica no <a rel=\"noopener\" href=\"{{repo}}\">repositório</a>."
           }
         ]
+      },
+      "trust": {
+        "title": "Instalação APK e segurança - Tourist",
+        "description": "Avisos do Android ao instalar o APK do Tourist fora do Google Play, por que aparecem, o que tocar e o que o app nunca faz.",
+        "h1": "Instalar o Tourist fora do Google Play",
+        "lead": "Ao instalar o APK assinado do GitHub Releases, o Android exibe avisos normais de segurança. Veja o que significam e o que tocar.",
+        "blocks": [
+          {
+            "t": "h2",
+            "id": "what",
+            "x": "Qual aviso aparece"
+          },
+          {
+            "t": "p",
+            "x": "Ao abrir um APK baixado no Android, um ou ambos os diálogos podem aparecer:"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "\"For your security, your phone currently isn't allowed to install unknown apps from this source\" (Para sua segurança, seu celular não tem permissão para instalar apps desconhecidos desta fonte).",
+              "\"Unrecognized app\" / \"Blocked by Play Protect\" (App não reconhecido / Bloqueado pelo Play Protect)."
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "why",
+            "x": "Por que aparece"
+          },
+          {
+            "t": "p",
+            "x": "O Tourist publica APKs assinados <code>noLegal</code> no GitHub Releases como distribuição aberta fora do Google Play."
+          },
+          {
+            "t": "ul",
+            "x": [
+              "O Android bloqueia por padrão instalações por navegadores e gerenciadores de arquivos até que você autorize.",
+              "O Play Protect avisa em APKs independentes enquanto a reputação é construída; isso não indica problema no arquivo.",
+              "Cada APK no GitHub é assinado com o certificado do Tourist (SHA-256 <code>3D:95:92:5B:0B:58:C5:CE:D4:5B:84:33:D8:BC:18:8A:84:D5:54:30:E4:74:CE:88:22:20:30:7F:22:77:B3:7A</code>) e acompanha um arquivo <code>.sha256</code>. Celular e relógio devem vir do mesmo canal para parear."
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "steps",
+            "x": "O que tocar"
+          },
+          {
+            "t": "ol",
+            "x": [
+              "No aviso de apps desconhecidos toque em <b>Settings</b> (Configurações), ative <b>Allow from this source</b> (Permitir desta fonte), volte, toque em <b>Install</b> (Instalar) e desative depois.",
+              "Se o Play Protect aparecer, toque em <b>More details</b> (Mais detalhes) e <b>Install anyway</b> (Instalar assim mesmo), mantendo o Play Protect ativado.",
+              "Você pode conferir o SHA-256 do APK com o arquivo <code>.sha256</code> no <a rel=\"noopener\" href=\"{{releasesLatest}}\">GitHub Releases</a>.",
+              "No Wear OS, ative temporariamente a depuração ADB no relógio, execute <code>adb install {{wearApkName}}</code> e desative depois."
+            ]
+          },
+          {
+            "t": "note",
+            "tag": "Importante",
+            "x": "O Tourist nunca pede root, administrador do dispositivo nem acessibilidade; toda permissão usa o diálogo padrão do Android. Nunca desative o Play Protect."
+          },
+          {
+            "t": "h2",
+            "id": "never",
+            "x": "O que o app nunca faz"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "O desenvolvedor não recebe dados: sem conta, sem análise, sem relatórios de falha nem anúncios.",
+              "A localização nunca é lida em segundo plano; apenas a consulta opcional do clima vai para o Open-Meteo.",
+              "A permissão da câmera liga apenas o flash LED; não tira fotos nem grava vídeo ou áudio.",
+              "O SOS não envia SMS nem faz ligações; apenas toca, pisca e alcança o relógio pareado.",
+              "Não lê contatos, mensagens, fotos nem dados de outros apps."
+            ]
+          },
+          {
+            "t": "p",
+            "x": "Veja a <a href=\"{{privacy}}\">política de privacidade</a> ou fale com o <a href=\"{{support}}\">suporte</a>."
+          }
+        ]
+      },
+      "changelog": {
+        "title": "Novidades - Tourist",
+        "description": "Notas datadas de cada versão do Tourist para Android, Wear OS e mostrador, geradas a partir do CHANGELOG.md.",
+        "h1": "Novidades no Tourist",
+        "lead": "Mudanças datadas por versão vindas do CHANGELOG.md. Os pacotes ficam no <a rel=\"noopener\" href=\"{{releasesLatest}}\">GitHub Releases</a>."
       }
     },
     "ur": {
@@ -4560,7 +5777,26 @@
         "contents": "اس صفحے پر",
         "apiFmt": "Android {0} (API سطح {1})",
         "moreTools": "SZA کے مزید ٹولز",
-        "shotsLabel": "فون اور گھڑی کے اسکرین شاٹس"
+        "shotsLabel": "فون اور گھڑی کے اسکرین شاٹس",
+        "changelog": "نیا کیا ہے",
+        "trust": "APK انسٹالیشن",
+        "downloadPhone": "فون APK ڈاؤن لوڈ",
+        "downloadWear": "Wear OS APK ڈاؤن لوڈ",
+        "allReleases": "GitHub ریلیز",
+        "googlePlay": "Google Play",
+        "installTrustCta": "APK انسٹال اور حفاظتی گائیڈ",
+        "releaseVersion": "ورژن",
+        "releaseDate": "تاریخ اجراء",
+        "phoneApk": "فون APK",
+        "wearApk": "Wear OS APK",
+        "sizeMbFmt": "{0} MB",
+        "sha256Label": "SHA-256",
+        "changelogAdded": "شامل کیا گیا",
+        "changelogChanged": "تبدیل کیا گیا",
+        "changelogFixed": "درست کیا گیا",
+        "changelogRemoved": "ہٹایا گیا",
+        "changelogViewRelease": "GitHub پر ریلیز",
+        "changelogEnNote": "نیچے دی گئی تفصیلات ریپوزٹری کی انگریزی CHANGELOG.md فائل سے براہ راست آتی ہیں، ہر ورژن کے لیے ایک تاریخ وار حصہ۔"
       },
       "landing": {
         "title": "Tourist: Android اور Wear OS ہائیکنگ کٹ",
@@ -4623,7 +5859,7 @@
           }
         ],
         "getTitle": "حاصل کریں",
-        "getText": "Tourist MIT لائسنس کے تحت اوپن سورس ہے۔ فون ایپ، Wear OS ایپ اور واچ فیس کا سورس کوڈ عوامی ہے۔",
+        "getText": "GitHub ریلیز سے دستخط شدہ APK (SHA-256 چیک سم کے ساتھ) انسٹال کریں یا MIT لائسنس کے تحت کھلا سورس کوڈ دیکھیں۔ جوڑا بنانے کے لیے فون اور گھڑی ایپ ایک ہی چینل سے ہونی چاہئیں۔",
         "sourceLabel": "سورس کوڈ",
         "guidesLabel": "رہنما",
         "stepsTitle": "آپ کا پہلا منٹ",
@@ -4666,7 +5902,7 @@
           }
         ],
         "guidesTitle": "رہنما",
-        "guidesText": "<p><a href=\"{{guide}}\">رہنما</a> ایک ایک کام کر کے ٹولز سمجھاتا ہے۔ <a href=\"{{support}}\">معاونت</a> بتاتی ہے کہاں پوچھیں اور کیا شامل کریں۔ <a href=\"{{privacy}}\">رازداری کی پالیسی</a> بیان کرتی ہے کہ ایپس کیا پڑھتی، محفوظ کرتی اور بھیجتی ہیں۔ فون ایپ کی ہر اسکرین میں آف لائن مدد موجود ہے اور وہی <a href=\"{{help}}\">مدد کے صفحات</a> اس سائٹ پر ہیں۔</p>",
+        "guidesText": "<p><a href=\"{{guide}}\">رہنما</a> ایک ایک کام کر کے ٹولز سمجھاتا ہے۔ <a href=\"{{changelog}}\">نیا کیا ہے</a> میں ہر ریلیز درج ہے اور <a href=\"{{trust}}\">APK انسٹالیشن گائیڈ</a> Android کے پیغامات سمجھاتی ہے۔ <a href=\"{{support}}\">معاونت</a> بتاتی ہے کہاں پوچھیں۔ <a href=\"{{privacy}}\">رازداری کی پالیسی</a> بیان کرتی ہے کہ ایپس کیا پڑھتی، محفوظ کرتی اور بھیجتی ہیں۔ فون ایپ میں آف لائن مدد موجود ہے اور وہی <a href=\"{{help}}\">مدد کے صفحات</a> اس سائٹ پر ہیں۔</p>",
         "detailsTitle": "تفصیلات اور دیانتدار تنبیہات",
         "details": [
           {
@@ -4924,6 +6160,91 @@
             "x": "ایپس کیا پڑھتی، محفوظ کرتی اور بھیجتی ہیں یہ <a href=\"{{privacy}}\">رازداری کی پالیسی</a> میں ہے۔ کوڈ <a rel=\"noopener\" href=\"{{repo}}\">ریپوزٹری</a> میں ہے۔"
           }
         ]
+      },
+      "trust": {
+        "title": "APK انسٹالیشن اور حفاظت - Tourist",
+        "description": "Google Play سے باہر Tourist APK انسٹال کرتے وقت Android کی تنبیہات، وجہ، صحیح مراحل اور وہ کام جو ایپ کبھی نہیں کرتی۔",
+        "h1": "Google Play سے باہر Tourist انسٹال کریں",
+        "lead": "GitHub Releases سے دستخط شدہ APK انسٹال کرتے وقت Android کے معیاری حفاظتی پیغامات آتے ہیں۔ ذیل میں ان کی وجہ اور مراحل درج ہیں۔",
+        "blocks": [
+          {
+            "t": "h2",
+            "id": "what",
+            "x": "کون سی تنبیہ آتی ہے"
+          },
+          {
+            "t": "p",
+            "x": "Android پر ڈاؤن لوڈ کی گئی APK کھولنے پر ان میں سے ایک یا دونوں پیغامات آ سکتے ہیں:"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "\"For your security, your phone currently isn't allowed to install unknown apps from this source\" (حفاظت کے لیے اس ذریعے سے نامعلوم ایپس انسٹال کرنے کی اجازت نہیں)۔",
+              "\"Unrecognized app\" / \"Blocked by Play Protect\" (نامعلوم ایپ / Play Protect نے روکا)۔"
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "why",
+            "x": "یہ کیوں آتی ہے"
+          },
+          {
+            "t": "p",
+            "x": "Tourist Google Play سے باہر اوپن سورس ریلیز کے طور پر GitHub پر دستخط شدہ <code>noLegal</code> APK فراہم کرتا ہے۔"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "Android پہلے سے براؤزر یا فائل مینیجر سے APK انسٹالیشن روکتا ہے جب تک آپ اجازت نہ دیں۔",
+              "آزاد ڈویلپر کی APK کی ساکھ بننے تک Play Protect انتباہ دیتا ہے؛ اس کا مطلب فائل کی خرابی نہیں۔",
+              "GitHub کی ہر APK Tourist کے اپنے سرٹیفکیٹ (SHA-256 <code>3D:95:92:5B:0B:58:C5:CE:D4:5B:84:33:D8:BC:18:8A:84:D5:54:30:E4:74:CE:88:22:20:30:7F:22:77:B3:7A</code>) سے دستخط شدہ ہے اور ساتھ <code>.sha256</code> فائل رکھتی ہے۔ جوڑا بنانے کے لیے فون اور گھڑی ایک ہی چینل سے ہوں۔"
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "steps",
+            "x": "کیا دبائیں"
+          },
+          {
+            "t": "ol",
+            "x": [
+              "نامعلوم ایپس کے پیغام پر <b>Settings</b> (ترتیبات) دبائیں، <b>Allow from this source</b> (اس ذریعے سے اجازت دیں) آن کریں، واپس آ کر <b>Install</b> دبائیں اور بعد میں بند کر دیں۔",
+              "Play Protect نظر آئے تو <b>More details</b> (مزید تفصیلات) اور پھر <b>Install anyway</b> (بہر حال انسٹال کریں) دبائیں؛ Play Protect بند نہ کریں۔",
+              "آپ <a rel=\"noopener\" href=\"{{releasesLatest}}\">GitHub Releases</a> پر موجود <code>.sha256</code> فائل سے APK کا SHA-256 ملا سکتے ہیں۔",
+              "Wear OS گھڑی کے لیے عارضی طور پر ADB ڈیبگنگ آن کر کے <code>adb install {{wearApkName}}</code> چلائیں اور بعد میں بند کر دیں۔"
+            ]
+          },
+          {
+            "t": "note",
+            "tag": "اہم",
+            "x": "Tourist کبھی root، ڈیوائس ایڈمن یا ایکسیسبیلٹی حقوق نہیں مانگتا؛ تمام اجازتیں Android کے عام ڈائیلاگ سے لی جاتی ہیں۔ کبھی Play Protect بند نہ کریں۔"
+          },
+          {
+            "t": "h2",
+            "id": "never",
+            "x": "ایپ جو کبھی نہیں کرتی"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "ڈویلپر کو کوئی ڈیٹا نہیں ملتا: کوئی اکاؤنٹ، اینالیٹکس یا اشتہار نہیں۔",
+              "پس منظر میں لوکیشن کبھی نہیں پڑھی جاتی؛ صرف موسم کی درخواست Open-Meteo کو جاتی ہے۔",
+              "کیمرہ اجازت صرف فلیش لائٹ جلاتی ہے؛ کوئی تصویر، ویڈیو یا آواز ریکارڈ نہیں ہوتی۔",
+              "SOS کوئی SMS نہیں بھیجتا اور کوئی کال نہیں کرتا؛ صرف آواز، روشنی اور جڑی گھڑی تک پہنچتا ہے۔",
+              "روابط، پیغامات، تصاویر یا دیگر ایپس کا ڈیٹا نہیں پڑھا جاتا۔"
+            ]
+          },
+          {
+            "t": "p",
+            "x": "تفصیلات کے لیے <a href=\"{{privacy}}\">رازداری کی پالیسی</a> اور <a href=\"{{support}}\">معاونت</a> دیکھیں۔"
+          }
+        ]
+      },
+      "changelog": {
+        "title": "نیا کیا ہے - Tourist",
+        "description": "Android، Wear OS اور واچ فیس کے لیے Tourist کے تاریخ وار ریلیز نوٹس، CHANGELOG.md سے مرتب۔",
+        "h1": "Tourist میں نیا کیا ہے",
+        "lead": "CHANGELOG.md سے ہر ورژن کی تاریخ وار تبدیلیاں۔ انسٹال کے قابل پیکجز <a rel=\"noopener\" href=\"{{releasesLatest}}\">GitHub ریلیز</a> پر دستیاب ہیں۔"
       }
     },
     "zh-Hans": {
@@ -4946,7 +6267,26 @@
         "contents": "本页内容",
         "apiFmt": "Android {0} (API 级别 {1})",
         "moreTools": "更多 SZA 工具",
-        "shotsLabel": "手机与手表截图"
+        "shotsLabel": "手机与手表截图",
+        "changelog": "更新日志",
+        "trust": "APK 安装说明",
+        "downloadPhone": "下载手机 APK",
+        "downloadWear": "下载 Wear OS APK",
+        "allReleases": "GitHub 发布页",
+        "googlePlay": "Google Play",
+        "installTrustCta": "APK 安装与安全说明",
+        "releaseVersion": "版本",
+        "releaseDate": "发布日期",
+        "phoneApk": "手机 APK",
+        "wearApk": "Wear OS APK",
+        "sizeMbFmt": "{0} MB",
+        "sha256Label": "SHA-256",
+        "changelogAdded": "新增",
+        "changelogChanged": "变更",
+        "changelogFixed": "修复",
+        "changelogRemoved": "移除",
+        "changelogViewRelease": "在 GitHub 查看发布",
+        "changelogEnNote": "以下条目直接来自仓库根目录的英文 CHANGELOG.md，每个发布版本对应一个带日期的小节。"
       },
       "landing": {
         "title": "Tourist：Android 与 Wear OS 徒步工具包",
@@ -5009,7 +6349,7 @@
           }
         ],
         "getTitle": "获取",
-        "getText": "Tourist 采用 MIT 许可证开源。手机应用、Wear OS 应用及表盘的源代码均已公开。",
+        "getText": "通过 GitHub Releases 下载已签名的 APK（附带 SHA-256 校验和）安装 Tourist，或查看基于 MIT 许可证的开源代码。手机端与手表端需来自同一分发渠道方可配对。",
         "sourceLabel": "源代码",
         "guidesLabel": "指南",
         "stepsTitle": "你的第一分钟",
@@ -5052,7 +6392,7 @@
           }
         ],
         "guidesTitle": "指南",
-        "guidesText": "<p><a href=\"{{guide}}\">指南</a>按任务逐一讲解工具。<a href=\"{{support}}\">支持</a>说明提问渠道和反馈所需信息。<a href=\"{{privacy}}\">隐私政策</a>列出应用读取、保存和发送的数据。手机应用每个界面都内置了离线帮助，同样的<a href=\"{{help}}\">帮助页面</a>也可在本站查看。</p>",
+        "guidesText": "<p><a href=\"{{guide}}\">指南</a>按任务逐一讲解工具。<a href=\"{{changelog}}\">更新日志</a>列出每个版本，<a href=\"{{trust}}\">APK 安装说明</a>解释 Android 的系统提示。<a href=\"{{support}}\">支持</a>说明提问渠道。<a href=\"{{privacy}}\">隐私政策</a>列出应用读取、保存和发送的数据。手机应用内置了离线帮助，同样的<a href=\"{{help}}\">帮助页面</a>也可在本站查看。</p>",
         "detailsTitle": "细节与如实说明",
         "details": [
           {
@@ -5310,6 +6650,91 @@
             "x": "应用读取、保存和发送的内容详见<a href=\"{{privacy}}\">隐私政策</a>。源代码位于<a rel=\"noopener\" href=\"{{repo}}\">代码仓库</a>。"
           }
         ]
+      },
+      "trust": {
+        "title": "APK 安装与安全说明 - Tourist",
+        "description": "在 Google Play 之外安装 Tourist APK 时出现的 Android 提示、原因、操作步骤以及应用绝不会执行的操作。",
+        "h1": "在 Google Play 之外安装 Tourist",
+        "lead": "安装 GitHub Releases 提供的已签名 APK 时，Android 会显示常规系统安全提示。下文说明提示含义、操作步骤以及 Tourist 绝不会做的事。",
+        "blocks": [
+          {
+            "t": "h2",
+            "id": "what",
+            "x": "会出现什么提示"
+          },
+          {
+            "t": "p",
+            "x": "在 Android 上打开下载的 APK 时，系统或 Play Protect 可能会显示以下一个或两个对话框："
+          },
+          {
+            "t": "ul",
+            "x": [
+              "\"For your security, your phone currently isn't allowed to install unknown apps from this source\"（出于安全考虑，当前不允许您的手机安装来自此来源的未知应用）。",
+              "\"Unrecognized app\" / \"Blocked by Play Protect\"（未识别的应用 / 已被 Play Protect 拦截）。"
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "why",
+            "x": "为什么会出现"
+          },
+          {
+            "t": "p",
+            "x": "Tourist 在 Google Play 之外通过 GitHub Releases 以开源形式分发已签名的 <code>noLegal</code> APK。"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "Android 默认禁止通过浏览器或文件管理器安装 APK，直到您为该应用临时开启权限。",
+              "独立开发者发布的独立 APK 在积累安装信誉期间会触发 Play Protect 提醒，这并非安装包损坏。",
+              "GitHub 上的每个 APK 均使用 Tourist 自有发布证书签名（SHA-256 <code>3D:95:92:5B:0B:58:C5:CE:D4:5B:84:33:D8:BC:18:8A:84:D5:54:30:E4:74:CE:88:22:20:30:7F:22:77:B3:7A</code>），并附带 <code>.sha256</code> 校验文件。手机与手表端需来自同一分发渠道方可配对。"
+            ]
+          },
+          {
+            "t": "h2",
+            "id": "steps",
+            "x": "需要点击什么"
+          },
+          {
+            "t": "ol",
+            "x": [
+              "在未知应用提示中点击 <b>Settings</b>（设置），开启 <b>Allow from this source</b>（允许来自此来源），返回点击 <b>Install</b>（安装），完成后关闭该开关。",
+              "如 Play Protect 要求确认，点击 <b>More details</b>（更多详情）再点击 <b>Install anyway</b>（仍然安装），切勿关闭 Play Protect 本身。",
+              "安装前可在 <a rel=\"noopener\" href=\"{{releasesLatest}}\">GitHub Releases</a> 对照 <code>.sha256</code> 文件核验 APK 的 SHA-256 摘要。",
+              "在 Wear OS 手表上安装时，先临时开启手表 ADB 调试，在电脑执行 <code>adb install {{wearApkName}}</code>，安装后关闭 ADB 调试。"
+            ]
+          },
+          {
+            "t": "note",
+            "tag": "要点",
+            "x": "Tourist 绝不申请 root、设备管理器或无障碍权限；所有运行时权限均通过 Android 标准弹窗申请并可随时撤回。切勿关闭 Play Protect。"
+          },
+          {
+            "t": "h2",
+            "id": "never",
+            "x": "应用绝不会做的事"
+          },
+          {
+            "t": "ul",
+            "x": [
+              "开发者不收集任何数据：无账号、无统计分析、无崩溃上报、无广告 SDK。",
+              "绝不在后台读取位置；仅在页面打开时读取，唯一的网络请求是向 Open-Meteo 查询天气。",
+              "相机权限仅用于开关闪光灯照明；绝不拍照、录像或录音。",
+              "SOS 不发送 SMS 短信也不拨打电话；仅发出声音、闪光并同步到配对的手表。",
+              "绝不读取通讯录、短信、照片或其他应用的数据。"
+            ]
+          },
+          {
+            "t": "p",
+            "x": "完整权限说明见<a href=\"{{privacy}}\">隐私政策</a>，如需帮助请访问<a href=\"{{support}}\">支持页面</a>。"
+          }
+        ]
+      },
+      "changelog": {
+        "title": "更新日志 - Tourist",
+        "description": "Android、Wear OS 及表盘版 Tourist 的带日期版本说明，由仓库 CHANGELOG.md 生成。",
+        "h1": "Tourist 更新日志",
+        "lead": "来自 CHANGELOG.md 的按版本带日期变更记录。安装包发布在 <a rel=\"noopener\" href=\"{{releasesLatest}}\">GitHub 发布页</a>。"
       }
     }
   }

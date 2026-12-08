@@ -1,7 +1,9 @@
 package com.sza.tourist.wear.complication
 
+import com.sza.tourist.wear.domain.model.PhoneBatteryReport
 import com.sza.tourist.wear.domain.model.WearClockStyle
 import com.sza.tourist.wear.domain.model.WearFaceBackdrop
+import com.sza.tourist.wear.domain.repository.WearPhoneBatteryRepository
 import com.sza.tourist.wear.ui.common.particleArgb
 import com.sza.tourist.wear.ui.common.rollPaletteHues
 import com.sza.tourist.wear.ui.common.waveLineArgb
@@ -23,9 +25,8 @@ import kotlin.random.Random
  * - `palette`: 0 DYNAMIC, 1 GREEN, 2 PINK, 3 BLUE - `(code mod 256) / 64`
  * - `backdrop` (S3707): 0 animation, 1 still, 2 none, 3 photo (S3708) ([WearFaceBackdrop]) - `(code mod 1024) / 256`
  * - `phoneBattery` (S3764): 0..100 discharging, 101..201 charging, [BAND_STALE] stale or absent - the face
- *   decodes the band as `floor(clamp(code, 0, 262143) / 1024)`. This product's watch never receives a phone
- *   battery report (TOURST-0133 keeps that surface out), so the band is always [BAND_STALE] and the face
- *   draws the bare track, exactly as it does for a face no provider feeds.
+ *   decodes the band as `floor(clamp(code, 0, 262143) / 1024)`. Fresh percent is `band % 101`; charging is
+ *   `band in 101..201`. The face (`watchface/src/main/res/raw/watchface.xml`) ships in the same release.
  *
  * Colour ramp, not interpolated, [COLOR_COUNT] entries in this order:
  * - 0: the dial colour, white when the phone uses its theme colour
@@ -54,6 +55,9 @@ object WearClockStyleFaceEncoder {
     /** The phone band value that composes an empty track on the face - stale or never received. */
     const val BAND_STALE = 255
 
+    /** Separate full discharging from empty charging while retaining both percentage endpoints. */
+    const val PHONE_CHARGING_OFFSET = 101
+    private const val FULL_BATTERY_PERCENT = 100
     const val LANE_COUNT = 4
     const val COLOR_COUNT = LANE_COUNT + 2
 
@@ -69,6 +73,14 @@ object WearClockStyleFaceEncoder {
     }
 
     fun code(style: WearClockStyle, backdrop: WearFaceBackdrop): Int = code(style) + BACKDROP_WEIGHT * backdrop.ordinal
+
+    fun phoneBatteryBand(report: PhoneBatteryReport?, nowMs: Long): Int {
+        if (report == null || nowMs - report.timestampMs > WearPhoneBatteryRepository.STALE_AFTER_MS) {
+            return BAND_STALE
+        }
+        val percent = report.percent.coerceIn(0, FULL_BATTERY_PERCENT)
+        return percent + if (report.isCharging) PHONE_CHARGING_OFFSET else 0
+    }
 
     fun colors(style: WearClockStyle): IntArray {
         val hues = rollPaletteHues(style.palette, Random(style.sentAt))

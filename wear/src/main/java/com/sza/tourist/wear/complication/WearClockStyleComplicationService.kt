@@ -11,6 +11,7 @@ import com.sza.tourist.wear.R
 import com.sza.tourist.wear.domain.model.WearClockStyle
 import com.sza.tourist.wear.domain.model.WearFaceBackdrop
 import com.sza.tourist.wear.domain.repository.WearClockStyleRepository
+import com.sza.tourist.wear.domain.repository.WearPhoneBatteryRepository
 import com.sza.tourist.wear.domain.repository.WearPreferencesRepository
 import com.sza.tourist.wear.domain.usecase.ResolveWearBackgroundUseCase
 import dagger.Lazy
@@ -36,6 +37,10 @@ class WearClockStyleComplicationService : SuspendingComplicationDataSourceServic
     @Inject
     lateinit var clockStyleRepository: Lazy<WearClockStyleRepository>
 
+    // S3764 / S3990: the phone battery band rides the same multiplexed code as the style digits.
+    @Inject
+    lateinit var phoneBatteryRepository: Lazy<WearPhoneBatteryRepository>
+
     @Inject
     lateinit var resolveWearBackground: Lazy<ResolveWearBackgroundUseCase>
 
@@ -45,30 +50,34 @@ class WearClockStyleComplicationService : SuspendingComplicationDataSourceServic
 
     override suspend fun onComplicationRequest(request: ComplicationRequest): ComplicationData? {
         if (request.complicationType != ComplicationType.RANGED_VALUE) return null
-        val (resolveBackground, styles) = withContext(Dispatchers.IO) {
+        val (resolveBackground, styles, battery) = withContext(Dispatchers.IO) {
             Timber.d("S4941: clock style built on ${Thread.currentThread().name}")
-            resolveWearBackground.get() to clockStyleRepository.get()
+            Triple(resolveWearBackground.get(), clockStyleRepository.get(), phoneBatteryRepository.get())
         }
         // S3707: the face repeats the app backdrop, so the answer carries the resolved one beside the style.
         val backdrop = WearFaceBackdrop.of(
             background = resolveBackground().first(),
             animationsDisabled = preferencesRepository.isAnimationsDisabled.first()
         )
-        return rangedValue(styles.style.first(), backdrop)
+        // S3764: no report at all, or one older than the repository's staleness constant, composes
+        // the stale sentinel - the face answers it with the bare track instead of an old charge.
+        val report = battery.report.first()
+        val nowMs = System.currentTimeMillis()
+        val phoneBand = WearClockStyleFaceEncoder.phoneBatteryBand(report, nowMs)
+        return rangedValue(styles.style.first(), backdrop, phoneBand)
     }
 
     override fun getPreviewData(type: ComplicationType): ComplicationData? =
         if (type == ComplicationType.RANGED_VALUE) {
-            rangedValue(WearClockStyle.DEFAULT, WearFaceBackdrop.ANIMATION)
+            rangedValue(WearClockStyle.DEFAULT, WearFaceBackdrop.ANIMATION, phoneBand = 0)
         } else {
             null
         }
 
-    private fun rangedValue(style: WearClockStyle, backdrop: WearFaceBackdrop): ComplicationData {
+    private fun rangedValue(style: WearClockStyle, backdrop: WearFaceBackdrop, phoneBand: Int): ComplicationData {
         val label = PlainComplicationText.Builder(getString(R.string.wear_complication_clock_style_label)).build()
-        // This product receives no phone battery report, so the band is always the stale sentinel.
         val code = WearClockStyleFaceEncoder.code(style, backdrop) +
-            WearClockStyleFaceEncoder.PHONE_BAND_WEIGHT * WearClockStyleFaceEncoder.BAND_STALE
+            WearClockStyleFaceEncoder.PHONE_BAND_WEIGHT * phoneBand
         return RangedValueComplicationData.Builder(
             value = code.toFloat(),
             min = WearClockStyleFaceEncoder.CODE_MIN.toFloat(),

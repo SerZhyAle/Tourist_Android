@@ -23,7 +23,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/margin_small"
-                app:sdr_inline="true"
+                app:sdr_valueAsText="true"
                 app:sdr_title="@string/stopwatch_settings_participants" />
 
             <com.sza.tourist.ui.common.widget.SettingsToggleRow

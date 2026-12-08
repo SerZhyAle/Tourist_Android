@@ -64,12 +64,16 @@ class ResolveWearLaunchAddressUseCaseTest {
     }
 
     @Test
-    fun `the home screen and the stopwatch resolve whatever the capabilities say`() {
+    fun `the home screen, battery status and the stopwatch resolve whatever the capabilities say`() {
         val capabilities = Capabilities(offersHealthFeatures = false, offersScreenTakeoverPrograms = false)
 
         assertEquals(
             WearLaunchAddress.Screen(WearDestinationId.HOME),
             resolve(capabilities, WearDestinationId.HOME)
+        )
+        assertEquals(
+            WearLaunchAddress.Screen(WearDestinationId.BATTERY_STATUS),
+            resolve(capabilities, WearDestinationId.BATTERY_STATUS)
         )
         assertEquals(
             WearLaunchAddress.Screen(WearDestinationId.STOPWATCH),

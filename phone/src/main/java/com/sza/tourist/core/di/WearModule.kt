@@ -1,10 +1,16 @@
 package com.sza.tourist.core.di
 
 import com.google.gson.Gson
+import com.sza.tourist.data.repository.DischargeRateBatteryRuntimeEstimator
 import com.sza.tourist.data.settings.WearClockStyleRepositoryImpl
 import com.sza.tourist.data.settings.WearFaceSlotsRepositoryImpl
 import com.sza.tourist.data.wear.WatchFaceInstallRepositoryImpl
+import com.sza.tourist.data.wear.WearPhoneBatteryReportSender
+import com.sza.tourist.data.wear.WearWatchBatteryReportRepositoryImpl
 import com.sza.tourist.data.wear.WearableDataLayerRepositoryImpl
+import com.sza.tourist.domain.repository.BatteryRuntimeEstimator
+import com.sza.tourist.domain.repository.PhoneBatteryReportSender
+import com.sza.tourist.domain.repository.WatchBatteryReportRepository
 import com.sza.tourist.domain.repository.WatchFaceInstallRepository
 import com.sza.tourist.domain.repository.WearClockStyleRepository
 import com.sza.tourist.domain.repository.WearFaceSlotsRepository
@@ -52,6 +58,27 @@ abstract class WearModule {
     abstract fun bindWatchFaceInstallRepository(
         impl: WatchFaceInstallRepositoryImpl,
     ): WatchFaceInstallRepository
+
+    /** S4529 / S5265: phone battery remaining-time estimator. */
+    @Binds
+    @Singleton
+    abstract fun bindBatteryRuntimeEstimator(
+        impl: DischargeRateBatteryRuntimeEstimator,
+    ): BatteryRuntimeEstimator
+
+    /** S5265: phone-side store and refresh request sender for the paired watch's battery telemetry. */
+    @Binds
+    @Singleton
+    abstract fun bindWatchBatteryReportRepository(
+        impl: WearWatchBatteryReportRepositoryImpl,
+    ): WatchBatteryReportRepository
+
+    /** S3764 / S3990 / S5265: publishes phone battery charge and runtime snapshot to the watch. */
+    @Binds
+    @Singleton
+    abstract fun bindPhoneBatteryReportSender(
+        impl: WearPhoneBatteryReportSender,
+    ): PhoneBatteryReportSender
 
     companion object {
 

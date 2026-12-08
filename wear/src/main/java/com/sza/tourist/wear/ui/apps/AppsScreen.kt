@@ -35,6 +35,7 @@ import com.sza.tourist.wear.ui.common.ThumbnailCell
 import com.sza.tourist.wear.ui.common.WearListColumn
 import com.sza.tourist.wear.ui.common.WearScreenScaffold
 import com.sza.tourist.wear.ui.common.rememberWearListState
+import com.sza.tourist.wear.ui.common.wearListRowWidth
 import com.sza.tourist.wear.ui.home.HomeCommandBar
 import com.sza.tourist.wear.ui.navigation.WearLaunchRoutes
 import com.sza.tourist.wear.ui.navigation.WearRoutes
@@ -61,7 +62,7 @@ fun AppsScreen(
         // The column count comes from the width this composable actually gets, so the Apps list and
         // the home screen never disagree about how many columns fit the same display.
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-            val columns = GridColumnFit.columnsFor(uiState.viewMode, maxWidth.value.toInt())
+            val columns = GridColumnFit.columnsFor(uiState.viewMode, wearListRowWidth(maxWidth).value.toInt())
             WearListColumn(
                 modifier = Modifier.fillMaxSize(),
                 state = listState

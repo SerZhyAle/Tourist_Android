@@ -22,7 +22,10 @@ internal fun tileShortcutIconFor(destination: WearDestinationId): Int {
     if (program != null) {
         return WearAppIconCatalog.iconFor(program)
     }
-    return R.drawable.ic_open_in_new
+    return when (destination) {
+        WearDestinationId.BATTERY_STATUS -> R.drawable.ic_complication_battery
+        else -> R.drawable.ic_open_in_new
+    }
 }
 
 /**

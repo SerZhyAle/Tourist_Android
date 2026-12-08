@@ -59,3 +59,13 @@ html[data-ui-profile=touch] .toc a,html[data-ui-profile=touch] .footer-nav a{min
 .footer-h{margin:0 0 .8rem;font-size:1rem}
 .footer-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .5rem;margin:0 0 1rem;color:var(--muted);font-size:.85rem}
 .footer-nav a{display:inline-flex;align-items:center;min-height:28px}
+.release-facts{border-top:1px solid var(--border);padding-top:.85rem;margin-top:.25rem}
+.release-meta{margin:0 0 .5rem;color:var(--text-2);font-size:.94rem}
+.release-assets{list-style:none;padding:0;margin:0;display:grid;gap:.35rem;font-size:.88rem;color:var(--text-2)}
+.release-assets code{font-size:.85em}
+.release-hash{font-size:.8em;overflow-wrap:anywhere;word-break:break-all;color:var(--muted)}
+.release-note{color:var(--muted);font-size:.9rem}
+.release-entry{margin:1.5rem 0;padding-top:1rem;border-top:1px solid var(--border)}
+.release-entry h2{margin:0 0 .6rem;padding-top:0;border-top:0}
+.release-entry h3{font-size:1rem;margin:.9rem 0 .35rem}
+.release-date{font-weight:400;font-size:.88rem;color:var(--muted);margin-inline-start:.5rem}

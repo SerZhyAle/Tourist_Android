@@ -249,7 +249,7 @@
     <string name="stopwatch_result_action_save">Save to file</string>
     <string name="stopwatch_result_action_send">Share</string>
     <string name="stopwatch_result_share_title">Send the result</string>
-    <string name="stopwatch_result_saved">Saved to Downloads: %1$s</string>
+    <string name="tool_text_export_saved">Saved: %1$s</string>
     <string name="stopwatch_result_save_failed">Could not save the result</string>
     <string name="stopwatch_result_laps">laps</string>
     <string name="stopwatch_result_empty">Nothing has been measured yet</string>
@@ -449,7 +449,7 @@
     <string name="wear_face_slot_opt_screen_off">Screen off</string>
     <string name="wear_face_slot_opt_none">Empty</string>
     <string name="wear_face_slot_behavior_shortcut">Shows icon - tap opens this screen on the watch</string>
-    <string name="wear_face_slot_behavior_system_readout">Shows icon and live value - no tap action</string>
+    <string name="wear_face_slot_behavior_date">Shows day/month date - tap opens the watch calendar</string>
     <string name="wear_face_slot_behavior_next_alarm">Shows icon and alarm time - tap opens system Alarms</string>
     <string name="wear_face_slot_behavior_system_screen">Shows icon - tap opens the system clock screen</string>
     <string name="wear_face_slot_behavior_screen_off">Shows icon - tap covers the watch screen with a dark overlay</string>
@@ -483,4 +483,48 @@
     <string name="wear_face_font_blackletter" translatable="false">UnifrakturMaguntia</string>
     <string name="wear_face_font_bangers" translatable="false">Bangers</string>
     <string name="wear_face_font_rubikmono" translatable="false">Rubik Mono One</string>
+    <string name="permission_dialog_name_line">Permission: %1$s</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+    <string name="sos_start_action">Start signal</string>
+    <string name="sos_flashing_notice">Light modes flash brightly and fast. If flashing light can trigger seizures for you or people nearby, choose Sound only.</string>
+    <string name="sos_no_responders">This is only sound and light. It does not call, text or send your location to emergency services.</string>
+    <string name="sos_torch_unavailable">Flash unavailable: this phone has no flash or another app is using the camera. The screen flashes instead.</string>
+    <string name="sos_sound_unavailable">Sound unavailable: the alarm sound could not be started on this phone. Light modes still work.</string>
+    <string name="tourist_counter_clear_history_message">All finished counts are removed from history for good. The current count stays.</string>
+    <string name="stopwatch_result_action_copy">Copy result</string>
+    <string name="battery_runtime_dialog_title">Battery runtime</string>
+    <string name="battery_runtime_companion_action">Battery &amp; remaining time</string>
+    <string name="battery_runtime_companion_hint">Inspect battery drain and remaining time on this device and your watch.</string>
+    <string name="battery_runtime_section_phone">This device</string>
+    <string name="battery_runtime_section_watch">Paired watch</string>
+    <string name="battery_runtime_level_value">%1$d%%</string>
+    <string name="battery_runtime_level_unknown">Charge unavailable</string>
+    <string name="battery_runtime_status_discharging">On battery</string>
+    <string name="battery_runtime_status_charging">Charging</string>
+    <string name="battery_runtime_status_charging_usb">Charging (USB)</string>
+    <string name="battery_runtime_status_full">Full</string>
+    <string name="battery_runtime_remaining_label">Remaining</string>
+    <string name="battery_runtime_time_to_full_label">To full</string>
+    <string name="battery_runtime_duration_hm">%1$dh %2$dm</string>
+    <string name="battery_runtime_duration_m">%1$d min</string>
+    <string name="battery_runtime_duration_lt_min">&lt; 1 min</string>
+    <string name="battery_runtime_estimating">Estimating..</string>
+    <string name="battery_runtime_drain_rate_label">Drain rate</string>
+    <string name="battery_runtime_drain_percent_per_hour">%1$s%%/h</string>
+    <string name="battery_runtime_current_ma">%1$d mA</string>
+    <string name="battery_runtime_power_watts">%1$s W</string>
+    <string name="battery_runtime_capacity_label">Capacity</string>
+    <string name="battery_runtime_capacity_mah">%1$d / %2$d mAh</string>
+    <string name="battery_runtime_capacity_est_mah">~%1$d mAh</string>
+    <string name="battery_runtime_health_label">Temp / Voltage</string>
+    <string name="battery_runtime_health_value">%1$s C / %2$s V</string>
+    <string name="battery_runtime_updated_label">Updated</string>
+    <string name="battery_runtime_updated_just_now">Just now</string>
+    <string name="battery_runtime_updated_minutes_ago">%1$d min ago</string>
+    <string name="battery_runtime_watch_stale_hint">Watch report is older than 1 h. Tap Refresh when watch is nearby.</string>
+    <string name="battery_runtime_watch_unavailable_hint">No report from paired watch yet. Tap Refresh while watch is connected.</string>
+    <string name="battery_runtime_value_unavailable">Not available</string>
+    <string name="battery_runtime_refresh">Refresh</string>
+    <string name="battery_runtime_close">Close</string>
+    <string name="wear_face_slot_behavior_battery">Shows watch and phone charge - tap opens battery runtime on the watch</string>
 </resources>

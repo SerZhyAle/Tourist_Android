@@ -35,9 +35,22 @@ $ErrorActionPreference = 'Stop'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $site = Join-Path $Root 'site'
 $deckPath = Join-Path $PSScriptRoot 'deck.json'
+$manifestPath = Join-Path $PSScriptRoot 'release-manifest.json'
+$changelogPath = Join-Path $Root 'CHANGELOG.md'
 if (-not (Test-Path -LiteralPath $site -PathType Container)) { Write-Host "site-check: COULD NOT VERIFY (no site/ under $Root)"; exit 2 }
 if (-not (Test-Path -LiteralPath $deckPath)) { Write-Host 'site-check: COULD NOT VERIFY (no tools/site/deck.json)'; exit 2 }
+if (-not (Test-Path -LiteralPath $manifestPath)) { Write-Host 'site-check: COULD NOT VERIFY (no tools/site/release-manifest.json)'; exit 2 }
+if (-not (Test-Path -LiteralPath $changelogPath)) { Write-Host 'site-check: COULD NOT VERIFY (no CHANGELOG.md)'; exit 2 }
 $deck = [IO.File]::ReadAllText($deckPath, $utf8) | ConvertFrom-Json
+$manifest = [IO.File]::ReadAllText($manifestPath, $utf8) | ConvertFrom-Json
+$changelogText = [IO.File]::ReadAllText($changelogPath, $utf8)
+if ([string]$manifest.version -notmatch '^\d\.\d{2}\.\d{4}\.\d{3}$' -or [string]$manifest.tag -ne "v$($manifest.version)" -or [string]$manifest.date -notmatch '^\d{4}-\d{2}-\d{2}$') {
+    Write-Host 'site-check: COULD NOT VERIFY (invalid tools/site/release-manifest.json)'; exit 2
+}
+$changelogVersions = @([regex]::Matches($changelogText, '(?m)^## \[(\d+\.\d{2}\.\d{4}\.\d{3})\] - (\d{4}-\d{2}-\d{2})\s*$') | ForEach-Object { $_.Groups[1].Value })
+if ($changelogVersions.Count -eq 0 -or $changelogText -notmatch '(?m)^## \[Unreleased\]') {
+    Write-Host 'site-check: COULD NOT VERIFY (CHANGELOG.md missing [Unreleased] or dated sections)'; exit 2
+}
 $base = $deck.site.base
 $locKeys = @('en', 'ar', 'bn', 'de', 'es', 'fr', 'hi', 'it', 'pt', 'ru', 'uk', 'ur', 'zh-Hans')
 
@@ -128,7 +141,7 @@ foreach ($rel in ($onDisk.Keys | Sort-Object)) {
     foreach ($m in [regex]::Matches($html, '\s(?:href|src)="([^"]+)"')) {
         $ref = $m.Groups[1].Value
         if ($ref -match '^(https?:|mailto:|#)') {
-            if ($ref -match '^https?:' -and $ref -notmatch '^https://(serzhyale\.github\.io|sza\.od\.ua|github\.com|open-meteo\.com)(/|$)') { $findings.Add("${rel}: link to an origin the privacy page does not name: $ref") }
+            if ($ref -match '^https?:' -and $ref -notmatch '^https://(serzhyale\.github\.io|sza\.od\.ua|github\.com|open-meteo\.com|play\.google\.com)(/|$)') { $findings.Add("${rel}: link to an origin the privacy page does not name: $ref") }
             continue
         }
         $target = Join-Path $dir (($ref -split '[#?]')[0])
@@ -155,6 +168,72 @@ foreach ($rel in ($onDisk.Keys | Sort-Object)) {
             if (-not $html.Contains("<a href=`"$($f.url)`" rel=`"noopener`"><b>")) { $findings.Add("${rel}: footer grid lacks $($f.url)") }
         }
         if (([regex]::Matches($html, '<div class="tools-grid">[\s\S]*?</div>')).Count -ne 1) { $findings.Add("${rel}: not exactly one footer grid") }
+        if ($html -match 'api\.github\.com') { $findings.Add("${rel}: calls api.github.com (release facts must be build-time)") }
+        $appLd = $null
+        foreach ($m in [regex]::Matches($html, '<script type="application/ld\+json">([\s\S]*?)</script>')) {
+            try {
+                $obj = $m.Groups[1].Value | ConvertFrom-Json
+                if ($obj.'@type' -in @('MobileApplication', 'SoftwareApplication')) { $appLd = $obj }
+            } catch { }
+        }
+        if ($null -eq $appLd -or [string]$appLd.softwareVersion -ne [string]$manifest.version) {
+            $findings.Add("${rel}: JSON-LD softwareVersion is not '$($manifest.version)'")
+        }
+        if ($null -eq $appLd -or [string]$appLd.downloadUrl -ne [string]$manifest.latestUrl) {
+            $findings.Add("${rel}: JSON-LD downloadUrl is not '$($manifest.latestUrl)'")
+        }
+        if ($manifest.channels.play.live -ne $true -and $html -match 'play\.google\.com') {
+            $findings.Add("${rel}: links play.google.com while channels.play.live is false")
+        }
+    }
+
+    if ($group -ne 'privacy') {
+        $validAssetUrls = @($manifest.assets.phone.url, $manifest.assets.phone.sha256Url, $manifest.assets.wear.url, $manifest.assets.wear.sha256Url)
+        $dlMatches = [regex]::Matches($html, 'https://github\.com/[^"''\s<>]+/releases/download/(v[^/"''\s<>]+)/[^"''\s<>]+')
+        if ($dlMatches.Count -gt 0) {
+            if (-not $html.Contains([string]$manifest.latestUrl)) {
+                $findings.Add("${rel}: versioned release download link without durable fallback '$($manifest.latestUrl)'")
+            }
+            foreach ($dm2 in $dlMatches) {
+                if ($dm2.Groups[1].Value -ne [string]$manifest.tag -or $validAssetUrls -notcontains $dm2.Value) {
+                    $findings.Add("${rel}: release download link '$($dm2.Value)' does not match manifest $($manifest.tag)")
+                }
+            }
+        }
+        foreach ($tm2 in [regex]::Matches($html, 'https://github\.com/[^"''\s<>]+/releases/tag/v(\d+\.\d{2}\.\d{4}\.\d{3})')) {
+            if ($changelogVersions -notcontains $tm2.Groups[1].Value) {
+                $findings.Add("${rel}: release tag link 'v$($tm2.Groups[1].Value)' is not in CHANGELOG.md")
+            }
+        }
+    }
+
+    if ($group -eq 'trust') {
+        $i1 = $html.IndexOf('<h2 id="what">')
+        $i2 = $html.IndexOf('<h2 id="why">')
+        $i3 = $html.IndexOf('<h2 id="steps">')
+        $i4 = $html.IndexOf('<h2 id="never">')
+        if ($i1 -lt 0 -or $i2 -le $i1 -or $i3 -le $i2 -or $i4 -le $i3) {
+            $findings.Add("${rel}: INSTALL-TRUST four sections (what, why, steps, never) missing or out of order")
+        }
+        foreach ($wm in [regex]::Matches($text, '(?i)\b(?:turn off|disable)\s+(?:Play Protect|antivirus|device security|device protection)\b')) {
+            $prefStart = [Math]::Max(0, $wm.Index - 40)
+            $pref = $text.Substring($prefStart, $wm.Index - $prefStart)
+            if ($pref -notmatch '(?i)\b(?:never|do not|don''t|no)\b') {
+                $findings.Add("${rel}: INSTALL-TRUST rule 4 violation '$($wm.Value)'")
+            }
+        }
+    }
+
+    if ($group -eq 'changelog') {
+        if (-not $html.Contains([string]$manifest.version)) {
+            $findings.Add("${rel}: missing manifest version '$($manifest.version)'")
+        }
+        if ($html -notmatch '<time\b[^>]*datetime="\d{4}-\d{2}-\d{2}"') {
+            $findings.Add("${rel}: missing dated <time> element")
+        }
+        if ($html -match '\[Unreleased\]|>Unreleased<') {
+            $findings.Add("${rel}: leaks [Unreleased] heading")
+        }
     }
 
     $tbMatches = [regex]::Matches($html, '<button\b([^>]*\bid="themeBtn"[^>]*)>([\s\S]*?)</button>')

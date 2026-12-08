@@ -27,7 +27,7 @@ Barra de bateria
 Uma barra fina acima da hora mostra a carga do relógio: branca, âmbar em 25% ou menos, vermelha em 10% ou menos e verde com contorno brilhante carregando.
 
 Seis botões
-Seis espaços redondos, dois acima da hora e quatro no arco inferior, funcionam como botões. Com o app Tourist no relógio, um mostrador novo começa com a bateria do relógio, a data e o seu próximo alarme em três deles e com “Ecrã desligado” no de cima à direita. Escolha o que cada botão mostra nas Configurações do Tourist no celular - um programa do Tourist, um valor ou uma tela do sistema, ou nada - ou escolha você mesmo os provedores no editor do relógio. Um espaço sem escolha não desenha nada.
+Seis espaços redondos, dois acima da hora e quatro no arco inferior, funcionam como botões. Com o app Tourist no relógio, um mostrador novo começa com a bateria do relógio, a data e o seu próximo alarme em três deles e com “Ecrã desligado” no de cima à direita. Quando definido como Bateria, o espaço mostra as porcentagens do relógio e do celular pareado empilhadas (ou -- quando os dados do celular não estão disponíveis) e abre a tela de autonomia e consumo ao tocar. Escolha o que cada botão mostra nas Configurações do Tourist no celular - um programa do Tourist, um valor ou uma tela do sistema, ou nada - ou escolha você mesmo os provedores no editor do relógio. Um espaço sem escolha não desenha nada.
 
 Estilo do relógio
 Nas Configurações do Tourist no celular, escolha a fonte da hora entre 20 fontes, mostre os segundos e defina a família de cores das ondas. O app Tourist do relógio repete as cores das ondas atrás de suas próprias telas.

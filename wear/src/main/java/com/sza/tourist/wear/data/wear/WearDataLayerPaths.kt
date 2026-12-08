@@ -83,6 +83,36 @@ object WearDataLayerPaths {
      */
     const val FACE_SLOTS = "/tourist/wear/face_slots"
 
+    /**
+     * Data Item, phone -> watch. Carries the paired phone's battery report (S3764, S3990, S5265).
+     *
+     * Under `/tourist/phone` so `WatchWearListenerService` receives it with no manifest edit.
+     * Mirrored verbatim in the phone module's copy of this object.
+     */
+    const val PHONE_BATTERY = "/tourist/phone/phone_battery"
+
+    /**
+     * Data Item, watch -> phone. Carries the paired watch's battery runtime snapshot (S5265).
+     *
+     * Under `/tourist/watch` so `PhoneWearListenerService` receives it with no manifest edit.
+     * Mirrored verbatim in the phone module's copy of this object.
+     */
+    const val WATCH_BATTERY = "/tourist/watch/watch_battery"
+
+    /**
+     * Message, watch -> phone. Asks the phone to push a fresh battery report now (S5265).
+     *
+     * Under `/tourist/watch` so `PhoneWearListenerService` receives it with no manifest edit.
+     */
+    const val PHONE_BATTERY_REQUEST = "/tourist/watch/phone_battery_request"
+
+    /**
+     * Message, phone -> watch. Asks this watch to push a fresh battery report now (S5265).
+     *
+     * Under `/tourist/phone` so `WatchWearListenerService` receives it with no manifest edit.
+     */
+    const val WATCH_BATTERY_REQUEST = "/tourist/phone/watch_battery_request"
+
     // --- WearEventEnvelope.eventType constants ---
 
     /** eventType value for SETTINGS_PUSH envelopes. */
@@ -102,4 +132,10 @@ object WearDataLayerPaths {
 
     /** eventType value for FACE_SLOTS envelopes (S3558). */
     const val EVENT_FACE_SLOTS = "FACE_SLOTS"
+
+    /** eventType value for PHONE_BATTERY envelopes (S3764, S3990, S5265). */
+    const val EVENT_PHONE_BATTERY = "PHONE_BATTERY"
+
+    /** eventType value for WATCH_BATTERY envelopes (S5265). */
+    const val EVENT_WATCH_BATTERY = "WATCH_BATTERY"
 }

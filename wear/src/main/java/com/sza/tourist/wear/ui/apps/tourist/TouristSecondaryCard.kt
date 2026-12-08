@@ -4,6 +4,8 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -33,6 +35,7 @@ private val LAUNCH_ICON_SIZE = 14.dp
 /**
  * S3007 / S3015: Secondary telemetry card. Tapping promotes it to the primary Hero card.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TouristSecondaryCard(
     metricType: TouristMetricType,
@@ -50,7 +53,9 @@ fun TouristSecondaryCard(
     // a row of its own and nothing ever wrapped (measured on Galaxy Watch 7, 2026-09-17 - all five tiles
     // at x=57..423).
     // S4146: one merged node, so TalkBack reads the name, the value and its unit as one phrase.
-    Row(
+    // A FlowRow, not a Row: a Row measured a long label first and left the value a column a few letters
+    // wide on a 192 dp round watch. Here a value that does not fit beside its label takes its own line.
+    FlowRow(
         modifier = modifier
             .wrapContentWidth()
             .clip(RoundedCornerShape(CARD_CORNER))
@@ -58,19 +63,20 @@ fun TouristSecondaryCard(
             .clickable(onClick = onClick)
             .semantics(mergeDescendants = true) { contentDescription = "$label, $value" }
             .padding(vertical = CARD_V_PADDING, horizontal = CARD_H_PADDING),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(LABEL_VALUE_GAP),
+        horizontalArrangement = Arrangement.spacedBy(LABEL_VALUE_GAP, Alignment.CenterHorizontally),
     ) {
         Text(
             text = label,
             style = MaterialTheme.typography.caption2,
             color = MaterialTheme.colors.onSurfaceVariant,
+            modifier = Modifier.align(Alignment.CenterVertically),
         )
         Text(
             text = value,
             style = MaterialTheme.typography.body2,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colors.onSurface,
+            modifier = Modifier.align(Alignment.CenterVertically),
         )
     }
 }

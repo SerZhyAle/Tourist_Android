@@ -28,6 +28,7 @@ class TouristCounterDialogsManager(
     fun confirmClearHistory(onConfirm: () -> Unit) {
         MaterialAlertDialogBuilder(context)
             .setTitle(R.string.tourist_counter_clear_history_title)
+            .setMessage(R.string.tourist_counter_clear_history_message)
             .setPositiveButton(R.string.tourist_counter_clear_history) { _, _ -> onConfirm() }
             .setNegativeButton(R.string.cancel, null)
             .showBoundToHost(context)

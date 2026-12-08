@@ -59,13 +59,13 @@
           "why": "Use it when one count is done and a new one begins, and you want to keep the result.",
           "next": "The large number shows the starting number again, and the finished count is at the top of the history.",
           "undo": "The reset cannot be undone, but the finished count stays in the history.",
-          "tip": "A reset when nothing has been counted since the last reset, or since the starting number was set, adds nothing to the history."
+          "tip": "While nothing has been counted since the last reset, or since the starting number was set, the button is dimmed: there is no count to end."
         },
         "e-history": {
           "one": "Finished counts, newest first.",
           "what": "Lists each count you ended with {ui:tourist_counter_reset}: the number it reached and the period it ran; until there is one, the list reads {ui:tourist_counter_history_empty}.",
           "why": "Use it to look up how earlier counts ended.",
-          "next": "{ui:tourist_counter_clear_history} asks {ui:tourist_counter_clear_history_title} and, when you confirm, removes every row; it is dimmed while the list is empty.",
+          "next": "{ui:tourist_counter_clear_history} asks {ui:tourist_counter_clear_history_title}, says that the finished counts go for good and the current count stays, and removes every row when you confirm; it is dimmed while the list is empty.",
           "undo": "Clearing cannot be undone, and it does not change the current count.",
           "tip": "The history keeps the latest 100 counts; older ones drop off the end of the list."
         },
@@ -151,13 +151,13 @@
           "why": "Нужно, когда один счёт закончен, начинается новый, а результат нужно сохранить.",
           "next": "Крупное число снова равно начальному, а завершённый счёт стоит первым в истории.",
           "undo": "Сброс отменить нельзя, но завершённый счёт остаётся в истории.",
-          "tip": "Сброс, когда после прошлого сброса или после задания начального числа ничего не считали, ничего не добавляет в историю."
+          "tip": "Пока после прошлого сброса или после задания начального числа ничего не считали, кнопка неактивна: завершать нечего."
         },
         "e-history": {
           "one": "Завершённые отсчёты, новые сверху.",
           "what": "Перечисляет каждый отсчёт, завершённый кнопкой {ui:tourist_counter_reset}: число и период, за который оно набрано; пока их нет, в списке написано {ui:tourist_counter_history_empty}.",
           "why": "Нужна, чтобы посмотреть, чем закончились прежние отсчёты.",
-          "next": "{ui:tourist_counter_clear_history} спрашивает {ui:tourist_counter_clear_history_title} и после подтверждения убирает все строки; пока список пуст, кнопка неактивна.",
+          "next": "{ui:tourist_counter_clear_history} спрашивает {ui:tourist_counter_clear_history_title}, предупреждает, что завершённые отсчёты удалятся навсегда, а текущий счёт останется, и после подтверждения убирает все строки; пока список пуст, кнопка неактивна.",
           "undo": "Очистку отменить нельзя; текущий счёт она не меняет.",
           "tip": "В истории хранятся последние 100 отсчётов; более старые выпадают из конца списка."
         },
@@ -243,13 +243,13 @@
           "why": "Потрібно, коли один лік завершено, починається новий, а результат треба зберегти.",
           "next": "Велике число знову дорівнює початковому, а завершений лік стоїть першим в історії.",
           "undo": "Скидання скасувати не можна, але завершений лік лишається в історії.",
-          "tip": "Скидання, коли після попереднього скидання або після задання початкового числа нічого не рахували, нічого не додає в історію."
+          "tip": "Поки після попереднього скидання або після задання початкового числа нічого не рахували, кнопка неактивна: завершувати нічого."
         },
         "e-history": {
           "one": "Завершені відліки, нові згори.",
           "what": "Перелічує кожен відлік, завершений кнопкою {ui:tourist_counter_reset}: число й період, за який воно набране; поки їх немає, у списку написано {ui:tourist_counter_history_empty}.",
           "why": "Потрібна, щоб подивитися, чим закінчилися попередні відліки.",
-          "next": "{ui:tourist_counter_clear_history} запитує {ui:tourist_counter_clear_history_title} і після підтвердження прибирає всі рядки; поки список порожній, кнопка неактивна.",
+          "next": "{ui:tourist_counter_clear_history} запитує {ui:tourist_counter_clear_history_title}, попереджає, що завершені відліки зникнуть назавжди, а поточний лік залишиться, і після підтвердження прибирає всі рядки; поки список порожній, кнопка неактивна.",
           "undo": "Очищення скасувати не можна; поточний лік воно не змінює.",
           "tip": "В історії зберігаються останні 100 відліків; старіші випадають з кінця списку."
         },
@@ -335,13 +335,13 @@
           "why": "استخدمه عند انتهاء عدّ وبداية عدّ جديد مع الرغبة في الاحتفاظ بالنتيجة.",
           "next": "يعود الرقم الكبير لعرض رقم البداية، ويوضع العد المنتهي في أعلى السجل.",
           "undo": "لا يمكن التراجع عن إعادة الضبط، لكن العد المنتهي يبقى في السجل.",
-          "tip": "إعادة الضبط عندما لم يُعدّ شيء منذ آخر إعادة ضبط أو منذ تحديد رقم البداية لا تضيف شيئاً إلى السجل."
+          "tip": "ما دام لم يُعدّ شيء منذ آخر إعادة ضبط أو منذ تحديد رقم البداية، يكون الزر باهتاً: فلا يوجد عدّ لإنهائه."
         },
         "e-history": {
           "one": "العدادات المنتهية، الأحدث أولاً.",
           "what": "يسرد كل عدّ أنهيته بزر {ui:tourist_counter_reset}: الرقم الذي بلغه والفترة التي استغرقها؛ وحتى يوجد واحد، تعرض القائمة {ui:tourist_counter_history_empty}.",
           "why": "استخدمه لمراجعة نتائج العدّ السابقة.",
-          "next": "يسأل {ui:tourist_counter_clear_history} السؤال {ui:tourist_counter_clear_history_title}، وعند التأكيد يحذف كل الصفوف؛ ويكون باهتاً ما دامت القائمة فارغة.",
+          "next": "يسأل {ui:tourist_counter_clear_history} السؤال {ui:tourist_counter_clear_history_title}، ويوضح أن العدادات المنتهية ستُحذف نهائياً وأن العدد الحالي سيبقى، وعند التأكيد يحذف كل الصفوف؛ ويكون باهتاً ما دامت القائمة فارغة.",
           "undo": "لا يمكن التراجع عن المسح، ولا يغير العدد الحالي.",
           "tip": "يحتفظ السجل بآخر 100 عدّة؛ وتخرج الأقدم من نهاية القائمة."
         },
@@ -427,13 +427,13 @@
           "why": "একটি গণনা শেষ হয়ে নতুন একটি শুরু হলে এবং ফলাফলটি রাখতে চাইলে ব্যবহার করুন।",
           "next": "বড় সংখ্যাটি আবার শুরুর সংখ্যা দেখায় এবং শেষ হওয়া গণনা ইতিহাসের শীর্ষে থাকে।",
           "undo": "রিসেট বাতিল করা যায় না, তবে শেষ হওয়া গণনা ইতিহাসে থেকে যায়।",
-          "tip": "শেষ রিসেটের পর বা শুরুর সংখ্যা সেট করার পর কিছু না গুনলে রিসেট করলে ইতিহাসে কিছু যোগ হয় না।"
+          "tip": "শেষ রিসেটের পর বা শুরুর সংখ্যা সেট করার পর কিছু গোনা না হওয়া পর্যন্ত বোতামটি অনুজ্জ্বল থাকে: শেষ করার মতো কোনো গণনা নেই।"
         },
         "e-history": {
           "one": "সমাপ্ত গণনাসমূহ, নতুনগুলো সবার আগে।",
           "what": "{ui:tourist_counter_reset} দিয়ে শেষ করা প্রতিটি গণনা তালিকাভুক্ত করে: কত সংখ্যা হয়েছে এবং কোন সময়ে চলেছে; কোনোটি না থাকা পর্যন্ত তালিকায় {ui:tourist_counter_history_empty} দেখায়।",
           "why": "আগের গণনাগুলো কীভাবে শেষ হয়েছিল তা দেখতে ব্যবহার করুন।",
-          "next": "{ui:tourist_counter_clear_history} চাপলে {ui:tourist_counter_clear_history_title} জিজ্ঞাসা করে এবং নিশ্চিত করলে সব সারি মুছে দেয়; তালিকা ফাঁকা থাকলে এটি অনুজ্জ্বল থাকে।",
+          "next": "{ui:tourist_counter_clear_history} চাপলে {ui:tourist_counter_clear_history_title} জিজ্ঞাসা করে, জানায় যে সমাপ্ত গণনাগুলো চিরতরে মুছে যাবে এবং বর্তমান গণনা থেকে যাবে, এবং নিশ্চিত করলে সব সারি মুছে দেয়; তালিকা ফাঁকা থাকলে এটি অনুজ্জ্বল থাকে।",
           "undo": "মুছে ফেলা বাতিল করা যায় না এবং এটি বর্তমান গণনা বদলায় না।",
           "tip": "ইতিহাসে সর্বশেষ ১০০টি গণনা থাকে; এর চেয়ে পুরনোগুলো তালিকার শেষ থেকে বাদ পড়ে।"
         },
@@ -519,13 +519,13 @@
           "why": "Wenn eine Zählung abgeschlossen ist, eine neue beginnt und das Ergebnis behalten werden soll.",
           "next": "Die große Zahl zeigt wieder den Startwert, und die abgeschlossene Zählung steht oben im Verlauf.",
           "undo": "Das Zurücksetzen lässt sich nicht rückgängig machen, doch der abgeschlossene Stand bleibt im Verlauf.",
-          "tip": "Ein Zurücksetzen ohne Zählung seit dem letzten Reset oder seit dem Festlegen des Startwerts trägt nichts in den Verlauf ein."
+          "tip": "Solange seit dem letzten Reset oder seit dem Festlegen des Startwerts nichts gezählt wurde, ist die Schaltfläche abgeblendet: Es gibt keine Zählung zu beenden."
         },
         "e-history": {
           "one": "Abgeschlossene Zählungen, neueste zuerst.",
           "what": "Listet jede mit {ui:tourist_counter_reset} beendete Zählung mit Endzahl und Zeitraum auf; solange keine vorliegt, steht dort {ui:tourist_counter_history_empty}.",
           "why": "Zum Nachschlagen, wie frühere Zählungen endeten.",
-          "next": "{ui:tourist_counter_clear_history} fragt {ui:tourist_counter_clear_history_title} und entfernt nach Bestätigung alle Einträge; ist die Liste leer, bleibt sie abgeblendet.",
+          "next": "{ui:tourist_counter_clear_history} fragt {ui:tourist_counter_clear_history_title}, weist darauf hin, dass die abgeschlossenen Zählungen endgültig verschwinden und der aktuelle Stand bleibt, und entfernt nach Bestätigung alle Einträge; ist die Liste leer, ist die Schaltfläche abgeblendet.",
           "undo": "Das Leeren lässt sich nicht rückgängig machen und ändert nicht den aktuellen Stand.",
           "tip": "Der Verlauf speichert die letzten 100 Zählungen; ältere fallen am Listenende heraus."
         },
@@ -611,13 +611,13 @@
           "why": "Úsalo cuando acaba una cuenta y empieza otra y quieres guardar el resultado.",
           "next": "El número grande vuelve a mostrar el valor inicial y la cuenta terminada queda arriba en el historial.",
           "undo": "El reinicio no se puede deshacer, pero la cuenta terminada permanece en el historial.",
-          "tip": "Reiniciar cuando no se ha contado nada desde el último reinicio o desde que se fijó el valor inicial no añade nada al historial."
+          "tip": "Mientras no se haya contado nada desde el último reinicio o desde que se fijó el valor inicial, el botón aparece atenuado: no hay ninguna cuenta que terminar."
         },
         "e-history": {
           "one": "Cuentas terminadas, las más recientes primero.",
           "what": "Lista cada cuenta que cerraste con {ui:tourist_counter_reset}: el número alcanzado y el intervalo; mientras no haya ninguna, la lista muestra {ui:tourist_counter_history_empty}.",
           "why": "Úsala para consultar cómo terminaron cuentas anteriores.",
-          "next": "{ui:tourist_counter_clear_history} pregunta {ui:tourist_counter_clear_history_title} y, al confirmar, borra todas las filas; aparece atenuado mientras la lista está vacía.",
+          "next": "{ui:tourist_counter_clear_history} pregunta {ui:tourist_counter_clear_history_title}, avisa de que las cuentas terminadas se borran para siempre y la cuenta actual se mantiene y, al confirmar, borra todas las filas; aparece atenuado mientras la lista está vacía.",
           "undo": "Vaciarlo no se puede deshacer y no cambia la cuenta actual.",
           "tip": "El historial conserva las últimas 100 cuentas; las más antiguas salen por el final de la lista."
         },
@@ -703,13 +703,13 @@
           "why": "Quand un comptage est fini, qu'un nouveau démarre et que vous souhaitez garder le résultat.",
           "next": "Le grand chiffre affiche de nouveau la valeur de départ et le comptage clos apparaît en haut de l'historique.",
           "undo": "La réinitialisation est irréversible, mais le comptage clos reste dans l'historique.",
-          "tip": "Réinitialiser sans rien avoir compté depuis la dernière réinitialisation ou la définition du point de départ n'ajoute rien à l'historique."
+          "tip": "Tant que rien n'a été compté depuis la dernière réinitialisation ou la définition du point de départ, le bouton est grisé : il n'y a aucun comptage à clore."
         },
         "e-history": {
           "one": "Comptages terminés, les plus récents en premier.",
           "what": "Liste chaque comptage clos avec {ui:tourist_counter_reset} : le total atteint et la plage horaire ; tant qu'il n'y en a aucun, la liste affiche {ui:tourist_counter_history_empty}.",
           "why": "Sert à revoir les résultats des comptages précédents.",
-          "next": "{ui:tourist_counter_clear_history} demande {ui:tourist_counter_clear_history_title} et efface toutes les lignes après confirmation ; il reste grisé tant que la liste est vide.",
+          "next": "{ui:tourist_counter_clear_history} demande {ui:tourist_counter_clear_history_title}, précise que les comptages terminés disparaissent définitivement et que le total en cours est conservé, et efface toutes les lignes après confirmation ; il reste grisé tant que la liste est vide.",
           "undo": "L'effacement est irréversible et ne modifie pas le total en cours.",
           "tip": "L'historique garde les 100 derniers comptages ; les plus anciens disparaissent en fin de liste."
         },
@@ -795,13 +795,13 @@
           "why": "जब एक गिनती पूरी हो जाए, नई शुरू करनी हो और आप परिणाम रखना चाहें।",
           "next": "बड़ी संख्या फिर से शुरुआती संख्या दिखाती है, और समाप्त गिनती इतिहास में सबसे ऊपर रहती है।",
           "undo": "रीसेट को पूर्ववत नहीं किया जा सकता, लेकिन समाप्त गिनती इतिहास में बनी रहती है।",
-          "tip": "पिछले रीसेट के बाद या शुरुआती संख्या सेट करने के बाद कुछ न गिनने पर रीसेट इतिहास में कुछ नहीं जोड़ता।"
+          "tip": "पिछले रीसेट के बाद या शुरुआती संख्या सेट करने के बाद जब तक कुछ गिना नहीं गया हो, बटन धुंधला रहता है: समाप्त करने के लिए कोई गिनती नहीं है।"
         },
         "e-history": {
           "one": "समाप्त गिनतियां, सबसे नई पहले।",
           "what": "{ui:tourist_counter_reset} से समाप्त की गई हर गिनती को सूचीबद्ध करता है: पहुंची हुई संख्या और अवधि; जब तक कोई न हो, सूची में {ui:tourist_counter_history_empty} दिखता है।",
           "why": "पिछली गिनतियां कहां समाप्त हुईं यह देखने के लिए उपयोग करें।",
-          "next": "{ui:tourist_counter_clear_history} पूछता है {ui:tourist_counter_clear_history_title} और पुष्टि करने पर हर पंक्ति हटा देता है; सूची खाली होने पर यह धुंधला रहता है।",
+          "next": "{ui:tourist_counter_clear_history} पूछता है {ui:tourist_counter_clear_history_title}, बताता है कि समाप्त गिनतियां हमेशा के लिए हट जाएंगी और वर्तमान गिनती बनी रहेगी, और पुष्टि करने पर हर पंक्ति हटा देता है; सूची खाली होने पर यह धुंधला रहता है।",
           "undo": "साफ़ करने को पूर्ववत नहीं किया जा सकता और यह वर्तमान गिनती नहीं बदलता।",
           "tip": "इतिहास में अंतिम 100 गिनतियां रहती हैं; पुरानी गिनतियां सूची के अंत से हट जाती हैं।"
         },
@@ -887,13 +887,13 @@
           "why": "Usalo quando un conteggio è concluso, ne inizia un altro e vuoi conservare il risultato.",
           "next": "Il numero grande mostra di nuovo il valore iniziale e il conteggio concluso si trova in cima alla cronologia.",
           "undo": "L'azzeramento non si può annullare, ma il conteggio concluso resta nella cronologia.",
-          "tip": "Azzerare senza aver contato nulla dall'ultimo azzeramento o dall'impostazione del valore iniziale non aggiunge nulla alla cronologia."
+          "tip": "Finché non si è contato nulla dall'ultimo azzeramento o dall'impostazione del valore iniziale, il pulsante appare attenuato: non c'è alcun conteggio da chiudere."
         },
         "e-history": {
           "one": "Conteggi conclusi, i più recenti in alto.",
           "what": "Elenca ogni conteggio terminato con {ui:tourist_counter_reset}: il numero raggiunto e l'intervallo di tempo; finché non ce ne sono, l'elenco mostra {ui:tourist_counter_history_empty}.",
           "why": "Usala per rivedere come sono terminati i conteggi precedenti.",
-          "next": "{ui:tourist_counter_clear_history} chiede {ui:tourist_counter_clear_history_title} e, alla conferma, rimuove tutte le righe; rimane attenuato mentre l'elenco è vuoto.",
+          "next": "{ui:tourist_counter_clear_history} chiede {ui:tourist_counter_clear_history_title}, avverte che i conteggi conclusi spariscono per sempre e il conteggio attuale resta, e alla conferma rimuove tutte le righe; rimane attenuato mentre l'elenco è vuoto.",
           "undo": "La cancellazione non si può annullare e non modifica il conteggio attuale.",
           "tip": "La cronologia conserva gli ultimi 100 conteggi; quelli più vecchi escono dal fondo dell'elenco."
         },
@@ -979,13 +979,13 @@
           "why": "Use quando uma contagem acabou, outra começa e você quer guardar o resultado.",
           "next": "O número grande volta a mostrar o valor inicial e a contagem concluída fica no topo do histórico.",
           "undo": "O reinício não pode ser desfeito, mas a contagem concluída permanece no histórico.",
-          "tip": "Reiniciar sem nada contado desde o último reinício ou desde a definição do valor inicial não adiciona nada ao histórico."
+          "tip": "Enquanto nada tiver sido contado desde o último reinício ou desde a definição do valor inicial, o botão fica esmaecido: não há contagem para encerrar."
         },
         "e-history": {
           "one": "Contagens concluídas, mais recentes primeiro.",
           "what": "Lista cada contagem encerrada com {ui:tourist_counter_reset}: o número atingido e o período; até haver alguma, a lista exibe {ui:tourist_counter_history_empty}.",
           "why": "Use para consultar como terminaram contagens anteriores.",
-          "next": "{ui:tourist_counter_clear_history} pergunta {ui:tourist_counter_clear_history_title} e, ao confirmar, remove todas as linhas; fica esmaecido enquanto a lista está vazia.",
+          "next": "{ui:tourist_counter_clear_history} pergunta {ui:tourist_counter_clear_history_title}, avisa que as contagens concluídas serão apagadas para sempre e que a contagem atual permanece e, ao confirmar, remove todas as linhas; fica esmaecido enquanto a lista está vazia.",
           "undo": "Limpar não pode ser desfeito e não muda a contagem atual.",
           "tip": "O histórico guarda as últimas 100 contagens; as mais antigas saem do fim da lista."
         },
@@ -1071,13 +1071,13 @@
           "why": "جب ایک گنتی مکمل ہو جائے، نئی شروع ہو اور آپ نتیجہ رکھنا چاہیں۔",
           "next": "بڑا عدد دوبارہ ابتدائی عدد دکھاتا ہے اور مکمل شدہ گنتی تاریخ کے اوپر آ جاتی ہے۔",
           "undo": "ری سیٹ واپس نہیں لیا جا سکتا، لیکن مکمل شدہ گنتی تاریخ میں رہتی ہے۔",
-          "tip": "آخری ری سیٹ کے بعد یا ابتدائی عدد طے کرنے کے بعد کچھ نہ گننے کی صورت میں ری سیٹ تاریخ میں کچھ شامل نہیں کرتا۔"
+          "tip": "آخری ری سیٹ کے بعد یا ابتدائی عدد طے کرنے کے بعد جب تک کچھ نہ گنا جائے، بٹن مدھم رہتا ہے: ختم کرنے کے لیے کوئی گنتی نہیں ہوتی۔"
         },
         "e-history": {
           "one": "مکمل شدہ گنتیاں، سب سے نئی پہلے۔",
           "what": "{ui:tourist_counter_reset} سے ختم کی گئی ہر گنتی کی فہرست دیتا ہے: حاصل عدد اور دورانیہ؛ جب تک کوئی نہ ہو فہرست میں {ui:tourist_counter_history_empty} لکھا ہوتا ہے۔",
           "why": "پچھلی گنتیاں کہاں ختم ہوئیں یہ دیکھنے کے لیے استعمال کریں۔",
-          "next": "{ui:tourist_counter_clear_history} پوچھتا ہے {ui:tourist_counter_clear_history_title} اور تصدیق پر ہر قطار حذف کر دیتا ہے؛ فہرست خالی ہونے پر یہ مدھم رہتا ہے۔",
+          "next": "{ui:tourist_counter_clear_history} پوچھتا ہے {ui:tourist_counter_clear_history_title}، بتاتا ہے کہ مکمل شدہ گنتیاں ہمیشہ کے لیے ہٹ جائیں گی اور موجودہ گنتی برقرار رہے گی، اور تصدیق پر ہر قطار حذف کر دیتا ہے؛ فہرست خالی ہونے پر یہ مدھم رہتا ہے۔",
           "undo": "صاف کرنے کو واپس نہیں لیا جا سکتا اور یہ موجودہ گنتی نہیں بدلتا۔",
           "tip": "تاریخ میں آخری 100 گنتیاں محفوظ رہتی ہیں؛ پرانی گنتیاں فہرست کے آخر سے نکل جاتی ہیں۔"
         },
@@ -1163,13 +1163,13 @@
           "why": "当一段计数结束、准备重新计数且想保留结果时使用。",
           "next": "大号数字重新显示起始值，已结束的计数排在历史列表最上方。",
           "undo": "重置无法撤销，但已结束的计数会保留在历史记录中。",
-          "tip": "如果自上次重置或设置起始值后尚未计数，此时重置不会向历史记录添加条目。"
+          "tip": "自上次重置或设置起始值后尚未计数时，该按钮变暗：没有可以结束的计数。"
         },
         "e-history": {
           "one": "已完成的计数，最新记录在最前。",
           "what": "列出通过 {ui:tourist_counter_reset} 结束的每一次计数：最终数字及起止时段；在没有任何记录之前，列表显示 {ui:tourist_counter_history_empty}。",
           "why": "用于查看先前计数是如何结束的。",
-          "next": "{ui:tourist_counter_clear_history} 会询问 {ui:tourist_counter_clear_history_title}，确认后清除所有行；列表为空时该按钮变暗。",
+          "next": "{ui:tourist_counter_clear_history} 会询问 {ui:tourist_counter_clear_history_title}，并说明已完成的计数将被永久删除、当前计数保持不变，确认后清除所有行；列表为空时该按钮变暗。",
           "undo": "清空无法撤销，但不会改变当前计数。",
           "tip": "历史记录最多保留最近 100 次计数；更早的记录会从列表末尾移除。"
         },

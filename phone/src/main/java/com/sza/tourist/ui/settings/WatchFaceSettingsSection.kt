@@ -25,6 +25,7 @@ import com.sza.tourist.domain.model.WearFaceSlot
 import com.sza.tourist.domain.model.WearFaceSlotAssignment
 import com.sza.tourist.domain.model.WearFaceSlotOption
 import com.sza.tourist.domain.model.WearFaceSlotOptionGroup
+import com.sza.tourist.ui.battery.BatteryRuntimeDialogFragment
 import com.sza.tourist.ui.common.widget.SettingsDropdownRow
 import com.sza.tourist.ui.common.widget.SettingsSelectionRow
 import com.sza.tourist.ui.common.widget.SettingsToggleRow
@@ -89,6 +90,14 @@ internal class WatchFaceSettingsSection(
             WearClockPalette.entries.map { host.getString(it.labelRes()) },
         ) { position -> WearClockPalette.entries.getOrNull(position)?.let(model::setPalette) }
         group.addView(palette)
+        group.addView(SettingsSelectionRow(host).apply {
+            id = R.id.settings_watch_battery_runtime
+            setIcon(R.drawable.ic_battery)
+            setTitle(R.string.battery_runtime_companion_action)
+            setSubtitle(R.string.battery_runtime_companion_hint)
+            setNavigationMode(true)
+            setOnRowClickListener { BatteryRuntimeDialogFragment.show(host.supportFragmentManager) }
+        })
 
         bindZones(model.assignment.value)
         bindStyle(model.clockStyle.value)
@@ -298,8 +307,8 @@ private fun WearFaceSlotOption.behaviorRes(): Int = when (this) {
     WearFaceSlotOption.DEST_SOS,
     WearFaceSlotOption.DEST_STOPWATCH,
     WearFaceSlotOption.DEST_HOME -> R.string.wear_face_slot_behavior_shortcut
-    WearFaceSlotOption.SYS_BATTERY,
-    WearFaceSlotOption.SYS_DATE -> R.string.wear_face_slot_behavior_system_readout
+    WearFaceSlotOption.SYS_BATTERY -> R.string.wear_face_slot_behavior_battery
+    WearFaceSlotOption.SYS_DATE -> R.string.wear_face_slot_behavior_date
     WearFaceSlotOption.SYS_NEXT_ALARM -> R.string.wear_face_slot_behavior_next_alarm
     WearFaceSlotOption.SYS_ALARMS,
     WearFaceSlotOption.SYS_TIMER -> R.string.wear_face_slot_behavior_system_screen

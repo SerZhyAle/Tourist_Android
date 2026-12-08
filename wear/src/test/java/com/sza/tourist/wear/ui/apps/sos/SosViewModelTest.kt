@@ -6,11 +6,13 @@ import com.sza.tourist.wear.domain.model.SosMorseCadence
 import com.sza.tourist.wear.domain.sos.SosSyncBus
 import com.sza.tourist.wear.domain.usecase.SendSosCommandToPhoneUseCase
 import io.mockk.coVerify
+import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -37,7 +39,14 @@ class SosViewModelTest {
 
     private val scheduler = TestCoroutineScheduler()
     private val context: Context = mockk(relaxed = true)
-    private val sound: SosSoundGenerator = mockk(relaxed = true)
+    private val sound: SosSoundGenerator = mockk(relaxed = true) {
+        every { available } returns MutableStateFlow(true)
+    }
+    // The cadence walks the clock's position, and the clock is read off the test scheduler's virtual time,
+    // so advancing the test advances the display exactly as it would with the real clock on a device.
+    private val signalClock: SosSignalClock = mockk(relaxed = true) {
+        every { positionMs() } answers { scheduler.currentTime % SosMorseCadence.cycleMs }
+    }
     private val sendToPhone: SendSosCommandToPhoneUseCase = mockk(relaxed = true)
     private val bus = SosSyncBus()
     private lateinit var viewModel: SosViewModel
@@ -50,6 +59,7 @@ class SosViewModelTest {
         viewModel = SosViewModel(
             appContext = context,
             soundGenerator = sound,
+            signalClock = signalClock,
             syncBus = bus,
             sendSosCommandToPhone = sendToPhone,
             applicationScope = CoroutineScope(UnconfinedTestDispatcher(scheduler)),
@@ -142,6 +152,7 @@ class SosViewModelTest {
         assertNull(viewModel.mode.value)
         assertFalse(viewModel.isLit.value)
         verify { sound.stop(context) }
+        verify { signalClock.reset() }
         coVerify(exactly = 1) { sendToPhone.stop() }
     }
 

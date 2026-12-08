@@ -265,8 +265,8 @@
         },
         {
           "anchor": "e-stop",
-          "view": "btnSosStop",
-          "nameRes": "sos_stop_action"
+          "view": "btnSosStartStop",
+          "nameRes": "sos_start_action"
         },
         {
           "anchor": "e-help",
@@ -392,6 +392,11 @@
           "nameRes": "stopwatch_result_preview_label"
         },
         {
+          "anchor": "e-copy",
+          "view": "btnStopwatchResultCopy",
+          "nameRes": "stopwatch_result_action_copy"
+        },
+        {
           "anchor": "e-save",
           "view": "btnStopwatchResultSave",
           "nameRes": "stopwatch_result_action_save"
@@ -502,6 +507,12 @@
           "shot": false
         },
         {
+          "anchor": "e-watch-battery",
+          "view": "settings_watch_battery_runtime",
+          "nameRes": "battery_runtime_companion_action",
+          "shot": false
+        },
+        {
           "anchor": "e-awake",
           "view": "settings_awake",
           "nameRes": "settings_awake",
@@ -599,6 +610,16 @@
       "anchor": "e-watch-zones",
       "host": "com.sza.tourist.ui.settings.WatchFaceSettingsSection#pick",
       "reason": "A sectioned list of what one watch face button can show, opened from a button row of the Watch face card on the Settings General page; that page explains the card under Watch face buttons."
+    },
+    {
+      "id": "settings.battery-runtime",
+      "name": "Battery runtime",
+      "nameRes": "battery_runtime_dialog_title",
+      "form": "inherit",
+      "parent": "settings",
+      "anchor": "e-watch-battery",
+      "host": "com.sza.tourist.ui.battery.BatteryRuntimeDialogFragment",
+      "reason": "A dialog showing phone and paired watch battery drain and remaining time, opened from the Watch face card in Settings; that page explains it under Battery & remaining time."
     },
     {
       "id": "settings.permissions.special-rationale",
@@ -772,6 +793,18 @@
       "route": "settings/about",
       "host": "com.sza.tourist.wear.ui.apps.about.WearAboutScreen",
       "reason": "The watch carries no help button and answers no key. Its About screen is opened from Settings and shows the product description, version, author, companions and addresses as text, and the Settings page names it."
+    },
+    {
+      "id": "watch.battery-status",
+      "app": "wear",
+      "name": "Battery",
+      "nameRes": "wear_battery_status_title",
+      "form": "inherit",
+      "parent": "settings",
+      "anchor": "e-watch",
+      "route": "battery_status",
+      "host": "com.sza.tourist.wear.ui.battery.WearBatteryStatusScreen",
+      "reason": "The watch carries no help button and answers no key. The battery status screen opens when tapping a watch-face Battery slot and shows watch and paired phone charge, drain rate and remaining time; the Settings page names it."
     },
     {
       "id": "watch.settings",
