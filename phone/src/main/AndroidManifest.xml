@@ -139,8 +139,7 @@
              (Data Items) from the paired watch over this product's /tourist/watch Data Layer prefix. -->
         <service
             android:name=".service.PhoneWearListenerService"
-            android:exported="true"
-            android:foregroundServiceType="shortService">
+            android:exported="true">
             <intent-filter>
                 <action android:name="com.google.android.gms.wearable.DATA_CHANGED" />
                 <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
