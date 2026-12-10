@@ -30,7 +30,7 @@ Cronómetro
 Cronómetro para varios participantes con vueltas y resultados, música elegida mientras corre y widget de inicio. En el reloj sigue funcionando como actividad en curso.
 
 En tu reloj
-La app Wear OS lleva a tu muñeca el panel Tourist con brújula, velocidad, recorrido, pasos y clima del teléfono, más SOS, linterna de agua y cronómetro, con o sin el teléfono cerca. La esfera Tourist Watch Face es un paquete independiente para el reloj.
+La app Wear OS lleva a tu muñeca el panel Tourist con brújula, velocidad, recorrido, pasos y clima del teléfono, más SOS, linterna de agua y cronómetro, con o sin el teléfono cerca. Incluye una tarjeta (tile) de Wear OS "Programas" con una cuadrícula de accesos directos para abrir Tourist, la linterna de agua, SOS y el cronómetro, además de complicaciones de esfera: accesos directos para Tourist, linterna de agua, SOS, cronómetro y Pantalla apagada, seis espacios configurables de botón para la esfera (un acceso directo del kit o batería del reloj, fecha o próxima alarma) y una fuente de estilo de reloj para Tourist Watch Face. La esfera Tourist Watch Face es un paquete independiente para el reloj.
 
 Privacidad
 El desarrollador no recibe ningún dato tuyo: sin cuentas, analítica, publicidad ni rastreo. La ubicación se lee solo mientras haya una pantalla de Tourist abierta, y únicamente las solicitudes meteorológicas a Open-Meteo salen del teléfono.

@@ -43,7 +43,7 @@
     <string name="tourist_tile_weather">मौसम</string>
     <string name="tourist_tile_dew_point">ओसांक</string>
     <string name="tourist_action_reset_tile">रीसेट</string>
-    <string name="tourist_detail_speed">अधिकतम: %1$.1f %2$s • ट्रिप: %3$.2f %4$s</string>
+    <string name="tourist_detail_speed">अधिकतम: %1$.1f %2$s • ट्रिप: %3$s %4$s</string>
     <string name="tourist_detail_altitude">MSL / GPS ऊंचाई</string>
     <string name="tourist_detail_coordinates">WGS84 • Lat, Lon</string>
     <string name="tourist_detail_steps">सत्र कदम काउंटर</string>
@@ -146,7 +146,7 @@
     <string name="tourist_status_open_watch_tourist">अपनी घड़ी पर पर्यटक खोलें</string>
     <string name="tourist_detail_from_watch">आपकी घड़ी से</string>
     <string name="tourist_tile_counter">काउंटर</string>
-    <string name="tourist_detail_counter">गिनने के लिए टैप करें</string>
+    <string name="tourist_detail_counter">काउंटर खोलने के लिए टैप करें</string>
     <string name="tourist_counter_step_plus">+%1$d</string>
     <string name="tourist_counter_step_minus">-%1$d</string>
     <string name="tourist_counter_plus_one_description">एक जोड़ें</string>
@@ -157,6 +157,8 @@
     <string name="tourist_counter_start_label">शुरुआती संख्या: %1$s</string>
     <string name="tourist_counter_session_label">%1$s से गिनती चल रही है</string>
     <string name="tourist_counter_start_invalid">0 या उससे बड़ी पूर्ण संख्या दर्ज करें</string>
+    <string name="tourist_counter_start_message_idle">मौजूदा गिनती और रीसेट करने पर लौटने वाली संख्या तय करता है।</string>
+    <string name="tourist_counter_start_message_active">काउंटर नई संख्या से शुरू होगा। मौजूदा गिनती (%1$s) इतिहास में सहेजी जाएगी।</string>
     <string name="tourist_counter_reset_title">काउंटर रीसेट करें?</string>
     <string name="tourist_counter_reset_message">काउंटर %1$s पर लौट आएगा। मौजूदा गिनती इतिहास में सहेजी जाएगी।</string>
     <string name="tourist_counter_history">इतिहास</string>
@@ -182,7 +184,8 @@
     <string name="front_flashlight_brightness_level">चमक %2$d में से %1$d</string>
     <string name="physical_flashlight_unavailable">कैमरा फ़्लैशलाइट अनुपलब्ध है. पुनः प्रयास करें।</string>
     <string name="water_flashlight_title">वॉटर टॉर्च</string>
-    <string name="water_flashlight_locked_hint">लॉक है। बाहर निकलने के लिए वॉल्यूम बटन को 2 सेकंड दबाए रखें या 3 बार तेज़ी से दबाएँ</string>
+    <string name="water_flashlight_locked_hint">लॉक है। बाहर निकलने के लिए वॉल्यूम बटन को 1.5 सेकंड दबाए रखें या 3 बार तेज़ी से दबाएँ</string>
+    <string name="front_flashlight_exit_hint">बंद करने के लिए कहीं भी टैप करें</string>
     <string name="widget_front_flashlight_label">फ़्रंट फ़्लैशलाइट</string>
     <string name="widget_front_flashlight_description">एक टैप में स्क्रीन को लैंप में बदल देता है</string>
     <string name="widget_water_flashlight_label">वॉटर टॉर्च</string>
@@ -465,8 +468,6 @@
     <string name="battery_runtime_status_full">पूर्ण</string>
     <string name="battery_runtime_remaining_label">शेष</string>
     <string name="battery_runtime_time_to_full_label">पूर्ण होने में</string>
-    <string name="battery_runtime_duration_hm">%1$d घं %2$d मि</string>
-    <string name="battery_runtime_duration_m">%1$d मि</string>
     <string name="battery_runtime_duration_lt_min">&lt; 1 मि</string>
     <string name="battery_runtime_estimating">अनुमान लगाया जा रहा है..</string>
     <string name="battery_runtime_drain_rate_label">खपत दर</string>
@@ -477,7 +478,7 @@
     <string name="battery_runtime_capacity_mah">%1$d / %2$d mAh</string>
     <string name="battery_runtime_capacity_est_mah">~%1$d mAh</string>
     <string name="battery_runtime_health_label">तापमान / वोल्टेज</string>
-    <string name="battery_runtime_health_value">%1$s C / %2$s V</string>
+    <string name="battery_runtime_health_value">%1$s °C / %2$s V</string>
     <string name="battery_runtime_updated_label">अपडेट</string>
     <string name="battery_runtime_updated_just_now">अभी</string>
     <string name="battery_runtime_updated_minutes_ago">%1$d मि पहले</string>
@@ -487,4 +488,7 @@
     <string name="battery_runtime_refresh">रीफ़्रेश</string>
     <string name="battery_runtime_close">बंद करें</string>
     <string name="wear_face_slot_behavior_battery">घड़ी और फ़ोन का चार्ज दिखाता है - टैप करने पर घड़ी पर बैटरी समय खुलता है</string>
+    <string name="sysinfo_battery_duration">%1$d घं %2$d मि</string>
+    <string name="welcome_skip">छोड़ें</string>
+    <string name="wear_listener_guard_channel_name">घड़ी कनेक्शन</string>
 </resources>

@@ -30,7 +30,7 @@ Stoppuhr
 Stoppuhr für mehrere Teilnehmer mit Runden und Ergebnissen, frei wählbarer Musik während sie läuft und Startbildschirm-Widget. Auf der Uhr läuft sie als laufende Aktivität weiter.
 
 Auf deiner Uhr
-Die Wear-OS-App bringt das Tourist-Dashboard mit Kompass, Geschwindigkeit, Strecke, Schritten und Wetter vom Telefon sowie SOS, Wasserlampe und Stoppuhr ans Handgelenk, mit oder ohne Telefon in der Nähe. Das Zifferblatt Tourist Watch Face ist ein separates Paket für die Uhr.
+Die Wear-OS-App bringt das Tourist-Dashboard mit Kompass, Geschwindigkeit, Strecke, Schritten und Wetter vom Telefon sowie SOS, Wasserlampe und Stoppuhr ans Handgelenk, mit oder ohne Telefon in der Nähe. Sie enthält eine Wear-OS-Kachel "Programme" mit einem Verknüpfungsraster zum Starten von Tourist, Wasserlampe, SOS und Stoppuhr sowie Zifferblatt-Komplikationen: Verknüpfungen für Tourist, Wasserlampe, SOS, Stoppuhr und Bildschirm aus, sechs konfigurierbare Zifferblatt-Tastenplätze (eine Tool-Verknüpfung oder Uhrenakku, Datum oder nächster Wecker) und eine Uhrstil-Datenquelle für Tourist Watch Face. Das Zifferblatt Tourist Watch Face ist ein separates Paket für die Uhr.
 
 Datenschutz
 Der Entwickler erhält keine deiner Daten: kein Konto, keine Analytik, keine Werbung, kein Tracking. Der Standort wird nur bei geöffnetem Tourist-Bildschirm gelesen, und nur Wetteranfragen an Open-Meteo verlassen das Telefon.

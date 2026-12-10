@@ -36,7 +36,7 @@ Stopwatch
 A stopwatch for several participants with laps and results, music of your choice while it runs, and a home screen widget. On the watch it keeps running as an ongoing activity.
 
 On your watch
-The Wear OS app brings the Tourist dashboard with the compass, speed, the trip, steps and the weather from your phone, SOS, the water flashlight and the stopwatch to your wrist, with or without the phone nearby. The Tourist watch face is a separate package for the watch.
+The Wear OS app brings the Tourist dashboard with the compass, speed, the trip, steps and the weather from your phone, SOS, the water flashlight and the stopwatch to your wrist, with or without the phone nearby. It includes a Programs Wear OS tile with a shortcut grid to launch Tourist, the water flashlight, SOS and the stopwatch, plus watch face complications: shortcuts for Tourist, the water flashlight, SOS, the stopwatch and Screen off, six configurable watch-face button slots (a kit shortcut or watch battery, date or next alarm), and a clock style data source for the Tourist watch face. The Tourist watch face is a separate package for the watch.
 
 Privacy
 The developer receives none of your data: no account, no analytics, no advertising, no tracking. Location is read only while a Tourist screen is open, and only the weather requests leave the phone, to the Open-Meteo weather service.

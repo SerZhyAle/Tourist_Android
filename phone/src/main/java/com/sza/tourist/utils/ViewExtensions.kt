@@ -1,6 +1,9 @@
 package com.sza.tourist.utils
 
 import android.app.Activity
+import android.content.Context
+import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.content.res.Resources
 import android.graphics.Color
 import android.graphics.Rect
@@ -9,6 +12,7 @@ import android.util.TypedValue
 import android.view.View
 import android.widget.TextView
 import androidx.annotation.DimenRes
+import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -211,4 +215,34 @@ private fun View.systemBarInsetBasePadding(): Rect {
     }
     return Rect(paddingLeft, paddingTop, paddingRight, paddingBottom)
         .also { setTag(R.id.systemBarInsetBasePadding, it) }
+}
+
+/**
+ * True when running on an Android TV / Google TV / Fire TV device (Leanback feature or TV UI mode).
+ * Mirrors [com.sza.tourist.core.ui.BaseActivity.isTvDevice] for views outside a BaseActivity.
+ */
+fun Context.isTvOverscanDevice(): Boolean {
+    val isTvUiMode = (resources.configuration.uiMode and Configuration.UI_MODE_TYPE_MASK) ==
+        Configuration.UI_MODE_TYPE_TELEVISION
+    return isTvUiMode || packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
+}
+
+/**
+ * 5% TV overscan safe-area insets (48dp horizontal, 27dp vertical on 960x540dp TV viewports).
+ * Returns [Insets.NONE] on non-TV devices so phones, tablets and VR layouts stay untouched.
+ */
+fun Context.tvOverscanInsets(isTv: Boolean = isTvOverscanDevice()): Insets {
+    if (!isTv) return Insets.NONE
+    return resolveTvOverscanInsets(
+        isTv = true,
+        horizontalPx = resources.getDimensionPixelSize(R.dimen.tv_overscan_horizontal),
+        verticalPx = resources.getDimensionPixelSize(R.dimen.tv_overscan_vertical),
+    )
+}
+
+internal fun resolveTvOverscanInsets(isTv: Boolean, horizontalPx: Int, verticalPx: Int): Insets {
+    if (!isTv) return Insets.NONE
+    val horizontal = horizontalPx.coerceAtLeast(0)
+    val vertical = verticalPx.coerceAtLeast(0)
+    return Insets.of(horizontal, vertical, horizontal, vertical)
 }

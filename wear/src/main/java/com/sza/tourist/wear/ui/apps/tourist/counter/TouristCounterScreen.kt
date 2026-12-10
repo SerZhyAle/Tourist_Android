@@ -44,6 +44,7 @@ import com.sza.tourist.wear.domain.tourist.WearTouristCounterState
 import com.sza.tourist.wear.ui.common.StandardWearAlertDialog
 import com.sza.tourist.wear.ui.common.StandardWearChip
 import com.sza.tourist.wear.ui.common.StandardWearToggleChip
+import com.sza.tourist.wear.ui.common.WearFitText
 import com.sza.tourist.wear.ui.common.WearListColumn
 import com.sza.tourist.wear.ui.common.WearScreenScaffold
 import com.sza.tourist.wear.ui.common.rememberWearListState
@@ -55,9 +56,11 @@ private val MINUS_BUTTON_SIZE = 40.dp
 private val ROW_GAP = 8.dp
 private val STEP_GAP = 4.dp
 
-// Narrows the step row to two chips across: three across reached the round glass at the
-// second row (measured on the large-round AVD, 2026-10-13 - +50 and +1000 were cut by the edge).
-private val EXTRA_STEPS_INSET = 40.dp
+// Caps the step grid at two chips across inside WearListColumn's own horizontal inset: three across
+// reached the round glass on large watches, while adding a second 40 dp inset on top of the list
+// inset narrowed 192 dp chips to 52 dp and wrapped "+100" / "+1000" mid-number.
+private const val EXTRA_STEPS_PER_ROW = 2
+private val STEP_CHIP_H_PADDING = 10.dp
 
 private const val HISTORY_TIME_FLAGS =
     DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH
@@ -245,16 +248,21 @@ private fun CounterTapRow(value: Long, onAdd: (Long) -> Unit) {
 @Composable
 private fun CounterExtraSteps(onAdd: (Long) -> Unit) {
     FlowRow(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = EXTRA_STEPS_INSET),
+        modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(STEP_GAP, Alignment.CenterHorizontally),
         verticalArrangement = Arrangement.spacedBy(STEP_GAP),
+        maxItemsInEachRow = EXTRA_STEPS_PER_ROW,
     ) {
         WearTouristCounterState.EXTRA_STEPS.forEach { step ->
             CompactChip(
                 onClick = { onAdd(step) },
-                label = { Text(text = "+$step") },
+                contentPadding = PaddingValues(horizontal = STEP_CHIP_H_PADDING),
+                label = {
+                    WearFitText(
+                        text = "+$step",
+                        style = MaterialTheme.typography.button,
+                    )
+                },
             )
         }
     }

@@ -26,7 +26,6 @@
     <img class="on-dark" src="img/stopwatch-dark.jpg" width="540" height="1200" alt="A tela Cron&#243;metro: uma &#225;rea para cada participante com tempo grande, voltas e dois bot&#245;es; abaixo o controle deslizante Volume da m&#250;sica e uma linha de bot&#245;es - iniciar ou parar todos, Repor tudo, Resultado e a engrenagem de configura&#231;&#245;es. O bot&#227;o de ajuda fica no canto superior direito.">
     <img class="on-light" src="img/stopwatch-light.jpg" width="540" height="1200" alt="">
       <a class="pin" style="--x:93%;--y:16.83%" href="#e-participants" aria-label="1, Participantes">1</a>
-      <a class="pin" style="--x:91.98%;--y:82.46%" href="#e-volume" aria-label="2, Volume da m&#250;sica">2</a>
       <a class="pin" style="--x:15.6%;--y:88.17%" href="#e-start-all" aria-label="3, Iniciar tudo">3</a>
       <a class="pin" style="--x:46.53%;--y:88.17%" href="#e-reset-all" aria-label="4, Repor tudo">4</a>
       <a class="pin" style="--x:76.53%;--y:88.17%" href="#e-result" aria-label="5, Resultado">5</a>
@@ -52,7 +51,7 @@
       <p>Cada participante tem uma &#225;rea com tempo grande (minutos, segundos e cent&#233;simos, com horas ap&#243;s a primeira hora) e uma lista de voltas, mais recentes no topo. O primeiro bot&#227;o mostra <b>Iniciar</b> parado e <b>Volta</b> contando; o segundo mostra <b>Parar</b> contando e <b>Repor</b> parado.</p>
       <dl class="facts">
         <dt>Por qu&#234;</dt><dd>Cada participante conta por conta pr&#243;pria: iniciar, marcar volta ou parar um nunca afeta outro.</dd>
-        <dt>A seguir</dt><dd><b>Volta</b> adiciona uma linha com o tempo daquele momento e a contagem segue; <b>Iniciar</b> ap&#243;s parar continua do tempo parado.</dd>
+        <dt>A seguir</dt><dd><b>Volta</b> adiciona uma linha com o tempo total e o parcial desde a volta anterior e a contagem segue; <b>Iniciar</b> ap&#243;s parar continua do tempo parado.</dd>
         <dt>Desfazer</dt><dd>Ap&#243;s <b>Parar</b> voc&#234; pode tocar em <b>Iniciar</b> novamente, mas <b>Repor</b> apaga tempo e voltas desse participante em definitivo, sem confirma&#231;&#227;o.</dd>
         <dt>Atalho</dt><dd>Em teclado conectado: <kbd>1</kbd>-<kbd>4</kbd> selecionam um participante, <kbd>Space</kbd> ou <kbd>Enter</kbd> inicia ou marca volta, <kbd>S</kbd> para, <kbd>R</kbd> zera o tempo (mesmo contando). Com um participante as teclas atuam nele na hora; com v&#225;rios, escolha antes quem deseja.</dd>
       </dl>
@@ -60,9 +59,9 @@
     </div>
   </details>
   <details class="el" id="e-volume">
-    <summary><span class="mk">2</span><span><span class="name">Volume da m&#250;sica</span><span class="one">Define o volume em que a m&#250;sica toca.</span></span></summary>
+    <summary><span class="mk">2</span><span><span class="name">Volume da m&#250;sica</span> <span class="pill">Exibido apenas quando necess&#225;rio</span><span class="one">Define o volume em que a m&#250;sica toca.</span></span></summary>
     <div class="full">
-      <p>O controle deslizante acima dos bot&#245;es ajusta o volume de m&#237;dia do telefone, que &#233; o n&#237;vel em que a m&#250;sica toca. Ele aparece esteja a m&#250;sica ligada ou n&#227;o.</p>
+      <p>O controle deslizante acima dos bot&#245;es ajusta o volume de m&#237;dia do telefone, que &#233; o n&#237;vel em que a m&#250;sica toca. Ele aparece apenas quando a m&#250;sica est&#225; ligada e uma faixa foi escolhida.</p>
       <dl class="facts">
         <dt>Por qu&#234;</dt><dd>Enquanto <b>As teclas de volume iniciam e param</b> estiver ligado, as teclas de volume operam o cron&#244;metro em vez de mudar o som, ent&#227;o este controle ajusta o volume.</dd>
         <dt>A seguir</dt><dd>O novo n&#237;vel se aplica na hora.</dd>
@@ -145,7 +144,7 @@
   <li><a href="index.html"><b>&#205;ndice de ajuda</b><small>Voltar retorna &#224; tela anterior.</small></a></li>
 </ul>
 <footer class="help-foot">
-  <span>Capturado em Turista 2.61.2082.110-DEBUG, 2026-12-08.</span>
+  <span>Capturado em Turista 2.61.2101.759-DEBUG, 2026-12-10.</span>
   <a href="index.html">&#205;ndice de ajuda</a>
 </footer>
 </main>

@@ -29,7 +29,7 @@ internal val WearCardShape: Shape = RoundedCornerShape(WearCardCorner)
 
 internal val WearHeroShape: Shape = RoundedCornerShape(WearHeroCorner)
 
-private val CARD_CONTENT_PADDING = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
+internal val WearCardDefaultPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
 
 private val HEADER_BOTTOM_PADDING = 4.dp
 
@@ -55,6 +55,7 @@ fun StandardWearCard(
     title: (@Composable () -> Unit)? = null,
     timeOrBadge: (@Composable () -> Unit)? = null,
     cornerShape: Shape = WearCardShape,
+    contentPadding: PaddingValues = WearCardDefaultPadding,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val surface = MaterialTheme.colors.surface
@@ -71,7 +72,7 @@ fun StandardWearCard(
             startBackgroundColor = surface,
             endBackgroundColor = surface
         ),
-        contentPadding = CARD_CONTENT_PADDING
+        contentPadding = contentPadding
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             if (title != null || timeOrBadge != null) {

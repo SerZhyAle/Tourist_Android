@@ -26,11 +26,11 @@
     <img class="on-dark" src="img/counter-dark.jpg" width="540" height="844" alt="Der Bildschirm Z&#228;hler: der Stand in gro&#223;en Ziffern mit dem Startwert darunter, die Schaltfl&#228;chen -1 und +1, der Schalter Weitere Tasten: +3 bis +1000, die Schaltfl&#228;chen Startzahl und Zur&#252;cksetzen sowie die Liste Verlauf; die Hilfe-Schaltfl&#228;che sitzt oben rechts.">
     <img class="on-light" src="img/counter-light.jpg" width="540" height="844" alt="">
       <a class="pin" style="--x:90.04%;--y:25.36%" href="#e-value" aria-label="1, Der Z&#228;hlerstand">1</a>
-      <a class="pin" style="--x:27.27%;--y:49.26%" href="#e-plus-one" aria-label="2, Eins addieren">2</a>
-      <a class="pin" style="--x:8.8%;--y:49.26%" href="#e-minus-one" aria-label="3, Eins subtrahieren">3</a>
+      <a class="pin" style="--x:90.04%;--y:49.26%" href="#e-plus-one" aria-label="2, Eins addieren">2</a>
+      <a class="pin" style="--x:14.63%;--y:49.26%" href="#e-minus-one" aria-label="3, Eins subtrahieren">3</a>
       <a class="pin" style="--x:90.04%;--y:63.57%" href="#e-extra-steps" aria-label="4, Weitere Tasten: +3 bis +1000">4</a>
-      <a class="pin" style="--x:13.75%;--y:72.27%" href="#e-start" aria-label="5, Startzahl">5</a>
-      <a class="pin" style="--x:40.83%;--y:72.27%" href="#e-reset" aria-label="6, Zur&#252;cksetzen">6</a>
+      <a class="pin" style="--x:41.98%;--y:72.27%" href="#e-start" aria-label="5, Startzahl">5</a>
+      <a class="pin" style="--x:90.04%;--y:72.27%" href="#e-reset" aria-label="6, Zur&#252;cksetzen">6</a>
       <a class="pin" style="--x:90.04%;--y:84.06%" href="#e-history" aria-label="7, Verlauf">7</a>
       <a class="pin" style="--x:94.12%;--y:12.5%" href="#e-help" aria-label="8, Hilfe (F1)">8</a>
   </div>
@@ -96,11 +96,11 @@
   <details class="el" id="e-start">
     <summary><span class="mk">5</span><span><span class="name">Startzahl</span><span class="one">Legt den Wert fest, bei dem die Z&#228;hlung beginnt.</span></span></summary>
     <div class="full">
-      <p>&#214;ffnet ein kleines Fenster mit einem Feld f&#252;r eine ganze Zahl ab 0 mit h&#246;chstens neun Stellen; <b>OK</b> &#252;bernimmt sie und <b>Abbrechen</b> schlie&#223;t ohne &#196;nderung. Die Zahl wird sofort zum Startwert <b>und zum aktuellen Stand</b>, und der ersetzte Stand wird nicht im Verlauf gespeichert.</p>
+      <p>&#214;ffnet ein kleines Fenster mit fokussiertem Feld f&#252;r eine ganze Zahl ab 0 mit h&#246;chstens neun Stellen und erkl&#228;rt, was mit einer laufenden Z&#228;hlung geschieht; <b>OK</b> &#252;bernimmt sie und <b>Abbrechen</b> schlie&#223;t ohne &#196;nderung. Die Zahl wird sofort zum Startwert <b>und zum aktuellen Stand</b>; l&#228;uft bereits eine Z&#228;hlung, wird sie zuvor im Verlauf gespeichert.</p>
       <dl class="facts">
         <dt>Warum</dt><dd>Wenn die Z&#228;hlung nicht bei 0 starten soll, etwa um bei einem fr&#252;her notierten Wert weiterzumachen.</dd>
         <dt>Weiter</dt><dd>Die gro&#223;e Zahl springt darauf, und <b>Zur&#252;cksetzen</b> kehrt sp&#228;ter dorthin zur&#252;ck. Ein leeres Feld h&#228;lt das Fenster mit dem Hinweis <b>Gib eine ganze Zahl ab 0 ein</b> offen.</dd>
-        <dt>R&#252;ckg&#228;ngig</dt><dd>Es gibt kein R&#252;ckg&#228;ngig, und der ersetzte Stand gelangt nicht in den Verlauf.</dd>
+        <dt>R&#252;ckg&#228;ngig</dt><dd>Es gibt kein R&#252;ckg&#228;ngig, doch eine laufende Z&#228;hlung wird zuvor im Verlauf gespeichert.</dd>
       </dl>
       <div class="note"><span class="tag">Tipp</span><p>Das Fenster hat eine eigene Hilfe-Schaltfl&#228;che, und <kbd>F1</kbd> darin &#246;ffnet ebenfalls diesen Eintrag.</p></div>
     </div>
@@ -159,7 +159,7 @@
   <li><a href="index.html"><b>Hilfe&#252;bersicht</b><small>Zur&#252;ck f&#252;hrt wieder zum vorherigen Bildschirm.</small></a></li>
 </ul>
 <footer class="help-foot">
-  <span>Erfasst mit Tourist 2.61.2082.110-DEBUG, 2026-12-08.</span>
+  <span>Erfasst mit Tourist 2.61.2101.759-DEBUG, 2026-12-10.</span>
   <a href="index.html">Hilfe&#252;bersicht</a>
 </footer>
 </main>

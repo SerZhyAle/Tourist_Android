@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tablet dimensions for screens >= 600dp width (7" tablets and larger) -->
+
+    <!-- Dialog dimensions (FastMediaSorter DialogWindowSizer pins) -->
+    <dimen name="dialog_min_width">400dp</dimen>
+    <dimen name="dialog_max_width">720dp</dimen>
+
+    <!-- Stopwatch region controls and lap list sized for a tablet; the corner radius is half the
+         minimum height so the buttons stay pills (FastMediaSorter S5326). -->
+    <dimen name="stopwatch_region_button_min_width">160dp</dimen>
+    <dimen name="stopwatch_region_button_min_height">64dp</dimen>
+    <dimen name="stopwatch_region_button_text_size">22sp</dimen>
+    <dimen name="stopwatch_region_button_corner_radius">32dp</dimen>
+    <dimen name="stopwatch_lap_text_size">20sp</dimen>
+</resources>

@@ -5,14 +5,16 @@ import com.sza.tourist.domain.model.sensors.SensorCapability
 /**
  * Available telemetry and navigation tiles on the Tourist dashboard.
  *
- * Declaration order is the grid order - the original ten, then the pressure, trip, navigation,
- * environment and weather groups. Names are persisted as the focused tile and kept by R8, so a value
- * is never renamed. [requiredCapability] names the hardware without which the tile is not offered.
+ * Declaration order is the grid order - the original ten, then the pressure, trip, navigation
+ * and environment groups, the tools, the watch tiles, and last the forecast-only weather group, which
+ * is empty without a fix and internet and must not push the tools out of reach. Names, never ordinals,
+ * are persisted as the focused tile and kept by R8, so a value may move but is never renamed.
+ * [requiredCapability] names the hardware without which the tile is not offered.
  *
  * A [fromWatch] tile reads the paired watch rather than this phone; it is offered by the build's
- * watch-health capability, never by local hardware, and appended last so no persisted name moves.
+ * watch-health capability, never by local hardware.
  *
- * GYROSCOPE is appended last for the same reason; its sensors are registered only while it is focused.
+ * The GYROSCOPE sensors are registered only while it is focused.
  */
 enum class TouristTileType(
     val requiredCapability: SensorCapability? = null,
@@ -41,6 +43,11 @@ enum class TouristTileType(
     LEVEL(SensorCapability.LEVEL),
     LIGHT(SensorCapability.LIGHT),
     MAGNETIC_FIELD(SensorCapability.MAGNETOMETER),
+    GYROSCOPE(SensorCapability.ATTITUDE),
+    STOPWATCH,
+    COUNTER,
+    WATCH_HEART_RATE(fromWatch = true),
+    WATCH_BODY_TEMPERATURE(fromWatch = true),
     WIND,
     FEELS_LIKE,
     HUMIDITY,
@@ -48,11 +55,6 @@ enum class TouristTileType(
     PRECIPITATION_PROBABILITY,
     CLOUD_COVER,
     VISIBILITY,
-    WATCH_HEART_RATE(fromWatch = true),
-    WATCH_BODY_TEMPERATURE(fromWatch = true),
-    STOPWATCH,
-    COUNTER,
-    GYROSCOPE(SensorCapability.ATTITUDE),
 }
 
 /**

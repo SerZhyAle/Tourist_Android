@@ -30,7 +30,7 @@ Chronomètre
 Chronomètre pour plusieurs participants avec tours et résultats, musique au choix pendant le chrono et widget d'accueil. Sur montre, il continue comme activité en cours.
 
 Sur votre montre
-L'app Wear OS porte au poignet le tableau de bord Tourist avec boussole, vitesse, trajet, pas et météo du téléphone, ainsi que SOS, lampe d'eau et chronomètre, avec ou sans téléphone proche. Le cadran Tourist Watch Face est un paquet séparé pour la montre.
+L'app Wear OS porte au poignet le tableau de bord Tourist avec boussole, vitesse, trajet, pas et météo du téléphone, ainsi que SOS, lampe d'eau et chronomètre, avec ou sans téléphone proche. Elle inclut une carte (tile) Wear OS "Programmes" avec une grille de raccourcis pour lancer Tourist, la lampe d'eau, SOS et le chronomètre, ainsi que des complications de cadran : raccourcis pour Tourist, la lampe d'eau, SOS, le chronomètre et Écran éteint, six emplacements configurables de bouton de cadran (raccourci d'outil ou batterie de la montre, date ou prochaine alarme) et une source de style d'horloge pour Tourist Watch Face. Le cadran Tourist Watch Face est un paquet séparé pour la montre.
 
 Confidentialité
 Le développeur ne reçoit aucune donnée : pas de compte, pas d'analytique, pas de publicité, pas de suivi. La position n'est lue qu'avec un écran Tourist ouvert, et seules les requêtes météo vers Open-Meteo quittent le téléphone.

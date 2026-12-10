@@ -26,7 +26,6 @@
     <img class="on-dark" src="img/stopwatch-dark.jpg" width="540" height="1200" alt="La schermata Cronometro: un&#39;area per ciascun partecipante con tempo grande, giri e due pulsanti; sotto il cursore Volume della musica e una fila di pulsanti - avvia o ferma tutti, Azzera tutto, Risultato e l&#39;ingranaggio delle impostazioni. Il pulsante di guida &#232; in alto a destra.">
     <img class="on-light" src="img/stopwatch-light.jpg" width="540" height="1200" alt="">
       <a class="pin" style="--x:93%;--y:16.83%" href="#e-participants" aria-label="1, Partecipanti">1</a>
-      <a class="pin" style="--x:91.98%;--y:82.46%" href="#e-volume" aria-label="2, Volume della musica">2</a>
       <a class="pin" style="--x:15.32%;--y:88.17%" href="#e-start-all" aria-label="3, Avvia tutti">3</a>
       <a class="pin" style="--x:46.94%;--y:88.17%" href="#e-reset-all" aria-label="4, Azzera tutto">4</a>
       <a class="pin" style="--x:76.94%;--y:88.17%" href="#e-result" aria-label="5, Risultato">5</a>
@@ -52,7 +51,7 @@
       <p>Ogni partecipante ha un&#39;area con tempo grande (minuti, secondi e centesimi, con le ore dopo la prima ora) e un elenco dei giri, i pi&#249; recenti in cima. Il primo pulsante riporta <b>Avvia</b> da fermo e <b>Giro</b> durante il conteggio; il secondo riporta <b>Ferma</b> durante il conteggio e <b>Azzera</b> da fermo.</p>
       <dl class="facts">
         <dt>Perch&#233;</dt><dd>Ogni partecipante conta da solo: avviare, segnare un giro o fermarne uno non tocca mai gli altri.</dd>
-        <dt>Avanti</dt><dd><b>Giro</b> aggiunge una riga con il tempo di quel momento e il conteggio prosegue; <b>Avvia</b> dopo uno stop riprende dal tempo fermato.</dd>
+        <dt>Avanti</dt><dd><b>Giro</b> aggiunge una riga con il tempo totale e il parziale dal giro precedente e il conteggio prosegue; <b>Avvia</b> dopo uno stop riprende dal tempo fermato.</dd>
         <dt>Annulla</dt><dd>Dopo <b>Ferma</b> puoi premere di nuovo <b>Avvia</b>, ma <b>Azzera</b> cancella per sempre tempo e giri di quel partecipante, senza conferma.</dd>
         <dt>Scorciatoia</dt><dd>Su tastiera collegata: <kbd>1</kbd>-<kbd>4</kbd> selezionano un partecipante, <kbd>Space</kbd> o <kbd>Enter</kbd> avvia o segna giro, <kbd>S</kbd> ferma, <kbd>R</kbd> azzera il tempo (anche mentre conta). Con un partecipante i tasti agiscono subito su di esso; con pi&#249; partecipanti scegli prima quello voluto.</dd>
       </dl>
@@ -60,9 +59,9 @@
     </div>
   </details>
   <details class="el" id="e-volume">
-    <summary><span class="mk">2</span><span><span class="name">Volume della musica</span><span class="one">Imposta il volume di riproduzione della musica.</span></span></summary>
+    <summary><span class="mk">2</span><span><span class="name">Volume della musica</span> <span class="pill">Mostrato solo quando serve</span><span class="one">Imposta il volume di riproduzione della musica.</span></span></summary>
     <div class="full">
-      <p>Il cursore sopra i pulsanti imposta il volume multimediale del telefono a cui suona la musica. &#200; visibile indipendentemente dal fatto che la musica sia attiva.</p>
+      <p>Il cursore sopra i pulsanti imposta il volume multimediale del telefono a cui suona la musica. &#200; visibile solo quando la musica &#232; attiva e una traccia &#232; scelta.</p>
       <dl class="facts">
         <dt>Perch&#233;</dt><dd>Finch&#233; <b>I tasti del volume avviano e fermano</b> &#232; attivo, i tasti volume comandano il cronometro anzich&#233; l&#39;audio, quindi questo cursore serve per regolare il volume.</dd>
         <dt>Avanti</dt><dd>Il nuovo livello si applica subito.</dd>
@@ -145,7 +144,7 @@
   <li><a href="index.html"><b>Indice della guida</b><small>Indietro riporta alla schermata precedente.</small></a></li>
 </ul>
 <footer class="help-foot">
-  <span>Acquisito con Turista 2.61.2082.110-DEBUG, 2026-12-08.</span>
+  <span>Acquisito con Turista 2.61.2101.759-DEBUG, 2026-12-10.</span>
   <a href="index.html">Indice della guida</a>
 </footer>
 </main>

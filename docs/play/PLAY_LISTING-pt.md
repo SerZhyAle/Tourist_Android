@@ -30,7 +30,7 @@ Cronômetro
 Cronômetro para vários participantes com voltas e resultados, música à sua escolha enquanto roda e widget inicial. No relógio continua como atividade em andamento.
 
 No seu relógio
-O app Wear OS leva ao pulso o painel Tourist com bússola, velocidade, percurso, passos e clima do celular, mais SOS, lanterna de água e cronômetro, com ou sem celular perto. Tourist Watch Face é um pacote separado para o relógio.
+O app Wear OS leva ao pulso o painel Tourist com bússola, velocidade, percurso, passos e clima do celular, mais SOS, lanterna de água e cronômetro, com ou sem celular perto. Inclui um bloco (tile) Wear OS "Programas" com uma grade de atalhos para iniciar Tourist, lanterna de água, SOS e cronômetro, além de complicações de mostrador: atalhos para Tourist, lanterna de água, SOS, cronômetro e Tela desligada, seis espaços configuráveis de botão do mostrador (um atalho do kit ou bateria do relógio, data ou próximo alarme) e uma fonte de estilo do relógio para o Tourist Watch Face. Tourist Watch Face é um pacote separado para o relógio.
 
 Privacidade
 O desenvolvedor não recebe nenhum dado seu: sem conta, análises, anúncios ou rastreamento. A localização é lida apenas com uma tela Tourist aberta, e somente pedidos de clima ao Open-Meteo saem do celular.

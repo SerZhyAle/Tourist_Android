@@ -44,7 +44,7 @@
     <string name="tourist_tile_weather">Погода</string>
     <string name="tourist_tile_dew_point">Точка росы</string>
     <string name="tourist_action_reset_tile">Сбросить</string>
-    <string name="tourist_detail_speed">Макс: %1$.1f %2$s • Трип: %3$.2f %4$s</string>
+    <string name="tourist_detail_speed">Макс: %1$.1f %2$s • Трип: %3$s %4$s</string>
     <string name="tourist_detail_altitude">Высота MSL / GPS</string>
     <string name="tourist_detail_coordinates">WGS84 • Широта, Долгота</string>
     <string name="tourist_detail_steps">Счётчик шагов сессии</string>
@@ -147,7 +147,7 @@
     <string name="tourist_status_open_watch_tourist">Откройте «Турист» на часах</string>
     <string name="tourist_detail_from_watch">С часов</string>
     <string name="tourist_tile_counter">Счётчик</string>
-    <string name="tourist_detail_counter">Нажмите, чтобы считать</string>
+    <string name="tourist_detail_counter">Нажмите, чтобы открыть счётчик</string>
     <string name="tourist_counter_step_plus">+%1$d</string>
     <string name="tourist_counter_step_minus">-%1$d</string>
     <string name="tourist_counter_plus_one_description">Прибавить один</string>
@@ -158,6 +158,8 @@
     <string name="tourist_counter_start_label">Начальное число: %1$s</string>
     <string name="tourist_counter_session_label">Счёт идёт с %1$s</string>
     <string name="tourist_counter_start_invalid">Введите целое число от 0</string>
+    <string name="tourist_counter_start_message_idle">Задаёт текущий счёт и число, к которому возвращает сброс.</string>
+    <string name="tourist_counter_start_message_active">Счётчик начнёт с нового числа. Текущий счёт (%1$s) сохранится в истории.</string>
     <string name="tourist_counter_reset_title">Сбросить счётчик?</string>
     <string name="tourist_counter_reset_message">Счётчик вернётся к %1$s. Текущий счёт сохранится в истории.</string>
     <string name="tourist_counter_history">История</string>
@@ -186,7 +188,8 @@
     <string name="front_flashlight_brightness_level">Яркость %1$d из %2$d</string>
     <string name="physical_flashlight_unavailable">Фонарик камеры сейчас недоступен. Попробуйте ещё раз.</string>
     <string name="water_flashlight_title">Водный фонарь</string>
-    <string name="water_flashlight_locked_hint">Заблокировано. Чтобы выйти, удерживайте клавишу громкости 2 секунды или быстро нажмите её 3 раза</string>
+    <string name="water_flashlight_locked_hint">Заблокировано. Чтобы выйти, удерживайте клавишу громкости 1,5 секунды или нажмите её 3 раза быстро</string>
+    <string name="front_flashlight_exit_hint">Коснитесь экрана в любом месте, чтобы закрыть</string>
     <string name="widget_front_flashlight_label">Экранный фонарик</string>
     <string name="widget_front_flashlight_description">Включает экранный фонарик в одно касание</string>
     <string name="widget_water_flashlight_label">Водный фонарь</string>
@@ -479,8 +482,6 @@
     <string name="battery_runtime_status_full">Полный заряд</string>
     <string name="battery_runtime_remaining_label">Осталось</string>
     <string name="battery_runtime_time_to_full_label">До 100%</string>
-    <string name="battery_runtime_duration_hm">%1$d ч %2$d мин</string>
-    <string name="battery_runtime_duration_m">%1$d мин</string>
     <string name="battery_runtime_duration_lt_min">&lt; 1 мин</string>
     <string name="battery_runtime_estimating">Оценка..</string>
     <string name="battery_runtime_drain_rate_label">Расход</string>
@@ -491,7 +492,7 @@
     <string name="battery_runtime_capacity_mah">%1$d / %2$d мАч</string>
     <string name="battery_runtime_capacity_est_mah">~%1$d мАч</string>
     <string name="battery_runtime_health_label">Темп. / Напр.</string>
-    <string name="battery_runtime_health_value">%1$s C / %2$s В</string>
+    <string name="battery_runtime_health_value">%1$s °C / %2$s В</string>
     <string name="battery_runtime_updated_label">Обновлено</string>
     <string name="battery_runtime_updated_just_now">Только что</string>
     <string name="battery_runtime_updated_minutes_ago">%1$d мин назад</string>
@@ -501,4 +502,7 @@
     <string name="battery_runtime_refresh">Обновить</string>
     <string name="battery_runtime_close">Закрыть</string>
     <string name="wear_face_slot_behavior_battery">Показывает заряд часов и телефона - нажатие открывает экран батареи на часах</string>
+    <string name="sysinfo_battery_duration">%1$d ч %2$d мин</string>
+    <string name="welcome_skip">Пропустить</string>
+    <string name="wear_listener_guard_channel_name">Связь с часами</string>
 </resources>

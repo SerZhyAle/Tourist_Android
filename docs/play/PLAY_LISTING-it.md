@@ -30,7 +30,7 @@ Cronometro
 Cronometro per più partecipanti con giri e risultati, musica a scelta mentre scorre e widget nella home. Sull'orologio prosegue come attività in corso.
 
 Sul tuo orologio
-L'app Wear OS porta al polso il pannello Tourist con bussola, velocità, percorso, passi e meteo dal telefono, più SOS, torcia d'acqua e cronometro, con o senza telefono vicino. Tourist Watch Face è un pacchetto separato per l'orologio.
+L'app Wear OS porta al polso il pannello Tourist con bussola, velocità, percorso, passi e meteo dal telefono, più SOS, torcia d'acqua e cronometro, con o senza telefono vicino. Include un riquadro (tile) Wear OS "Programmi" con una griglia di scorciatoie per avviare Tourist, torcia d'acqua, SOS e cronometro, oltre alle complicazioni per il quadrante: scorciatoie per Tourist, torcia d'acqua, SOS, cronometro e Schermo spento, sei slot configurabili per i pulsanti del quadrante (una scorciatoia del kit o batteria dell'orologio, data o prossima sveglia) e una sorgente stile orologio per Tourist Watch Face. Tourist Watch Face è un pacchetto separato per l'orologio.
 
 Privacy
 Lo sviluppatore non riceve alcun tuo dato: nessun account, analisi, pubblicità o tracciamento. La posizione viene letta solo mentre una schermata Tourist è aperta e dal telefono escono solo le richieste meteo a Open-Meteo.

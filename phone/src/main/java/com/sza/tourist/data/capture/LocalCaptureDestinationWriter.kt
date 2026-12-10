@@ -5,6 +5,7 @@ import androidx.documentfile.provider.DocumentFile
 import com.sza.tourist.data.transfer.FileExistsException
 import com.sza.tourist.data.transfer.local.LocalDestinationClassifier
 import com.sza.tourist.data.transfer.local.LocalDestinationWriter
+import com.sza.tourist.data.transfer.openSyncedOutputStream
 import com.sza.tourist.util.CaptureFileNamer
 import com.sza.tourist.utils.SafHelper
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -33,9 +34,9 @@ class LocalCaptureDestinationWriter @Inject constructor(
     /** [location] is the committed path or URI; [displayName] is the name the file really got. */
     data class Saved(val location: String, val displayName: String)
 
-    // Absolute paths a capture of this process has chosen and not finished writing. The destination
-    // listing cannot show a name another capture chose but has not created yet, so two same-second
-    // captures of one kind would otherwise both take it.
+    // Absolute paths and normalized SAF tree/name keys a capture of this process has chosen and not
+    // finished writing. The destination listing cannot show a name another capture chose but has not
+    // created yet, so two same-second captures of one kind would otherwise both take it.
     private val reservedPaths = HashSet<String>()
 
     suspend fun write(tempFile: File, destinationPath: String, displayName: String): Result<String> =
@@ -56,7 +57,7 @@ class LocalCaptureDestinationWriter @Inject constructor(
     internal fun normalizeSafDestination(destinationPath: String): String =
         SafHelper.normalizeContentUri(destinationPath)
 
-    private suspend fun writeToSafTree(
+    private fun writeToSafTree(
         tempFile: File,
         destinationPath: String,
         displayName: String,
@@ -66,28 +67,85 @@ class LocalCaptureDestinationWriter @Inject constructor(
             ?: throw IOException("Cannot open SAF tree for capture")
         // findFile lists the whole tree per call; one listing serves every ordinal candidate.
         val takenNames = root.listFiles().mapNotNullTo(HashSet()) { it.name }
-        val finalName = CaptureFileNamer.nextFreeName(displayName) { it in takenNames }
-        val document = SafHelper.getOrCreateWritableChildFile(
-            context = context,
-            treeUriString = normalizedPath,
-            displayName = finalName,
-            overwrite = false,
-        ) ?: throw IOException("Cannot create capture document in SAF tree")
+        val refused = HashSet<String>()
+        var saved: Saved? = null
+        while (saved == null && refused.size < MAX_NAME_ATTEMPTS) {
+            val finalName = reserveFreeSafName(normalizedPath, displayName, takenNames, refused)
+            val reservationKey = safReservationKey(normalizedPath, finalName)
+            try {
+                val document = createExclusiveSafDocument(root, finalName, takenNames)
+                if (document != null) {
+                    writeIntoSafDocument(tempFile, document)
+                    saved = Saved(document.uri.toString(), finalName)
+                } else {
+                    refused += finalName
+                }
+            } finally {
+                synchronized(reservedPaths) { reservedPaths -= reservationKey }
+            }
+        }
+        saved ?: throw IOException("Cannot create unique capture document in SAF tree")
+    }.onFailure { if (it is CancellationException) throw it }
+
+    private fun reserveFreeSafName(
+        normalizedTreeUri: String,
+        displayName: String,
+        takenNames: Set<String>,
+        refused: Set<String>,
+    ): String = synchronized(reservedPaths) {
+        val finalName = CaptureFileNamer.nextFreeName(displayName) { name ->
+            name in takenNames ||
+                name in refused ||
+                safReservationKey(normalizedTreeUri, name) in reservedPaths
+        }
+        reservedPaths += safReservationKey(normalizedTreeUri, finalName)
+        finalName
+    }
+
+    private fun safReservationKey(normalizedTreeUri: String, displayName: String): String =
+        "${normalizedTreeUri.trimEnd('/')}/$displayName"
+
+    private fun createExclusiveSafDocument(
+        root: DocumentFile,
+        finalName: String,
+        takenNames: MutableSet<String>,
+    ): DocumentFile? {
+        // Call createFile directly instead of SafHelper.getOrCreateWritableChildFile so an existing
+        // sibling created after listFiles is never returned, truncated, or deleted on error.
+        val created = root.createFile(SafHelper.guessMimeType(finalName), finalName)
+        return when {
+            created == null -> {
+                // Distinguish a provider refusing a newly taken name from a hard write failure.
+                val freshNames = root.listFiles().mapNotNullTo(HashSet()) { it.name }
+                takenNames += freshNames
+                if (freshNames.none { it.equals(finalName, ignoreCase = true) }) {
+                    throw IOException("Cannot create capture document in SAF tree")
+                }
+                null
+            }
+            // ExternalStorageProvider auto-renames on collision (for example appending " (1)"),
+            // breaking CAPTURE-OUTPUT rules 5-6; discard that empty document and retry the next ordinal.
+            created.name != finalName -> {
+                deletePartialDocument(created)
+                null
+            }
+            else -> created
+        }
+    }
+
+    private fun writeIntoSafDocument(tempFile: File, document: DocumentFile) {
+        var copied = false
         try {
             copyIntoDocument(tempFile, document)
-        } catch (e: CancellationException) {
-            deletePartialDocument(document)
-            throw e
-        } catch (e: IOException) {
-            deletePartialDocument(document)
-            throw e
+            copied = true
+        } finally {
+            if (!copied) deletePartialDocument(document)
         }
-        Saved(document.uri.toString(), finalName)
     }
 
     private fun copyIntoDocument(tempFile: File, document: DocumentFile) {
         tempFile.inputStream().use { input ->
-            context.contentResolver.openOutputStream(document.uri, "w")?.use { output ->
+            context.contentResolver.openSyncedOutputStream(document.uri, "w")?.use { output ->
                 input.copyTo(output)
             } ?: throw IOException("Cannot open SAF destination output stream")
         }

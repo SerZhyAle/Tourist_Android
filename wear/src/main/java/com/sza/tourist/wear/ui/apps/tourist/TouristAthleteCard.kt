@@ -321,20 +321,20 @@ private fun formatAthleteMetric(
 ): Triple<String, String, String> {
     return when (state.focusedMetric) {
         TouristMetricType.STEPS -> Triple(
-            "Steps",
+            stringResource(R.string.wear_tourist_metric_steps),
             "${state.stepCount}",
             stringResource(R.string.wear_tourist_metric_steps).lowercase(Locale.getDefault()),
         )
         TouristMetricType.TRIP_DISTANCE -> formatAthleteDistance(state.tripDistanceMeters, isMetric)
         TouristMetricType.HEART_RATE -> Triple(
-            "Heart Rate",
+            stringResource(R.string.wear_tourist_metric_heart_rate),
             state.heartRateBpm?.toString() ?: "--",
             stringResource(R.string.wear_tourist_unit_bpm),
         )
         TouristMetricType.SPEED -> formatAthleteSpeed(state.speedKmh, isMetric)
         TouristMetricType.ALTITUDE -> formatAthleteAltitude(state.altitudeMeters, isMetric)
         TouristMetricType.BODY_TEMPERATURE -> Triple(
-            "Temperature",
+            stringResource(R.string.wear_tourist_metric_body_temperature),
             state.bodyTemperatureCelsius?.let { formatDecimal(it.toDouble(), 1) } ?: "--",
             stringResource(R.string.wear_tourist_unit_celsius),
         )
@@ -373,16 +373,17 @@ private fun formatAthleteMetric(
 
 @Composable
 private fun formatAthleteDistance(distMeters: Double, isMetric: Boolean): Triple<String, String, String> {
+    val label = stringResource(R.string.wear_tourist_metric_trip)
     return if (isMetric) {
         if (distMeters >= METERS_PER_KM) {
             val kilometres = formatDecimal(distMeters / METERS_PER_KM, 2)
-            Triple("Distance", kilometres, stringResource(R.string.wear_tourist_unit_km))
+            Triple(label, kilometres, stringResource(R.string.wear_tourist_unit_km))
         } else {
-            Triple("Distance", "${distMeters.toInt()}", stringResource(R.string.wear_tourist_unit_meters))
+            Triple(label, "${distMeters.toInt()}", stringResource(R.string.wear_tourist_unit_meters))
         }
     } else {
         val miles = distMeters * METERS_TO_MILES
-        Triple("Distance", formatDecimal(miles, 2), stringResource(R.string.wear_tourist_unit_miles))
+        Triple(label, formatDecimal(miles, 2), stringResource(R.string.wear_tourist_unit_miles))
     }
 }
 
@@ -394,7 +395,7 @@ private fun formatAthleteSpeed(rawSpeed: Float?, isMetric: Boolean): Triple<Stri
         isMetric -> formatDecimal(rawSpeed.toDouble(), 1)
         else -> formatDecimal((rawSpeed * KMH_TO_MPH).toDouble(), 1)
     }
-    return Triple("Speed", value, unit)
+    return Triple(stringResource(R.string.wear_tourist_metric_speed), value, unit)
 }
 
 @Composable
@@ -404,5 +405,5 @@ private fun formatAthleteAltitude(rawAlt: Double?, isMetric: Boolean): Triple<St
         isMetric -> "${rawAlt.toInt()}"
         else -> "${(rawAlt * METERS_TO_FEET).toInt()}"
     }
-    return Triple("Altitude", value, lengthUnit(isMetric))
+    return Triple(stringResource(R.string.wear_tourist_metric_altitude), value, lengthUnit(isMetric))
 }

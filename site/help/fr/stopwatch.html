@@ -27,7 +27,6 @@
     <img class="on-dark" src="img/stopwatch-dark.jpg" width="540" height="1200" alt="L&#39;&#233;cran Chronom&#232;tre : une zone par participant avec un grand chrono, les tours et deux boutons ; dessous le curseur Volume de la musique et une rang&#233;e de boutons - tout d&#233;marrer ou tout arr&#234;ter, Tout r&#233;initialiser, R&#233;sultat et l&#39;engrenage des param&#232;tres. Le bouton d&#39;aide est en haut &#224; droite.">
     <img class="on-light" src="img/stopwatch-light.jpg" width="540" height="1200" alt="">
       <a class="pin" style="--x:93%;--y:16.83%" href="#e-participants" aria-label="1, Participants">1</a>
-      <a class="pin" style="--x:91.98%;--y:82.46%" href="#e-volume" aria-label="2, Volume de la musique">2</a>
       <a class="pin" style="--x:17.92%;--y:88.17%" href="#e-start-all" aria-label="3, Tout d&#233;marrer">3</a>
       <a class="pin" style="--x:55.14%;--y:88.17%" href="#e-reset-all" aria-label="4, Tout r&#233;initialiser">4</a>
       <a class="pin" style="--x:13.29%;--y:94.29%" href="#e-result" aria-label="5, R&#233;sultat">5</a>
@@ -53,7 +52,7 @@
       <p>Chaque participant dispose d&#39;une zone avec un grand chrono (minutes, secondes et centi&#232;mes, plus les heures apr&#232;s la premi&#232;re heure) et une liste de tours, les plus r&#233;cents en haut. Le premier bouton affiche <b>D&#233;marrer</b> &#224; l&#39;arr&#234;t et <b>Tour</b> en marche ; le second affiche <b>Arr&#234;ter</b> en marche et <b>R&#233;initialiser</b> &#224; l&#39;arr&#234;t.</p>
       <dl class="facts">
         <dt>Pourquoi</dt><dd>Chaque participant compte ind&#233;pendamment : d&#233;marrer, noter un tour ou arr&#234;ter l&#39;un n&#39;affecte jamais les autres.</dd>
-        <dt>Ensuite</dt><dd><b>Tour</b> ajoute une ligne avec le temps &#224; cet instant et le chrono continue ; <b>D&#233;marrer</b> apr&#232;s arr&#234;t repart du temps fig&#233;.</dd>
+        <dt>Ensuite</dt><dd><b>Tour</b> ajoute une ligne avec le temps total et l&#39;&#233;cart depuis le tour pr&#233;c&#233;dent et le chrono continue ; <b>D&#233;marrer</b> apr&#232;s arr&#234;t repart du temps fig&#233;.</dd>
         <dt>Annuler</dt><dd>Apr&#232;s <b>Arr&#234;ter</b> vous pouvez r&#233;appuyer sur <b>D&#233;marrer</b>, mais <b>R&#233;initialiser</b> efface d&#233;finitivement le temps et les tours de ce participant sans confirmation.</dd>
         <dt>Raccourci</dt><dd>Sur un clavier connect&#233; : <kbd>1</kbd>-<kbd>4</kbd> s&#233;lectionne un participant, <kbd>Space</kbd> ou <kbd>Enter</kbd> d&#233;marre ou note un tour, <kbd>S</kbd> arr&#234;te, <kbd>R</kbd> efface le temps (m&#234;me en marche). Avec un seul participant les touches agissent aussit&#244;t ; avec plusieurs, s&#233;lectionnez d&#39;abord celui voulu.</dd>
       </dl>
@@ -61,9 +60,9 @@
     </div>
   </details>
   <details class="el" id="e-volume">
-    <summary><span class="mk">2</span><span><span class="name">Volume de la musique</span><span class="one">R&#232;gle le volume de la musique.</span></span></summary>
+    <summary><span class="mk">2</span><span><span class="name">Volume de la musique</span> <span class="pill">Affich&#233; uniquement si n&#233;cessaire</span><span class="one">R&#232;gle le volume de la musique.</span></span></summary>
     <div class="full">
-      <p>Le curseur au-dessus des boutons r&#232;gle le volume multim&#233;dia du t&#233;l&#233;phone, auquel joue la musique. Il reste visible que la musique soit activ&#233;e ou non.</p>
+      <p>Le curseur au-dessus des boutons r&#232;gle le volume multim&#233;dia du t&#233;l&#233;phone, auquel joue la musique. Il n&#39;appara&#238;t que lorsque la musique est activ&#233;e et qu&#39;une piste est choisie.</p>
       <dl class="facts">
         <dt>Pourquoi</dt><dd>Tant que <b>Les touches de volume d&#233;marrent et arr&#234;tent</b> est actif, les touches de volume pilotent le chronom&#232;tre au lieu du son ; ce curseur sert donc &#224; r&#233;gler le volume.</dd>
         <dt>Ensuite</dt><dd>Le nouveau niveau s&#39;applique aussit&#244;t.</dd>
@@ -146,7 +145,7 @@
   <li><a href="index.html"><b>Index de l&#39;aide</b><small>Retour ram&#232;ne &#224; l&#39;&#233;cran pr&#233;c&#233;dent.</small></a></li>
 </ul>
 <footer class="help-foot">
-  <span>Captur&#233; avec Touriste 2.61.2082.110-DEBUG, 2026-12-08.</span>
+  <span>Captur&#233; avec Touriste 2.61.2101.759-DEBUG, 2026-12-10.</span>
   <a href="index.html">Index de l&#39;aide</a>
 </footer>
 </main>

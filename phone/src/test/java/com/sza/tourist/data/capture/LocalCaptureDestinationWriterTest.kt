@@ -10,11 +10,14 @@ import com.sza.tourist.data.transfer.local.LocalDestinationClassifier
 import com.sza.tourist.data.transfer.local.LocalDestinationWriter
 import com.sza.tourist.data.transfer.local.LocalSink
 import com.sza.tourist.data.transfer.local.MediaStoreLocalDestinationWriter
+import com.sza.tourist.data.transfer.openSyncedOutputStream
 import com.sza.tourist.utils.SafHelper
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
+import io.mockk.mockkStatic
 import io.mockk.unmockkObject
+import io.mockk.unmockkStatic
 import io.mockk.verify
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
@@ -30,6 +33,9 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
 import java.io.OutputStream
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 
 class LocalCaptureDestinationWriterTest {
@@ -141,15 +147,17 @@ class LocalCaptureDestinationWriterTest {
     @After
     fun releaseSafHelper() {
         unmockkObject(SafHelper)
+        unmockkStatic(SYNCED_STREAMS_CLASS)
     }
 
     @Test
     fun `SAF collision probes one tree listing and takes the contract ordinal`() = runTest {
         val root = safRootWith("clip.mp4", "clip (2).mp4")
-        val document = mockk<DocumentFile> { every { uri } returns mockk<Uri>() }
-        stubSafHelper(root, document)
+        val document = safDocument("clip (3).mp4")
+        every { root.createFile("video/mp4", "clip (3).mp4") } returns document
+        stubSafTree(root)
         val resolver = mockk<ContentResolver> {
-            every { openOutputStream(any(), "w") } returns ByteArrayOutputStream()
+            every { openSyncedOutputStream(document.uri, "w") } returns ByteArrayOutputStream()
         }
 
         val saved = safWriter(resolver).writeCapture(tempFolder.newFile("temp.mp4"), SAF_TREE, "clip.mp4")
@@ -158,16 +166,16 @@ class LocalCaptureDestinationWriterTest {
         assertEquals("clip (3).mp4", saved.displayName)
         verify(exactly = 1) { root.listFiles() }
         verify(exactly = 0) { root.findFile(any()) }
+        verify(exactly = 0) { SafHelper.getOrCreateWritableChildFile(any(), any(), any(), any(), any()) }
     }
 
     @Test
     fun `SAF copy failure deletes the created document`() = runTest {
-        val document = mockk<DocumentFile> {
-            every { uri } returns mockk<Uri>()
-            every { delete() } returns true
-        }
-        stubSafHelper(safRootWith(), document)
-        val resolver = mockk<ContentResolver> { every { openOutputStream(any(), "w") } returns null }
+        val root = safRootWith()
+        val document = safDocument("clip.mp4")
+        every { root.createFile("video/mp4", "clip.mp4") } returns document
+        stubSafTree(root)
+        val resolver = mockk<ContentResolver> { every { openSyncedOutputStream(document.uri, "w") } returns null }
 
         val result = safWriter(resolver).writeCapture(tempFolder.newFile("temp.mp4"), SAF_TREE, "clip.mp4")
 
@@ -175,17 +183,157 @@ class LocalCaptureDestinationWriterTest {
         verify(exactly = 1) { document.delete() }
     }
 
+    @Test
+    fun `SAF race where provider auto-renames discards renamed document and retries next ordinal`() = runTest {
+        val root = safRootWith()
+        val autoRenamed = safDocument("clip (1).mp4")
+        val ordinalDocument = safDocument("clip (2).mp4")
+        every { root.createFile("video/mp4", "clip.mp4") } returns autoRenamed
+        every { root.createFile("video/mp4", "clip (2).mp4") } returns ordinalDocument
+        stubSafTree(root)
+        val written = ByteArrayOutputStream()
+        val resolver = mockk<ContentResolver> {
+            every { openSyncedOutputStream(ordinalDocument.uri, "w") } returns written
+        }
+
+        val saved = safWriter(resolver).writeCapture(stagedWith("captured bytes"), SAF_TREE, "clip.mp4")
+            .getOrThrow()
+
+        assertEquals("clip (2).mp4", saved.displayName)
+        assertEquals(ordinalDocument.uri.toString(), saved.location)
+        assertEquals("captured bytes", written.toString(Charsets.UTF_8.name()))
+        verify(exactly = 1) { autoRenamed.delete() }
+        verify(exactly = 0) { resolver.openSyncedOutputStream(autoRenamed.uri, any()) }
+        verify(exactly = 0) { ordinalDocument.delete() }
+        verify(exactly = 0) { SafHelper.getOrCreateWritableChildFile(any(), any(), any(), any(), any()) }
+    }
+
+    @Test
+    fun `SAF race where provider returns null refreshes listing and retries next ordinal`() = runTest {
+        val existingAfterRace = mockk<DocumentFile> { every { name } returns "clip.mp4" }
+        val root = mockk<DocumentFile>(relaxed = true)
+        val listCalls = AtomicInteger()
+        every { root.listFiles() } answers {
+            if (listCalls.incrementAndGet() == 1) emptyArray() else arrayOf(existingAfterRace)
+        }
+        val ordinalDocument = safDocument("clip (2).mp4")
+        every { root.createFile("video/mp4", "clip.mp4") } returns null
+        every { root.createFile("video/mp4", "clip (2).mp4") } returns ordinalDocument
+        stubSafTree(root)
+        val written = ByteArrayOutputStream()
+        val resolver = mockk<ContentResolver> {
+            every { openSyncedOutputStream(ordinalDocument.uri, "w") } returns written
+        }
+
+        val saved = safWriter(resolver).writeCapture(stagedWith("second try"), SAF_TREE, "clip.mp4")
+            .getOrThrow()
+
+        assertEquals("clip (2).mp4", saved.displayName)
+        assertEquals("second try", written.toString(Charsets.UTF_8.name()))
+        verify(exactly = 2) { root.listFiles() }
+        verify(exactly = 0) { existingAfterRace.delete() }
+    }
+
+    @Test
+    fun `SAF createFile failure without collision fails immediately without retrying`() = runTest {
+        val root = safRootWith()
+        every { root.createFile(any(), any()) } returns null
+        stubSafTree(root)
+        val resolver = mockk<ContentResolver>()
+
+        val result = safWriter(resolver).writeCapture(stagedWith("bytes"), SAF_TREE, "clip.mp4")
+
+        assertTrue(result.isFailure)
+        verify(exactly = 1) { root.createFile("video/mp4", "clip.mp4") }
+        verify(exactly = 0) { resolver.openSyncedOutputStream(any(), any()) }
+    }
+
+    @Test
+    fun `two same-second SAF captures reserve distinct names and keep their own bytes`() = runTest {
+        val listedBoth = CountDownLatch(2)
+        val createdBoth = CountDownLatch(2)
+        val outputs = ConcurrentHashMap<Uri, ByteArrayOutputStream>()
+        val createdDocs = ConcurrentHashMap<String, DocumentFile>()
+        val root = mockk<DocumentFile>(relaxed = true)
+        every { root.listFiles() } answers {
+            listedBoth.countDown()
+            assertTrue(
+                "both captures must list before creating",
+                listedBoth.await(LATCH_TIMEOUT_SECONDS, TimeUnit.SECONDS),
+            )
+            emptyArray()
+        }
+        every { root.createFile(any(), any()) } answers {
+            val requestedName = secondArg<String>()
+            createdBoth.countDown()
+            assertTrue(
+                "both captures must hold reservations together",
+                createdBoth.await(LATCH_TIMEOUT_SECONDS, TimeUnit.SECONDS),
+            )
+            val doc = safDocument(requestedName)
+            createdDocs[requestedName] = doc
+            doc
+        }
+        stubSafTree(root)
+        val resolver = mockk<ContentResolver> {
+            every { openSyncedOutputStream(any(), "w") } answers {
+                outputs.computeIfAbsent(secondArg<Uri>()) { ByteArrayOutputStream() }
+            }
+        }
+        val concurrentWriter = safWriter(resolver)
+
+        val first = async { concurrentWriter.writeCapture(stagedWith("first payload"), SAF_TREE, BASE_NAME) }
+        val second = async { concurrentWriter.writeCapture(stagedWith("second payload"), SAF_TREE, BASE_NAME) }
+        val firstSaved = first.await().getOrThrow()
+        val secondSaved = second.await().getOrThrow()
+
+        assertEquals(setOf(BASE_NAME, SECOND_NAME), setOf(firstSaved.displayName, secondSaved.displayName))
+        val firstDoc = requireNotNull(createdDocs[firstSaved.displayName])
+        val secondDoc = requireNotNull(createdDocs[secondSaved.displayName])
+        assertEquals("first payload", outputs[firstDoc.uri]?.toString(Charsets.UTF_8.name()))
+        assertEquals("second payload", outputs[secondDoc.uri]?.toString(Charsets.UTF_8.name()))
+        verify(exactly = 0) { SafHelper.getOrCreateWritableChildFile(any(), any(), any(), any(), any()) }
+    }
+
+    @Test
+    fun `SAF writer fails cleanly after retry limit when provider always renames`() = runTest {
+        val root = safRootWith()
+        val discarded = mutableListOf<DocumentFile>()
+        every { root.createFile(any(), any()) } answers {
+            safDocument("always-wrong.mp4").also { discarded += it }
+        }
+        stubSafTree(root)
+        val resolver = mockk<ContentResolver>()
+
+        val result = safWriter(resolver).writeCapture(stagedWith("bytes"), SAF_TREE, "clip.mp4")
+
+        assertTrue(result.isFailure)
+        assertEquals(EXPECTED_MAX_NAME_ATTEMPTS, discarded.size)
+        discarded.forEach { doc -> verify(exactly = 1) { doc.delete() } }
+        verify(exactly = 0) { resolver.openSyncedOutputStream(any(), any()) }
+    }
+
     private fun safRootWith(vararg names: String): DocumentFile {
         val children = names.map { childName -> mockk<DocumentFile> { every { name } returns childName } }
         return mockk(relaxed = true) { every { listFiles() } returns children.toTypedArray() }
     }
 
-    private fun stubSafHelper(root: DocumentFile, document: DocumentFile) {
+    private fun safDocument(displayName: String): DocumentFile {
+        val docUri = mockk<Uri>()
+        every { docUri.toString() } returns "content://provider/doc/$displayName"
+        return mockk {
+            every { uri } returns docUri
+            every { name } returns displayName
+            every { delete() } returns true
+        }
+    }
+
+    private fun stubSafTree(root: DocumentFile) {
+        mockkStatic(SYNCED_STREAMS_CLASS)
         mockkObject(SafHelper)
         // The default mimeType argument reads MimeTypeMap, which a plain JVM test lacks.
         every { SafHelper.guessMimeType(any()) } returns "video/mp4"
         every { SafHelper.getTreeRoot(any(), any()) } returns root
-        every { SafHelper.getOrCreateWritableChildFile(any(), any(), any(), any(), any()) } returns document
     }
 
     private fun safWriter(resolver: ContentResolver) = LocalCaptureDestinationWriter(
@@ -254,5 +402,8 @@ class LocalCaptureDestinationWriterTest {
         const val SAF_TREE = "content://provider/tree/primary%3AMovies"
         const val BASE_NAME = "text_261203_120000_calculator.txt"
         const val SECOND_NAME = "text_261203_120000_calculator (2).txt"
+        const val LATCH_TIMEOUT_SECONDS = 5L
+        const val SYNCED_STREAMS_CLASS = "com.sza.tourist.data.transfer.SyncedOutputStreamsKt"
+        const val EXPECTED_MAX_NAME_ATTEMPTS = 16
     }
 }

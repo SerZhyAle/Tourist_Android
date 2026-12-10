@@ -26,11 +26,11 @@
     <img class="on-dark" src="img/counter-dark.jpg" width="540" height="852" alt="计数器 屏幕：大号显示的当前计数与下方的起始值、-1 与 +1 按钮、更多按钮：+3 至 +1000 开关、起始数字 与 重置 按钮以及 历史记录 列表；右上角为帮助按钮。">
     <img class="on-light" src="img/counter-light.jpg" width="540" height="852" alt="">
       <a class="pin" style="--x:90.04%;--y:25.12%" href="#e-value" aria-label="1, 计数">1</a>
-      <a class="pin" style="--x:27.27%;--y:49.62%" href="#e-plus-one" aria-label="2, 加一">2</a>
-      <a class="pin" style="--x:8.8%;--y:49.62%" href="#e-minus-one" aria-label="3, 减一">3</a>
+      <a class="pin" style="--x:90.04%;--y:49.62%" href="#e-plus-one" aria-label="2, 加一">2</a>
+      <a class="pin" style="--x:14.63%;--y:49.62%" href="#e-minus-one" aria-label="3, 减一">3</a>
       <a class="pin" style="--x:90.04%;--y:63.79%" href="#e-extra-steps" aria-label="4, 更多按钮：+3 至 +1000">4</a>
-      <a class="pin" style="--x:13.7%;--y:72.42%" href="#e-start" aria-label="5, 起始数字">5</a>
-      <a class="pin" style="--x:33.7%;--y:72.42%" href="#e-reset" aria-label="6, 重置">6</a>
+      <a class="pin" style="--x:41.98%;--y:72.42%" href="#e-start" aria-label="5, 起始数字">5</a>
+      <a class="pin" style="--x:90.04%;--y:72.42%" href="#e-reset" aria-label="6, 重置">6</a>
       <a class="pin" style="--x:90.04%;--y:84.18%" href="#e-history" aria-label="7, 历史记录">7</a>
       <a class="pin" style="--x:94.12%;--y:12.38%" href="#e-help" aria-label="8, 帮助 (F1)">8</a>
   </div>
@@ -96,11 +96,11 @@
   <details class="el" id="e-start">
     <summary><span class="mk">5</span><span><span class="name">起始数字</span><span class="one">设置计数开始的数值。</span></span></summary>
     <div class="full">
-      <p>打开一个带单输入框的小窗口，可输入从 0 开始、最多九位的整数；按 <b>确定</b> 确认，按 <b>取消</b> 不做更改关闭窗口。该数值会立即成为起始值<b>以及当前计数</b>，被替换的计数不会写入历史记录。</p>
+      <p>打开一个带自动聚焦输入框的小窗口，可输入从 0 开始、最多九位的整数，并说明进行中的计数会如何处理；按 <b>确定</b> 确认，按 <b>取消</b> 不做更改关闭窗口。该数值会立即成为起始值<b>以及当前计数</b>；若当前已有进行中的计数，会先保存到历史记录。</p>
       <dl class="facts">
         <dt>用途</dt><dd>当计数不应从 0 开始（例如从先前记下的数字接着数）时使用。</dd>
         <dt>后续</dt><dd>大号数字会立即跳至该值，之后 <b>重置</b> 也会回到该值。留空输入框会保持窗口打开并提示 <b>请输入大于等于 0 的整数</b>。</dd>
-        <dt>撤销</dt><dd>无法撤销，且被替换的计数不会进入历史记录。</dd>
+        <dt>撤销</dt><dd>无法撤销，但进行中的计数会在切换前保存到历史记录。</dd>
       </dl>
       <div class="note"><span class="tag">提示</span><p>该窗口自带帮助按钮，在其中按 <kbd>F1</kbd> 也会打开本条说明。</p></div>
     </div>
@@ -159,7 +159,7 @@
   <li><a href="index.html"><b>帮助目录</b><small>返回键可回到之前的屏幕。</small></a></li>
 </ul>
 <footer class="help-foot">
-  <span>截取自 游客 2.61.2082.110-DEBUG，2026-12-08。</span>
+  <span>截取自 游客 2.61.2101.759-DEBUG，2026-12-10。</span>
   <a href="index.html">帮助目录</a>
 </footer>
 </main>

@@ -17,11 +17,13 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
+        <!-- Platform bar height, the one the Settings toolbar uses in landscape. -->
         <com.sza.tourist.ui.common.widget.StandardToolbar
             android:id="@+id/toolbar"
             style="@style/Widget.Tourist.Toolbar.Primary"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
+            android:layout_height="?android:attr/actionBarSize"
+            android:minHeight="?android:attr/actionBarSize"
             app:navigationContentDescription="@string/back"
             app:navigationIcon="@drawable/ic_arrow_back"
             app:title="@string/settings_category_permissions" />

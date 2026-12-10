@@ -4,7 +4,7 @@ import com.sza.tourist.wear.domain.repository.WearTouristCounterRepository
 import javax.inject.Inject
 
 /**
- * S4185: every change the watch counter screen makes. The clock is read here rather than in the screen so
+ * Every change the watch counter screen makes. The clock is read here rather than in the screen so
  * the session start and the archived end share one time source.
  */
 class UpdateWearTouristCounterUseCase @Inject constructor(
@@ -22,7 +22,8 @@ class UpdateWearTouristCounterUseCase @Inject constructor(
     }
 
     suspend fun setStartValue(start: Long) {
-        repository.update { it.withStartValue(start) }
+        val now = System.currentTimeMillis()
+        repository.update { it.withStartValue(start, now) }
     }
 
     suspend fun setExtraStepsVisible(visible: Boolean) {

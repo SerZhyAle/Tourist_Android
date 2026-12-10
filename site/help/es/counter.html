@@ -27,11 +27,11 @@
     <img class="on-dark" src="img/counter-dark.jpg" width="540" height="844" alt="La pantalla Contador: la cuenta en cifras grandes con el n&#250;mero inicial debajo, los botones -1 y +1, el interruptor M&#225;s botones: de +3 a +1000, los botones N&#250;mero inicial y Restablecer y la lista Historial; el bot&#243;n de ayuda est&#225; en la esquina superior derecha.">
     <img class="on-light" src="img/counter-light.jpg" width="540" height="844" alt="">
       <a class="pin" style="--x:90.04%;--y:25.36%" href="#e-value" aria-label="1, La cuenta">1</a>
-      <a class="pin" style="--x:27.27%;--y:49.26%" href="#e-plus-one" aria-label="2, Sumar uno">2</a>
-      <a class="pin" style="--x:8.8%;--y:49.26%" href="#e-minus-one" aria-label="3, Restar uno">3</a>
+      <a class="pin" style="--x:90.04%;--y:49.26%" href="#e-plus-one" aria-label="2, Sumar uno">2</a>
+      <a class="pin" style="--x:14.63%;--y:49.26%" href="#e-minus-one" aria-label="3, Restar uno">3</a>
       <a class="pin" style="--x:90.04%;--y:63.57%" href="#e-extra-steps" aria-label="4, M&#225;s botones: de +3 a +1000">4</a>
-      <a class="pin" style="--x:17.87%;--y:72.27%" href="#e-start" aria-label="5, N&#250;mero inicial">5</a>
-      <a class="pin" style="--x:47.69%;--y:72.27%" href="#e-reset" aria-label="6, Restablecer">6</a>
+      <a class="pin" style="--x:41.98%;--y:72.27%" href="#e-start" aria-label="5, N&#250;mero inicial">5</a>
+      <a class="pin" style="--x:90.04%;--y:72.27%" href="#e-reset" aria-label="6, Restablecer">6</a>
       <a class="pin" style="--x:90.04%;--y:84.06%" href="#e-history" aria-label="7, Historial">7</a>
       <a class="pin" style="--x:94.12%;--y:12.5%" href="#e-help" aria-label="8, Ayuda (F1)">8</a>
   </div>
@@ -97,11 +97,11 @@
   <details class="el" id="e-start">
     <summary><span class="mk">5</span><span><span class="name">N&#250;mero inicial</span><span class="one">Fija el n&#250;mero desde el que empieza la cuenta.</span></span></summary>
     <div class="full">
-      <p>Abre una peque&#241;a ventana con un campo para un n&#250;mero entero desde 0, de nueve cifras como m&#225;ximo; <b>OK</b> lo acepta y <b>Cancelar</b> cierra sin cambios. El n&#250;mero pasa a ser el n&#250;mero inicial <b>y la cuenta actual al instante</b>, y la cuenta sustituida no se guarda en el historial.</p>
+      <p>Abre una peque&#241;a ventana con el campo enfocado para un n&#250;mero entero desde 0, de nueve cifras como m&#225;ximo, y explica qu&#233; ocurre con cualquier cuenta en curso; <b>OK</b> lo acepta y <b>Cancelar</b> cierra sin cambios. El n&#250;mero pasa a ser el n&#250;mero inicial <b>y la cuenta actual al instante</b>; si ya hab&#237;a una cuenta en curso, se guarda primero en el historial.</p>
       <dl class="facts">
         <dt>Por qu&#233;</dt><dd>&#218;salo cuando la cuenta no deba empezar en 0, por ejemplo para seguir desde un n&#250;mero anotado antes.</dd>
         <dt>Siguiente</dt><dd>El n&#250;mero grande salta a &#233;l, y <b>Restablecer</b> volver&#225; a ese valor despu&#233;s. Un campo vac&#237;o mantiene la ventana abierta con el mensaje <b>Introduce un n&#250;mero entero a partir de 0</b>.</dd>
-        <dt>Deshacer</dt><dd>No se puede deshacer, y la cuenta sustituida no entra al historial.</dd>
+        <dt>Deshacer</dt><dd>No se puede deshacer, pero cualquier cuenta en curso se guarda antes en el historial.</dd>
       </dl>
       <div class="note"><span class="tag">Consejo</span><p>La ventana tiene su propio bot&#243;n de ayuda, y <kbd>F1</kbd> en ella tambi&#233;n abre esta entrada.</p></div>
     </div>
@@ -160,7 +160,7 @@
   <li><a href="index.html"><b>&#205;ndice de ayuda</b><small>Atr&#225;s vuelve a la pantalla de la que vienes.</small></a></li>
 </ul>
 <footer class="help-foot">
-  <span>Capturado con Turista 2.61.2082.110-DEBUG, 2026-12-08.</span>
+  <span>Capturado con Turista 2.61.2101.759-DEBUG, 2026-12-10.</span>
   <a href="index.html">&#205;ndice de ayuda</a>
 </footer>
 </main>

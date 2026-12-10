@@ -43,7 +43,7 @@
     <string name="tourist_tile_weather">আবহাওয়া</string>
     <string name="tourist_tile_dew_point">শিশিরাঙ্ক</string>
     <string name="tourist_action_reset_tile">রিসেট</string>
-    <string name="tourist_detail_speed">সর্বোচ্চ: %1$.1f %2$s • ট্রিপ: %3$.2f %4$s</string>
+    <string name="tourist_detail_speed">সর্বোচ্চ: %1$.1f %2$s • ট্রিপ: %3$s %4$s</string>
     <string name="tourist_detail_altitude">MSL / GPS উচ্চতা</string>
     <string name="tourist_detail_coordinates">WGS84 • Lat, Lon</string>
     <string name="tourist_detail_steps">সেশন পদক্ষেপ কাউন্টার</string>
@@ -146,7 +146,7 @@
     <string name="tourist_status_open_watch_tourist">আপনার ঘড়িতে পর্যটক খুলুন</string>
     <string name="tourist_detail_from_watch">আপনার ঘড়ি থেকে</string>
     <string name="tourist_tile_counter">কাউন্টার</string>
-    <string name="tourist_detail_counter">গুনতে ট্যাপ করুন</string>
+    <string name="tourist_detail_counter">কাউন্টার খুলতে ট্যাপ করুন</string>
     <string name="tourist_counter_step_plus">+%1$d</string>
     <string name="tourist_counter_step_minus">-%1$d</string>
     <string name="tourist_counter_plus_one_description">এক যোগ করুন</string>
@@ -157,6 +157,8 @@
     <string name="tourist_counter_start_label">শুরুর সংখ্যা: %1$s</string>
     <string name="tourist_counter_session_label">%1$s থেকে গোনা হচ্ছে</string>
     <string name="tourist_counter_start_invalid">0 বা তার বেশি একটি পূর্ণসংখ্যা লিখুন</string>
+    <string name="tourist_counter_start_message_idle">বর্তমান গণনা এবং রিসেট করলে যে সংখ্যায় ফিরে যাবে তা নির্ধারণ করে।</string>
+    <string name="tourist_counter_start_message_active">কাউন্টার নতুন সংখ্যা থেকে শুরু হবে। বর্তমান গণনা (%1$s) ইতিহাসে সংরক্ষিত হবে।</string>
     <string name="tourist_counter_reset_title">কাউন্টার রিসেট করবেন?</string>
     <string name="tourist_counter_reset_message">কাউন্টার %1$s-এ ফিরে যাবে। বর্তমান গণনা ইতিহাসে সংরক্ষিত হবে।</string>
     <string name="tourist_counter_history">ইতিহাস</string>
@@ -182,7 +184,8 @@
     <string name="front_flashlight_brightness_level">উজ্জ্বলতা %1$d/%2$d</string>
     <string name="physical_flashlight_unavailable">ক্যামেরার ফ্ল্যাশলাইট অনুপলব্ধ৷ আবার চেষ্টা করুন</string>
     <string name="water_flashlight_title">ওয়াটার টর্চ</string>
-    <string name="water_flashlight_locked_hint">লক করা। বের হতে ভলিউম কী ২ সেকেন্ড চেপে ধরুন অথবা দ্রুত ৩ বার চাপুন</string>
+    <string name="water_flashlight_locked_hint">লক করা। বের হতে ভলিউম কী ১.৫ সেকেন্ড চেপে ধরুন অথবা দ্রুত ৩ বার চাপুন</string>
+    <string name="front_flashlight_exit_hint">বন্ধ করতে যেকোনো জায়গায় ট্যাপ করুন</string>
     <string name="widget_front_flashlight_label">সামনের ফ্ল্যাশলাইট</string>
     <string name="widget_front_flashlight_description">এক ট্যাপে স্ক্রিনকে বাতিতে পরিণত করে</string>
     <string name="widget_water_flashlight_label">ওয়াটার টর্চ</string>
@@ -465,8 +468,6 @@
     <string name="battery_runtime_status_full">পূর্ণ</string>
     <string name="battery_runtime_remaining_label">বাকি</string>
     <string name="battery_runtime_time_to_full_label">পূর্ণ হতে</string>
-    <string name="battery_runtime_duration_hm">%1$d ঘ %2$d মি</string>
-    <string name="battery_runtime_duration_m">%1$d মি</string>
     <string name="battery_runtime_duration_lt_min">&lt; 1 মি</string>
     <string name="battery_runtime_estimating">হিসাব হচ্ছে..</string>
     <string name="battery_runtime_drain_rate_label">খরচের হার</string>
@@ -477,7 +478,7 @@
     <string name="battery_runtime_capacity_mah">%1$d / %2$d mAh</string>
     <string name="battery_runtime_capacity_est_mah">~%1$d mAh</string>
     <string name="battery_runtime_health_label">তাপ / ভোল্টেজ</string>
-    <string name="battery_runtime_health_value">%1$s C / %2$s V</string>
+    <string name="battery_runtime_health_value">%1$s °C / %2$s V</string>
     <string name="battery_runtime_updated_label">আপডেট</string>
     <string name="battery_runtime_updated_just_now">এইমাত্র</string>
     <string name="battery_runtime_updated_minutes_ago">%1$d মি আগে</string>
@@ -487,4 +488,7 @@
     <string name="battery_runtime_refresh">রিফ্রেশ</string>
     <string name="battery_runtime_close">বন্ধ</string>
     <string name="wear_face_slot_behavior_battery">ঘড়ি ও ফোনের চার্জ দেখায় - ট্যাপ করলে ঘড়িতে ব্যাটারির সময় খোলে</string>
+    <string name="sysinfo_battery_duration">%1$d ঘ %2$d মি</string>
+    <string name="welcome_skip">এড়িয়ে যান</string>
+    <string name="wear_listener_guard_channel_name">ঘড়ির সংযোগ</string>
 </resources>

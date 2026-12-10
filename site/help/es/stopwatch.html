@@ -27,7 +27,6 @@
     <img class="on-dark" src="img/stopwatch-dark.jpg" width="540" height="1200" alt="La pantalla Cron&#243;metro: un &#225;rea por participante con tiempo grande, vueltas y dos botones; debajo el deslizador Volumen de la m&#250;sica y una fila de botones - iniciar o parar todos, Reiniciar todo, Resultado y el engranaje de ajustes. El bot&#243;n de ayuda est&#225; arriba a la derecha.">
     <img class="on-light" src="img/stopwatch-light.jpg" width="540" height="1200" alt="">
       <a class="pin" style="--x:93%;--y:16.83%" href="#e-participants" aria-label="1, Participantes">1</a>
-      <a class="pin" style="--x:91.98%;--y:82.46%" href="#e-volume" aria-label="2, Volumen de la m&#250;sica">2</a>
       <a class="pin" style="--x:16.9%;--y:88.17%" href="#e-start-all" aria-label="3, Iniciar todo">3</a>
       <a class="pin" style="--x:51.25%;--y:88.17%" href="#e-reset-all" aria-label="4, Reiniciar todo">4</a>
       <a class="pin" style="--x:83.38%;--y:88.17%" href="#e-result" aria-label="5, Resultado">5</a>
@@ -53,7 +52,7 @@
       <p>Cada participante tiene un &#225;rea con tiempo grande (minutos, segundos y cent&#233;simas, con horas tras la primera hora) y una lista de vueltas, la m&#225;s reciente arriba. El primer bot&#243;n indica <b>Iniciar</b> en pausa y <b>Vuelta</b> contando; el segundo indica <b>Detener</b> contando y <b>Reiniciar</b> en pausa.</p>
       <dl class="facts">
         <dt>Por qu&#233;</dt><dd>Cada participante cuenta por separado: iniciar, marcar vuelta o detener a uno nunca afecta a los dem&#225;s.</dd>
-        <dt>Siguiente</dt><dd><b>Vuelta</b> a&#241;ade una l&#237;nea con el tiempo en ese instante y sigue contando; <b>Iniciar</b> tras una pausa contin&#250;a desde el tiempo detenido.</dd>
+        <dt>Siguiente</dt><dd><b>Vuelta</b> a&#241;ade una l&#237;nea con el tiempo total y el parcial desde la vuelta anterior y sigue contando; <b>Iniciar</b> tras una pausa contin&#250;a desde el tiempo detenido.</dd>
         <dt>Deshacer</dt><dd>Tras <b>Detener</b> puedes volver a pulsar <b>Iniciar</b>, pero <b>Reiniciar</b> borra definitivamente tiempo y vueltas de ese participante sin confirmaci&#243;n.</dd>
         <dt>Atajo</dt><dd>En teclado conectado: <kbd>1</kbd>-<kbd>4</kbd> eligen participante, <kbd>Space</kbd> o <kbd>Enter</kbd> inicia o marca vuelta, <kbd>S</kbd> detiene, <kbd>R</kbd> borra el tiempo (tambi&#233;n contando). Con un participante las teclas act&#250;an de inmediato; con varios elige primero el que necesites.</dd>
       </dl>
@@ -61,9 +60,9 @@
     </div>
   </details>
   <details class="el" id="e-volume">
-    <summary><span class="mk">2</span><span><span class="name">Volumen de la m&#250;sica</span><span class="one">Ajusta el volumen al que suena la m&#250;sica.</span></span></summary>
+    <summary><span class="mk">2</span><span><span class="name">Volumen de la m&#250;sica</span> <span class="pill">Se muestra solo cuando hace falta</span><span class="one">Ajusta el volumen al que suena la m&#250;sica.</span></span></summary>
     <div class="full">
-      <p>El deslizador sobre los botones ajusta el volumen multimedia del tel&#233;fono, al que suena la m&#250;sica. Se muestra est&#233; o no activada la m&#250;sica.</p>
+      <p>El deslizador sobre los botones ajusta el volumen multimedia del tel&#233;fono, al que suena la m&#250;sica. Solo se muestra cuando la m&#250;sica est&#225; activada y se ha elegido una pista.</p>
       <dl class="facts">
         <dt>Por qu&#233;</dt><dd>Mientras <b>Las teclas de volumen inician y detienen</b> est&#225; activo, los botones de volumen manejan el cron&#243;metro en vez de cambiar el sonido, as&#237; que este deslizador ajusta el volumen.</dd>
         <dt>Siguiente</dt><dd>El nuevo nivel se aplica al instante.</dd>
@@ -146,7 +145,7 @@
   <li><a href="index.html"><b>&#205;ndice de ayuda</b><small>Atr&#225;s vuelve a la pantalla de la que vienes.</small></a></li>
 </ul>
 <footer class="help-foot">
-  <span>Capturado con Turista 2.61.2082.110-DEBUG, 2026-12-08.</span>
+  <span>Capturado con Turista 2.61.2101.759-DEBUG, 2026-12-10.</span>
   <a href="index.html">&#205;ndice de ayuda</a>
 </footer>
 </main>

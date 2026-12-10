@@ -4,14 +4,14 @@
     "en": {
       "summary": "The start screen: speed, compass, coordinates and the trip, with quick access to lights, SOS, stopwatch and settings.",
       "lead": "Tourist opens on the dashboard, with quick access to {ui:program_lights}, {ui:tourist_action_sos}, {ui:program_stopwatch} and {ui:settings_title}. One reading stands large on the big card and the others sit as tiles below it. These are readings of your phone's sensors, not an exact instrument. Back from any program returns here.",
-      "alt": "The {ui:program_dashboard} screen: the shortcut row with {ui:program_lights}, {ui:program_stopwatch} and {ui:settings_title}, the big card with {ui:tourist_tile_speed} and its reset button, the grid of smaller tiles below it, the buttons {ui:tourist_action_open_map}, {ui:tourist_action_share_location}, {ui:tourist_action_reset_trip} and {ui:tourist_action_sos} along the bottom, and the Help button in the top-right corner.",
+      "alt": "The {ui:program_dashboard} screen: the shortcut row with {ui:program_lights}, {ui:program_stopwatch} and {ui:settings_title}, the big card with {ui:tourist_tile_speed}, the grid of smaller tiles below it, the buttons {ui:tourist_action_open_map}, {ui:tourist_action_share_location}, {ui:tourist_action_reset_trip} and {ui:tourist_action_sos} along the bottom, and the Help button in the top-right corner.",
       "order": [
         "If the card {e-permission} is at the top, press {ui:tourist_permission_grant} (or {ui:tourist_permission_open_settings}) in it: without the access the dashboard cannot read your position or steps.",
         "Read the big card {e-hero}: it shows one reading in large type, {ui:tourist_tile_speed} at first; tap it on {ui:tourist_tile_coordinates} to copy the position or on {ui:tourist_tile_counter} to open the counter.",
         "Look through the grid {e-tiles} and tap the tile you want to read large: it takes the place of the big card.",
         "Use {e-lights}, {e-stopwatch} and {e-settings} above the big card to open {ui:program_lights}, {ui:program_stopwatch} or {ui:settings_title}; Back returns here.",
         "The {ui:tourist_action_open_map} button {e-map} shows you in a maps app, the {ui:tourist_action_share_location} button {e-share} passes the position on as text; both leave the app.",
-        "At the start of a new leg press the {ui:tourist_action_reset_trip} button {e-reset-trip}, or the reset button {e-hero-reset} on the big card, so the trip counts from zero.",
+        "At the start of a new leg press the {ui:tourist_action_reset_trip} button {e-reset-trip} so the trip counts from zero, or use the reset button {e-hero-reset} on the big card when {ui:tourist_tile_steps} is shown to reset only the step count.",
         "Press the {ui:tourist_action_sos} button {e-sos} when you need to be noticed; press {e-help} to read this page again."
       ],
       "elements": {
@@ -45,10 +45,10 @@
           "tip": "On {ui:tourist_tile_stopwatch} the card has its own buttons: {ui:tourist_stopwatch_action_start} (it becomes {ui:tourist_stopwatch_action_stop} while the time runs), {ui:tourist_stopwatch_action_reset} and {ui:tourist_stopwatch_action_open_full}. The first two time one person; the last opens the full stopwatch for several."
         },
         "e-hero-reset": {
-          "one": "Starts the trip, or the step count, over.",
-          "what": "Appears only when the big card shows a tile of the trip: {ui:tourist_tile_speed}, {ui:tourist_tile_trip_distance}, {ui:tourist_tile_elapsed_time}, {ui:tourist_tile_moving_time}, {ui:tourist_tile_elevation_gain_loss}, {ui:tourist_tile_average_pace} or {ui:tourist_tile_steps}. On {ui:tourist_tile_steps} it resets only the step count; on the others it resets the whole trip: distance, time on trip and moving time, ascent and descent, average and maximum speed.",
-          "why": "Use it at the start of a new leg, so the figures describe only that leg.",
-          "next": "The trip figures go back to zero and count again from the next reading; the step count starts from zero when the phone next reports a step.",
+          "one": "Starts the step count over.",
+          "what": "Appears only when the big card shows {ui:tourist_tile_steps} and resets only the step count; the trip figures are untouched.",
+          "why": "Use it at the start of a new leg when you want the step count to describe only that leg.",
+          "next": "The step count starts from zero when the phone next reports a step.",
           "undo": "No. It asks for no confirmation and the reset cannot be undone."
         },
         "e-tiles": {
@@ -76,11 +76,11 @@
         },
         "e-reset-trip": {
           "one": "Starts the trip over from zero.",
-          "what": "Resets the whole trip, not only its distance - time on trip and moving time, ascent and descent, average and maximum speed - whatever the big card shows. The one exception is {ui:tourist_tile_steps}: when the big card shows it, this button resets only the step count.",
+          "what": "Resets the whole trip, not only its distance - time on trip and moving time, ascent and descent, average and maximum speed - whatever the big card shows, including {ui:tourist_tile_steps}.",
           "why": "Press it when you set off on a new leg, so the figures count only that leg.",
-          "next": "The trip figures go back to zero and count again from the next reading; the step count starts from zero when the phone next reports a step.",
+          "next": "The trip figures go back to zero and count again from the next reading.",
           "undo": "No. It asks for no confirmation and the reset cannot be undone.",
-          "tip": "The trip is kept between visits and after the app restarts, and it grows only while the dashboard is open. This button and the reset on the big card are the ways to start it over."
+          "tip": "The trip is kept between visits and after the app restarts, and it grows only while the dashboard is open. This button is the way to start it over."
         },
         "e-sos": {
           "one": "Opens the SOS screen.",
@@ -140,14 +140,14 @@
     "ru": {
       "summary": "Стартовый экран: скорость, компас, координаты и поездка, с быстрым доступом к фонарям, SOS, секундомеру и настройкам.",
       "lead": "«Турист» открывается сразу на дашборде с быстрым доступом к разделам {ui:program_lights}, {ui:tourist_action_sos}, {ui:program_stopwatch} и {ui:settings_title}. Одно значение стоит крупно на большой карточке, остальные - плитками ниже. Это показания датчиков телефона, а не точного прибора. «Назад» из любой программы возвращает сюда.",
-      "alt": "Экран {ui:program_dashboard}: ряд переходов {ui:program_lights}, {ui:program_stopwatch} и {ui:settings_title}, крупная плитка {ui:tourist_tile_speed} с кнопкой сброса, ниже сетка мелких плиток, внизу кнопки {ui:tourist_action_open_map}, {ui:tourist_action_share_location}, {ui:tourist_action_reset_trip} и {ui:tourist_action_sos}, в правом верхнем углу - кнопка справки.",
+      "alt": "Экран {ui:program_dashboard}: ряд переходов {ui:program_lights}, {ui:program_stopwatch} и {ui:settings_title}, крупная плитка {ui:tourist_tile_speed}, ниже сетка мелких плиток, внизу кнопки {ui:tourist_action_open_map}, {ui:tourist_action_share_location}, {ui:tourist_action_reset_trip} и {ui:tourist_action_sos}, в правом верхнем углу - кнопка справки.",
       "order": [
         "Если вверху есть карточка {e-permission}, нажмите в ней {ui:tourist_permission_grant} (или {ui:tourist_permission_open_settings}): без доступа дашборд не прочитает местоположение и шаги.",
         "Прочитайте крупную плитку {e-hero}: на ней одно значение крупно, сначала {ui:tourist_tile_speed}; нажатие на {ui:tourist_tile_coordinates} копирует координаты, а на {ui:tourist_tile_counter} - открывает счётчик.",
         "Просмотрите сетку {e-tiles} и нажмите на нужную плитку: она займёт место крупной.",
         "Кнопки {e-lights}, {e-stopwatch} и {e-settings} над крупной плиткой открывают {ui:program_lights}, {ui:program_stopwatch} и {ui:settings_title}; «Назад» возвращает сюда.",
         "Кнопка {ui:tourist_action_open_map} {e-map} покажет вас в приложении карт, кнопка {ui:tourist_action_share_location} {e-share} передаст местоположение текстом; обе выводят за пределы приложения.",
-        "В начале нового отрезка нажмите кнопку {ui:tourist_action_reset_trip} {e-reset-trip} или кнопку сброса {e-hero-reset} на крупной плитке: поездка пойдёт с нуля.",
+        "В начале нового отрезка нажмите кнопку {ui:tourist_action_reset_trip} {e-reset-trip}, чтобы поездка пошла с нуля, или кнопку сброса {e-hero-reset} на крупной плитке {ui:tourist_tile_steps}, чтобы обнулить только счёт шагов.",
         "Нажмите кнопку {ui:tourist_action_sos} {e-sos}, когда нужно привлечь внимание; {e-help} снова откроет эту страницу."
       ],
       "elements": {
@@ -181,10 +181,10 @@
           "tip": "На плитке {ui:tourist_tile_stopwatch} у карточки свои кнопки: {ui:tourist_stopwatch_action_start} (пока идёт отсчёт, она превращается в {ui:tourist_stopwatch_action_stop}), {ui:tourist_stopwatch_action_reset} и {ui:tourist_stopwatch_action_open_full}. Первые две засекают время одного человека, последняя открывает секундомер для нескольких."
         },
         "e-hero-reset": {
-          "one": "Начинает поездку или счёт шагов заново.",
-          "what": "Появляется, только когда на крупной плитке показана плитка поездки: {ui:tourist_tile_speed}, {ui:tourist_tile_trip_distance}, {ui:tourist_tile_elapsed_time}, {ui:tourist_tile_moving_time}, {ui:tourist_tile_elevation_gain_loss}, {ui:tourist_tile_average_pace} или {ui:tourist_tile_steps}. На плитке {ui:tourist_tile_steps} сбрасывает только счёт шагов, на остальных - всю поездку: дистанцию, время в пути и в движении, набор и спуск высоты, среднюю и максимальную скорость.",
-          "why": "Нажимайте в начале нового отрезка, чтобы цифры описывали только его.",
-          "next": "Показатели поездки обнулятся и пойдут заново с ближайшего считывания; счёт шагов начнётся с нуля, когда телефон сообщит следующий шаг.",
+          "one": "Начинает счёт шагов заново.",
+          "what": "Появляется, только когда на крупной плитке показаны {ui:tourist_tile_steps}, и сбрасывает только счёт шагов; показатели поездки не меняются.",
+          "why": "Нажимайте в начале нового отрезка, чтобы счёт шагов описывал только его.",
+          "next": "Счёт шагов начнётся с нуля, когда телефон сообщит следующий шаг.",
           "undo": "Нет: подтверждения она не спрашивает, отменить сброс нельзя."
         },
         "e-tiles": {
@@ -212,11 +212,11 @@
         },
         "e-reset-trip": {
           "one": "Обнуляет поездку.",
-          "what": "Сбрасывает всю поездку, а не только дистанцию: время в пути и в движении, набор и спуск высоты, среднюю и максимальную скорость - что бы ни было на крупной плитке. Единственное исключение - {ui:tourist_tile_steps}: если на крупной плитке они, кнопка сбрасывает только счёт шагов.",
+          "what": "Сбрасывает всю поездку, а не только дистанцию: время в пути и в движении, набор и спуск высоты, среднюю и максимальную скорость - что бы ни было на крупной плитке, включая {ui:tourist_tile_steps}.",
           "why": "Нажимайте, отправляясь на новый отрезок, чтобы цифры считали только его.",
-          "next": "Показатели поездки обнулятся и пойдут заново с ближайшего считывания; счёт шагов начнётся с нуля, когда телефон сообщит следующий шаг.",
+          "next": "Показатели поездки обнулятся и пойдут заново с ближайшего считывания.",
           "undo": "Нет: подтверждения она не спрашивает, отменить сброс нельзя.",
-          "tip": "Поездка сохраняется между заходами на экран и после перезапуска приложения, а растёт только пока дашборд открыт. Начать её заново можно этой кнопкой или сбросом на крупной плитке."
+          "tip": "Поездка сохраняется между заходами на экран и после перезапуска приложения, а растёт только пока дашборд открыт. Начать её заново можно этой кнопкой."
         },
         "e-sos": {
           "one": "Открывает экран SOS.",
@@ -276,14 +276,14 @@
     "uk": {
       "summary": "Стартовий екран: швидкість, компас, координати й подорож, зі швидким доступом до ліхтариків, SOS, секундоміра й налаштувань.",
       "lead": "«Турист» відкривається одразу на дашборді зі швидким доступом до розділів {ui:program_lights}, {ui:tourist_action_sos}, {ui:program_stopwatch} і {ui:settings_title}. Одне значення стоїть великим шрифтом на великій картці, решта - плитками нижче. Це покази датчиків телефона, а не точного приладу. «Назад» із будь-якої програми повертає сюди.",
-      "alt": "Екран {ui:program_dashboard}: ряд переходів {ui:program_lights}, {ui:program_stopwatch} і {ui:settings_title}, велика плитка {ui:tourist_tile_speed} з кнопкою скидання, нижче сітка менших плиток, унизу кнопки {ui:tourist_action_open_map}, {ui:tourist_action_share_location}, {ui:tourist_action_reset_trip} і {ui:tourist_action_sos}, у правому верхньому куті - кнопка довідки.",
+      "alt": "Екран {ui:program_dashboard}: ряд переходів {ui:program_lights}, {ui:program_stopwatch} і {ui:settings_title}, велика плитка {ui:tourist_tile_speed}, нижче сітка менших плиток, унизу кнопки {ui:tourist_action_open_map}, {ui:tourist_action_share_location}, {ui:tourist_action_reset_trip} і {ui:tourist_action_sos}, у правому верхньому куті - кнопка довідки.",
       "order": [
         "Якщо вгорі є картка {e-permission}, натисніть у ній {ui:tourist_permission_grant} (або {ui:tourist_permission_open_settings}): без доступу дашборд не прочитає місцеположення й кроки.",
         "Прочитайте велику плитку {e-hero}: на ній одне значення великим шрифтом, спершу {ui:tourist_tile_speed}; натискання на {ui:tourist_tile_coordinates} копіює координати, а на {ui:tourist_tile_counter} - відкриває лічильник.",
         "Перегляньте сітку {e-tiles} і натисніть на потрібну плитку: вона посяде місце великої.",
         "Кнопки {e-lights}, {e-stopwatch} і {e-settings} над великою плиткою відкривають {ui:program_lights}, {ui:program_stopwatch} і {ui:settings_title}; «Назад» повертає сюди.",
         "Кнопка {ui:tourist_action_open_map} {e-map} покаже вас у застосунку карт, кнопка {ui:tourist_action_share_location} {e-share} передасть місцеположення текстом; обидві виводять за межі застосунку.",
-        "На початку нового відрізка натисніть кнопку {ui:tourist_action_reset_trip} {e-reset-trip} або кнопку скидання {e-hero-reset} на великій плитці: подорож піде з нуля.",
+        "На початку нового відрізка натисніть кнопку {ui:tourist_action_reset_trip} {e-reset-trip}, щоб подорож пішла з нуля, або кнопку скидання {e-hero-reset} на великій плитці {ui:tourist_tile_steps}, щоб обнулити лише лічильник кроків.",
         "Натисніть кнопку {ui:tourist_action_sos} {e-sos}, коли треба привернути увагу; {e-help} знову відкриє цю сторінку."
       ],
       "elements": {
@@ -317,10 +317,10 @@
           "tip": "На плитці {ui:tourist_tile_stopwatch} картка має власні кнопки: {ui:tourist_stopwatch_action_start} (поки йде відлік, вона стає {ui:tourist_stopwatch_action_stop}), {ui:tourist_stopwatch_action_reset} і {ui:tourist_stopwatch_action_open_full}. Перші дві міряють час однієї людини, остання відкриває секундомір для кількох."
         },
         "e-hero-reset": {
-          "one": "Починає подорож або лік кроків заново.",
-          "what": "З’являється лише тоді, коли на великій плитці показано плитку подорожі: {ui:tourist_tile_speed}, {ui:tourist_tile_trip_distance}, {ui:tourist_tile_elapsed_time}, {ui:tourist_tile_moving_time}, {ui:tourist_tile_elevation_gain_loss}, {ui:tourist_tile_average_pace} або {ui:tourist_tile_steps}. На плитці {ui:tourist_tile_steps} скидає лише лічильник кроків, на решті - усю подорож: дистанцію, час у дорозі й у русі, набір і спуск висоти, середню та максимальну швидкість.",
-          "why": "Натискайте на початку нового відрізка, щоб цифри описували лише його.",
-          "next": "Показники подорожі обнуляться й підуть знову з найближчого зчитування; лічильник кроків почнеться з нуля, коли телефон повідомить наступний крок.",
+          "one": "Починає лік кроків заново.",
+          "what": "З’являється лише тоді, коли на великій плитці показано {ui:tourist_tile_steps}, і скидає лише лічильник кроків; показники подорожі не змінюються.",
+          "why": "Натискайте на початку нового відрізка, щоб лічильник кроків описував лише його.",
+          "next": "Лічильник кроків почнеться з нуля, коли телефон повідомить наступний крок.",
           "undo": "Ні: підтвердження вона не питає, скасувати скидання не можна."
         },
         "e-tiles": {
@@ -348,11 +348,11 @@
         },
         "e-reset-trip": {
           "one": "Обнуляє подорож.",
-          "what": "Скидає всю подорож, а не лише дистанцію: час у дорозі й у русі, набір і спуск висоти, середню та максимальну швидкість - що б не було на великій плитці. Єдиний виняток - {ui:tourist_tile_steps}: якщо на великій плитці вони, кнопка скидає лише лічильник кроків.",
+          "what": "Скидає всю подорож, а не лише дистанцію: час у дорозі й у русі, набір і спуск висоти, середню та максимальну швидкість - що б не було на великій плитці, включно з {ui:tourist_tile_steps}.",
           "why": "Натискайте, вирушаючи на новий відрізок, щоб цифри рахували лише його.",
-          "next": "Показники подорожі обнуляться й підуть знову з найближчого зчитування; лічильник кроків почнеться з нуля, коли телефон повідомить наступний крок.",
+          "next": "Показники подорожі обнуляться й підуть знову з найближчого зчитування.",
           "undo": "Ні: підтвердження вона не питає, скасувати скидання не можна.",
-          "tip": "Подорож зберігається між заходами на екран і після перезапуску застосунку, а росте лише поки дашборд відкритий. Почати її заново можна цією кнопкою або скиданням на великій плитці."
+          "tip": "Подорож зберігається між заходами на екран і після перезапуску застосунку, а росте лише поки дашборд відкритий. Почати її заново можна цією кнопкою."
         },
         "e-sos": {
           "one": "Відкриває екран SOS.",
@@ -412,14 +412,14 @@
     "ar": {
       "summary": "شاشة البداية: السرعة والبوصلة والإحداثيات والرحلة، مع وصول سريع إلى المصابيح وSOS وساعة الإيقاف والإعدادات.",
       "lead": "يفتح Tourist على لوحة المعلومات مع وصول سريع إلى {ui:program_lights} و{ui:tourist_action_sos} و{ui:program_stopwatch} و{ui:settings_title}. تظهر قراءة واحدة بحجم كبير على البطاقة الكبيرة وتجلس البقية كبطاقات تحتها. هذه قراءات مستشعرات هاتفك وليست أداة دقيقة. والرجوع من أي برنامج يعيدك إلى هنا.",
-      "alt": "شاشة {ui:program_dashboard}: صف الاختصارات مع {ui:program_lights} و{ui:program_stopwatch} و{ui:settings_title}، والبطاقة الكبيرة مع {ui:tourist_tile_speed} وزر إعادة الضبط الخاص بها، وشبكة البطاقات الأصغر تحتها، والأزرار {ui:tourist_action_open_map} و{ui:tourist_action_share_location} و{ui:tourist_action_reset_trip} و{ui:tourist_action_sos} في الأسفل، وزر المساعدة في الزاوية العليا.",
+      "alt": "شاشة {ui:program_dashboard}: صف الاختصارات مع {ui:program_lights} و{ui:program_stopwatch} و{ui:settings_title}، والبطاقة الكبيرة مع {ui:tourist_tile_speed}، وشبكة البطاقات الأصغر تحتها، والأزرار {ui:tourist_action_open_map} و{ui:tourist_action_share_location} و{ui:tourist_action_reset_trip} و{ui:tourist_action_sos} في الأسفل، وزر المساعدة في الزاوية العليا.",
       "order": [
         "إذا ظهرت البطاقة {e-permission} في الأعلى فاضغط {ui:tourist_permission_grant} (أو {ui:tourist_permission_open_settings}) فيها: بدون هذا الوصول لا تستطيع لوحة المعلومات قراءة موقعك أو خطواتك.",
         "اقرأ البطاقة الكبيرة {e-hero}: تعرض قراءة واحدة بخط كبير، {ui:tourist_tile_speed} أولاً؛ اضغطها على {ui:tourist_tile_coordinates} لنسخ الموقع أو على {ui:tourist_tile_counter} لفتح العداد.",
         "تصفح الشبكة {e-tiles} والمس البطاقة التي تريد قراءتها بحجم كبير: فتأخذ مكان البطاقة الكبيرة.",
         "استخدم {e-lights} و{e-stopwatch} و{e-settings} فوق البطاقة الكبيرة لفتح {ui:program_lights} أو {ui:program_stopwatch} أو {ui:settings_title}؛ والرجوع يعيدك إلى هنا.",
         "زر {ui:tourist_action_open_map} {e-map} يظهرك في تطبيق خرائط، وزر {ui:tourist_action_share_location} {e-share} يمرر الموقع كنص؛ وكلاهما يغادر التطبيق.",
-        "عند بداية مرحلة جديدة اضغط زر {ui:tourist_action_reset_trip} {e-reset-trip}، أو زر إعادة الضبط {e-hero-reset} على البطاقة الكبيرة، لتبدأ الرحلة من الصفر.",
+        "عند بداية مرحلة جديدة اضغط زر {ui:tourist_action_reset_trip} {e-reset-trip} لتبدأ الرحلة من الصفر، أو زر إعادة الضبط {e-hero-reset} على البطاقة الكبيرة عند عرض {ui:tourist_tile_steps} لإعادة ضبط عداد الخطوات فقط.",
         "اضغط زر {ui:tourist_action_sos} {e-sos} عندما تحتاج إلى لفت الانتباه؛ واضغط {e-help} لقراءة هذه الصفحة مجدداً."
       ],
       "elements": {
@@ -453,10 +453,10 @@
           "tip": "على {ui:tourist_tile_stopwatch} تملك البطاقة أزرارها الخاصة: {ui:tourist_stopwatch_action_start} (يصبح {ui:tourist_stopwatch_action_stop} أثناء جريان الوقت) و{ui:tourist_stopwatch_action_reset} و{ui:tourist_stopwatch_action_open_full}. الأولان يوقّتان شخصاً واحداً؛ والأخير يفتح ساعة الإيقاف الكاملة لعدة أشخاص."
         },
         "e-hero-reset": {
-          "one": "يبدأ الرحلة أو عداد الخطوات من جديد.",
-          "what": "يظهر فقط عندما تعرض البطاقة الكبيرة إحدى بطاقات الرحلة: {ui:tourist_tile_speed} أو {ui:tourist_tile_trip_distance} أو {ui:tourist_tile_elapsed_time} أو {ui:tourist_tile_moving_time} أو {ui:tourist_tile_elevation_gain_loss} أو {ui:tourist_tile_average_pace} أو {ui:tourist_tile_steps}. على {ui:tourist_tile_steps} يعيد ضبط عدد الخطوات فقط؛ وعلى البقية يعيد ضبط الرحلة كلها: المسافة والزمن الكلي وزمن الحركة والصعود والهبوط ومتوسط السرعة وأقصاها.",
-          "why": "استخدمه عند بداية مرحلة جديدة لتصف الأرقام تلك المرحلة وحدها.",
-          "next": "تعود أرقام الرحلة إلى الصفر وتعدّ مجدداً من القراءة التالية؛ ويبدأ عد الخطوات من الصفر عند إبلاغ الهاتف بالخطوة التالية.",
+          "one": "يبدأ عداد الخطوات من جديد.",
+          "what": "يظهر فقط عندما تعرض البطاقة الكبيرة {ui:tourist_tile_steps} ويعيد ضبط عدد الخطوات فقط؛ ولا تتأثر أرقام الرحلة.",
+          "why": "استخدمه عند بداية مرحلة جديدة ليعكس عدد الخطوات تلك المرحلة وحدها.",
+          "next": "يبدأ عد الخطوات من الصفر عند إبلاغ الهاتف بالخطوة التالية.",
           "undo": "لا. لا يطلب تأكيداً ولا يمكن التراجع عن إعادة الضبط."
         },
         "e-tiles": {
@@ -484,11 +484,11 @@
         },
         "e-reset-trip": {
           "one": "يبدأ الرحلة من الصفر.",
-          "what": "يعيد ضبط الرحلة كلها وليس المسافة وحدها - الزمن الكلي وزمن الحركة والصعود والهبوط ومتوسط السرعة وأقصاها - أياً كانت البطاقة الكبيرة المعروضة. الاستثناء الوحيد هو {ui:tourist_tile_steps}: فعندما تعرضه البطاقة الكبيرة يعيد هذا الزر ضبط عداد الخطوات فقط.",
+          "what": "يعيد ضبط الرحلة كلها وليس المسافة وحدها - الزمن الكلي وزمن الحركة والصعود والهبوط ومتوسط السرعة وأقصاها - أياً كانت البطاقة الكبيرة المعروضة، بما في ذلك {ui:tourist_tile_steps}.",
           "why": "اضغطه عند الانطلاق في مرحلة جديدة كي تحسب الأرقام تلك المرحلة وحدها.",
-          "next": "تعود أرقام الرحلة إلى الصفر وتعدّ مجدداً من القراءة التالية؛ ويبدأ عد الخطوات من الصفر عند تسجيل الهاتف لخطوة جديدة.",
+          "next": "تعود أرقام الرحلة إلى الصفر وتعدّ مجدداً من القراءة التالية.",
           "undo": "لا. لا يطلب تأكيداً ولا يمكن التراجع عن إعادة الضبط.",
-          "tip": "تُحفظ الرحلة بين الزيارات وبعد إعادة تشغيل التطبيق، وتنمو فقط ما دامت لوحة المعلومات مفتوحة. هذا الزر وزر إعادة الضبط على البطاقة الكبيرة هما طريقتا بدئها من جديد."
+          "tip": "تُحفظ الرحلة بين الزيارات وبعد إعادة تشغيل التطبيق، وتنمو فقط ما دامت لوحة المعلومات مفتوحة. هذا الزر هو طريقة بدئها من جديد."
         },
         "e-sos": {
           "one": "يفتح شاشة SOS.",
@@ -548,14 +548,14 @@
     "bn": {
       "summary": "শুরুর স্ক্রিন: গতি, কম্পাস, স্থানাঙ্ক ও যাত্রা, সাথে লাইট, SOS, স্টপওয়াচ ও সেটিংসে দ্রুত প্রবেশ।",
       "lead": "Tourist ড্যাশবোর্ডে খোলে, যেখান থেকে দ্রুত {ui:program_lights}, {ui:tourist_action_sos}, {ui:program_stopwatch} ও {ui:settings_title}-এ যাওয়া যায়। একটি পাঠ বড় কার্ডে বড় করে দেখায় এবং বাকিগুলো নিচে টাইল আকারে থাকে। এগুলো আপনার ফোনের সেন্সরের পাঠ, কোনো নির্ভুল পরিমাপ যন্ত্র নয়। যেকোনো প্রোগ্রাম থেকে ব্যাক করলে এখানেই ফিরে আসে।",
-      "alt": "{ui:program_dashboard} স্ক্রিন: {ui:program_lights}, {ui:program_stopwatch} ও {ui:settings_title} শর্টকাট সারি, {ui:tourist_tile_speed} ও তার রিসেট বোতামসহ বড় কার্ড, নিচে ছোট টাইলের গ্রিড, নিচে {ui:tourist_action_open_map}, {ui:tourist_action_share_location}, {ui:tourist_action_reset_trip} ও {ui:tourist_action_sos} বোতাম এবং উপরের ডান কোণে সহায়তা বোতাম।",
+      "alt": "{ui:program_dashboard} স্ক্রিন: {ui:program_lights}, {ui:program_stopwatch} ও {ui:settings_title} শর্টকাট সারি, {ui:tourist_tile_speed}-সহ বড় কার্ড, নিচে ছোট টাইলের গ্রিড, নিচে {ui:tourist_action_open_map}, {ui:tourist_action_share_location}, {ui:tourist_action_reset_trip} ও {ui:tourist_action_sos} বোতাম এবং উপরের ডান কোণে সহায়তা বোতাম।",
       "order": [
         "উপরে {e-permission} কার্ড থাকলে তাতে {ui:tourist_permission_grant} (বা {ui:tourist_permission_open_settings}) চাপুন: অনুমতি ছাড়া ড্যাশবোর্ড আপনার অবস্থান বা পদক্ষেপ পড়তে পারে না।",
         "বড় কার্ড {e-hero} পড়ুন: এটি বড় অঙ্কে একটি পাঠ দেখায়, প্রথমে {ui:tourist_tile_speed}; অবস্থান কপি করতে {ui:tourist_tile_coordinates}-এ বা কাউন্টার খুলতে {ui:tourist_tile_counter}-এ ট্যাপ করুন।",
         "{e-tiles} গ্রিড দেখে যে টাইলটি বড় করে পড়তে চান তাতে ট্যাপ করুন: সেটি বড় কার্ডের জায়গা নেবে।",
         "{ui:program_lights}, {ui:program_stopwatch} বা {ui:settings_title} খুলতে বড় কার্ডের উপরের {e-lights}, {e-stopwatch} ও {e-settings} ব্যবহার করুন; ব্যাক এখানে ফিরিয়ে আনে।",
         "{ui:tourist_action_open_map} বোতাম {e-map} আপনাকে মানচিত্র অ্যাপে দেখায়, {ui:tourist_action_share_location} বোতাম {e-share} অবস্থান টেক্সট হিসেবে পাঠায়; দুটিই অ্যাপের বাইরে নিয়ে যায়।",
-        "নতুন ধাপের শুরুতে {ui:tourist_action_reset_trip} বোতাম {e-reset-trip} বা বড় কার্ডের রিসেট বোতাম {e-hero-reset} চাপুন, যাতে যাত্রা শূন্য থেকে গণনা হয়।",
+        "নতুন ধাপের শুরুতে {ui:tourist_action_reset_trip} বোতাম {e-reset-trip} চাপুন যাতে যাত্রা শূন্য থেকে গণনা হয়, অথবা বড় কার্ডে {ui:tourist_tile_steps} থাকলে কেবল পদক্ষেপ গণনা রিসেট করতে রিসেট বোতাম {e-hero-reset} চাপুন।",
         "নজর কাড়ার প্রয়োজন হলে {ui:tourist_action_sos} বোতাম {e-sos} চাপুন; এই পাতা আবার পড়তে {e-help} চাপুন।"
       ],
       "elements": {
@@ -589,10 +589,10 @@
           "tip": "{ui:tourist_tile_stopwatch}-এ কার্ডটির নিজস্ব বোতাম থাকে: {ui:tourist_stopwatch_action_start} (সময় চলার সময় {ui:tourist_stopwatch_action_stop} হয়), {ui:tourist_stopwatch_action_reset} ও {ui:tourist_stopwatch_action_open_full}। প্রথম দুটি একজনের সময় মাপে; শেষটি একাধিক জনের পূর্ণ স্টপওয়াচ খোলে।"
         },
         "e-hero-reset": {
-          "one": "যাত্রা বা পদক্ষেপ গণনা নতুন করে শুরু করে।",
-          "what": "কেবল যখন বড় কার্ডে যাত্রার কোনো টাইল থাকে তখনই দেখা যায়: {ui:tourist_tile_speed}, {ui:tourist_tile_trip_distance}, {ui:tourist_tile_elapsed_time}, {ui:tourist_tile_moving_time}, {ui:tourist_tile_elevation_gain_loss}, {ui:tourist_tile_average_pace} বা {ui:tourist_tile_steps}। {ui:tourist_tile_steps}-এ কেবল পদক্ষেপ গণনা রিসেট হয়; অন্যগুলোতে পুরো যাত্রা রিসেট হয়: দূরত্ব, যাত্রা ও চলার সময়, ওঠা-নামা, গড় ও সর্বোচ্চ গতি।",
-          "why": "নতুন ধাপের শুরুতে ব্যবহার করুন, যাতে সংখ্যাগুলো কেবল সেই ধাপের হিসাব দেখায়।",
-          "next": "যাত্রার সংখ্যা শূন্যে ফিরে যায় এবং পরের পাঠ থেকে আবার গণনা করে; ফোন পরের পদক্ষেপ জানালে পদক্ষেপ গণনা শূন্য থেকে শুরু হয়।",
+          "one": "পদক্ষেপ গণনা নতুন করে শুরু করে।",
+          "what": "কেবল যখন বড় কার্ডে {ui:tourist_tile_steps} থাকে তখনই দেখা যায় এবং কেবল পদক্ষেপ গণনা রিসেট করে; যাত্রার সংখ্যা অপরিবর্তিত থাকে।",
+          "why": "নতুন ধাপের শুরুতে ব্যবহার করুন, যাতে পদক্ষেপ গণনা কেবল সেই ধাপের হিসাব দেখায়।",
+          "next": "ফোন পরের পদক্ষেপ জানালে পদক্ষেপ গণনা শূন্য থেকে শুরু হয়।",
           "undo": "না। কোনো নিশ্চিতকরণ চায় না এবং রিসেট বাতিল করা যায় না।"
         },
         "e-tiles": {
@@ -620,11 +620,11 @@
         },
         "e-reset-trip": {
           "one": "যাত্রা শূন্য থেকে শুরু করে।",
-          "what": "বড় কার্ডে যা-ই থাকুক না কেন, কেবল দূরত্ব নয় বরং পুরো যাত্রা রিসেট করে - যাত্রা ও চলার সময়, ওঠা-নামা, গড় ও সর্বোচ্চ গতি। একমাত্র ব্যতিক্রম {ui:tourist_tile_steps}: বড় কার্ডে এটি থাকলে এই বোতাম কেবল পদক্ষেপ গণনা রিসেট করে।",
+          "what": "বড় কার্ডে যা-ই থাকুক না কেন, {ui:tourist_tile_steps}-সহ, কেবল দূরত্ব নয় বরং পুরো যাত্রা রিসেট করে - যাত্রা ও চলার সময়, ওঠা-নামা, গড় ও সর্বোচ্চ গতি।",
           "why": "নতুন ধাপে রওনা হওয়ার সময় চাপুন যাতে সংখ্যাগুলো কেবল সেই ধাপটি গণনা করে।",
-          "next": "যাত্রার সংখ্যা শূন্যে ফিরে যায় এবং পরের পাঠ থেকে আবার গণনা করে; ফোন নতুন পদক্ষেপ নথিভুক্ত করলে পদক্ষেপ গণনা শূন্য থেকে শুরু হয়।",
+          "next": "যাত্রার সংখ্যা শূন্যে ফিরে যায় এবং পরের পাঠ থেকে আবার গণনা করে।",
           "undo": "না। কোনো নিশ্চিতকরণ চায় না এবং রিসেট বাতিল করা যায় না।",
-          "tip": "যাত্রা বিভিন্ন ভিজিটের মধ্যে ও অ্যাপ পুনরায় চালুর পরও থেকে যায় এবং কেবল ড্যাশবোর্ড খোলা থাকা অবস্থায় বাড়ে। নতুন করে শুরু করার উপায় হলো এই বোতাম ও বড় কার্ডের রিসেট।"
+          "tip": "যাত্রা বিভিন্ন ভিজিটের মধ্যে ও অ্যাপ পুনরায় চালুর পরও থেকে যায় এবং কেবল ড্যাশবোর্ড খোলা থাকা অবস্থায় বাড়ে। নতুন করে শুরু করার উপায় হলো এই বোতাম।"
         },
         "e-sos": {
           "one": "SOS স্ক্রিন খোলে।",
@@ -684,14 +684,14 @@
     "de": {
       "summary": "Der Startbildschirm: Geschwindigkeit, Kompass, Koordinaten und Tour, mit Schnellzugriff auf Lichter, SOS, Stoppuhr und Einstellungen.",
       "lead": "Tourist startet auf dem Dashboard mit Schnellzugriff auf {ui:program_lights}, {ui:tourist_action_sos}, {ui:program_stopwatch} und {ui:settings_title}. Ein Wert steht groß auf der großen Karte, die übrigen liegen als Kacheln darunter. Dies sind Werte Ihrer Telefonsensoren, kein geeichtes Messgerät. Zurück aus jedem Programm führt wieder hierher.",
-      "alt": "Der Bildschirm {ui:program_dashboard}: die Schnellleiste mit {ui:program_lights}, {ui:program_stopwatch} und {ui:settings_title}, die große Karte mit {ui:tourist_tile_speed} samt Reset-Schaltfläche, darunter das Kachelraster, unten die Schaltflächen {ui:tourist_action_open_map}, {ui:tourist_action_share_location}, {ui:tourist_action_reset_trip} und {ui:tourist_action_sos}, und die Hilfe-Schaltfläche oben rechts.",
+      "alt": "Der Bildschirm {ui:program_dashboard}: die Schnellleiste mit {ui:program_lights}, {ui:program_stopwatch} und {ui:settings_title}, die große Karte mit {ui:tourist_tile_speed}, darunter das Kachelraster, unten die Schaltflächen {ui:tourist_action_open_map}, {ui:tourist_action_share_location}, {ui:tourist_action_reset_trip} und {ui:tourist_action_sos}, und die Hilfe-Schaltfläche oben rechts.",
       "order": [
         "Steht oben die Karte {e-permission}, tippen Sie darin auf {ui:tourist_permission_grant} (oder {ui:tourist_permission_open_settings}): Ohne die Freigabe kann das Dashboard Position und Schritte nicht lesen.",
         "Lesen Sie die große Karte {e-hero}: Sie zeigt einen Wert groß, zuerst {ui:tourist_tile_speed}; tippen Sie auf {ui:tourist_tile_coordinates}, um die Position zu kopieren, oder auf {ui:tourist_tile_counter}, um den Zähler zu öffnen.",
         "Sehen Sie sich das Raster {e-tiles} an und tippen Sie auf die gewünschte Kachel: Sie übernimmt den Platz der großen Karte.",
         "Nutzen Sie {e-lights}, {e-stopwatch} und {e-settings} über der großen Karte für {ui:program_lights}, {ui:program_stopwatch} oder {ui:settings_title}; Zurück führt hierher zurück.",
         "Die Schaltfläche {ui:tourist_action_open_map} {e-map} zeigt Sie in einer Karten-App, {ui:tourist_action_share_location} {e-share} gibt die Position als Text weiter; beide verlassen die App.",
-        "Drücken Sie zu Beginn einer neuen Etappe {ui:tourist_action_reset_trip} {e-reset-trip} oder die Reset-Schaltfläche {e-hero-reset} auf der großen Karte, damit die Tour bei null startet.",
+        "Drücken Sie zu Beginn einer neuen Etappe {ui:tourist_action_reset_trip} {e-reset-trip}, damit die Tour bei null startet, oder nutzen Sie die Reset-Schaltfläche {e-hero-reset} auf der großen Karte bei {ui:tourist_tile_steps}, um nur den Schrittzähler zurückzusetzen.",
         "Tippen Sie auf {ui:tourist_action_sos} {e-sos}, wenn Sie Aufmerksamkeit brauchen; tippen Sie auf {e-help}, um diese Seite erneut zu lesen."
       ],
       "elements": {
@@ -725,10 +725,10 @@
           "tip": "Bei {ui:tourist_tile_stopwatch} hat die Karte eigene Schaltflächen: {ui:tourist_stopwatch_action_start} (wird im Lauf zu {ui:tourist_stopwatch_action_stop}), {ui:tourist_stopwatch_action_reset} und {ui:tourist_stopwatch_action_open_full}. Die ersten beiden stoppen eine Person; die letzte öffnet die volle Stoppuhr für mehrere."
         },
         "e-hero-reset": {
-          "one": "Startet die Tour oder den Schrittzähler neu.",
-          "what": "Erscheint nur, wenn die große Karte eine Tour-Kachel zeigt: {ui:tourist_tile_speed}, {ui:tourist_tile_trip_distance}, {ui:tourist_tile_elapsed_time}, {ui:tourist_tile_moving_time}, {ui:tourist_tile_elevation_gain_loss}, {ui:tourist_tile_average_pace} oder {ui:tourist_tile_steps}. Bei {ui:tourist_tile_steps} wird nur die Schrittzahl zurückgesetzt; bei den anderen die ganze Tour: Strecke, Gesamt- und Bewegungszeit, An- und Abstieg, Durchschnitts- und Höchstgeschwindigkeit.",
-          "why": "Zu Beginn einer neuen Etappe nutzen, damit die Zahlen nur diese Etappe beschreiben.",
-          "next": "Die Tourwerte fallen auf null und zählen ab dem nächsten Messwert neu; die Schrittzahl startet ab dem nächsten gemeldeten Schritt von null.",
+          "one": "Startet den Schrittzähler neu.",
+          "what": "Erscheint nur, wenn die große Karte {ui:tourist_tile_steps} zeigt, und setzt nur die Schrittzahl zurück; die Tourwerte bleiben unverändert.",
+          "why": "Zu Beginn einer neuen Etappe nutzen, damit die Schrittzahl nur diese Etappe beschreibt.",
+          "next": "Die Schrittzahl startet ab dem nächsten gemeldeten Schritt von null.",
           "undo": "Nein. Es gibt keine Rückfrage und der Reset lässt sich nicht rückgängig machen."
         },
         "e-tiles": {
@@ -756,11 +756,11 @@
         },
         "e-reset-trip": {
           "one": "Startet die Tour ab null neu.",
-          "what": "Setzt die gesamte Tour zurück, nicht nur die Strecke - Tour- und Bewegungszeit, An- und Abstieg, Durchschnitts- und Höchstgeschwindigkeit - unabhängig von der großen Karte. Einzige Ausnahme ist {ui:tourist_tile_steps}: Zeigt die große Karte diese Kachel, setzt die Schaltfläche nur die Schrittzahl zurück.",
+          "what": "Setzt die gesamte Tour zurück, nicht nur die Strecke - Tour- und Bewegungszeit, An- und Abstieg, Durchschnitts- und Höchstgeschwindigkeit - unabhängig von der großen Karte, auch bei {ui:tourist_tile_steps}.",
           "why": "Drücken Sie sie beim Aufbruch zu einer neuen Etappe, damit nur diese Etappe gezählt wird.",
-          "next": "Die Tourwerte gehen auf null und zählen ab dem nächsten Messwert neu; die Schrittzahl beginnt ab dem nächsten gemeldeten Schritt bei null.",
+          "next": "Die Tourwerte gehen auf null und zählen ab dem nächsten Messwert neu.",
           "undo": "Nein. Es wird nicht nachgefragt und der Reset lässt sich nicht rückgängig machen.",
-          "tip": "Die Tour bleibt zwischen Besuchen und Neustarts erhalten und wächst nur, solange das Dashboard offen ist. Diese Schaltfläche und der Reset auf der großen Karte setzen sie zurück."
+          "tip": "Die Tour bleibt zwischen Besuchen und Neustarts erhalten und wächst nur, solange das Dashboard offen ist. Diese Schaltfläche setzt sie zurück."
         },
         "e-sos": {
           "one": "Öffnet den SOS-Bildschirm.",
@@ -820,14 +820,14 @@
     "es": {
       "summary": "La pantalla inicial: velocidad, brújula, coordenadas y recorrido, con acceso rápido a luces, SOS, cronómetro y ajustes.",
       "lead": "Tourist se abre en el panel con acceso rápido a {ui:program_lights}, {ui:tourist_action_sos}, {ui:program_stopwatch} y {ui:settings_title}. Una lectura destaca en grande en la tarjeta principal y las demás quedan como mosaicos debajo. Son lecturas de los sensores de tu teléfono, no un instrumento de precisión. Atrás desde cualquier programa devuelve aquí.",
-      "alt": "La pantalla {ui:program_dashboard}: la fila de accesos directos con {ui:program_lights}, {ui:program_stopwatch} y {ui:settings_title}, la tarjeta grande con {ui:tourist_tile_speed} y su botón de reinicio, la cuadrícula de mosaicos menores debajo, los botones {ui:tourist_action_open_map}, {ui:tourist_action_share_location}, {ui:tourist_action_reset_trip} y {ui:tourist_action_sos} abajo, y el botón de ayuda arriba a la derecha.",
+      "alt": "La pantalla {ui:program_dashboard}: la fila de accesos directos con {ui:program_lights}, {ui:program_stopwatch} y {ui:settings_title}, la tarjeta grande con {ui:tourist_tile_speed}, la cuadrícula de mosaicos menores debajo, los botones {ui:tourist_action_open_map}, {ui:tourist_action_share_location}, {ui:tourist_action_reset_trip} y {ui:tourist_action_sos} abajo, y el botón de ayuda arriba a la derecha.",
       "order": [
         "Si aparece la tarjeta {e-permission} arriba, pulsa {ui:tourist_permission_grant} (o {ui:tourist_permission_open_settings}) en ella: sin ese acceso el panel no puede leer tu posición ni los pasos.",
         "Lee la tarjeta grande {e-hero}: muestra una lectura en grande, primero {ui:tourist_tile_speed}; tócala en {ui:tourist_tile_coordinates} para copiar la posición o en {ui:tourist_tile_counter} para abrir el contador.",
         "Recorre la cuadrícula {e-tiles} y toca el mosaico que quieras leer en grande: pasará a ocupar la tarjeta grande.",
         "Usa {e-lights}, {e-stopwatch} y {e-settings} sobre la tarjeta grande para abrir {ui:program_lights}, {ui:program_stopwatch} o {ui:settings_title}; Atrás vuelve aquí.",
         "El botón {ui:tourist_action_open_map} {e-map} te muestra en una aplicación de mapas y {ui:tourist_action_share_location} {e-share} pasa la posición como texto; ambos salen de la app.",
-        "Al iniciar un nuevo tramo pulsa {ui:tourist_action_reset_trip} {e-reset-trip}, o el botón de reinicio {e-hero-reset} de la tarjeta grande, para que el recorrido cuente desde cero.",
+        "Al iniciar un nuevo tramo pulsa {ui:tourist_action_reset_trip} {e-reset-trip} para que el recorrido cuente desde cero, o usa el botón de reinicio {e-hero-reset} en la tarjeta grande cuando muestra {ui:tourist_tile_steps} para reiniciar solo los pasos.",
         "Pulsa {ui:tourist_action_sos} {e-sos} cuando necesites llamar la atención; pulsa {e-help} para volver a leer esta página."
       ],
       "elements": {
@@ -861,10 +861,10 @@
           "tip": "En {ui:tourist_tile_stopwatch} la tarjeta tiene botones propios: {ui:tourist_stopwatch_action_start} (pasa a {ui:tourist_stopwatch_action_stop} mientras corre el tiempo), {ui:tourist_stopwatch_action_reset} y {ui:tourist_stopwatch_action_open_full}. Los dos primeros miden a una persona; el último abre el cronómetro completo para varias."
         },
         "e-hero-reset": {
-          "one": "Reinicia el recorrido o la cuenta de pasos.",
-          "what": "Solo aparece cuando la tarjeta grande muestra un mosaico del recorrido: {ui:tourist_tile_speed}, {ui:tourist_tile_trip_distance}, {ui:tourist_tile_elapsed_time}, {ui:tourist_tile_moving_time}, {ui:tourist_tile_elevation_gain_loss}, {ui:tourist_tile_average_pace} o {ui:tourist_tile_steps}. En {ui:tourist_tile_steps} solo reinicia los pasos; en los demás reinicia todo el recorrido: distancia, tiempo total y en movimiento, ascenso y descenso, velocidad media y máxima.",
-          "why": "Úsalo al empezar un tramo nuevo para que las cifras describan solo ese tramo.",
-          "next": "Los datos del recorrido vuelven a cero y cuentan de nuevo desde la siguiente lectura; los pasos parten de cero cuando el teléfono registre otro paso.",
+          "one": "Reinicia la cuenta de pasos.",
+          "what": "Solo aparece cuando la tarjeta grande muestra {ui:tourist_tile_steps} y reinicia únicamente la cuenta de pasos; los datos del recorrido no cambian.",
+          "why": "Úsalo al empezar un tramo nuevo para que los pasos describan solo ese tramo.",
+          "next": "Los pasos parten de cero cuando el teléfono registre otro paso.",
           "undo": "No. No pide confirmación y el reinicio no se puede deshacer."
         },
         "e-tiles": {
@@ -892,11 +892,11 @@
         },
         "e-reset-trip": {
           "one": "Inicia el recorrido desde cero.",
-          "what": "Reinicia todo el recorrido, no solo la distancia - tiempo total y en movimiento, ascenso y descenso, velocidad media y máxima - sea cual sea la tarjeta grande. La única excepción es {ui:tourist_tile_steps}: cuando aparece en la tarjeta grande, este botón solo reinicia los pasos.",
+          "what": "Reinicia todo el recorrido, no solo la distancia - tiempo total y en movimiento, ascenso y descenso, velocidad media y máxima - sea cual sea la tarjeta grande, incluido {ui:tourist_tile_steps}.",
           "why": "Púlsalo al iniciar un tramo nuevo para que las cifras cuenten solo ese tramo.",
-          "next": "Los datos del recorrido vuelven a cero y cuentan desde la siguiente lectura; la cuenta de pasos empieza en cero cuando el teléfono registre un nuevo paso.",
+          "next": "Los datos del recorrido vuelven a cero y cuentan desde la siguiente lectura.",
           "undo": "No. No pide confirmación y el reinicio no se puede deshacer.",
-          "tip": "El recorrido se conserva entre visitas y tras reiniciar la app, y solo crece mientras el panel está abierto. Este botón y el reinicio en la tarjeta grande sirven para volver a empezar."
+          "tip": "El recorrido se conserva entre visitas y tras reiniciar la app, y solo crece mientras el panel está abierto. Este botón sirve para volver a empezar."
         },
         "e-sos": {
           "one": "Abre la pantalla SOS.",
@@ -956,14 +956,14 @@
     "fr": {
       "summary": "L'écran d'accueil : vitesse, boussole, coordonnées et trajet, avec accès rapide aux lampes, SOS, chronomètre et paramètres.",
       "lead": "Tourist s'ouvre sur le tableau de bord avec un accès rapide à {ui:program_lights}, {ui:tourist_action_sos}, {ui:program_stopwatch} et {ui:settings_title}. Une mesure s'affiche en grand sur la grande carte et les autres figurent en tuiles dessous. Ce sont des relevés des capteurs de votre téléphone, pas un instrument de précision. Retour depuis tout programme ramène ici.",
-      "alt": "L'écran {ui:program_dashboard} : la rangée de raccourcis avec {ui:program_lights}, {ui:program_stopwatch} et {ui:settings_title}, la grande carte avec {ui:tourist_tile_speed} et son bouton de remise à zéro, la grille de petites tuiles dessous, les boutons {ui:tourist_action_open_map}, {ui:tourist_action_share_location}, {ui:tourist_action_reset_trip} et {ui:tourist_action_sos} en bas, et le bouton d'aide en haut à droite.",
+      "alt": "L'écran {ui:program_dashboard} : la rangée de raccourcis avec {ui:program_lights}, {ui:program_stopwatch} et {ui:settings_title}, la grande carte avec {ui:tourist_tile_speed}, la grille de petites tuiles dessous, les boutons {ui:tourist_action_open_map}, {ui:tourist_action_share_location}, {ui:tourist_action_reset_trip} et {ui:tourist_action_sos} en bas, et le bouton d'aide en haut à droite.",
       "order": [
         "Si la carte {e-permission} est en haut, appuyez sur {ui:tourist_permission_grant} (ou {ui:tourist_permission_open_settings}) : sans cette autorisation le tableau de bord ne peut lire ni position ni pas.",
         "Lisez la grande carte {e-hero} : elle affiche une mesure en gros caractères, d'abord {ui:tourist_tile_speed} ; touchez-la sur {ui:tourist_tile_coordinates} pour copier la position ou sur {ui:tourist_tile_counter} pour ouvrir le compteur.",
         "Parcourez la grille {e-tiles} et touchez la tuile à afficher en grand : elle prend la place de la grande carte.",
         "Utilisez {e-lights}, {e-stopwatch} et {e-settings} au-dessus de la grande carte pour ouvrir {ui:program_lights}, {ui:program_stopwatch} ou {ui:settings_title} ; Retour ramène ici.",
         "Le bouton {ui:tourist_action_open_map} {e-map} vous situe dans une application de cartes, {ui:tourist_action_share_location} {e-share} transmet la position en texte ; les deux quittent l'app.",
-        "Au départ d'une nouvelle étape, appuyez sur {ui:tourist_action_reset_trip} {e-reset-trip} ou sur la remise à zéro {e-hero-reset} de la grande carte pour repartir de zéro.",
+        "Au départ d'une nouvelle étape, appuyez sur {ui:tourist_action_reset_trip} {e-reset-trip} pour remettre le trajet à zéro, ou utilisez la remise à zéro {e-hero-reset} sur la grande carte lorsqu'elle affiche {ui:tourist_tile_steps} pour ne réinitialiser que les pas.",
         "Appuyez sur {ui:tourist_action_sos} {e-sos} quand vous devez vous signaler ; appuyez sur {e-help} pour relire cette page."
       ],
       "elements": {
@@ -997,10 +997,10 @@
           "tip": "Sur {ui:tourist_tile_stopwatch}, la carte a ses propres boutons : {ui:tourist_stopwatch_action_start} (devient {ui:tourist_stopwatch_action_stop} pendant le décompte), {ui:tourist_stopwatch_action_reset} et {ui:tourist_stopwatch_action_open_full}. Les deux premiers mesurent une personne ; le dernier ouvre le chronomètre complet pour plusieurs."
         },
         "e-hero-reset": {
-          "one": "Redémarre le trajet ou le compteur de pas.",
-          "what": "N'apparaît que lorsque la grande carte affiche une tuile du trajet : {ui:tourist_tile_speed}, {ui:tourist_tile_trip_distance}, {ui:tourist_tile_elapsed_time}, {ui:tourist_tile_moving_time}, {ui:tourist_tile_elevation_gain_loss}, {ui:tourist_tile_average_pace} ou {ui:tourist_tile_steps}. Sur {ui:tourist_tile_steps}, ne remet à zéro que les pas ; sur les autres, remet à zéro tout le trajet : distance, durée totale et en mouvement, dénivelé positif et négatif, vitesse moyenne et maximale.",
-          "why": "À utiliser au départ d'une nouvelle étape pour que les chiffres ne concernent que celle-ci.",
-          "next": "Les valeurs du trajet repassent à zéro et repartent au relevé suivant ; le compteur de pas repart de zéro au prochain pas détecté.",
+          "one": "Redémarre le compteur de pas.",
+          "what": "N'apparaît que lorsque la grande carte affiche {ui:tourist_tile_steps} et ne remet à zéro que le compteur de pas ; les valeurs du trajet restent intactes.",
+          "why": "À utiliser au départ d'une nouvelle étape pour que le nombre de pas ne concerne que celle-ci.",
+          "next": "Le compteur de pas repart de zéro au prochain pas détecté.",
           "undo": "Non. Aucune confirmation n'est demandée et l'action est irréversible."
         },
         "e-tiles": {
@@ -1028,11 +1028,11 @@
         },
         "e-reset-trip": {
           "one": "Repart le trajet à zéro.",
-          "what": "Remet à zéro tout le trajet, pas seulement la distance - durée totale et en mouvement, dénivelés, vitesses moyenne et maximale - quelle que soit la tuile sur la grande carte. Seule exception : {ui:tourist_tile_steps}, où ce bouton ne réinitialise que les pas.",
+          "what": "Remet à zéro tout le trajet, pas seulement la distance - durée totale et en mouvement, dénivelés, vitesses moyenne et maximale - quelle que soit la tuile sur la grande carte, y compris {ui:tourist_tile_steps}.",
           "why": "Appuyez dessus en entamant une nouvelle étape pour compter uniquement cette étape.",
-          "next": "Les chiffres du trajet reviennent à zéro et repartent dès le relevé suivant ; les pas repartent de zéro dès le prochain pas détecté.",
+          "next": "Les chiffres du trajet reviennent à zéro et repartent dès le relevé suivant.",
           "undo": "Non. Aucune confirmation n'est demandée et la remise à zéro est irréversible.",
-          "tip": "Le trajet est conservé d'une visite à l'autre et après redémarrage, et ne progresse que tant que le tableau de bord est ouvert. Ce bouton et la remise à zéro sur la grande carte permettent de recommencer."
+          "tip": "Le trajet est conservé d'une visite à l'autre et après redémarrage, et ne progresse que tant que le tableau de bord est ouvert. Ce bouton permet de recommencer."
         },
         "e-sos": {
           "one": "Ouvre l'écran SOS.",
@@ -1092,14 +1092,14 @@
     "hi": {
       "summary": "प्रारंभ स्क्रीन: गति, कम्पास, निर्देशांक और यात्रा, साथ में लाइट्स, SOS, स्टॉपवॉच और सेटिंग्स तक त्वरित पहुंच।",
       "lead": "Tourist डैशबोर्ड पर खुलता है, जहां से {ui:program_lights}, {ui:tourist_action_sos}, {ui:program_stopwatch} और {ui:settings_title} तक तुरंत पहुंचा जा सकता है। एक रीडिंग बड़े कार्ड पर बड़े अक्षरों में दिखती है और बाकी नीचे टाइलों के रूप में रहती हैं। ये आपके फ़ोन के सेंसर की रीडिंग हैं, कोई सटीक प्रमाणित उपकरण नहीं। किसी भी प्रोग्राम से बैक करने पर आप यहीं लौटते हैं।",
-      "alt": "{ui:program_dashboard} स्क्रीन: {ui:program_lights}, {ui:program_stopwatch} और {ui:settings_title} वाली शॉर्टकट पंक्ति, {ui:tourist_tile_speed} और उसके रीसेट बटन वाला बड़ा कार्ड, नीचे छोटी टाइलों का ग्रिड, सबसे नीचे {ui:tourist_action_open_map}, {ui:tourist_action_share_location}, {ui:tourist_action_reset_trip} और {ui:tourist_action_sos} बटन, तथा ऊपरी-दाएं कोने में सहायता बटन।",
+      "alt": "{ui:program_dashboard} स्क्रीन: {ui:program_lights}, {ui:program_stopwatch} और {ui:settings_title} वाली शॉर्टकट पंक्ति, {ui:tourist_tile_speed} वाला बड़ा कार्ड, नीचे छोटी टाइलों का ग्रिड, सबसे नीचे {ui:tourist_action_open_map}, {ui:tourist_action_share_location}, {ui:tourist_action_reset_trip} और {ui:tourist_action_sos} बटन, तथा ऊपरी-दाएं कोने में सहायता बटन।",
       "order": [
         "यदि सबसे ऊपर {e-permission} कार्ड दिख रहा है, तो उसमें {ui:tourist_permission_grant} (या {ui:tourist_permission_open_settings}) दबाएं: अनुमति के बिना डैशबोर्ड आपकी स्थिति या कदम नहीं पढ़ सकता।",
         "बड़ा कार्ड {e-hero} पढ़ें: यह एक रीडिंग बड़े रूप में दिखाता है, शुरुआत में {ui:tourist_tile_speed}; स्थिति कॉपी करने के लिए {ui:tourist_tile_coordinates} पर या काउंटर खोलने के लिए {ui:tourist_tile_counter} पर टैप करें।",
         "{e-tiles} ग्रिड देखें और जिस टाइल को बड़ा देखना चाहें उस पर टैप करें: वह बड़े कार्ड की जगह ले लेगी।",
         "{ui:program_lights}, {ui:program_stopwatch} या {ui:settings_title} खोलने के लिए बड़े कार्ड के ऊपर {e-lights}, {e-stopwatch} और {e-settings} का उपयोग करें; बैक यहीं वापस लाता है।",
         "{ui:tourist_action_open_map} बटन {e-map} आपको मैप्स ऐप में दिखाता है, {ui:tourist_action_share_location} बटन {e-share} स्थिति को टेक्स्ट के रूप में साझा करता है; दोनों ऐप से बाहर ले जाते हैं।",
-        "नए चरण की शुरुआत में {ui:tourist_action_reset_trip} बटन {e-reset-trip} या बड़े कार्ड पर रीसेट बटन {e-hero-reset} दबाएं, ताकि यात्रा शून्य से गिनी जाए।",
+        "नए चरण की शुरुआत में {ui:tourist_action_reset_trip} बटन {e-reset-trip} दबाएं ताकि यात्रा शून्य से गिनी जाए, या बड़े कार्ड पर {ui:tourist_tile_steps} होने पर केवल कदमों की गिनती रीसेट करने के लिए रीसेट बटन {e-hero-reset} दबाएं।",
         "जब ध्यान आकर्षित करने की आवश्यकता हो तो {ui:tourist_action_sos} बटन {e-sos} दबाएं; यह पृष्ठ फिर से पढ़ने के लिए {e-help} दबाएं।"
       ],
       "elements": {
@@ -1133,10 +1133,10 @@
           "tip": "{ui:tourist_tile_stopwatch} पर कार्ड के अपने बटन होते हैं: {ui:tourist_stopwatch_action_start} (समय चलने पर {ui:tourist_stopwatch_action_stop} बन जाता है), {ui:tourist_stopwatch_action_reset} और {ui:tourist_stopwatch_action_open_full}। पहले दो एक व्यक्ति का समय मापते हैं; अंतिम वाला कई लोगों के लिए पूरी स्टॉपवॉच खोलता है।"
         },
         "e-hero-reset": {
-          "one": "यात्रा या कदमों की गिनती फिर से शुरू करता है।",
-          "what": "केवल तभी दिखता है जब बड़े कार्ड पर यात्रा की कोई टाइल हो: {ui:tourist_tile_speed}, {ui:tourist_tile_trip_distance}, {ui:tourist_tile_elapsed_time}, {ui:tourist_tile_moving_time}, {ui:tourist_tile_elevation_gain_loss}, {ui:tourist_tile_average_pace} या {ui:tourist_tile_steps}। {ui:tourist_tile_steps} पर यह केवल कदमों की गिनती रीसेट करता है; बाकी पर पूरी यात्रा रीसेट होती है: दूरी, कुल व गतिमान समय, चढ़ाई व उतराई, औसत व अधिकतम गति।",
-          "why": "नए चरण की शुरुआत में उपयोग करें ताकि आंकड़े केवल उसी चरण को दर्शाएं।",
-          "next": "यात्रा के आंकड़े शून्य पर लौट आते हैं और अगली रीडिंग से फिर गिनते हैं; फ़ोन के अगला कदम बताने पर कदम शून्य से शुरू होते हैं।",
+          "one": "कदमों की गिनती फिर से शुरू करता है।",
+          "what": "केवल तभी दिखता है जब बड़े कार्ड पर {ui:tourist_tile_steps} हो और केवल कदमों की गिनती रीसेट करता है; यात्रा के आंकड़े नहीं बदलते।",
+          "why": "नए चरण की शुरुआत में उपयोग करें ताकि कदमों की गिनती केवल उसी चरण को दर्शाए।",
+          "next": "फ़ोन के अगला कदम बताने पर कदम शून्य से शुरू होते हैं।",
           "undo": "नहीं। यह कोई पुष्टि नहीं मांगता और रीसेट को पूर्ववत नहीं किया जा सकता।"
         },
         "e-tiles": {
@@ -1164,11 +1164,11 @@
         },
         "e-reset-trip": {
           "one": "यात्रा को शून्य से शुरू करता है।",
-          "what": "बड़े कार्ड पर कुछ भी दिख रहा हो, केवल दूरी ही नहीं बल्कि पूरी यात्रा को रीसेट करता है - यात्रा समय और चलने का समय, चढ़ाई और उतराई, औसत व अधिकतम गति। इसका एकमात्र अपवाद {ui:tourist_tile_steps} है: जब यह बड़े कार्ड पर हो तो यह बटन केवल कदमों की गिनती रीसेट करता है।",
+          "what": "बड़े कार्ड पर कुछ भी दिख रहा हो, {ui:tourist_tile_steps} सहित, केवल दूरी ही नहीं बल्कि पूरी यात्रा को रीसेट करता है - यात्रा समय और चलने का समय, चढ़ाई और उतराई, औसत व अधिकतम गति।",
           "why": "नए चरण पर निकलते समय इसे दबाएं ताकि आंकड़े केवल उसी चरण की गिनती करें।",
-          "next": "यात्रा के आंकड़े शून्य पर लौट जाते हैं और अगली रीडिंग से फिर गिनते हैं; फ़ोन के नया कदम दर्ज करने पर कदमों की गिनती शून्य से शुरू होती है।",
+          "next": "यात्रा के आंकड़े शून्य पर लौट जाते हैं और अगली रीडिंग से फिर गिनते हैं।",
           "undo": "नहीं। यह पुष्टि नहीं मांगता और रीसेट को पूर्ववत नहीं किया जा सकता।",
-          "tip": "यात्रा विज़िट के बीच और ऐप रीस्टार्ट के बाद भी सुरक्षित रहती है, और केवल डैशबोर्ड खुले रहने के दौरान बढ़ती है। इसे फिर से शुरू करने के तरीके यह बटन और बड़े कार्ड पर रीसेट बटन हैं।"
+          "tip": "यात्रा विज़िट के बीच और ऐप रीस्टार्ट के बाद भी सुरक्षित रहती है, और केवल डैशबोर्ड खुले रहने के दौरान बढ़ती है। इसे फिर से शुरू करने का तरीका यह बटन है।"
         },
         "e-sos": {
           "one": "SOS स्क्रीन खोलता है।",
@@ -1228,14 +1228,14 @@
     "it": {
       "summary": "La schermata iniziale: velocità, bussola, coordinate e percorso, con accesso rapido a luci, SOS, cronometro e impostazioni.",
       "lead": "Tourist si apre sul pannello principale con accesso rapido a {ui:program_lights}, {ui:tourist_action_sos}, {ui:program_stopwatch} e {ui:settings_title}. Una lettura appare in grande sulla scheda grande e le altre stanno sotto come riquadri. Sono letture dei sensori del telefono, non uno strumento certificato. Indietro da qualsiasi programma riporta qui.",
-      "alt": "La schermata {ui:program_dashboard}: la riga delle scorciatoie con {ui:program_lights}, {ui:program_stopwatch} e {ui:settings_title}, la scheda grande con {ui:tourist_tile_speed} e il suo pulsante di azzeramento, la griglia di riquadri più piccoli sotto, i pulsanti {ui:tourist_action_open_map}, {ui:tourist_action_share_location}, {ui:tourist_action_reset_trip} e {ui:tourist_action_sos} in basso e il pulsante di guida in alto a destra.",
+      "alt": "La schermata {ui:program_dashboard}: la riga delle scorciatoie con {ui:program_lights}, {ui:program_stopwatch} e {ui:settings_title}, la scheda grande con {ui:tourist_tile_speed}, la griglia di riquadri più piccoli sotto, i pulsanti {ui:tourist_action_open_map}, {ui:tourist_action_share_location}, {ui:tourist_action_reset_trip} e {ui:tourist_action_sos} in basso e il pulsante di guida in alto a destra.",
       "order": [
         "Se in cima compare la scheda {e-permission}, premi {ui:tourist_permission_grant} (o {ui:tourist_permission_open_settings}) al suo interno: senza questo accesso il pannello non può leggere posizione né passi.",
         "Leggi la scheda grande {e-hero}: mostra una lettura in grande, all'inizio {ui:tourist_tile_speed}; toccala su {ui:tourist_tile_coordinates} per copiare la posizione o su {ui:tourist_tile_counter} per aprire il contatore.",
         "Scorri la griglia {e-tiles} e tocca il riquadro che vuoi leggere in grande: prenderà il posto della scheda grande.",
         "Usa {e-lights}, {e-stopwatch} e {e-settings} sopra la scheda grande per aprire {ui:program_lights}, {ui:program_stopwatch} o {ui:settings_title}; Indietro riporta qui.",
         "Il pulsante {ui:tourist_action_open_map} {e-map} ti mostra in un'app di mappe, {ui:tourist_action_share_location} {e-share} passa la posizione come testo; entrambi escono dall'app.",
-        "All'inizio di una nuova tratta premi {ui:tourist_action_reset_trip} {e-reset-trip}, o il pulsante di azzeramento {e-hero-reset} sulla scheda grande, così il percorso riparte da zero.",
+        "All'inizio di una nuova tratta premi {ui:tourist_action_reset_trip} {e-reset-trip} così il percorso riparte da zero, oppure usa il pulsante di azzeramento {e-hero-reset} sulla scheda grande quando mostra {ui:tourist_tile_steps} per azzerare solo i passi.",
         "Premi {ui:tourist_action_sos} {e-sos} quando devi farti notare; premi {e-help} per rileggere questa pagina."
       ],
       "elements": {
@@ -1269,10 +1269,10 @@
           "tip": "Su {ui:tourist_tile_stopwatch} la scheda ha i propri pulsanti: {ui:tourist_stopwatch_action_start} (diventa {ui:tourist_stopwatch_action_stop} mentre scorre il tempo), {ui:tourist_stopwatch_action_reset} e {ui:tourist_stopwatch_action_open_full}. I primi due misurano una persona; l'ultimo apre il cronometro completo per più persone."
         },
         "e-hero-reset": {
-          "one": "Ricomincia il percorso o il conteggio passi.",
-          "what": "Compare solo quando la scheda grande mostra un riquadro del percorso: {ui:tourist_tile_speed}, {ui:tourist_tile_trip_distance}, {ui:tourist_tile_elapsed_time}, {ui:tourist_tile_moving_time}, {ui:tourist_tile_elevation_gain_loss}, {ui:tourist_tile_average_pace} o {ui:tourist_tile_steps}. Su {ui:tourist_tile_steps} azzera solo i passi; sugli altri azzera l'intero percorso: distanza, tempo totale e in movimento, salita e discesa, velocità media e massima.",
-          "why": "Usalo all'inizio di una nuova tratta affinché i dati descrivano solo quella tratta.",
-          "next": "I valori del percorso tornano a zero e ripartono dalla lettura successiva; i passi ripartono da zero al prossimo passo rilevato dal telefono.",
+          "one": "Ricomincia il conteggio passi.",
+          "what": "Compare solo quando la scheda grande mostra {ui:tourist_tile_steps} e azzera solo il conteggio passi; i valori del percorso restano invariati.",
+          "why": "Usalo all'inizio di una nuova tratta affinché i passi descrivano solo quella tratta.",
+          "next": "I passi ripartono da zero al prossimo passo rilevato dal telefono.",
           "undo": "No. Non chiede conferma e l'azzeramento non si può annullare."
         },
         "e-tiles": {
@@ -1300,11 +1300,11 @@
         },
         "e-reset-trip": {
           "one": "Ricomincia il percorso da zero.",
-          "what": "Azzera l'intero percorso, non solo la distanza - tempo totale e in movimento, salita e discesa, velocità media e massima - qualunque cosa mostri la scheda grande. L'unica eccezione è {ui:tourist_tile_steps}: quando la scheda grande lo mostra, questo pulsante azzera solo i passi.",
+          "what": "Azzera l'intero percorso, non solo la distanza - tempo totale e in movimento, salita e discesa, velocità media e massima - qualunque cosa mostri la scheda grande, incluso {ui:tourist_tile_steps}.",
           "why": "Premilo quando parti per una nuova tratta, così i dati contano solo quella tratta.",
-          "next": "I valori del percorso tornano a zero e riprendono dalla lettura successiva; i passi ripartono da zero appena il telefono rileva un nuovo passo.",
+          "next": "I valori del percorso tornano a zero e riprendono dalla lettura successiva.",
           "undo": "No. Non chiede conferma e l'azzeramento non si può annullare.",
-          "tip": "Il percorso si conserva tra le visite e dopo i riavvii dell'app, e cresce solo finché il pannello è aperto. Questo pulsante e l'azzeramento sulla scheda grande sono i modi per ricominciarlo."
+          "tip": "Il percorso si conserva tra le visite e dopo i riavvii dell'app, e cresce solo finché il pannello è aperto. Questo pulsante è il modo per ricominciarlo."
         },
         "e-sos": {
           "one": "Apre la schermata SOS.",
@@ -1364,14 +1364,14 @@
     "pt": {
       "summary": "A tela inicial: velocidade, bússola, coordenadas e percurso, com acesso rápido a luzes, SOS, cronômetro e configurações.",
       "lead": "O Tourist abre no painel com acesso rápido a {ui:program_lights}, {ui:tourist_action_sos}, {ui:program_stopwatch} e {ui:settings_title}. Uma leitura aparece em tamanho grande no cartão principal e as demais ficam em blocos abaixo. São leituras dos sensores do seu telefone, não um instrumento certificado. Voltar em qualquer programa traz de volta para cá.",
-      "alt": "A tela {ui:program_dashboard}: a linha de atalhos com {ui:program_lights}, {ui:program_stopwatch} e {ui:settings_title}, o cartão grande com {ui:tourist_tile_speed} e seu botão de reiniciar, a grade de blocos menores abaixo, os botões {ui:tourist_action_open_map}, {ui:tourist_action_share_location}, {ui:tourist_action_reset_trip} e {ui:tourist_action_sos} embaixo, e o botão de ajuda no canto superior direito.",
+      "alt": "A tela {ui:program_dashboard}: a linha de atalhos com {ui:program_lights}, {ui:program_stopwatch} e {ui:settings_title}, o cartão grande com {ui:tourist_tile_speed}, a grade de blocos menores abaixo, os botões {ui:tourist_action_open_map}, {ui:tourist_action_share_location}, {ui:tourist_action_reset_trip} e {ui:tourist_action_sos} embaixo, e o botão de ajuda no canto superior direito.",
       "order": [
         "Se o cartão {e-permission} estiver no topo, toque em {ui:tourist_permission_grant} (ou {ui:tourist_permission_open_settings}) nele: sem o acesso o painel não pode ler sua posição nem passos.",
         "Leia o cartão grande {e-hero}: ele mostra uma leitura em fonte grande, primeiro {ui:tourist_tile_speed}; toque nele em {ui:tourist_tile_coordinates} para copiar a posição ou em {ui:tourist_tile_counter} para abrir o contador.",
         "Percorra a grade {e-tiles} e toque no bloco que deseja ler em grande: ele assume o lugar do cartão grande.",
         "Use {e-lights}, {e-stopwatch} e {e-settings} acima do cartão grande para abrir {ui:program_lights}, {ui:program_stopwatch} ou {ui:settings_title}; Voltar traz de volta.",
         "O botão {ui:tourist_action_open_map} {e-map} mostra você em um app de mapas, e {ui:tourist_action_share_location} {e-share} envia a posição como texto; ambos saem do app.",
-        "No início de um novo trecho toque em {ui:tourist_action_reset_trip} {e-reset-trip}, ou no botão de reiniciar {e-hero-reset} no cartão grande, para que o percurso conte do zero.",
+        "No início de um novo trecho toque em {ui:tourist_action_reset_trip} {e-reset-trip} para que o percurso conte do zero, ou use o botão de reiniciar {e-hero-reset} no cartão grande quando {ui:tourist_tile_steps} estiver visível para zerar somente os passos.",
         "Toque em {ui:tourist_action_sos} {e-sos} quando precisar ser notado; toque em {e-help} para ler esta página novamente."
       ],
       "elements": {
@@ -1405,10 +1405,10 @@
           "tip": "Em {ui:tourist_tile_stopwatch} o cartão tem botões próprios: {ui:tourist_stopwatch_action_start} (vira {ui:tourist_stopwatch_action_stop} enquanto o tempo corre), {ui:tourist_stopwatch_action_reset} e {ui:tourist_stopwatch_action_open_full}. Os dois primeiros cronometram uma pessoa; o último abre o cronômetro completo para várias."
         },
         "e-hero-reset": {
-          "one": "Reinicia o percurso ou a contagem de passos.",
-          "what": "Aparece apenas quando o cartão grande mostra um bloco do percurso: {ui:tourist_tile_speed}, {ui:tourist_tile_trip_distance}, {ui:tourist_tile_elapsed_time}, {ui:tourist_tile_moving_time}, {ui:tourist_tile_elevation_gain_loss}, {ui:tourist_tile_average_pace} ou {ui:tourist_tile_steps}. Em {ui:tourist_tile_steps} zera somente os passos; nos demais zera todo o percurso: distância, tempo total e em movimento, subida e descida, velocidade média e máxima.",
-          "why": "Use no início de um novo trecho para que os números descrevam apenas aquele trecho.",
-          "next": "Os números do percurso voltam a zero e contam a partir da próxima leitura; a contagem de passos começa do zero no próximo passo informado pelo telefone.",
+          "one": "Reinicia a contagem de passos.",
+          "what": "Aparece apenas quando o cartão grande mostra {ui:tourist_tile_steps} e zera somente a contagem de passos; os números do percurso não mudam.",
+          "why": "Use no início de um novo trecho para que os passos descrevam apenas aquele trecho.",
+          "next": "A contagem de passos começa do zero no próximo passo informado pelo telefone.",
           "undo": "Não. Não pede confirmação e o reinício não pode ser desfeito."
         },
         "e-tiles": {
@@ -1436,11 +1436,11 @@
         },
         "e-reset-trip": {
           "one": "Reinicia o percurso a partir do zero.",
-          "what": "Zera todo o percurso, não só a distância - tempo total e em movimento, subida e descida, velocidade média e máxima - qualquer que seja o cartão grande. A única exceção é {ui:tourist_tile_steps}: quando aparece no cartão grande, este botão zera apenas os passos.",
+          "what": "Zera todo o percurso, não só a distância - tempo total e em movimento, subida e descida, velocidade média e máxima - qualquer que seja o cartão grande, incluindo {ui:tourist_tile_steps}.",
           "why": "Pressione ao iniciar um novo trecho para que os números contem somente esse trecho.",
-          "next": "Os números do percurso voltam a zero e contam a partir da próxima leitura; a contagem de passos começa do zero quando o telefone registrar um novo passo.",
+          "next": "Os números do percurso voltam a zero e contam a partir da próxima leitura.",
           "undo": "Não. Não pede confirmação e o reinício não pode ser desfeito.",
-          "tip": "O percurso é mantido entre visitas e após reiniciar o app, e cresce apenas enquanto o painel estiver aberto. Este botão e o reinício no cartão grande são as formas de recomeçá-lo."
+          "tip": "O percurso é mantido entre visitas e após reiniciar o app, e cresce apenas enquanto o painel estiver aberto. Este botão é a forma de recomeçá-lo."
         },
         "e-sos": {
           "one": "Abre a tela de SOS.",
@@ -1500,14 +1500,14 @@
     "ur": {
       "summary": "ابتدائی اسکرین: رفتار، کمپاس، نقاط اور سفر، ساتھ میں لائٹس، SOS، اسٹاپ واچ اور ترتیبات تک فوری رسائی۔",
       "lead": "Tourist ڈیش بورڈ پر کھلتا ہے جہاں {ui:program_lights}، {ui:tourist_action_sos}، {ui:program_stopwatch} اور {ui:settings_title} تک فوری رسائی ہوتی ہے۔ ایک ریڈنگ بڑے کارڈ پر بڑے حروف میں دکھائی دیتی ہے اور باقی نیچے ٹائلوں کے طور پر رہتی ہیں۔ یہ آپ کے فون کے سینسرز کی ریڈنگز ہیں، کوئی مستند درست آلہ نہیں۔ کسی بھی پروگرام سے بیک کرنے پر آپ یہیں واپس آتے ہیں۔",
-      "alt": "{ui:program_dashboard} اسکرین: {ui:program_lights}، {ui:program_stopwatch} اور {ui:settings_title} والی شارٹ کٹ قطار، {ui:tourist_tile_speed} اور اس کے ری سیٹ بٹن والا بڑا کارڈ، نیچے چھوٹی ٹائلوں کا گرڈ، سب سے نیچے {ui:tourist_action_open_map}، {ui:tourist_action_share_location}، {ui:tourist_action_reset_trip} اور {ui:tourist_action_sos} بٹن، اور اوپری دائیں کونے میں مدد کا بٹن۔",
+      "alt": "{ui:program_dashboard} اسکرین: {ui:program_lights}، {ui:program_stopwatch} اور {ui:settings_title} والی شارٹ کٹ قطار، {ui:tourist_tile_speed} والا بڑا کارڈ، نیچے چھوٹی ٹائلوں کا گرڈ، سب سے نیچے {ui:tourist_action_open_map}، {ui:tourist_action_share_location}، {ui:tourist_action_reset_trip} اور {ui:tourist_action_sos} بٹن، اور اوپری دائیں کونے میں مدد کا بٹن۔",
       "order": [
         "اگر اوپر {e-permission} کارڈ موجود ہے تو اس میں {ui:tourist_permission_grant} (یا {ui:tourist_permission_open_settings}) دبائیں: رسائی کے بغیر ڈیش بورڈ آپ کا مقام یا قدم نہیں پڑھ سکتا۔",
         "بڑا کارڈ {e-hero} پڑھیں: یہ ایک ریڈنگ بڑے حروف میں دکھاتا ہے، شروع میں {ui:tourist_tile_speed}؛ مقام کاپی کرنے کے لیے {ui:tourist_tile_coordinates} پر یا کاؤنٹر کھولنے کے لیے {ui:tourist_tile_counter} پر ٹیپ کریں۔",
         "{e-tiles} گرڈ دیکھیں اور جس ٹائل کو بڑا پڑھنا چاہیں اس پر ٹیپ کریں: وہ بڑے کارڈ کی جگہ لے لے گی۔",
         "{ui:program_lights}، {ui:program_stopwatch} یا {ui:settings_title} کھولنے کے لیے بڑے کارڈ کے اوپر {e-lights}، {e-stopwatch} اور {e-settings} استعمال کریں؛ بیک یہیں واپس لاتا ہے۔",
         "{ui:tourist_action_open_map} بٹن {e-map} آپ کو نقشہ ایپ میں دکھاتا ہے اور {ui:tourist_action_share_location} بٹن {e-share} مقام کو متن کے طور پر آگے بھیجتا ہے؛ دونوں ایپ سے باہر نکلتے ہیں۔",
-        "نئے مرحلے کے آغاز پر {ui:tourist_action_reset_trip} بٹن {e-reset-trip} یا بڑے کارڈ پر ری سیٹ بٹن {e-hero-reset} دبائیں تاکہ سفر صفر سے شمار ہو۔",
+        "نئے مرحلے کے آغاز پر {ui:tourist_action_reset_trip} بٹن {e-reset-trip} دبائیں تاکہ سفر صفر سے شمار ہو، یا بڑے کارڈ پر {ui:tourist_tile_steps} ہونے پر صرف قدموں کی گنتی ری سیٹ کرنے کے لیے ری سیٹ بٹن {e-hero-reset} دبائیں۔",
         "جب توجہ حاصل کرنی ہو تو {ui:tourist_action_sos} بٹن {e-sos} دبائیں؛ یہ صفحہ دوبارہ پڑھنے کے لیے {e-help} دبائیں۔"
       ],
       "elements": {
@@ -1541,10 +1541,10 @@
           "tip": "{ui:tourist_tile_stopwatch} پر کارڈ کے اپنے بٹن ہوتے ہیں: {ui:tourist_stopwatch_action_start} (وقت چلتے وقت {ui:tourist_stopwatch_action_stop} بن جاتا ہے)، {ui:tourist_stopwatch_action_reset} اور {ui:tourist_stopwatch_action_open_full}۔ پہلے دو ایک فرد کا وقت ناپتے ہیں؛ آخری بٹن کئی افراد کے لیے مکمل اسٹاپ واچ کھولتا ہے۔"
         },
         "e-hero-reset": {
-          "one": "سفر یا قدموں کی گنتی دوبارہ شروع کرتا ہے۔",
-          "what": "صرف تب ظاہر ہوتا ہے جب بڑے کارڈ پر سفر کی کوئی ٹائل ہو: {ui:tourist_tile_speed}، {ui:tourist_tile_trip_distance}، {ui:tourist_tile_elapsed_time}، {ui:tourist_tile_moving_time}، {ui:tourist_tile_elevation_gain_loss}، {ui:tourist_tile_average_pace} یا {ui:tourist_tile_steps}۔ {ui:tourist_tile_steps} پر یہ صرف قدموں کی گنتی ری سیٹ کرتا ہے؛ باقی پر پورا سفر ری سیٹ ہوتا ہے: فاصلہ، سفر و حرکت کا وقت، چڑھائی و اترائی، اوسط اور زیادہ سے زیادہ رفتار۔",
-          "why": "نئے مرحلے کے آغاز پر استعمال کریں تاکہ اعداد صرف اسی مرحلے کو ظاہر کریں۔",
-          "next": "سفر کے اعداد صفر پر واپس چلے جاتے ہیں اور اگلی ریڈنگ سے دوبارہ گنتے ہیں؛ فون کے اگلا قدم بتانے پر قدموں کی گنتی صفر سے شروع ہوتی ہے۔",
+          "one": "قدموں کی گنتی دوبارہ شروع کرتا ہے۔",
+          "what": "صرف تب ظاہر ہوتا ہے جب بڑے کارڈ پر {ui:tourist_tile_steps} ہو اور صرف قدموں کی گنتی ری سیٹ کرتا ہے؛ سفر کے اعداد نہیں بدلتے۔",
+          "why": "نئے مرحلے کے آغاز پر استعمال کریں تاکہ قدموں کی گنتی صرف اسی مرحلے کو ظاہر کرے۔",
+          "next": "فون کے اگلا قدم بتانے پر قدموں کی گنتی صفر سے شروع ہوتی ہے۔",
           "undo": "نہیں۔ یہ تصدیق نہیں مانگتا اور ری سیٹ واپس نہیں لیا جا سکتا۔"
         },
         "e-tiles": {
@@ -1572,11 +1572,11 @@
         },
         "e-reset-trip": {
           "one": "سفر کو صفر سے شروع کرتا ہے۔",
-          "what": "بڑے کارڈ پر کچھ بھی دکھائی دے، صرف فاصلہ نہیں بلکہ پورا سفر ری سیٹ کرتا ہے - سفر و حرکت کا وقت، چڑھائی و اترائی، اوسط اور زیادہ سے زیادہ رفتار۔ واحد استثناء {ui:tourist_tile_steps} ہے: جب بڑا کارڈ اسے دکھائے تو یہ بٹن صرف قدموں کی گنتی ری سیٹ کرتا ہے۔",
+          "what": "بڑے کارڈ پر کچھ بھی دکھائی دے، بشمول {ui:tourist_tile_steps}، صرف فاصلہ نہیں بلکہ پورا سفر ری سیٹ کرتا ہے - سفر و حرکت کا وقت، چڑھائی و اترائی، اوسط اور زیادہ سے زیادہ رفتار۔",
           "why": "نئے مرحلے پر نکلتے وقت اسے دبائیں تاکہ اعداد صرف اسی مرحلے کا حساب رکھیں۔",
-          "next": "سفر کے اعداد صفر پر چلے جاتے ہیں اور اگلی ریڈنگ سے دوبارہ گنتے ہیں؛ فون کے نیا قدم درج کرنے پر قدموں کی گنتی صفر سے شروع ہوتی ہے۔",
+          "next": "سفر کے اعداد صفر پر واپس چلے جاتے ہیں اور اگلی ریڈنگ سے دوبارہ گنتے ہیں۔",
           "undo": "نہیں۔ یہ تصدیق نہیں مانگتا اور ری سیٹ واپس نہیں لیا جا سکتا۔",
-          "tip": "سفر مختلف دوروں کے درمیان اور ایپ دوبارہ شروع ہونے کے بعد بھی برقرار رہتا ہے، اور صرف ڈیش بورڈ کھلے رہنے کے دوران بڑھتا ہے۔ یہ بٹن اور بڑے کارڈ پر ری سیٹ اسے دوبارہ شروع کرنے کے طریقے ہیں۔"
+          "tip": "سفر مختلف دوروں کے درمیان اور ایپ دوبارہ شروع ہونے کے بعد بھی برقرار رہتا ہے، اور صرف ڈیش بورڈ کھلے رہنے کے دوران بڑھتا ہے۔ یہ بٹن اسے دوبارہ شروع کرنے کا طریقہ ہے۔"
         },
         "e-sos": {
           "one": "SOS اسکرین کھولتا ہے۔",
@@ -1636,14 +1636,14 @@
     "zh-Hans": {
       "summary": "起始屏幕：速度、指南针、坐标与行程，并可快速进入灯光、SOS、秒表和设置。",
       "lead": "Tourist 打开即进入仪表盘，可快速访问 {ui:program_lights}、{ui:tourist_action_sos}、{ui:program_stopwatch} 与 {ui:settings_title}。大卡片上以大字显示一项读数，其余读数以磁贴形式排列在下方。这些都是手机传感器的读数，并非精密认证仪表。从任意程序按返回键都会回到此处。",
-      "alt": "{ui:program_dashboard} 屏幕：包含 {ui:program_lights}、{ui:program_stopwatch} 与 {ui:settings_title} 的快捷行，显示 {ui:tourist_tile_speed} 及重置按钮的大卡片，下方的小磁贴网格，底部的 {ui:tourist_action_open_map}、{ui:tourist_action_share_location}、{ui:tourist_action_reset_trip} 与 {ui:tourist_action_sos} 按钮，以及右上角的帮助按钮。",
+      "alt": "{ui:program_dashboard} 屏幕：包含 {ui:program_lights}、{ui:program_stopwatch} 与 {ui:settings_title} 的快捷行，显示 {ui:tourist_tile_speed} 的大卡片，下方的小磁贴网格，底部的 {ui:tourist_action_open_map}、{ui:tourist_action_share_location}、{ui:tourist_action_reset_trip} 与 {ui:tourist_action_sos} 按钮，以及右上角的帮助按钮。",
       "order": [
         "如果顶部出现 {e-permission} 卡片，请点击其中的 {ui:tourist_permission_grant}（或 {ui:tourist_permission_open_settings}）：缺少权限时仪表盘无法读取您的位置或步数。",
         "查看大卡片 {e-hero}：它以大字体显示一项读数，初始为 {ui:tourist_tile_speed}；显示 {ui:tourist_tile_coordinates} 时点击可复制位置，显示 {ui:tourist_tile_counter} 时点击可打开计数器。",
         "浏览下方的磁贴网格 {e-tiles} 并点击想要放大查看的磁贴：它会替换到上方大卡片的位置。",
         "使用大卡片上方的 {e-lights}、{e-stopwatch} 和 {e-settings} 打开 {ui:program_lights}、{ui:program_stopwatch} 或 {ui:settings_title}；按返回键回到此处。",
         "{ui:tourist_action_open_map} 按钮 {e-map} 在地图应用中显示您的位置，{ui:tourist_action_share_location} 按钮 {e-share} 以文本形式传递位置；两者都会离开本应用。",
-        "开始新一段行程时，点击 {ui:tourist_action_reset_trip} 按钮 {e-reset-trip} 或大卡片上的重置按钮 {e-hero-reset}，让行程从零重新统计。",
+        "开始新一段行程时，点击 {ui:tourist_action_reset_trip} 按钮 {e-reset-trip} 让行程从零重新统计；若大卡片显示 {ui:tourist_tile_steps}，可点击卡片上的重置按钮 {e-hero-reset} 仅重置步数。",
         "需要引起注意时按 {ui:tourist_action_sos} 按钮 {e-sos}；按 {e-help} 可再次阅读本页。"
       ],
       "elements": {
@@ -1677,10 +1677,10 @@
           "tip": "在 {ui:tourist_tile_stopwatch} 上卡片自带按钮：{ui:tourist_stopwatch_action_start}（计时中变为 {ui:tourist_stopwatch_action_stop}）、{ui:tourist_stopwatch_action_reset} 与 {ui:tourist_stopwatch_action_open_full}。前两个用于单人计时；最后一个打开支持多人的完整秒表。"
         },
         "e-hero-reset": {
-          "one": "重新开始行程或步数统计。",
-          "what": "仅当大卡片显示行程类磁贴时出现：{ui:tourist_tile_speed}、{ui:tourist_tile_trip_distance}、{ui:tourist_tile_elapsed_time}、{ui:tourist_tile_moving_time}、{ui:tourist_tile_elevation_gain_loss}、{ui:tourist_tile_average_pace} 或 {ui:tourist_tile_steps}。在 {ui:tourist_tile_steps} 上仅重置步数；在其他磁贴上则重置整段行程：距离、总耗时与移动耗时、累计爬升与下降、平均速度与最高速度。",
-          "why": "在开始新路段时使用，让数值只反映该路段。",
-          "next": "行程数据归零并从下一次读数重新累计；步数在手机下次报告步行时从零开始。",
+          "one": "重新开始步数统计。",
+          "what": "仅当大卡片显示 {ui:tourist_tile_steps} 时出现，且仅重置步数；行程数据保持不变。",
+          "why": "在开始新路段时使用，让步数只反映该路段。",
+          "next": "步数在手机下次报告步行时从零开始。",
           "undo": "无法撤销。不会弹出确认框，重置后不可恢复。"
         },
         "e-tiles": {
@@ -1708,11 +1708,11 @@
         },
         "e-reset-trip": {
           "one": "将行程清零重新开始。",
-          "what": "重置整段行程（不仅是距离，还包括总耗时、移动耗时、爬升下降、平均与最高速度），无论大卡片当前显示什么。唯一例外是 {ui:tourist_tile_steps}：当大卡片显示它时，此按钮仅重置步数。",
+          "what": "重置整段行程（不仅是距离，还包括总耗时、移动耗时、爬升下降、平均与最高速度），无论大卡片当前显示什么，包括 {ui:tourist_tile_steps}。",
           "why": "启程进入新路段时按下，使数据仅统计该路段。",
-          "next": "行程数据归零并在下一次读数时重新开始；步数将在手机下次记录脚步时从零起算。",
+          "next": "行程数据归零并在下一次读数时重新开始。",
           "undo": "无法撤销。不会询问确认，重置不可恢复。",
-          "tip": "行程在切换页面或重启应用后仍会保留，且仅在仪表盘打开期间累计。此按钮与大卡片上的重置按钮用于重新开始行程。"
+          "tip": "行程在切换页面或重启应用后仍会保留，且仅在仪表盘打开期间累计。此按钮用于重新开始行程。"
         },
         "e-sos": {
           "one": "打开 SOS 屏幕。",

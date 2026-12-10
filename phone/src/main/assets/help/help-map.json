@@ -40,6 +40,7 @@
         {
           "anchor": "e-hero-reset",
           "view": "btnHeroReset",
+          "shot": false,
           "nameRes": "tourist_action_reset_tile",
           "glyph": "action.reset"
         },
@@ -296,6 +297,7 @@
         {
           "anchor": "e-volume",
           "view": "sliderStopwatchVolume",
+          "shot": false,
           "nameRes": "stopwatch_volume_label"
         },
         {

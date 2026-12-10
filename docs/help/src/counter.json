@@ -47,10 +47,10 @@
         },
         "e-start": {
           "one": "Sets the number the count begins from.",
-          "what": "Opens a small window with one field for a whole number from 0, nine digits at most; {ui:ok} accepts it and {ui:cancel} closes the window without changes. The number becomes the starting number **and the current count at once**, and the count it replaces is not saved in the history.",
+          "what": "Opens a small window with a focused field for a whole number from 0, nine digits at most, and explains what happens to any count in progress; {ui:ok} accepts it and {ui:cancel} closes the window without changes. The number becomes the starting number **and the current count at once**; if a count is already in progress, it is saved to the history first.",
           "why": "Use it when the count should not begin at 0, for example to carry on from a number you noted earlier.",
           "next": "The large number jumps to it, and {ui:tourist_counter_reset} will return to it later. An empty field keeps the window open with the message {ui:tourist_counter_start_invalid}.",
-          "undo": "There is no undo, and the replaced count does not go to the history.",
+          "undo": "There is no undo, but any count in progress is saved to the history before the new number takes over.",
           "tip": "The window has its own help button, and [[F1]] in it opens this entry too."
         },
         "e-reset": {
@@ -139,10 +139,10 @@
         },
         "e-start": {
           "one": "Задаёт число, с которого идёт счёт.",
-          "what": "Открывает небольшое окно с одним полем для целого числа от 0, не длиннее девяти цифр; {ui:ok} принимает его, {ui:cancel} закрывает окно без изменений. Число становится начальным **и текущим счётом сразу же**, а прежний счёт в историю не сохраняется.",
+          "what": "Открывает небольшое окно с полем в фокусе для целого числа от 0, не длиннее девяти цифр, и поясняет, что будет с текущим счётом; {ui:ok} принимает его, {ui:cancel} закрывает окно без изменений. Число становится начальным **и текущим счётом сразу же**; если счёт уже шёл, прежний результат сначала сохраняется в истории.",
           "why": "Нужно, когда счёт должен начинаться не с 0, например чтобы продолжить с числа, которое вы записали раньше.",
           "next": "Крупное число перескакивает на него, и позже {ui:tourist_counter_reset} вернёт счёт к нему. Пустое поле оставляет окно открытым с сообщением {ui:tourist_counter_start_invalid}.",
-          "undo": "Отмены нет, а заменённый счёт в историю не попадает.",
+          "undo": "Отмены нет, но начатый счёт перед заменой сохраняется в истории.",
           "tip": "У окна есть своя кнопка справки, и [[F1]] в нём тоже открывает этот раздел."
         },
         "e-reset": {
@@ -231,10 +231,10 @@
         },
         "e-start": {
           "one": "Задає число, з якого починається лік.",
-          "what": "Відкриває невелике вікно з одним полем для цілого числа від 0, не довшого за дев’ять цифр; {ui:ok} приймає його, {ui:cancel} закриває вікно без змін. Число стає початковим **і поточним ліком одразу**, а попередній лік в історію не зберігається.",
+          "what": "Відкриває невелике вікно з полем у фокусі для цілого числа від 0, не довшого за дев’ять цифр, і пояснює, що станеться з поточним ліком; {ui:ok} приймає його, {ui:cancel} закриває вікно без змін. Число стає початковим **і поточним ліком одразу**; якщо лік уже тривав, попередній результат спершу зберігається в історії.",
           "why": "Потрібно, коли лік має починатися не з 0, наприклад щоб продовжити з числа, яке ви записали раніше.",
           "next": "Велике число перестрибує на нього, і пізніше {ui:tourist_counter_reset} поверне лік до нього. Порожнє поле залишає вікно відкритим із повідомленням {ui:tourist_counter_start_invalid}.",
-          "undo": "Скасування немає, а замінений лік в історію не потрапляє.",
+          "undo": "Скасування немає, але розпочатий лік перед заміною зберігається в історії.",
           "tip": "Вікно має власну кнопку довідки, і [[F1]] у ньому теж відкриває цей розділ."
         },
         "e-reset": {
@@ -323,10 +323,10 @@
         },
         "e-start": {
           "one": "يحدد الرقم الذي يبدأ منه العد.",
-          "what": "يفتح نافذة صغيرة بحقل واحد لعدد صحيح من 0 بحد أقصى تسع خانات؛ {ui:ok} يعتمده و{ui:cancel} يغلق النافذة دون تغيير. يصبح الرقم هو رقم البداية **والعدد الحالي فوراً**، ولا يُحفظ العدد الذي استُبدل في السجل.",
+          "what": "يفتح نافذة صغيرة بحقل مركّز لعدد صحيح من 0 بحد أقصى تسع خانات ويوضح ما سيحدث لأي عدّ جارٍ؛ {ui:ok} يعتمده و{ui:cancel} يغلق النافذة دون تغيير. يصبح الرقم هو رقم البداية **والعدد الحالي فوراً**؛ وإذا كان هناك عدّ جارٍ فإنه يُحفظ في السجل أولاً.",
           "why": "استخدمه عندما لا ينبغي أن يبدأ العد من 0، مثلاً للمتابعة من رقم دوّنته سابقاً.",
           "next": "يقفز الرقم الكبير إليه، وسيرجع {ui:tourist_counter_reset} إليه لاحقاً. الحقل الفارغ يبقي النافذة مفتوحة مع رسالة {ui:tourist_counter_start_invalid}.",
-          "undo": "لا يوجد تراجع، والعدد المستبدل لا يدخل السجل.",
+          "undo": "لا يوجد تراجع، لكن أي عدّ جارٍ يُحفظ في السجل قبل استبداله.",
           "tip": "للنافذة زر مساعدة خاص بها، كما يفتح [[F1]] فيها هذا البند أيضاً."
         },
         "e-reset": {
@@ -415,10 +415,10 @@
         },
         "e-start": {
           "one": "গণনা যে সংখ্যা থেকে শুরু হবে তা ঠিক করে।",
-          "what": "০ থেকে শুরু করে সর্বোচ্চ নয় অঙ্কের পূর্ণ সংখ্যার একটি ঘরের ছোট উইন্ডো খোলে; {ui:ok} গ্রহণ করে এবং {ui:cancel} পরিবর্তন ছাড়াই বন্ধ করে। সংখ্যাটি শুরুর সংখ্যা **এবং সাথে সাথেই বর্তমান গণনা** হয়ে যায়, আর বদলে যাওয়া গণনা ইতিহাসে সংরক্ষিত হয় না।",
+          "what": "০ থেকে শুরু করে সর্বোচ্চ নয় অঙ্কের পূর্ণ সংখ্যার ফোকাস করা একটি ঘরসহ ছোট উইন্ডো খোলে এবং চলমান গণনার কী হবে তা জানায়; {ui:ok} গ্রহণ করে এবং {ui:cancel} পরিবর্তন ছাড়াই বন্ধ করে। সংখ্যাটি শুরুর সংখ্যা **এবং সাথে সাথেই বর্তমান গণনা** হয়ে যায়; কোনো গণনা চলমান থাকলে তা আগে ইতিহাসে সংরক্ষিত হয়।",
           "why": "গণনা ০ থেকে শুরু না হওয়ার হলে ব্যবহার করুন, যেমন আগে লিখে রাখা সংখ্যা থেকে চালিয়ে যেতে।",
           "next": "বড় সংখ্যাটি সেখানে চলে যায় এবং পরে {ui:tourist_counter_reset} সেখানেই ফিরিয়ে আনবে। ঘর ফাঁকা থাকলে {ui:tourist_counter_start_invalid} বার্তাসহ উইন্ডো খোলা থাকে।",
-          "undo": "বাতিলের উপায় নেই, আর বদলে যাওয়া গণনা ইতিহাসে যায় না।",
+          "undo": "বাতিলের উপায় নেই, তবে নতুন সংখ্যা বসার আগে চলমান গণনা ইতিহাসে সংরক্ষিত হয়।",
           "tip": "উইন্ডোটির নিজস্ব সহায়তা বোতাম রয়েছে এবং সেখানে [[F1]] চাপলেও এই বিবরণ খোলে।"
         },
         "e-reset": {
@@ -507,10 +507,10 @@
         },
         "e-start": {
           "one": "Legt den Wert fest, bei dem die Zählung beginnt.",
-          "what": "Öffnet ein kleines Fenster mit einem Feld für eine ganze Zahl ab 0 mit höchstens neun Stellen; {ui:ok} übernimmt sie und {ui:cancel} schließt ohne Änderung. Die Zahl wird sofort zum Startwert **und zum aktuellen Stand**, und der ersetzte Stand wird nicht im Verlauf gespeichert.",
+          "what": "Öffnet ein kleines Fenster mit fokussiertem Feld für eine ganze Zahl ab 0 mit höchstens neun Stellen und erklärt, was mit einer laufenden Zählung geschieht; {ui:ok} übernimmt sie und {ui:cancel} schließt ohne Änderung. Die Zahl wird sofort zum Startwert **und zum aktuellen Stand**; läuft bereits eine Zählung, wird sie zuvor im Verlauf gespeichert.",
           "why": "Wenn die Zählung nicht bei 0 starten soll, etwa um bei einem früher notierten Wert weiterzumachen.",
           "next": "Die große Zahl springt darauf, und {ui:tourist_counter_reset} kehrt später dorthin zurück. Ein leeres Feld hält das Fenster mit dem Hinweis {ui:tourist_counter_start_invalid} offen.",
-          "undo": "Es gibt kein Rückgängig, und der ersetzte Stand gelangt nicht in den Verlauf.",
+          "undo": "Es gibt kein Rückgängig, doch eine laufende Zählung wird zuvor im Verlauf gespeichert.",
           "tip": "Das Fenster hat eine eigene Hilfe-Schaltfläche, und [[F1]] darin öffnet ebenfalls diesen Eintrag."
         },
         "e-reset": {
@@ -599,10 +599,10 @@
         },
         "e-start": {
           "one": "Fija el número desde el que empieza la cuenta.",
-          "what": "Abre una pequeña ventana con un campo para un número entero desde 0, de nueve cifras como máximo; {ui:ok} lo acepta y {ui:cancel} cierra sin cambios. El número pasa a ser el número inicial **y la cuenta actual al instante**, y la cuenta sustituida no se guarda en el historial.",
+          "what": "Abre una pequeña ventana con el campo enfocado para un número entero desde 0, de nueve cifras como máximo, y explica qué ocurre con cualquier cuenta en curso; {ui:ok} lo acepta y {ui:cancel} cierra sin cambios. El número pasa a ser el número inicial **y la cuenta actual al instante**; si ya había una cuenta en curso, se guarda primero en el historial.",
           "why": "Úsalo cuando la cuenta no deba empezar en 0, por ejemplo para seguir desde un número anotado antes.",
           "next": "El número grande salta a él, y {ui:tourist_counter_reset} volverá a ese valor después. Un campo vacío mantiene la ventana abierta con el mensaje {ui:tourist_counter_start_invalid}.",
-          "undo": "No se puede deshacer, y la cuenta sustituida no entra al historial.",
+          "undo": "No se puede deshacer, pero cualquier cuenta en curso se guarda antes en el historial.",
           "tip": "La ventana tiene su propio botón de ayuda, y [[F1]] en ella también abre esta entrada."
         },
         "e-reset": {
@@ -691,10 +691,10 @@
         },
         "e-start": {
           "one": "Définit le nombre d'où part le comptage.",
-          "what": "Ouvre une petite fenêtre avec un champ pour un entier à partir de 0, neuf chiffres au maximum ; {ui:ok} valide et {ui:cancel} ferme sans changement. Ce nombre devient le point de départ **et le total actuel sur-le-champ**, et l'ancien total n'est pas enregistré dans l'historique.",
+          "what": "Ouvre une petite fenêtre avec un champ déjà actif pour un entier à partir de 0, neuf chiffres au maximum, et explique ce qu'il advient d'un comptage en cours ; {ui:ok} valide et {ui:cancel} ferme sans changement. Ce nombre devient le point de départ **et le total actuel sur-le-champ** ; si un comptage est déjà en cours, il est d'abord enregistré dans l'historique.",
           "why": "À utiliser quand le compte ne doit pas partir de 0, par exemple pour reprendre à partir d'un chiffre noté plus tôt.",
           "next": "Le grand chiffre passe à cette valeur et {ui:tourist_counter_reset} y reviendra ensuite. Un champ vide laisse la fenêtre ouverte avec le message {ui:tourist_counter_start_invalid}.",
-          "undo": "Aucune annulation possible, et le compte remplacé ne va pas dans l'historique.",
+          "undo": "Aucune annulation possible, mais tout comptage en cours est enregistré dans l'historique avant d'être remplacé.",
           "tip": "La fenêtre possède son propre bouton d'aide, et [[F1]] y ouvre aussi cette entrée."
         },
         "e-reset": {
@@ -783,10 +783,10 @@
         },
         "e-start": {
           "one": "वह संख्या सेट करता है जिससे गिनती शुरू होती है।",
-          "what": "0 से शुरू करके अधिकतम नौ अंकों की पूर्ण संख्या के एक फ़ील्ड वाली छोटी विंडो खोलता है; {ui:ok} उसे स्वीकार करता है और {ui:cancel} बिना बदलाव बंद करता है। संख्या शुरुआती संख्या **और तुरंत वर्तमान गिनती** बन जाती है, और बदली गई गिनती इतिहास में सहेजी नहीं जाती।",
+          "what": "0 से शुरू करके अधिकतम नौ अंकों की पूर्ण संख्या के फ़ोकस किए हुए फ़ील्ड वाली छोटी विंडो खोलता है और बताता है कि चल रही गिनती का क्या होगा; {ui:ok} उसे स्वीकार करता है और {ui:cancel} बिना बदलाव बंद करता है। संख्या शुरुआती संख्या **और तुरंत वर्तमान गिनती** बन जाती है; यदि कोई गिनती चल रही है, तो वह पहले इतिहास में सहेजी जाती है।",
           "why": "जब गिनती 0 से शुरू न करनी हो, जैसे पहले नोट की गई संख्या से आगे बढ़ने के लिए।",
           "next": "बड़ी संख्या उस पर पहुंच जाती है, और बाद में {ui:tourist_counter_reset} उसी पर वापस लौटाएगा। खाली फ़ील्ड {ui:tourist_counter_start_invalid} संदेश के साथ विंडो खुली रखता है।",
-          "undo": "कोई पूर्ववत नहीं है, और बदली गई गिनती इतिहास में नहीं जाती।",
+          "undo": "कोई पूर्ववत नहीं है, लेकिन नई संख्या लागू होने से पहले चल रही गिनती इतिहास में सहेजी जाती है।",
           "tip": "विंडो का अपना सहायता बटन है, और उसमें [[F1]] दबाने से भी यही प्रविष्टि खुलती है।"
         },
         "e-reset": {
@@ -875,10 +875,10 @@
         },
         "e-start": {
           "one": "Imposta il numero da cui inizia il conteggio.",
-          "what": "Apre una finestrella con un campo per un numero intero da 0, al massimo nove cifre; {ui:ok} lo accetta e {ui:cancel} chiude senza modifiche. Il numero diventa il valore iniziale **e subito il conteggio attuale**, e il conteggio sostituito non viene salvato nella cronologia.",
+          "what": "Apre una finestrella con il campo già a fuoco per un numero intero da 0, al massimo nove cifre, e spiega cosa succede a un conteggio in corso; {ui:ok} lo accetta e {ui:cancel} chiude senza modifiche. Il numero diventa il valore iniziale **e subito il conteggio attuale**; se un conteggio è già in corso, viene prima salvato nella cronologia.",
           "why": "Usalo quando il conteggio non deve iniziare da 0, ad esempio per riprendere da un numero annotato prima.",
           "next": "Il numero grande passa subito a quel valore, e {ui:tourist_counter_reset} vi ritornerà in seguito. Un campo vuoto lascia aperta la finestra con il messaggio {ui:tourist_counter_start_invalid}.",
-          "undo": "Non si può annullare, e il conteggio sostituito non va nella cronologia.",
+          "undo": "Non si può annullare, ma ogni conteggio in corso viene prima salvato nella cronologia.",
           "tip": "La finestra ha il proprio pulsante di guida, e anche [[F1]] al suo interno apre questa voce."
         },
         "e-reset": {
@@ -967,10 +967,10 @@
         },
         "e-start": {
           "one": "Define o número de onde a contagem começa.",
-          "what": "Abre uma janelinha com um campo para número inteiro a partir de 0, até nove dígitos; {ui:ok} aceita e {ui:cancel} fecha sem alterações. O número vira o valor inicial **e a contagem atual na hora**, e a contagem substituída não é salva no histórico.",
+          "what": "Abre uma janelinha com o campo já em foco para um número inteiro a partir de 0, até nove dígitos, e explica o que acontece com uma contagem em andamento; {ui:ok} aceita e {ui:cancel} fecha sem alterações. O número vira o valor inicial **e a contagem atual na hora**; se já houver uma contagem em andamento, ela é salva antes no histórico.",
           "why": "Use quando a contagem não deve iniciar em 0, por exemplo para continuar de um número anotado antes.",
           "next": "O número grande salta para ele, e {ui:tourist_counter_reset} voltará para ele depois. Um campo vazio mantém a janela aberta com a mensagem {ui:tourist_counter_start_invalid}.",
-          "undo": "Não há desfazer, e a contagem substituída não vai para o histórico.",
+          "undo": "Não há desfazer, mas qualquer contagem em andamento é salva no histórico antes da troca.",
           "tip": "A janela tem o próprio botão de ajuda, e [[F1]] nela também abre este item."
         },
         "e-reset": {
@@ -1059,10 +1059,10 @@
         },
         "e-start": {
           "one": "وہ عدد طے کرتا ہے جہاں سے گنتی شروع ہوتی ہے۔",
-          "what": "0 سے شروع کر کے زیادہ سے زیادہ نو ہندسوں کے مکمل عدد کے ایک خانے والی چھوٹی ونڈو کھولتا ہے؛ {ui:ok} اسے قبول کرتا ہے اور {ui:cancel} تبدیلی کے بغیر ونڈو بند کرتا ہے۔ یہ عدد ابتدائی عدد **اور فوراً موجودہ گنتی** بن جاتا ہے، اور بدلی گئی گنتی تاریخ میں محفوظ نہیں ہوتی۔",
+          "what": "0 سے شروع کر کے زیادہ سے زیادہ نو ہندسوں کے مکمل عدد کے فوکس شدہ خانے والی چھوٹی ونڈو کھولتا ہے اور بتاتا ہے کہ جاری گنتی کا کیا ہوگا؛ {ui:ok} اسے قبول کرتا ہے اور {ui:cancel} تبدیلی کے بغیر ونڈو بند کرتا ہے۔ یہ عدد ابتدائی عدد **اور فوراً موجودہ گنتی** بن جاتا ہے؛ اگر کوئی گنتی جاری ہو تو وہ پہلے تاریخ میں محفوظ ہو جاتی ہے۔",
           "why": "جب گنتی 0 سے شروع نہ ہونی ہو، مثلاً پہلے نوٹ کیے گئے عدد سے آگے بڑھنے کے لیے۔",
           "next": "بڑا عدد اس پر آ جاتا ہے اور بعد میں {ui:tourist_counter_reset} اسی پر واپس لے جائے گا۔ خالی خانہ {ui:tourist_counter_start_invalid} پیغام کے ساتھ ونڈو کھلی رکھتا ہے۔",
-          "undo": "کوئی واپسی نہیں، اور بدلی گئی گنتی تاریخ میں نہیں جاتی۔",
+          "undo": "کوئی واپسی نہیں، لیکن نئے عدد سے پہلے جاری گنتی تاریخ میں محفوظ ہو جاتی ہے۔",
           "tip": "ونڈو کا اپنا مدد کا بٹن ہے اور اس میں [[F1]] دبانے سے بھی یہی اندراج کھلتا ہے۔"
         },
         "e-reset": {
@@ -1151,10 +1151,10 @@
         },
         "e-start": {
           "one": "设置计数开始的数值。",
-          "what": "打开一个带单输入框的小窗口，可输入从 0 开始、最多九位的整数；按 {ui:ok} 确认，按 {ui:cancel} 不做更改关闭窗口。该数值会立即成为起始值**以及当前计数**，被替换的计数不会写入历史记录。",
+          "what": "打开一个带自动聚焦输入框的小窗口，可输入从 0 开始、最多九位的整数，并说明进行中的计数会如何处理；按 {ui:ok} 确认，按 {ui:cancel} 不做更改关闭窗口。该数值会立即成为起始值**以及当前计数**；若当前已有进行中的计数，会先保存到历史记录。",
           "why": "当计数不应从 0 开始（例如从先前记下的数字接着数）时使用。",
           "next": "大号数字会立即跳至该值，之后 {ui:tourist_counter_reset} 也会回到该值。留空输入框会保持窗口打开并提示 {ui:tourist_counter_start_invalid}。",
-          "undo": "无法撤销，且被替换的计数不会进入历史记录。",
+          "undo": "无法撤销，但进行中的计数会在切换前保存到历史记录。",
           "tip": "该窗口自带帮助按钮，在其中按 [[F1]] 也会打开本条说明。"
         },
         "e-reset": {

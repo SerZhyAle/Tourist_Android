@@ -43,7 +43,7 @@
     <string name="tourist_tile_weather">天气</string>
     <string name="tourist_tile_dew_point">露点</string>
     <string name="tourist_action_reset_tile">重置</string>
-    <string name="tourist_detail_speed">最高: %1$.1f %2$s • 行程: %3$.2f %4$s</string>
+    <string name="tourist_detail_speed">最高: %1$.1f %2$s • 行程: %3$s %4$s</string>
     <string name="tourist_detail_altitude">MSL / GPS 海拔</string>
     <string name="tourist_detail_coordinates">WGS84 • Lat, Lon</string>
     <string name="tourist_detail_steps">会话步数计数器</string>
@@ -146,7 +146,7 @@
     <string name="tourist_status_open_watch_tourist">在手表上打开“旅行者”</string>
     <string name="tourist_detail_from_watch">来自您的手表</string>
     <string name="tourist_tile_counter">计数器</string>
-    <string name="tourist_detail_counter">点击计数</string>
+    <string name="tourist_detail_counter">点击打开计数器</string>
     <string name="tourist_counter_step_plus">+%1$d</string>
     <string name="tourist_counter_step_minus">-%1$d</string>
     <string name="tourist_counter_plus_one_description">加一</string>
@@ -157,6 +157,8 @@
     <string name="tourist_counter_start_label">起始数字：%1$s</string>
     <string name="tourist_counter_session_label">计数开始于 %1$s</string>
     <string name="tourist_counter_start_invalid">请输入大于等于 0 的整数</string>
+    <string name="tourist_counter_start_message_idle">设置当前计数以及重置时返回的数字。</string>
+    <string name="tourist_counter_start_message_active">计数器将从新数字开始。当前计数（%1$s）会保存到历史记录。</string>
     <string name="tourist_counter_reset_title">要重置计数器吗？</string>
     <string name="tourist_counter_reset_message">计数器将回到 %1$s。当前计数会保存到历史记录。</string>
     <string name="tourist_counter_history">历史记录</string>
@@ -182,7 +184,8 @@
     <string name="front_flashlight_brightness_level">亮度 %1$d/%2$d</string>
     <string name="physical_flashlight_unavailable">相机手电筒不可用。再试一次。</string>
     <string name="water_flashlight_title">水下手电</string>
-    <string name="water_flashlight_locked_hint">已锁定。要退出，请按住音量键 2 秒或快速连按 3 次</string>
+    <string name="water_flashlight_locked_hint">已锁定。要退出，请按住音量键 1.5 秒或快速连按 3 次</string>
+    <string name="front_flashlight_exit_hint">点击任意位置即可关闭</string>
     <string name="widget_front_flashlight_label">屏幕手电筒</string>
     <string name="widget_front_flashlight_description">一键将屏幕变为手电筒</string>
     <string name="widget_water_flashlight_label">水下手电</string>
@@ -465,8 +468,6 @@
     <string name="battery_runtime_status_full">已充满</string>
     <string name="battery_runtime_remaining_label">剩余</string>
     <string name="battery_runtime_time_to_full_label">距充满</string>
-    <string name="battery_runtime_duration_hm">%1$d小时%2$d分</string>
-    <string name="battery_runtime_duration_m">%1$d分钟</string>
     <string name="battery_runtime_duration_lt_min">&lt; 1分钟</string>
     <string name="battery_runtime_estimating">估算中..</string>
     <string name="battery_runtime_drain_rate_label">耗电速率</string>
@@ -477,7 +478,7 @@
     <string name="battery_runtime_capacity_mah">%1$d / %2$d mAh</string>
     <string name="battery_runtime_capacity_est_mah">~%1$d mAh</string>
     <string name="battery_runtime_health_label">温度 / 电压</string>
-    <string name="battery_runtime_health_value">%1$s C / %2$s V</string>
+    <string name="battery_runtime_health_value">%1$s °C / %2$s V</string>
     <string name="battery_runtime_updated_label">更新</string>
     <string name="battery_runtime_updated_just_now">刚刚</string>
     <string name="battery_runtime_updated_minutes_ago">%1$d 分钟前</string>
@@ -487,4 +488,7 @@
     <string name="battery_runtime_refresh">刷新</string>
     <string name="battery_runtime_close">关闭</string>
     <string name="wear_face_slot_behavior_battery">显示手表和手机电量 - 点击可在手表上打开电池续航页面</string>
+    <string name="sysinfo_battery_duration">%1$d 小时 %2$d 分钟</string>
+    <string name="welcome_skip">跳过</string>
+    <string name="wear_listener_guard_channel_name">手表连接</string>
 </resources>

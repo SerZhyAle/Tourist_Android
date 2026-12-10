@@ -1,8 +1,8 @@
 package com.sza.tourist.wear.domain.tourist
 
 /**
- * S4185: the watch's Tourist tally counter - the running count, the number a reset returns to, and the
- * finished counts kept as dated history. The rules are the phone's (S4184); the two modules share no code,
+ * The watch's Tourist tally counter - the running count, the number a reset returns to, and the
+ * finished counts kept as dated history. The rules are the phone's; the two modules share no code,
  * so the model is a copy rather than a dependency.
  *
  * [sessionStartedAtMillis] is null until the first change after a reset, so a reset with nothing counted
@@ -33,10 +33,19 @@ data class WearTouristCounterState(
         return copy(value = startValue, sessionStartedAtMillis = null, history = archived)
     }
 
-    /** A new starting number also becomes the current count; the session it interrupts is not archived. */
-    fun withStartValue(start: Long): WearTouristCounterState {
+    /**
+     * A new starting number also becomes the current count; any counted session in progress is
+     * archived to [history] first, matching the phone model.
+     */
+    fun withStartValue(start: Long, nowMillis: Long): WearTouristCounterState {
         val clamped = start.coerceIn(0L, MAX_VALUE)
-        return copy(value = clamped, startValue = clamped, sessionStartedAtMillis = null)
+        val started = sessionStartedAtMillis
+        val archived = if (started != null) {
+            (listOf(WearTouristCounterRecord(value, started, nowMillis)) + history).take(HISTORY_LIMIT)
+        } else {
+            history
+        }
+        return copy(value = clamped, startValue = clamped, sessionStartedAtMillis = null, history = archived)
     }
 
     fun clearHistory(): WearTouristCounterState = copy(history = emptyList())

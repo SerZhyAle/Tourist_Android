@@ -1,5 +1,6 @@
 package com.sza.tourist.service
 
+import android.content.Intent
 import com.google.android.gms.wearable.DataEvent
 import com.google.android.gms.wearable.DataEventBuffer
 import com.google.android.gms.wearable.DataMapItem
@@ -43,6 +44,14 @@ class PhoneWearListenerService : WearableListenerService() {
     @Inject
     @ApplicationScope
     lateinit var applicationScope: CoroutineScope
+
+    // The Data Layer only binds this service (WearableListenerService handles no start command), so a
+    // start carries no work whatever action it names - but a foreground start must still be answered.
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        Timber.d("S5460: start command received, action=${intent?.action}")
+        WearListenerStartGuard.answerAndStop(this, startId)
+        return START_NOT_STICKY
+    }
 
     override fun onMessageReceived(event: MessageEvent) {
         // Probe of S0008: the device pass reads this line to tell that the message reached the phone.

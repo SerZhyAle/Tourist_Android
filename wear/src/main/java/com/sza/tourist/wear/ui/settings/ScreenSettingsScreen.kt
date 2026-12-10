@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -15,14 +16,16 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.wear.compose.foundation.lazy.ScalingLazyListState
 import androidx.wear.compose.foundation.lazy.items
+import androidx.wear.compose.material.LocalTextStyle
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.PositionIndicator
-import androidx.wear.compose.material.Text
 import com.sza.tourist.wear.R
 import com.sza.tourist.wear.domain.model.WearBackgroundMode
 import com.sza.tourist.wear.domain.model.WearColorScheme
 import com.sza.tourist.wear.domain.model.WearViewMode
 import com.sza.tourist.wear.ui.common.StandardWearToggleChip
+import com.sza.tourist.wear.ui.common.WearCaptionText
+import com.sza.tourist.wear.ui.common.WearFitText
 import com.sza.tourist.wear.ui.common.WearListColumn
 import com.sza.tourist.wear.ui.common.WearScreenScaffold
 import com.sza.tourist.wear.ui.common.WearSettingsItem
@@ -32,6 +35,7 @@ import com.sza.tourist.wear.ui.common.rememberWearListState
 
 private val TITLE_BOTTOM_PADDING = 8.dp
 private const val CHIPS_PER_ROW = 1
+private const val GROUP_CAPTION_MAX_LINES = 2
 
 @Composable
 fun ScreenSettingsScreen(
@@ -71,7 +75,7 @@ fun ScreenSettingsScreen(
                 state = listState
             ) {
                 item {
-                    Text(
+                    WearFitText(
                         text = stringResource(R.string.screen_settings_title),
                         style = MaterialTheme.typography.title2,
                         modifier = Modifier
@@ -148,12 +152,14 @@ private fun viewModeItems(
 
 @Composable
 private fun GroupCaption(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.caption1,
-        modifier = Modifier.fillMaxWidth(),
-        textAlign = TextAlign.Center
-    )
+    CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.caption1) {
+        WearCaptionText(
+            text = text,
+            maxLines = GROUP_CAPTION_MAX_LINES,
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center
+        )
+    }
 }
 
 @Composable

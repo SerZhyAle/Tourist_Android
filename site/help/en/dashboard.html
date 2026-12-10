@@ -24,13 +24,12 @@
 </header>
 <figure class="shot">
   <div class="frame">
-    <img class="on-dark" src="img/dashboard-dark.jpg" width="540" height="1200" alt="The Tourist dashboard screen: the shortcut row with Lights, Stopwatch and Settings, the big card with Speed and its reset button, the grid of smaller tiles below it, the buttons Map, Share, Reset Trip and SOS signal along the bottom, and the Help button in the top-right corner.">
+    <img class="on-dark" src="img/dashboard-dark.jpg" width="540" height="1200" alt="The Tourist dashboard screen: the shortcut row with Lights, Stopwatch and Settings, the big card with Speed, the grid of smaller tiles below it, the buttons Map, Share, Reset Trip and SOS signal along the bottom, and the Help button in the top-right corner.">
     <img class="on-light" src="img/dashboard-light.jpg" width="540" height="1200" alt="">
       <a class="pin" style="--x:11.67%;--y:15.42%" href="#e-lights" aria-label="1, Lights">1</a>
       <a class="pin" style="--x:36.06%;--y:15.42%" href="#e-stopwatch" aria-label="2, Stopwatch">2</a>
       <a class="pin" style="--x:61.85%;--y:15.42%" href="#e-settings" aria-label="3, Settings">3</a>
       <a class="pin" style="--x:91.06%;--y:28.29%" href="#e-hero" aria-label="4, The big card">4</a>
-      <a class="pin" style="--x:91.2%;--y:22.04%" href="#e-hero-reset" aria-label="5, Reset">5</a>
       <a class="pin" style="--x:93%;--y:43.46%" href="#e-tiles" aria-label="6, The grid of tiles">6</a>
       <a class="pin" style="--x:13.94%;--y:94.08%" href="#e-map" aria-label="7, Map">7</a>
       <a class="pin" style="--x:32.96%;--y:94.08%" href="#e-share" aria-label="8, Share">8</a>
@@ -47,7 +46,7 @@
   <li>Look through the grid <a class="ref" href="#e-tiles">6</a> and tap the tile you want to read large: it takes the place of the big card.</li>
   <li>Use <a class="ref" href="#e-lights">1</a>, <a class="ref" href="#e-stopwatch">2</a> and <a class="ref" href="#e-settings">3</a> above the big card to open <b>Lights</b>, <b>Stopwatch</b> or <b>Settings</b>; Back returns here.</li>
   <li>The <b>Map</b> button <a class="ref" href="#e-map">7</a> shows you in a maps app, the <b>Share</b> button <a class="ref" href="#e-share">8</a> passes the position on as text; both leave the app.</li>
-  <li>At the start of a new leg press the <b>Reset Trip</b> button <a class="ref" href="#e-reset-trip">9</a>, or the reset button <a class="ref" href="#e-hero-reset">5</a> on the big card, so the trip counts from zero.</li>
+  <li>At the start of a new leg press the <b>Reset Trip</b> button <a class="ref" href="#e-reset-trip">9</a> so the trip counts from zero, or use the reset button <a class="ref" href="#e-hero-reset">5</a> on the big card when <b>Steps</b> is shown to reset only the step count.</li>
   <li>Press the <b>SOS signal</b> button <a class="ref" href="#e-sos">10</a> when you need to be noticed; press <a class="ref" href="#e-help">11</a> to read this page again.</li>
 </ol>
 <h2>The elements</h2>
@@ -97,12 +96,12 @@
     </div>
   </details>
   <details class="el" id="e-hero-reset">
-    <summary><span class="mk">5</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(12 12) translate(-10.55 -12)"><path d="M14,12c0,-1.1 -0.9,-2 -2,-2s-2,0.9 -2,2 0.9,2 2,2 2,-0.9 2,-2zM12,3c-4.97,0 -9,4.03 -9,9L0,12l4,4 4,-4L5,12c0,-3.87 3.13,-7 7,-7s7,3.13 7,7 -3.13,7 -7,7c-1.51,0 -2.91,-0.49 -4.06,-1.3l-1.42,1.44C8.04,20.3 9.94,21 12,21c4.97,0 9,-4.03 9,-9s-4.03,-9 -9,-9z" fill="currentColor"/></g></svg><span class="name">Reset</span><span class="one">Starts the trip, or the step count, over.</span></span></summary>
+    <summary><span class="mk">5</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(12 12) translate(-10.55 -12)"><path d="M14,12c0,-1.1 -0.9,-2 -2,-2s-2,0.9 -2,2 0.9,2 2,2 2,-0.9 2,-2zM12,3c-4.97,0 -9,4.03 -9,9L0,12l4,4 4,-4L5,12c0,-3.87 3.13,-7 7,-7s7,3.13 7,7 -3.13,7 -7,7c-1.51,0 -2.91,-0.49 -4.06,-1.3l-1.42,1.44C8.04,20.3 9.94,21 12,21c4.97,0 9,-4.03 9,-9s-4.03,-9 -9,-9z" fill="currentColor"/></g></svg><span class="name">Reset</span> <span class="pill">Shown only when needed</span><span class="one">Starts the step count over.</span></span></summary>
     <div class="full">
-      <p>Appears only when the big card shows a tile of the trip: <b>Speed</b>, <b>Trip Distance</b>, <b>Time on trip</b>, <b>Moving time</b>, <b>Ascent</b>, <b>Average speed</b> or <b>Steps</b>. On <b>Steps</b> it resets only the step count; on the others it resets the whole trip: distance, time on trip and moving time, ascent and descent, average and maximum speed.</p>
+      <p>Appears only when the big card shows <b>Steps</b> and resets only the step count; the trip figures are untouched.</p>
       <dl class="facts">
-        <dt>Why</dt><dd>Use it at the start of a new leg, so the figures describe only that leg.</dd>
-        <dt>Next</dt><dd>The trip figures go back to zero and count again from the next reading; the step count starts from zero when the phone next reports a step.</dd>
+        <dt>Why</dt><dd>Use it at the start of a new leg when you want the step count to describe only that leg.</dd>
+        <dt>Next</dt><dd>The step count starts from zero when the phone next reports a step.</dd>
         <dt>Undo</dt><dd>No. It asks for no confirmation and the reset cannot be undone.</dd>
       </dl>
     </div>
@@ -144,13 +143,13 @@
   <details class="el" id="e-reset-trip">
     <summary><span class="mk">9</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(12 12) translate(-10.55 -12)"><path d="M14,12c0,-1.1 -0.9,-2 -2,-2s-2,0.9 -2,2 0.9,2 2,2 2,-0.9 2,-2zM12,3c-4.97,0 -9,4.03 -9,9L0,12l4,4 4,-4L5,12c0,-3.87 3.13,-7 7,-7s7,3.13 7,7 -3.13,7 -7,7c-1.51,0 -2.91,-0.49 -4.06,-1.3l-1.42,1.44C8.04,20.3 9.94,21 12,21c4.97,0 9,-4.03 9,-9s-4.03,-9 -9,-9z" fill="currentColor"/></g></svg><span class="name">Reset Trip</span><span class="one">Starts the trip over from zero.</span></span></summary>
     <div class="full">
-      <p>Resets the whole trip, not only its distance - time on trip and moving time, ascent and descent, average and maximum speed - whatever the big card shows. The one exception is <b>Steps</b>: when the big card shows it, this button resets only the step count.</p>
+      <p>Resets the whole trip, not only its distance - time on trip and moving time, ascent and descent, average and maximum speed - whatever the big card shows, including <b>Steps</b>.</p>
       <dl class="facts">
         <dt>Why</dt><dd>Press it when you set off on a new leg, so the figures count only that leg.</dd>
-        <dt>Next</dt><dd>The trip figures go back to zero and count again from the next reading; the step count starts from zero when the phone next reports a step.</dd>
+        <dt>Next</dt><dd>The trip figures go back to zero and count again from the next reading.</dd>
         <dt>Undo</dt><dd>No. It asks for no confirmation and the reset cannot be undone.</dd>
       </dl>
-      <div class="note"><span class="tag">Tip</span><p>The trip is kept between visits and after the app restarts, and it grows only while the dashboard is open. This button and the reset on the big card are the ways to start it over.</p></div>
+      <div class="note"><span class="tag">Tip</span><p>The trip is kept between visits and after the app restarts, and it grows only while the dashboard is open. This button is the way to start it over.</p></div>
     </div>
   </details>
   <details class="el" id="e-sos">
@@ -210,7 +209,7 @@
   <li><a href="index.html"><b>Help index</b><small>Back returns to the screen you came from.</small></a></li>
 </ul>
 <footer class="help-foot">
-  <span>Captured against Tourist 2.61.2082.110-DEBUG, 2026-12-08.</span>
+  <span>Captured against Tourist 2.61.2101.759-DEBUG, 2026-12-10.</span>
   <a href="index.html">Help index</a>
 </footer>
 </main>

@@ -7,7 +7,10 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
+import com.sza.tourist.core.util.rethrowIfCancellation
 import com.sza.tourist.data.transfer.FileExistsException
+import com.sza.tourist.data.transfer.SyncedFileOutputStream
+import com.sza.tourist.data.transfer.openSyncedOutputStream
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -15,7 +18,6 @@ import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.File
 import java.io.FileNotFoundException
-import java.io.FileOutputStream
 import java.io.IOException
 import java.io.OutputStream
 import javax.inject.Inject
@@ -31,7 +33,7 @@ import javax.inject.Inject
  *
  * Atomicity for public collections is provided by the pending flag; external
  * observers do not see the file until the sink is committed. For non-public
- * paths atomicity is the caller's concern.
+ * paths atomicity is the caller's concern (see [com.sza.tourist.data.transfer.AtomicFileOperationStrategy]).
  */
 class MediaStoreLocalDestinationWriter @Inject constructor(
     @ApplicationContext private val context: Context
@@ -143,7 +145,7 @@ class MediaStoreLocalDestinationWriter @Inject constructor(
 
         // Step 4 - open output stream.
         val outputStream = try {
-            context.contentResolver.openOutputStream(insertedUri)
+            context.contentResolver.openSyncedOutputStream(insertedUri, "w")
         } catch (e: Exception) {
             Timber.e(e, "MediaStoreLocalDestinationWriter: openOutputStream failed uri=$insertedUri")
             context.contentResolver.delete(insertedUri, null, null)
@@ -255,7 +257,7 @@ class MediaStoreLocalDestinationWriter @Inject constructor(
                     FileExistsException(destination.displayName, destination.absolutePath, isMove = false)
                 )
             }
-            FileOutputStream(file)
+            SyncedFileOutputStream(file)
         } catch (e: FileNotFoundException) {
             // EACCES from scoped storage typically surfaces as FileNotFoundException.
             Timber.e(e, "MediaStoreLocalDestinationWriter: cannot open ${destination.absolutePath} (EACCES likely)")
@@ -294,7 +296,7 @@ class MediaStoreLocalDestinationWriter @Inject constructor(
                     put(MediaStore.MediaColumns.IS_PENDING, 0)
                 }
                 context.contentResolver.update(itemUri, values, null, null)
-            }
+            }.onFailure { it.rethrowIfCancellation() }
             val updated = publish.getOrDefault(0)
             if (updated > 0) {
                 Timber.d("MediaStoreSink.commit: published $itemUri")

@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,6 +28,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityCompat
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -38,18 +40,27 @@ import androidx.wear.compose.foundation.lazy.items
 import androidx.wear.compose.material.Chip
 import androidx.wear.compose.material.ChipDefaults
 import androidx.wear.compose.material.Icon
+import androidx.wear.compose.material.LocalTextStyle
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.PositionIndicator
 import androidx.wear.compose.material.Text
 import com.sza.tourist.wear.R
 import com.sza.tourist.wear.domain.permission.WearPermissionGroup
+import com.sza.tourist.wear.ui.common.WearCaptionText
+import com.sza.tourist.wear.ui.common.WearFitText
 import com.sza.tourist.wear.ui.common.WearListColumn
 import com.sza.tourist.wear.ui.common.WearScreenScaffold
 import com.sza.tourist.wear.ui.common.findActivity
 import com.sza.tourist.wear.ui.common.rememberWearListState
+import com.sza.tourist.wear.ui.common.wearIsCompactScreen
 import timber.log.Timber
 
 private val ROW_ICON_SIZE = 24.dp
+private const val CHIP_LABEL_MAX_LINES = 2
+private val COMPACT_CHIP_PADDING = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
+private val STANDARD_CHIP_PADDING = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+private val REASON_HORIZONTAL_PADDING = 4.dp
+private val REASON_VERTICAL_PADDING = 4.dp
 
 /**
  * S3226: the way into the permissions of an install that is already past its first run.
@@ -96,7 +107,7 @@ fun PermissionsSettingsScreen(
             centered = true
         ) {
             item {
-                Text(
+                WearFitText(
                     text = stringResource(R.string.wear_settings_permissions_title),
                     style = MaterialTheme.typography.title2,
                     modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
@@ -110,16 +121,21 @@ fun PermissionsSettingsScreen(
                 )
             }
             item {
+                val chipPadding = if (wearIsCompactScreen()) COMPACT_CHIP_PADDING else STANDARD_CHIP_PADDING
                 Chip(
                     onClick = { context.openAppInfo() },
                     label = {
-                        Text(
-                            text = stringResource(R.string.wear_permissions_open_system_settings),
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth()
-                        )
+                        CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.caption1) {
+                            WearCaptionText(
+                                text = stringResource(R.string.wear_permissions_open_system_settings),
+                                maxLines = CHIP_LABEL_MAX_LINES,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
                     },
                     colors = ChipDefaults.secondaryChipColors(),
+                    contentPadding = chipPadding,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -130,6 +146,7 @@ fun PermissionsSettingsScreen(
 @Composable
 private fun PermissionRow(row: WearPermissionRow, onGrant: () -> Unit) {
     val look = row.group.look()
+    val chipPadding = if (wearIsCompactScreen()) COMPACT_CHIP_PADDING else STANDARD_CHIP_PADDING
     // A Column, not two siblings: one list item is a single slot, and the explanation would otherwise
     // be drawn over the chip instead of under it.
     Column(
@@ -149,17 +166,27 @@ private fun PermissionRow(row: WearPermissionRow, onGrant: () -> Unit) {
                 )
             },
             label = {
-                Text(text = stringResource(look.title), modifier = Modifier.fillMaxWidth())
+                CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.caption1) {
+                    WearCaptionText(
+                        text = stringResource(look.title),
+                        maxLines = CHIP_LABEL_MAX_LINES,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             },
             secondaryLabel = {
                 Text(
                     text = stringResource(
                         if (row.granted) R.string.wear_permissions_granted else R.string.wear_permissions_grant
                     ),
+                    style = MaterialTheme.typography.caption2,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.fillMaxWidth()
                 )
             },
             colors = ChipDefaults.secondaryChipColors(),
+            contentPadding = chipPadding,
             modifier = Modifier.fillMaxWidth()
         )
         Text(
@@ -167,7 +194,9 @@ private fun PermissionRow(row: WearPermissionRow, onGrant: () -> Unit) {
             style = MaterialTheme.typography.caption3,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colors.onSurfaceVariant,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = REASON_HORIZONTAL_PADDING, vertical = REASON_VERTICAL_PADDING)
         )
     }
 }

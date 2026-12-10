@@ -43,7 +43,7 @@
     <string name="tourist_tile_weather">الطقس</string>
     <string name="tourist_tile_dew_point">نقطة الندى</string>
     <string name="tourist_action_reset_tile">إعادة ضبط</string>
-    <string name="tourist_detail_speed">الحد الأقصى: %1$.1f %2$s • الرحلة: %3$.2f %4$s</string>
+    <string name="tourist_detail_speed">الحد الأقصى: %1$.1f %2$s • الرحلة: %3$s %4$s</string>
     <string name="tourist_detail_altitude">ارتفاع MSL / GPS</string>
     <string name="tourist_detail_coordinates">WGS84 • Lat, Lon</string>
     <string name="tourist_detail_steps">عدّاد خطوات الجلسة</string>
@@ -146,7 +146,7 @@
     <string name="tourist_status_open_watch_tourist">افتح «سائح» على ساعتك</string>
     <string name="tourist_detail_from_watch">من ساعتك</string>
     <string name="tourist_tile_counter">العدّاد</string>
-    <string name="tourist_detail_counter">اضغط للعدّ</string>
+    <string name="tourist_detail_counter">اضغط لفتح العدّاد</string>
     <string name="tourist_counter_step_plus">+%1$d</string>
     <string name="tourist_counter_step_minus">-%1$d</string>
     <string name="tourist_counter_plus_one_description">إضافة واحد</string>
@@ -157,6 +157,8 @@
     <string name="tourist_counter_start_label">الرقم الابتدائي: %1$s</string>
     <string name="tourist_counter_session_label">العدّ منذ %1$s</string>
     <string name="tourist_counter_start_invalid">أدخل عددًا صحيحًا من 0</string>
+    <string name="tourist_counter_start_message_idle">يحدد العدّ الحالي والرقم الذي يعود إليه عند إعادة الضبط.</string>
+    <string name="tourist_counter_start_message_active">يبدأ العدّاد من الرقم الجديد. يُحفظ العدّ الحالي (%1$s) في السجل.</string>
     <string name="tourist_counter_reset_title">إعادة تعيين العدّاد؟</string>
     <string name="tourist_counter_reset_message">يعود العدّاد إلى %1$s. يُحفظ العدّ الحالي في السجل.</string>
     <string name="tourist_counter_history">السجل</string>
@@ -182,7 +184,8 @@
     <string name="front_flashlight_brightness_level">السطوع %1$d من %2$d</string>
     <string name="physical_flashlight_unavailable">مصباح يدوي الكاميرا غير متوفر. حاول ثانية.</string>
     <string name="water_flashlight_title">مصباح الماء</string>
-    <string name="water_flashlight_locked_hint">مقفل. للخروج، اضغط مطولاً على زر الصوت لمدة ثانيتين أو اضغطه 3 مرات بسرعة</string>
+    <string name="water_flashlight_locked_hint">مقفل. للخروج، اضغط مطولاً على زر الصوت لمدة 1.5 ثانية أو اضغطه 3 مرات بسرعة</string>
+    <string name="front_flashlight_exit_hint">انقر في أي مكان للإغلاق</string>
     <string name="widget_front_flashlight_label">المصباح الأمامي</string>
     <string name="widget_front_flashlight_description">يحوّل الشاشة إلى مصباح بنقرة واحدة</string>
     <string name="widget_water_flashlight_label">مصباح الماء</string>
@@ -465,8 +468,6 @@
     <string name="battery_runtime_status_full">مكتملة</string>
     <string name="battery_runtime_remaining_label">المتبقي</string>
     <string name="battery_runtime_time_to_full_label">حتى الامتلاء</string>
-    <string name="battery_runtime_duration_hm">%1$d س %2$d د</string>
-    <string name="battery_runtime_duration_m">%1$d د</string>
     <string name="battery_runtime_duration_lt_min">&lt; 1 د</string>
     <string name="battery_runtime_estimating">جاري التقدير..</string>
     <string name="battery_runtime_drain_rate_label">معدل الاستهلاك</string>
@@ -477,7 +478,7 @@
     <string name="battery_runtime_capacity_mah">%1$d / %2$d مللي أمبير س</string>
     <string name="battery_runtime_capacity_est_mah">~%1$d مللي أمبير س</string>
     <string name="battery_runtime_health_label">الحرارة / الجهد</string>
-    <string name="battery_runtime_health_value">%1$s C / %2$s V</string>
+    <string name="battery_runtime_health_value">%1$s °C / %2$s V</string>
     <string name="battery_runtime_updated_label">التحديث</string>
     <string name="battery_runtime_updated_just_now">الآن</string>
     <string name="battery_runtime_updated_minutes_ago">منذ %1$d د</string>
@@ -487,4 +488,7 @@
     <string name="battery_runtime_refresh">تحديث</string>
     <string name="battery_runtime_close">إغلاق</string>
     <string name="wear_face_slot_behavior_battery">يعرض شحن الساعة والهاتف - النقر يفتح شاشة البطارية على الساعة</string>
+    <string name="sysinfo_battery_duration">%1$d س %2$d د</string>
+    <string name="welcome_skip">تخطّي</string>
+    <string name="wear_listener_guard_channel_name">اتصال الساعة</string>
 </resources>

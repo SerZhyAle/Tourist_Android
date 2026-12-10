@@ -19,7 +19,7 @@
           "one": "A separate area for each person you time.",
           "what": "Each participant has an area with a large time (minutes, seconds and hundredths, with hours after the first hour) and a list of laps, newest on top. The first button reads {ui:stopwatch_action_start} while the participant is stopped and {ui:stopwatch_action_lap} while it counts; the second reads {ui:stopwatch_action_stop} while it counts and {ui:stopwatch_action_reset} when stopped.",
           "why": "Every participant counts on their own, so starting, lapping or stopping one never touches another.",
-          "next": "{ui:stopwatch_action_lap} adds a line with the time shown at that moment and the count goes on; {ui:stopwatch_action_start} after a stop carries on from the stopped time.",
+          "next": "{ui:stopwatch_action_lap} adds a line with the total time and the split since the previous lap and the count goes on; {ui:stopwatch_action_start} after a stop carries on from the stopped time.",
           "undo": "After {ui:stopwatch_action_stop} you can press {ui:stopwatch_action_start} again, but {ui:stopwatch_action_reset} clears that participant's time and laps for good, with no confirmation.",
           "shortcut": "On a connected keyboard: [[1]]-[[4]] select a participant, [[Space]] or [[Enter]] starts or laps, [[S]] stops, [[R]] clears the time (also while it counts). With one participant the keys act on it at once; with several, select the one you need first.",
           "tip": "Tapping the large time works like the first button. With {ui:stopwatch_settings_volume_keys} turned on in the settings, volume up starts or laps and volume down stops - for the first participant, or for the one you selected with a keyboard."
@@ -61,7 +61,7 @@
         },
         "e-volume": {
           "one": "Sets the volume the music plays at.",
-          "what": "The slider above the buttons sets the phone's media volume, which is the level the music plays at. It is shown whether or not music is turned on.",
+          "what": "The slider above the buttons sets the phone's media volume, which is the level the music plays at. It is shown only when music is turned on and a track is chosen.",
           "why": "While {ui:stopwatch_settings_volume_keys} is on, the volume keys run the stopwatch instead of changing the sound, so this slider is the way to change the volume.",
           "next": "The new level applies at once.",
           "undo": "Yes, move the slider back."
@@ -108,7 +108,7 @@
           "one": "Отдельная область для каждого, чьё время вы засекаете.",
           "what": "У каждого участника своя область с крупным временем (минуты, секунды и сотые доли, после первого часа - ещё и часы) и списком кругов, новые сверху. Первая кнопка называется {ui:stopwatch_action_start}, пока участник остановлен, и {ui:stopwatch_action_lap}, пока идёт отсчёт; вторая - {ui:stopwatch_action_stop} во время отсчёта и {ui:stopwatch_action_reset} после остановки.",
           "why": "Каждый участник считает сам по себе: запуск, круг или остановка одного не затрагивает остальных.",
-          "next": "{ui:stopwatch_action_lap} добавляет строку со временем на этот момент, а отсчёт идёт дальше; {ui:stopwatch_action_start} после остановки продолжает с остановленного времени.",
+          "next": "{ui:stopwatch_action_lap} добавляет строку с общим временем и отрезком от предыдущего круга, а отсчёт идёт дальше; {ui:stopwatch_action_start} после остановки продолжает с остановленного времени.",
           "undo": "После {ui:stopwatch_action_stop} можно снова нажать {ui:stopwatch_action_start}, но {ui:stopwatch_action_reset} навсегда стирает время и круги участника, без подтверждения.",
           "shortcut": "На подключённой клавиатуре: [[1]]-[[4]] выбирают участника, [[Space]] или [[Enter]] запускают или отмечают круг, [[S]] останавливает, [[R]] стирает время (и во время отсчёта). Если участник один, клавиши действуют на него сразу; если их несколько, сначала выберите нужного.",
           "tip": "Касание крупного времени работает как первая кнопка. Если в настройках включён пункт {ui:stopwatch_settings_volume_keys}, клавиша громкости вверх запускает или отмечает круг, а вниз останавливает: у первого участника или у того, которого вы выбрали с клавиатуры."
@@ -150,7 +150,7 @@
         },
         "e-volume": {
           "one": "Задаёт громкость, с которой играет музыка.",
-          "what": "Ползунок над кнопками меняет громкость мультимедиа на телефоне - именно с ней играет музыка. Он показан независимо от того, включена ли музыка.",
+          "what": "Ползунок над кнопками меняет громкость мультимедиа на телефоне - именно с ней играет музыка. Он показан, только когда музыка включена и выбрана дорожка.",
           "why": "Пока включён пункт {ui:stopwatch_settings_volume_keys}, кнопки громкости управляют секундомером, а не звуком, и громкость меняют этим ползунком.",
           "next": "Новая громкость действует сразу.",
           "undo": "Да, верните ползунок назад."
@@ -197,7 +197,7 @@
           "one": "Окрема ділянка для кожного, чий час ви вимірюєте.",
           "what": "У кожного учасника своя ділянка з великим часом (хвилини, секунди й соті частки секунди, після першої години - ще й години) та списком кіл, нові зверху. Перша кнопка зветься {ui:stopwatch_action_start}, поки учасник зупинений, і {ui:stopwatch_action_lap}, поки триває відлік; друга - {ui:stopwatch_action_stop} під час відліку та {ui:stopwatch_action_reset} після зупинки.",
           "why": "Кожен учасник рахує сам по собі: запуск, коло чи зупинка одного не зачіпає решти.",
-          "next": "{ui:stopwatch_action_lap} додає рядок із часом на цей момент, а відлік іде далі; {ui:stopwatch_action_start} після зупинки продовжує із зупиненого часу.",
+          "next": "{ui:stopwatch_action_lap} додає рядок із загальним часом і відрізком від попереднього кола, а відлік іде далі; {ui:stopwatch_action_start} після зупинки продовжує із зупиненого часу.",
           "undo": "Після {ui:stopwatch_action_stop} можна знову натиснути {ui:stopwatch_action_start}, але {ui:stopwatch_action_reset} назавжди стирає час і кола учасника, без підтвердження.",
           "shortcut": "На підключеній клавіатурі: [[1]]-[[4]] вибирають учасника, [[Space]] або [[Enter]] запускають чи позначають коло, [[S]] зупиняє, [[R]] стирає час (і під час відліку). Якщо учасник один, клавіші діють на нього одразу; якщо їх кілька, спершу виберіть потрібного.",
           "tip": "Дотик до великого часу працює як перша кнопка. Якщо в налаштуваннях увімкнено пункт {ui:stopwatch_settings_volume_keys}, клавіша гучності вгору запускає чи позначає коло, а вниз зупиняє: у першого учасника або в того, якого ви вибрали з клавіатури."
@@ -239,7 +239,7 @@
         },
         "e-volume": {
           "one": "Задає гучність, з якою грає музика.",
-          "what": "Повзунок над кнопками змінює гучність мультимедіа на телефоні - саме з нею грає музика. Його показано незалежно від того, чи ввімкнено музику.",
+          "what": "Повзунок над кнопками змінює гучність мультимедіа на телефоні - саме з нею грає музика. Його показано, лише коли ввімкнено музику й вибрано доріжку.",
           "why": "Поки ввімкнено пункт {ui:stopwatch_settings_volume_keys}, кнопки гучності керують секундоміром, а не звуком, і гучність змінюють цим повзунком.",
           "next": "Нова гучність діє одразу.",
           "undo": "Так, поверніть повзунок назад."
@@ -286,7 +286,7 @@
           "one": "مساحة مستقلة لكل شخص تقيس وقته.",
           "what": "لكل مشارك مساحة فيها وقت كبير (دقائق وثوانٍ وأجزاء من المئة، مع ساعات بعد الساعة الأولى) وقائمة لفات، الأحدث في الأعلى. يقرأ الزر الأول {ui:stopwatch_action_start} أثناء التوقف و{ui:stopwatch_action_lap} أثناء العد؛ ويقرأ الثاني {ui:stopwatch_action_stop} أثناء العد و{ui:stopwatch_action_reset} عند التوقف.",
           "why": "يعدّ كل مشارك بمفرده، فلا يؤثر بدء واحد أو تسجيل لفته أو إيقافه على الآخرين.",
-          "next": "{ui:stopwatch_action_lap} يضيف سطراً بالوقت الظاهر في تلك اللحظة ويستمر العد؛ و{ui:stopwatch_action_start} بعد التوقف يتابع من الوقت المتوقف.",
+          "next": "{ui:stopwatch_action_lap} يضيف سطراً بالوقت الإجمالي وفارق اللفة عن اللفة السابقة ويستمر العد؛ و{ui:stopwatch_action_start} بعد التوقف يتابع من الوقت المتوقف.",
           "undo": "بعد {ui:stopwatch_action_stop} يمكنك الضغط على {ui:stopwatch_action_start} مجدداً، لكن {ui:stopwatch_action_reset} يمسح وقت المشارك ولفاته نهائياً دون تأكيد.",
           "shortcut": "على لوحة مفاتيح متصلة: [[1]]-[[4]] تختار مشاركاً، [[Space]] أو [[Enter]] تبدأ أو تسجل لفة، [[S]] توقف، [[R]] تمسح الوقت (حتى أثناء العد). مع مشارك واحد تعمل المفاتيح عليه فوراً؛ ومع عدة مشاركين اختر المطلوب أولاً.",
           "tip": "لمس الوقت الكبير يعمل مثل الزر الأول. وعند تفعيل {ui:stopwatch_settings_volume_keys} في الإعدادات، رفع الصوت يبدأ أو يسجل لفة وخفضه يوقف - للمشارك الأول أو لمن اخترته بلوحة المفاتيح."
@@ -328,7 +328,7 @@
         },
         "e-volume": {
           "one": "يضبط مستوى الصوت الذي تُعزف به الموسيقى.",
-          "what": "يحدد شريط التمرير فوق الأزرار مستوى صوت الوسائط في الهاتف، وهو المستوى الذي تُشغّل به الموسيقى. ويظهر سواء كانت الموسيقى مفعلة أم لا.",
+          "what": "يحدد شريط التمرير فوق الأزرار مستوى صوت الوسائط في الهاتف، وهو المستوى الذي تُشغّل به الموسيقى. ولا يظهر إلا عند تفعيل الموسيقى واختيار مقطوعة.",
           "why": "أثناء تفعيل {ui:stopwatch_settings_volume_keys} تدير مفاتيح الصوت ساعة الإيقاف بدلاً من تغيير الصوت، لذا فهذا الشريط هو وسيلة تغيير مستوى الصوت.",
           "next": "يسري المستوى الجديد فوراً.",
           "undo": "نعم، أعد شريط التمرير إلى الخلف."
@@ -375,7 +375,7 @@
           "one": "আপনি যাদের সময় মাপছেন প্রত্যেকের জন্য আলাদা জায়গা।",
           "what": "প্রতিটি অংশগ্রহণকারীর জন্য বড় সময় (মিনিট, সেকেন্ড ও শতভাগ, প্রথম ঘণ্টার পর ঘণ্টাসহ) এবং ল্যাপের তালিকা থাকে, নতুনগুলো উপরে। থেমে থাকলে প্রথম বোতামে {ui:stopwatch_action_start} এবং গণনাকালে {ui:stopwatch_action_lap} লেখা থাকে; দ্বিতীয়টিতে গণনাকালে {ui:stopwatch_action_stop} এবং থেমে থাকলে {ui:stopwatch_action_reset} লেখা থাকে।",
           "why": "প্রতিটি অংশগ্রহণকারী স্বাধীনভাবে গণনা করে, তাই একজনের শুরু, ল্যাপ বা থামানো অন্যজনকে প্রভাবিত করে না।",
-          "next": "{ui:stopwatch_action_lap} সেই মুহূর্তের সময়সহ একটি সারি যোগ করে এবং গণনা চলতে থাকে; থামার পর {ui:stopwatch_action_start} থেমে থাকা সময় থেকে এগিয়ে যায়।",
+          "next": "{ui:stopwatch_action_lap} মোট সময় ও আগের ল্যাপ থেকে সময়ের ব্যবধানসহ একটি সারি যোগ করে এবং গণনা চলতে থাকে; থামার পর {ui:stopwatch_action_start} থেমে থাকা সময় থেকে এগিয়ে যায়।",
           "undo": "{ui:stopwatch_action_stop}-এর পর আবার {ui:stopwatch_action_start} চাপতে পারেন, তবে {ui:stopwatch_action_reset} কোনো নিশ্চিতকরণ ছাড়াই সেই অংশগ্রহণকারীর সময় ও ল্যাপ স্থায়ীভাবে মুছে ফেলে।",
           "shortcut": "সংযুক্ত কিবোর্ডে: [[1]]-[[4]] অংশগ্রহণকারী বাছাই করে, [[Space]] বা [[Enter]] শুরু বা ল্যাপ করে, [[S]] থামায়, [[R]] সময় মুছে ফেলে (গণনা চলাকালেও)। একজন থাকলে বোতামগুলো সরাসরি কাজ করে; একাধিক থাকলে আগে প্রয়োজনীয়জনকে নির্বাচন করুন।",
           "tip": "বড় সময়ে ট্যাপ করা প্রথম বোতামের মতো কাজ করে। সেটিংসে {ui:stopwatch_settings_volume_keys} চালু থাকলে ভলিউম আপ শুরু বা ল্যাপ করে এবং ভলিউম ডাউন থামায় - প্রথম অংশগ্রহণকারীর জন্য বা কিবোর্ড দিয়ে নির্বাচিতজনের জন্য।"
@@ -417,7 +417,7 @@
         },
         "e-volume": {
           "one": "মিউজিক যে ভলিউমে বাজবে তা ঠিক করে।",
-          "what": "বোতামগুলোর উপরের স্লাইডারটি ফোনের মিডিয়া ভলিউম নির্ধারণ করে, যে স্তরে মিউজিক বাজে। মিউজিক চালু থাকুক বা না থাকুক এটি দেখা যায়।",
+          "what": "বোতামগুলোর উপরের স্লাইডারটি ফোনের মিডিয়া ভলিউম নির্ধারণ করে, যে স্তরে মিউজিক বাজে। কেবল মিউজিক চালু থাকলে এবং একটি ট্র্যাক বাছাই করা থাকলে এটি দেখা যায়।",
           "why": "{ui:stopwatch_settings_volume_keys} চালু থাকাকালে ভলিউম বোতামগুলো শব্দ বদলানোর বদলে স্টপওয়াচ চালায়, তাই ভলিউম বদলানোর উপায় হলো এই স্লাইডার।",
           "next": "নতুন স্তর সাথে সাথে কার্যকর হয়।",
           "undo": "হ্যাঁ, স্লাইডারটি আবার পেছনে সরান।"
@@ -464,7 +464,7 @@
           "one": "Ein eigener Bereich für jede Person, deren Zeit Sie stoppen.",
           "what": "Jeder Teilnehmer hat einen Bereich mit großer Zeit (Minuten, Sekunden und Hundertstel, nach der ersten Stunde mit Stunden) und einer Rundenliste, neueste oben. Die erste Schaltfläche lautet im Stand {ui:stopwatch_action_start} und beim Laufen {ui:stopwatch_action_lap}; die zweite lautet beim Laufen {ui:stopwatch_action_stop} und im Stand {ui:stopwatch_action_reset}.",
           "why": "Jeder Teilnehmer zählt eigenständig; Start, Runde oder Stopp eines Teilnehmers berührt die anderen nicht.",
-          "next": "{ui:stopwatch_action_lap} fügt eine Zeile mit der aktuellen Zeit hinzu und zählt weiter; {ui:stopwatch_action_start} nach einem Stopp läuft ab der gestoppten Zeit weiter.",
+          "next": "{ui:stopwatch_action_lap} fügt eine Zeile mit Gesamtzeit und Abstand zur vorherigen Runde hinzu und zählt weiter; {ui:stopwatch_action_start} nach einem Stopp läuft ab der gestoppten Zeit weiter.",
           "undo": "Nach {ui:stopwatch_action_stop} können Sie wieder {ui:stopwatch_action_start} drücken, aber {ui:stopwatch_action_reset} löscht Zeit und Runden dieses Teilnehmers endgültig ohne Rückfrage.",
           "shortcut": "Auf einer angeschlossenen Tastatur: [[1]]-[[4]] wählen einen Teilnehmer, [[Space]] oder [[Enter]] startet oder nimmt eine Runde, [[S]] stoppt, [[R]] löscht die Zeit (auch im Lauf). Bei einem Teilnehmer wirken die Tasten sofort; bei mehreren wählen Sie zuerst den gewünschten.",
           "tip": "Tippen auf die große Zeit wirkt wie die erste Schaltfläche. Ist {ui:stopwatch_settings_volume_keys} in den Einstellungen aktiv, startet oder rundet Lauter und stoppt Leiser - für den ersten oder den per Tastatur gewählten Teilnehmer."
@@ -506,7 +506,7 @@
         },
         "e-volume": {
           "one": "Regelt die Lautstärke der Musik.",
-          "what": "Der Regler über den Schaltflächen stellt die Medienlautstärke des Telefons ein, mit der die Musik spielt. Er erscheint unabhängig davon, ob Musik eingeschaltet ist.",
+          "what": "Der Regler über den Schaltflächen stellt die Medienlautstärke des Telefons ein, mit der die Musik spielt. Er erscheint nur, wenn Musik eingeschaltet und ein Titel gewählt ist.",
           "why": "Solange {ui:stopwatch_settings_volume_keys} aktiv ist, bedienen die Lautstärketasten die Stoppuhr statt der Lautstärke; dieser Regler ist dann der Weg für die Lautstärke.",
           "next": "Die neue Lautstärke gilt sofort.",
           "undo": "Ja, schieben Sie den Regler zurück."
@@ -553,7 +553,7 @@
           "one": "Un área separada para cada persona cronometrada.",
           "what": "Cada participante tiene un área con tiempo grande (minutos, segundos y centésimas, con horas tras la primera hora) y una lista de vueltas, la más reciente arriba. El primer botón indica {ui:stopwatch_action_start} en pausa y {ui:stopwatch_action_lap} contando; el segundo indica {ui:stopwatch_action_stop} contando y {ui:stopwatch_action_reset} en pausa.",
           "why": "Cada participante cuenta por separado: iniciar, marcar vuelta o detener a uno nunca afecta a los demás.",
-          "next": "{ui:stopwatch_action_lap} añade una línea con el tiempo en ese instante y sigue contando; {ui:stopwatch_action_start} tras una pausa continúa desde el tiempo detenido.",
+          "next": "{ui:stopwatch_action_lap} añade una línea con el tiempo total y el parcial desde la vuelta anterior y sigue contando; {ui:stopwatch_action_start} tras una pausa continúa desde el tiempo detenido.",
           "undo": "Tras {ui:stopwatch_action_stop} puedes volver a pulsar {ui:stopwatch_action_start}, pero {ui:stopwatch_action_reset} borra definitivamente tiempo y vueltas de ese participante sin confirmación.",
           "shortcut": "En teclado conectado: [[1]]-[[4]] eligen participante, [[Space]] o [[Enter]] inicia o marca vuelta, [[S]] detiene, [[R]] borra el tiempo (también contando). Con un participante las teclas actúan de inmediato; con varios elige primero el que necesites.",
           "tip": "Tocar el tiempo grande equivale al primer botón. Con {ui:stopwatch_settings_volume_keys} activado en ajustes, subir volumen inicia o marca vuelta y bajar volumen detiene al primer participante o al elegido con teclado."
@@ -595,7 +595,7 @@
         },
         "e-volume": {
           "one": "Ajusta el volumen al que suena la música.",
-          "what": "El deslizador sobre los botones ajusta el volumen multimedia del teléfono, al que suena la música. Se muestra esté o no activada la música.",
+          "what": "El deslizador sobre los botones ajusta el volumen multimedia del teléfono, al que suena la música. Solo se muestra cuando la música está activada y se ha elegido una pista.",
           "why": "Mientras {ui:stopwatch_settings_volume_keys} está activo, los botones de volumen manejan el cronómetro en vez de cambiar el sonido, así que este deslizador ajusta el volumen.",
           "next": "El nuevo nivel se aplica al instante.",
           "undo": "Sí, vuelve a mover el deslizador."
@@ -642,7 +642,7 @@
           "one": "Une zone distincte pour chaque personne chronométrée.",
           "what": "Chaque participant dispose d'une zone avec un grand chrono (minutes, secondes et centièmes, plus les heures après la première heure) et une liste de tours, les plus récents en haut. Le premier bouton affiche {ui:stopwatch_action_start} à l'arrêt et {ui:stopwatch_action_lap} en marche ; le second affiche {ui:stopwatch_action_stop} en marche et {ui:stopwatch_action_reset} à l'arrêt.",
           "why": "Chaque participant compte indépendamment : démarrer, noter un tour ou arrêter l'un n'affecte jamais les autres.",
-          "next": "{ui:stopwatch_action_lap} ajoute une ligne avec le temps à cet instant et le chrono continue ; {ui:stopwatch_action_start} après arrêt repart du temps figé.",
+          "next": "{ui:stopwatch_action_lap} ajoute une ligne avec le temps total et l'écart depuis le tour précédent et le chrono continue ; {ui:stopwatch_action_start} après arrêt repart du temps figé.",
           "undo": "Après {ui:stopwatch_action_stop} vous pouvez réappuyer sur {ui:stopwatch_action_start}, mais {ui:stopwatch_action_reset} efface définitivement le temps et les tours de ce participant sans confirmation.",
           "shortcut": "Sur un clavier connecté : [[1]]-[[4]] sélectionne un participant, [[Space]] ou [[Enter]] démarre ou note un tour, [[S]] arrête, [[R]] efface le temps (même en marche). Avec un seul participant les touches agissent aussitôt ; avec plusieurs, sélectionnez d'abord celui voulu.",
           "tip": "Toucher le grand chrono agit comme le premier bouton. Avec {ui:stopwatch_settings_volume_keys} activé dans les paramètres, volume haut démarre ou note un tour et volume bas arrête pour le premier participant ou celui sélectionné au clavier."
@@ -684,7 +684,7 @@
         },
         "e-volume": {
           "one": "Règle le volume de la musique.",
-          "what": "Le curseur au-dessus des boutons règle le volume multimédia du téléphone, auquel joue la musique. Il reste visible que la musique soit activée ou non.",
+          "what": "Le curseur au-dessus des boutons règle le volume multimédia du téléphone, auquel joue la musique. Il n'apparaît que lorsque la musique est activée et qu'une piste est choisie.",
           "why": "Tant que {ui:stopwatch_settings_volume_keys} est actif, les touches de volume pilotent le chronomètre au lieu du son ; ce curseur sert donc à régler le volume.",
           "next": "Le nouveau niveau s'applique aussitôt.",
           "undo": "Oui, déplacez le curseur en sens inverse."
@@ -731,7 +731,7 @@
           "one": "आप जिस प्रत्येक व्यक्ति को मापते हैं उसके लिए अलग क्षेत्र।",
           "what": "हर प्रतिभागी के पास बड़े समय (मिनट, सेकंड और सौवें हिस्से, पहले घंटे के बाद घंटों सहित) और लैप सूची वाला क्षेत्र होता है, सबसे नया ऊपर। रुके होने पर पहला बटन {ui:stopwatch_action_start} और गिनते समय {ui:stopwatch_action_lap} दिखाता है; दूसरा गिनते समय {ui:stopwatch_action_stop} और रुके होने पर {ui:stopwatch_action_reset} दिखाता है।",
           "why": "प्रत्येक प्रतिभागी अलग से गिनता है, इसलिए एक को शुरू करने, लैप लगाने या रोकने का असर दूसरों पर नहीं पड़ता।",
-          "next": "{ui:stopwatch_action_lap} उस पल के समय की एक पंक्ति जोड़ता है और गिनती जारी रहती है; रुकने के बाद {ui:stopwatch_action_start} रुके हुए समय से आगे बढ़ाता है।",
+          "next": "{ui:stopwatch_action_lap} कुल समय और पिछली लैप से अंतर के साथ एक पंक्ति जोड़ता है और गिनती जारी रहती है; रुकने के बाद {ui:stopwatch_action_start} रुके हुए समय से आगे बढ़ाता है।",
           "undo": "{ui:stopwatch_action_stop} के बाद आप फिर {ui:stopwatch_action_start} दबा सकते हैं, लेकिन {ui:stopwatch_action_reset} बिना पुष्टि के उस प्रतिभागी का समय और लैप हमेशा के लिए मिटा देता है।",
           "shortcut": "जुड़े कीबोर्ड पर: [[1]]-[[4]] प्रतिभागी चुनते हैं, [[Space]] या [[Enter]] शुरू या लैप करता है, [[S]] रोकता है, [[R]] समय मिटाता है (गिनती के दौरान भी)। एक प्रतिभागी होने पर कुंजियां तुरंत उस पर काम करती हैं; कई होने पर पहले ज़रूरी को चुनें।",
           "tip": "बड़े समय पर टैप करना पहले बटन की तरह काम करता है। सेटिंग्स में {ui:stopwatch_settings_volume_keys} चालू होने पर वॉल्यूम अप शुरू या लैप करता है और वॉल्यूम डाउन रोकता है - पहले प्रतिभागी या कीबोर्ड से चुने गए प्रतिभागी के लिए।"
@@ -773,7 +773,7 @@
         },
         "e-volume": {
           "one": "संगीत बजने का वॉल्यूम सेट करता है।",
-          "what": "बटनों के ऊपर का स्लाइडर फ़ोन का मीडिया वॉल्यूम सेट करता है, जिस स्तर पर संगीत बजता है। यह संगीत चालू हो या न हो, हमेशा दिखता है।",
+          "what": "बटनों के ऊपर का स्लाइडर फ़ोन का मीडिया वॉल्यूम सेट करता है, जिस स्तर पर संगीत बजता है। यह तभी दिखता है जब संगीत चालू हो और कोई ट्रैक चुना गया हो।",
           "why": "{ui:stopwatch_settings_volume_keys} चालू रहते हुए वॉल्यूम कुंजियां आवाज़ बदलने की बजाय स्टॉपवॉच चलाती हैं, इसलिए वॉल्यूम बदलने का तरीका यह स्लाइडर है।",
           "next": "नया स्तर तुरंत लागू होता है।",
           "undo": "हां, स्लाइडर को वापस ले जाएं।"
@@ -820,7 +820,7 @@
           "one": "Un'area separata per ogni persona che cronometri.",
           "what": "Ogni partecipante ha un'area con tempo grande (minuti, secondi e centesimi, con le ore dopo la prima ora) e un elenco dei giri, i più recenti in cima. Il primo pulsante riporta {ui:stopwatch_action_start} da fermo e {ui:stopwatch_action_lap} durante il conteggio; il secondo riporta {ui:stopwatch_action_stop} durante il conteggio e {ui:stopwatch_action_reset} da fermo.",
           "why": "Ogni partecipante conta da solo: avviare, segnare un giro o fermarne uno non tocca mai gli altri.",
-          "next": "{ui:stopwatch_action_lap} aggiunge una riga con il tempo di quel momento e il conteggio prosegue; {ui:stopwatch_action_start} dopo uno stop riprende dal tempo fermato.",
+          "next": "{ui:stopwatch_action_lap} aggiunge una riga con il tempo totale e il parziale dal giro precedente e il conteggio prosegue; {ui:stopwatch_action_start} dopo uno stop riprende dal tempo fermato.",
           "undo": "Dopo {ui:stopwatch_action_stop} puoi premere di nuovo {ui:stopwatch_action_start}, ma {ui:stopwatch_action_reset} cancella per sempre tempo e giri di quel partecipante, senza conferma.",
           "shortcut": "Su tastiera collegata: [[1]]-[[4]] selezionano un partecipante, [[Space]] o [[Enter]] avvia o segna giro, [[S]] ferma, [[R]] azzera il tempo (anche mentre conta). Con un partecipante i tasti agiscono subito su di esso; con più partecipanti scegli prima quello voluto.",
           "tip": "Toccare il tempo grande funziona come il primo pulsante. Con {ui:stopwatch_settings_volume_keys} attivo nelle impostazioni, volume su avvia o segna giro e volume giù ferma - per il primo partecipante o quello scelto da tastiera."
@@ -862,7 +862,7 @@
         },
         "e-volume": {
           "one": "Imposta il volume di riproduzione della musica.",
-          "what": "Il cursore sopra i pulsanti imposta il volume multimediale del telefono a cui suona la musica. È visibile indipendentemente dal fatto che la musica sia attiva.",
+          "what": "Il cursore sopra i pulsanti imposta il volume multimediale del telefono a cui suona la musica. È visibile solo quando la musica è attiva e una traccia è scelta.",
           "why": "Finché {ui:stopwatch_settings_volume_keys} è attivo, i tasti volume comandano il cronometro anziché l'audio, quindi questo cursore serve per regolare il volume.",
           "next": "Il nuovo livello si applica subito.",
           "undo": "Sì, sposta indietro il cursore."
@@ -909,7 +909,7 @@
           "one": "Uma área separada para cada pessoa cronometrada.",
           "what": "Cada participante tem uma área com tempo grande (minutos, segundos e centésimos, com horas após a primeira hora) e uma lista de voltas, mais recentes no topo. O primeiro botão mostra {ui:stopwatch_action_start} parado e {ui:stopwatch_action_lap} contando; o segundo mostra {ui:stopwatch_action_stop} contando e {ui:stopwatch_action_reset} parado.",
           "why": "Cada participante conta por conta própria: iniciar, marcar volta ou parar um nunca afeta outro.",
-          "next": "{ui:stopwatch_action_lap} adiciona uma linha com o tempo daquele momento e a contagem segue; {ui:stopwatch_action_start} após parar continua do tempo parado.",
+          "next": "{ui:stopwatch_action_lap} adiciona uma linha com o tempo total e o parcial desde a volta anterior e a contagem segue; {ui:stopwatch_action_start} após parar continua do tempo parado.",
           "undo": "Após {ui:stopwatch_action_stop} você pode tocar em {ui:stopwatch_action_start} novamente, mas {ui:stopwatch_action_reset} apaga tempo e voltas desse participante em definitivo, sem confirmação.",
           "shortcut": "Em teclado conectado: [[1]]-[[4]] selecionam um participante, [[Space]] ou [[Enter]] inicia ou marca volta, [[S]] para, [[R]] zera o tempo (mesmo contando). Com um participante as teclas atuam nele na hora; com vários, escolha antes quem deseja.",
           "tip": "Tocar no tempo grande funciona como o primeiro botão. Com {ui:stopwatch_settings_volume_keys} ligado nas configurações, aumentar volume inicia ou marca volta e diminuir volume para - para o primeiro participante ou o escolhido no teclado."
@@ -951,7 +951,7 @@
         },
         "e-volume": {
           "one": "Define o volume em que a música toca.",
-          "what": "O controle deslizante acima dos botões ajusta o volume de mídia do telefone, que é o nível em que a música toca. Ele aparece esteja a música ligada ou não.",
+          "what": "O controle deslizante acima dos botões ajusta o volume de mídia do telefone, que é o nível em que a música toca. Ele aparece apenas quando a música está ligada e uma faixa foi escolhida.",
           "why": "Enquanto {ui:stopwatch_settings_volume_keys} estiver ligado, as teclas de volume operam o cronômetro em vez de mudar o som, então este controle ajusta o volume.",
           "next": "O novo nível se aplica na hora.",
           "undo": "Sim, mova o controle deslizante de volta."
@@ -998,7 +998,7 @@
           "one": "ہر اس شخص کے لیے الگ حصہ جس کا وقت آپ ناپتے ہیں۔",
           "what": "ہر شریک کا اپنا حصہ ہے جس میں بڑا وقت (منٹ، سیکنڈ اور سوویں حصے، پہلے گھنٹے کے بعد گھنٹوں سمیت) اور لیپس کی فہرست، سب سے نئے اوپر ہوتے ہیں۔ رکے ہونے پر پہلے بٹن پر {ui:stopwatch_action_start} اور چلتے وقت {ui:stopwatch_action_lap} لکھا ہوتا ہے؛ دوسرے پر چلتے وقت {ui:stopwatch_action_stop} اور رکے ہونے پر {ui:stopwatch_action_reset} لکھا ہوتا ہے۔",
           "why": "ہر شریک الگ گنتی کرتا ہے، اس لیے کسی ایک کو شروع کرنے، لیپ لگانے یا روکنے کا اثر دوسروں پر نہیں پڑتا۔",
-          "next": "{ui:stopwatch_action_lap} اس لمحے کے وقت کے ساتھ ایک سطر شامل کرتا ہے اور گنتی جاری رہتی ہے؛ رکنے کے بعد {ui:stopwatch_action_start} رکے ہوئے وقت سے آگے بڑھتا ہے۔",
+          "next": "{ui:stopwatch_action_lap} کل وقت اور پچھلے لیپ سے فرق کے ساتھ ایک سطر شامل کرتا ہے اور گنتی جاری رہتی ہے؛ رکنے کے بعد {ui:stopwatch_action_start} رکے ہوئے وقت سے آگے بڑھتا ہے۔",
           "undo": "{ui:stopwatch_action_stop} کے بعد آپ دوبارہ {ui:stopwatch_action_start} دبا سکتے ہیں، لیکن {ui:stopwatch_action_reset} تصدیق کے بغیر اس شریک کا وقت اور لیپس ہمیشہ کے لیے مٹا دیتا ہے۔",
           "shortcut": "منسلک کی بورڈ پر: [[1]]-[[4]] شریک منتخب کرتے ہیں، [[Space]] یا [[Enter]] شروع یا لیپ لگاتا ہے، [[S]] روکتا ہے، [[R]] وقت صاف کرتا ہے (چلتے وقت بھی)۔ ایک شریک ہونے پر بٹن فوراً اس پر کام کرتے ہیں؛ کئی ہونے پر پہلے مطلوبہ شریک منتخب کریں۔",
           "tip": "بڑے وقت پر ٹیپ کرنا پہلے بٹن جیسا کام کرتا ہے۔ ترتیبات میں {ui:stopwatch_settings_volume_keys} آن ہونے پر والیوم اپ شروع یا لیپ لگاتا ہے اور والیوم ڈاؤن روکتا ہے - پہلے شریک یا کی بورڈ سے منتخب کردہ شریک کے لیے۔"
@@ -1040,7 +1040,7 @@
         },
         "e-volume": {
           "one": "موسیقی چلنے کا والیوم طے کرتا ہے۔",
-          "what": "بٹنوں کے اوپر سلائیڈر فون کا میڈیا والیوم طے کرتا ہے جس سطح پر موسیقی چلتی ہے۔ یہ ظاہر ہوتا ہے چاہے موسیقی آن ہو یا نہ ہو۔",
+          "what": "بٹنوں کے اوپر سلائیڈر فون کا میڈیا والیوم طے کرتا ہے جس سطح پر موسیقی چلتی ہے۔ یہ صرف تب ظاہر ہوتا ہے جب موسیقی آن ہو اور کوئی ٹریک منتخب ہو۔",
           "why": "{ui:stopwatch_settings_volume_keys} آن رہنے کے دوران والیوم بٹن آواز بدلنے کے بجائے اسٹاپ واچ چلاتے ہیں، اس لیے والیوم بدلنے کا راستہ یہی سلائیڈر ہے۔",
           "next": "نئی سطح فوراً لاگو ہو جاتی ہے۔",
           "undo": "ہاں، سلائیڈر کو واپس لے جائیں۔"
@@ -1087,7 +1087,7 @@
           "one": "每位计时对象的独立区域。",
           "what": "每位参与者都有一个区域，显示大号时间（分、秒和百分之一秒，满一小时后显示小时）以及最新记录在最前的分圈列表。停止时第一个按钮显示 {ui:stopwatch_action_start}，计时中显示 {ui:stopwatch_action_lap}；第二个按钮在计时中显示 {ui:stopwatch_action_stop}，停止时显示 {ui:stopwatch_action_reset}。",
           "why": "每位参与者独立计时，启动、计圈或停止其中一人绝不会影响其他人。",
-          "next": "{ui:stopwatch_action_lap} 会添一行当前时刻的时间并继续计时；停止后按 {ui:stopwatch_action_start} 会接着停止时的时间继续。",
+          "next": "{ui:stopwatch_action_lap} 会添一行包含累计时间和距上一圈分段时间的记录并继续计时；停止后按 {ui:stopwatch_action_start} 会接着停止时的时间继续。",
           "undo": "按下 {ui:stopwatch_action_stop} 后可以再次按 {ui:stopwatch_action_start}，但按下 {ui:stopwatch_action_reset} 会直接永久清除该参与者的时间和分圈，且无确认提示。",
           "shortcut": "外接键盘快捷键：[[1]]-[[4]] 选择参与者，[[Space]] 或 [[Enter]] 开始或计圈，[[S]] 停止，[[R]] 清除时间（计时中也有效）。仅有一位参与者时按键立即对其生效；有多位时请先选中目标参与者。",
           "tip": "点击大号时间与按第一个按钮效果相同。如果在设置中开启了 {ui:stopwatch_settings_volume_keys}，按音量加键开始或计圈、音量减键停止，作用于第一位参与者或通过键盘选中的那一位。"
@@ -1129,7 +1129,7 @@
         },
         "e-volume": {
           "one": "设置音乐播放音量。",
-          "what": "按钮上方的滑块用于调节手机的媒体音量，即播放音乐时的音量。无论音乐开关是否开启，该滑块都会显示。",
+          "what": "按钮上方的滑块用于调节手机的媒体音量，即播放音乐时的音量。仅在开启音乐并选定曲目时才会显示。",
           "why": "开启 {ui:stopwatch_settings_volume_keys} 时音量键用于控制秒表而非调节音量，因此需要通过此滑块调整音量。",
           "next": "新音量立即生效。",
           "undo": "可以，将滑块拖回即可。"

@@ -45,7 +45,7 @@
     <string name="tourist_tile_weather">Weather</string>
     <string name="tourist_tile_dew_point">Dew point</string>
     <string name="tourist_action_reset_tile">Reset</string>
-    <string name="tourist_detail_speed">Max: %1$.1f %2$s • Trip: %3$.2f %4$s</string>
+    <string name="tourist_detail_speed">Max: %1$.1f %2$s • Trip: %3$s %4$s</string>
     <string name="tourist_detail_altitude">MSL / GPS Altitude</string>
     <string name="tourist_detail_coordinates">WGS84 • Lat, Lon</string>
     <string name="tourist_detail_steps">Session step counter</string>
@@ -148,7 +148,7 @@
     <string name="tourist_status_open_watch_tourist">Open Tourist on your watch</string>
     <string name="tourist_detail_from_watch">From your watch</string>
     <string name="tourist_tile_counter">Counter</string>
-    <string name="tourist_detail_counter">Tap to count</string>
+    <string name="tourist_detail_counter">Tap to open counter</string>
     <string name="tourist_counter_step_plus">+%1$d</string>
     <string name="tourist_counter_step_minus">-%1$d</string>
     <string name="tourist_counter_plus_one_description">Add one</string>
@@ -159,6 +159,8 @@
     <string name="tourist_counter_start_label">Starting number: %1$s</string>
     <string name="tourist_counter_session_label">Counting since %1$s</string>
     <string name="tourist_counter_start_invalid">Enter a whole number from 0</string>
+    <string name="tourist_counter_start_message_idle">Sets the current count and the number a reset returns to.</string>
+    <string name="tourist_counter_start_message_active">The counter starts from the new number. The current count (%1$s) is saved to history.</string>
     <string name="tourist_counter_reset_title">Reset the counter?</string>
     <string name="tourist_counter_reset_message">The counter returns to %1$s. The current count is saved to history.</string>
     <string name="tourist_counter_history">History</string>
@@ -187,7 +189,8 @@
     <string name="front_flashlight_brightness_level">Brightness %1$d of %2$d</string>
     <string name="physical_flashlight_unavailable">Camera flashlight is unavailable. Try again.</string>
     <string name="water_flashlight_title">Water flashlight</string>
-    <string name="water_flashlight_locked_hint">Locked. To exit, hold a volume key for 2 seconds or press it 3 times fast</string>
+    <string name="water_flashlight_locked_hint">Locked. To exit, hold a volume key for 1.5 seconds or press it 3 times fast</string>
+    <string name="front_flashlight_exit_hint">Tap anywhere to close</string>
     <string name="widget_front_flashlight_label">Front Flashlight</string>
     <string name="widget_front_flashlight_description">Turns the screen into a lamp in one tap</string>
     <string name="widget_water_flashlight_label">Water flashlight</string>
@@ -505,8 +508,6 @@
     <string name="battery_runtime_status_full">Full</string>
     <string name="battery_runtime_remaining_label">Remaining</string>
     <string name="battery_runtime_time_to_full_label">To full</string>
-    <string name="battery_runtime_duration_hm">%1$dh %2$dm</string>
-    <string name="battery_runtime_duration_m">%1$d min</string>
     <string name="battery_runtime_duration_lt_min">&lt; 1 min</string>
     <string name="battery_runtime_estimating">Estimating..</string>
     <string name="battery_runtime_drain_rate_label">Drain rate</string>
@@ -517,7 +518,7 @@
     <string name="battery_runtime_capacity_mah">%1$d / %2$d mAh</string>
     <string name="battery_runtime_capacity_est_mah">~%1$d mAh</string>
     <string name="battery_runtime_health_label">Temp / Voltage</string>
-    <string name="battery_runtime_health_value">%1$s C / %2$s V</string>
+    <string name="battery_runtime_health_value">%1$s °C / %2$s V</string>
     <string name="battery_runtime_updated_label">Updated</string>
     <string name="battery_runtime_updated_just_now">Just now</string>
     <string name="battery_runtime_updated_minutes_ago">%1$d min ago</string>
@@ -527,4 +528,7 @@
     <string name="battery_runtime_refresh">Refresh</string>
     <string name="battery_runtime_close">Close</string>
     <string name="wear_face_slot_behavior_battery">Shows watch and phone charge - tap opens battery runtime on the watch</string>
+    <string name="sysinfo_battery_duration">%1$d h %2$d min</string>
+    <string name="welcome_skip">Skip</string>
+    <string name="wear_listener_guard_channel_name">Watch connection</string>
 </resources>

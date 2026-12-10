@@ -10,3 +10,6 @@
 
 /* R: the ICON-SET glyph of the element's control, in the text colour, sized to the name. */
 details.el .el-glyph { display:inline-block; width:1.15em; height:1.15em; vertical-align:-.22em; margin-inline-end:.4em; fill:currentColor; }
+
+/* Cap portrait screenshots at their natural 540px width on wide screens while keeping .frame tight to the image so percentage pins stay aligned (TOURST-0165). */
+.shot .frame { max-width:540px; margin-inline:auto; }

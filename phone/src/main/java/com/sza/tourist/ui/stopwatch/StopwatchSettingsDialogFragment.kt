@@ -15,6 +15,7 @@ import com.sza.tourist.domain.model.AppSettings
 import com.sza.tourist.domain.repository.MusicTrackRepository
 import com.sza.tourist.domain.repository.SettingsRepository
 import com.sza.tourist.help.HelpUi
+import com.sza.tourist.ui.common.dialog.DialogWindowSizer
 import com.sza.tourist.ui.dialog.DialogKeyboardDelegate
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.first
@@ -68,6 +69,7 @@ class StopwatchSettingsDialogFragment : DialogFragment() {
 
     override fun onStart() {
         super.onStart()
+        DialogWindowSizer.applyTo(requireDialog())
         DialogKeyboardDelegate.applyToDialogFragment(dialog) {
             binding.btnStopwatchSettingsApply.performClick()
         }

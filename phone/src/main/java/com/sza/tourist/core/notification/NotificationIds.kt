@@ -20,4 +20,7 @@ object NotificationIds {
 
     /** The heads-up offer when a watch SOS start arrives while the phone is in the background. */
     const val SOS_START_FROM_WATCH = 3
+
+    /** Temporary foreground notification answering an unexpected start command on PhoneWearListenerService. */
+    const val WEAR_LISTENER_START_GUARD = 4
 }

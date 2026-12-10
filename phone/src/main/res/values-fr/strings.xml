@@ -43,7 +43,7 @@
     <string name="tourist_tile_weather">Météo</string>
     <string name="tourist_tile_dew_point">Point de rosée</string>
     <string name="tourist_action_reset_tile">Réinitialiser</string>
-    <string name="tourist_detail_speed">Max : %1$.1f %2$s • Trajet : %3$.2f %4$s</string>
+    <string name="tourist_detail_speed">Max : %1$.1f %2$s • Trajet : %3$s %4$s</string>
     <string name="tourist_detail_altitude">Altitude MSL / GPS</string>
     <string name="tourist_detail_coordinates">WGS84 • Lat, Lon</string>
     <string name="tourist_detail_steps">Compteur de pas de la session</string>
@@ -146,7 +146,7 @@
     <string name="tourist_status_open_watch_tourist">Ouvrez Touriste sur votre montre</string>
     <string name="tourist_detail_from_watch">Depuis votre montre</string>
     <string name="tourist_tile_counter">Compteur</string>
-    <string name="tourist_detail_counter">Appuyez pour compter</string>
+    <string name="tourist_detail_counter">Appuyez pour ouvrir le compteur</string>
     <string name="tourist_counter_step_plus">+%1$d</string>
     <string name="tourist_counter_step_minus">-%1$d</string>
     <string name="tourist_counter_plus_one_description">Ajouter un</string>
@@ -157,6 +157,8 @@
     <string name="tourist_counter_start_label">Nombre de départ : %1$s</string>
     <string name="tourist_counter_session_label">Comptage depuis %1$s</string>
     <string name="tourist_counter_start_invalid">Saisissez un nombre entier à partir de 0</string>
+    <string name="tourist_counter_start_message_idle">Définit le comptage en cours et le nombre auquel revient la réinitialisation.</string>
+    <string name="tourist_counter_start_message_active">Le compteur démarre au nouveau nombre. Le comptage en cours (%1$s) est enregistré dans l\'historique.</string>
     <string name="tourist_counter_reset_title">Réinitialiser le compteur ?</string>
     <string name="tourist_counter_reset_message">Le compteur revient à %1$s. Le comptage en cours est enregistré dans l\'historique.</string>
     <string name="tourist_counter_history">Historique</string>
@@ -182,7 +184,8 @@
     <string name="front_flashlight_brightness_level">Luminosité %1$d sur %2$d</string>
     <string name="physical_flashlight_unavailable">Le flash de l\'appareil photo n\'est pas disponible. Réessayez.</string>
     <string name="water_flashlight_title">Lampe d\'eau</string>
-    <string name="water_flashlight_locked_hint">Verrouillé. Pour quitter, maintenez une touche de volume pendant 2 secondes ou appuyez dessus 3 fois rapidement</string>
+    <string name="water_flashlight_locked_hint">Verrouillé. Pour quitter, maintenez une touche de volume pendant 1,5 seconde ou appuyez dessus 3 fois rapidement</string>
+    <string name="front_flashlight_exit_hint">Touchez n\'importe où pour fermer</string>
     <string name="widget_front_flashlight_label">Lampe frontale</string>
     <string name="widget_front_flashlight_description">Transforme l\'écran en lampe d\'un seul geste</string>
     <string name="widget_water_flashlight_label">Lampe d\'eau</string>
@@ -465,8 +468,6 @@
     <string name="battery_runtime_status_full">Pleine</string>
     <string name="battery_runtime_remaining_label">Restant</string>
     <string name="battery_runtime_time_to_full_label">Jusqu\'à 100 %</string>
-    <string name="battery_runtime_duration_hm">%1$d h %2$d min</string>
-    <string name="battery_runtime_duration_m">%1$d min</string>
     <string name="battery_runtime_duration_lt_min">&lt; 1 min</string>
     <string name="battery_runtime_estimating">Estimation..</string>
     <string name="battery_runtime_drain_rate_label">Consommation</string>
@@ -477,7 +478,7 @@
     <string name="battery_runtime_capacity_mah">%1$d / %2$d mAh</string>
     <string name="battery_runtime_capacity_est_mah">~%1$d mAh</string>
     <string name="battery_runtime_health_label">Temp. / Tension</string>
-    <string name="battery_runtime_health_value">%1$s C / %2$s V</string>
+    <string name="battery_runtime_health_value">%1$s °C / %2$s V</string>
     <string name="battery_runtime_updated_label">Mis à jour</string>
     <string name="battery_runtime_updated_just_now">À l\'instant</string>
     <string name="battery_runtime_updated_minutes_ago">il y a %1$d min</string>
@@ -487,4 +488,7 @@
     <string name="battery_runtime_refresh">Actualiser</string>
     <string name="battery_runtime_close">Fermer</string>
     <string name="wear_face_slot_behavior_battery">Affiche la charge de la montre et du téléphone - toucher ouvre l\'autonomie sur la montre</string>
+    <string name="sysinfo_battery_duration">%1$d h %2$d min</string>
+    <string name="welcome_skip">Ignorer</string>
+    <string name="wear_listener_guard_channel_name">Connexion de la montre</string>
 </resources>

@@ -3,6 +3,7 @@ package com.sza.tourist.wear.ui.apps.tourist
 import android.Manifest
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -19,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -41,10 +43,18 @@ import com.sza.tourist.wear.domain.tourist.isOffered
 import com.sza.tourist.wear.ui.common.WearListColumn
 import com.sza.tourist.wear.ui.common.WearScreenScaffold
 import com.sza.tourist.wear.ui.common.rememberWearListState
+import com.sza.tourist.wear.ui.common.wearChordInset
+import com.sza.tourist.wear.ui.common.wearIsCompactScreen
 import com.sza.tourist.wear.ui.navigation.WearRoutes
 import kotlinx.coroutines.launch
 
 private val TILE_SPACING = 4.dp
+private val LOCKED_SQUARE_INSET = 8.dp
+private val LOCKED_COMPACT_TOP_INSET = 22.dp
+private val LOCKED_COMPACT_BOTTOM_INSET = 18.dp
+private val LOCKED_ROUND_TOP_INSET = 28.dp
+private val LOCKED_ROUND_BOTTOM_INSET = 20.dp
+private val LOCKED_STACK_GAP = 6.dp
 
 /**
  * S3007 / S3015: Tourist telemetry and athlete navigation dashboard for Wear OS.
@@ -191,6 +201,14 @@ private fun TouristDashboardContent(
     onLaunchCounter: () -> Unit,
     counterValue: Long,
 ) {
+    if (isScreenLocked) {
+        TouristLockedDashboardContent(
+            telemetry = telemetry,
+            isMetricSystem = isMetricSystem,
+        )
+        return
+    }
+
     WearScreenScaffold(
         contentPadding = PaddingValues(0.dp),
         scrollState = listState,
@@ -228,26 +246,22 @@ private fun TouristDashboardContent(
                 TouristHeroCard(
                     state = telemetry,
                     isMetric = isMetricSystem,
-                    isScreenLocked = isScreenLocked,
+                    isScreenLocked = false,
                     onLockScreen = onLockScreen,
                     modifier = Modifier.padding(horizontal = TILE_SPACING),
                 )
             }
 
             item {
-                if (isScreenLocked) {
-                    TouristUnlockHint(modifier = Modifier.padding(vertical = TILE_SPACING))
-                } else {
-                    TouristActionsRow(
-                        onResetTrip = onResetTrip,
-                        onResetSteps = onResetSteps,
-                        onToggleAthleteMode = onToggleAthleteMode,
-                        onLaunchSos = {
-                            onLaunchSos()
-                        },
-                        modifier = Modifier.padding(vertical = TILE_SPACING),
-                    )
-                }
+                TouristActionsRow(
+                    onResetTrip = onResetTrip,
+                    onResetSteps = onResetSteps,
+                    onToggleAthleteMode = onToggleAthleteMode,
+                    onLaunchSos = {
+                        onLaunchSos()
+                    },
+                    modifier = Modifier.padding(vertical = TILE_SPACING),
+                )
             }
 
             item {
@@ -259,6 +273,75 @@ private fun TouristDashboardContent(
                     onLaunchStopwatch = onLaunchStopwatch,
                     onLaunchCounter = onLaunchCounter,
                     counterValue = counterValue,
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Non-scrolling locked dashboard layout: while the touch lock swallows every pointer and rotary
+ * event, only the focused hero panel and the unlock hint are drawn, inset by the circular chords
+ * so the unlock hint stays completely readable without scrolling on 192 dp and 227 dp round watches.
+ */
+@Composable
+private fun TouristLockedDashboardContent(
+    telemetry: WearTouristState,
+    isMetricSystem: Boolean,
+) {
+    val isRound = LocalConfiguration.current.isScreenRound
+    val isCompact = wearIsCompactScreen()
+    val topInset = when {
+        !isRound -> LOCKED_SQUARE_INSET
+        isCompact -> LOCKED_COMPACT_TOP_INSET
+        else -> LOCKED_ROUND_TOP_INSET
+    }
+    val bottomInset = when {
+        !isRound -> LOCKED_SQUARE_INSET
+        isCompact -> LOCKED_COMPACT_BOTTOM_INSET
+        else -> LOCKED_ROUND_BOTTOM_INSET
+    }
+    val cardHorizontalInset = if (isRound) {
+        wearChordInset(topInset, clearInOriginal = true)
+    } else {
+        LOCKED_SQUARE_INSET
+    }
+    val hintHorizontalInset = if (isRound) {
+        wearChordInset(bottomInset, clearInOriginal = true)
+    } else {
+        LOCKED_SQUARE_INSET
+    }
+
+    WearScreenScaffold(
+        contentPadding = PaddingValues(0.dp),
+        showTimeText = !isCompact,
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(top = topInset, bottom = bottomInset),
+            contentAlignment = Alignment.Center,
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(LOCKED_STACK_GAP, Alignment.CenterVertically),
+            ) {
+                TouristHeroCard(
+                    state = telemetry,
+                    isMetric = isMetricSystem,
+                    isScreenLocked = true,
+                    onLockScreen = {},
+                    compactLocked = isCompact,
+                    modifier = Modifier.padding(horizontal = cardHorizontalInset),
+                )
+                TouristUnlockHint(
+                    style = if (isCompact) {
+                        MaterialTheme.typography.caption3
+                    } else {
+                        MaterialTheme.typography.caption2
+                    },
+                    modifier = Modifier.padding(horizontal = hintHorizontalInset),
                 )
             }
         }

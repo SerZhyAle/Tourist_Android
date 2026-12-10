@@ -26,7 +26,6 @@
     <img class="on-dark" src="img/stopwatch-dark.jpg" width="540" height="1200" alt="秒表 屏幕：每位参与者各占一个显示大号时间、分圈与两个按钮的区域；下方是 音乐音量 滑块和一排按钮（全部开始或全部停止、全部重置、结果 以及设置齿轮按钮）。右上角为帮助按钮。">
     <img class="on-light" src="img/stopwatch-light.jpg" width="540" height="1200" alt="">
       <a class="pin" style="--x:93%;--y:16.83%" href="#e-participants" aria-label="1, 参与者">1</a>
-      <a class="pin" style="--x:91.98%;--y:88.58%" href="#e-volume" aria-label="2, 音乐音量">2</a>
       <a class="pin" style="--x:13.8%;--y:94.29%" href="#e-start-all" aria-label="3, 全部开始">3</a>
       <a class="pin" style="--x:41.3%;--y:94.29%" href="#e-reset-all" aria-label="4, 全部重置">4</a>
       <a class="pin" style="--x:66.71%;--y:94.29%" href="#e-result" aria-label="5, 结果">5</a>
@@ -52,7 +51,7 @@
       <p>每位参与者都有一个区域，显示大号时间（分、秒和百分之一秒，满一小时后显示小时）以及最新记录在最前的分圈列表。停止时第一个按钮显示 <b>开始</b>，计时中显示 <b>计圈</b>；第二个按钮在计时中显示 <b>停止</b>，停止时显示 <b>重置</b>。</p>
       <dl class="facts">
         <dt>用途</dt><dd>每位参与者独立计时，启动、计圈或停止其中一人绝不会影响其他人。</dd>
-        <dt>后续</dt><dd><b>计圈</b> 会添一行当前时刻的时间并继续计时；停止后按 <b>开始</b> 会接着停止时的时间继续。</dd>
+        <dt>后续</dt><dd><b>计圈</b> 会添一行包含累计时间和距上一圈分段时间的记录并继续计时；停止后按 <b>开始</b> 会接着停止时的时间继续。</dd>
         <dt>撤销</dt><dd>按下 <b>停止</b> 后可以再次按 <b>开始</b>，但按下 <b>重置</b> 会直接永久清除该参与者的时间和分圈，且无确认提示。</dd>
         <dt>快捷键</dt><dd>外接键盘快捷键：<kbd>1</kbd>-<kbd>4</kbd> 选择参与者，<kbd>Space</kbd> 或 <kbd>Enter</kbd> 开始或计圈，<kbd>S</kbd> 停止，<kbd>R</kbd> 清除时间（计时中也有效）。仅有一位参与者时按键立即对其生效；有多位时请先选中目标参与者。</dd>
       </dl>
@@ -60,9 +59,9 @@
     </div>
   </details>
   <details class="el" id="e-volume">
-    <summary><span class="mk">2</span><span><span class="name">音乐音量</span><span class="one">设置音乐播放音量。</span></span></summary>
+    <summary><span class="mk">2</span><span><span class="name">音乐音量</span> <span class="pill">仅在需要时显示</span><span class="one">设置音乐播放音量。</span></span></summary>
     <div class="full">
-      <p>按钮上方的滑块用于调节手机的媒体音量，即播放音乐时的音量。无论音乐开关是否开启，该滑块都会显示。</p>
+      <p>按钮上方的滑块用于调节手机的媒体音量，即播放音乐时的音量。仅在开启音乐并选定曲目时才会显示。</p>
       <dl class="facts">
         <dt>用途</dt><dd>开启 <b>音量键开始和停止</b> 时音量键用于控制秒表而非调节音量，因此需要通过此滑块调整音量。</dd>
         <dt>后续</dt><dd>新音量立即生效。</dd>
@@ -145,7 +144,7 @@
   <li><a href="index.html"><b>帮助目录</b><small>返回键可回到之前的屏幕。</small></a></li>
 </ul>
 <footer class="help-foot">
-  <span>截取自 游客 2.61.2082.110-DEBUG，2026-12-08。</span>
+  <span>截取自 游客 2.61.2101.759-DEBUG，2026-12-10。</span>
   <a href="index.html">帮助目录</a>
 </footer>
 </main>

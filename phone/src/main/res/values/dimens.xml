@@ -43,6 +43,8 @@
     <dimen name="settings_switch_margin_end">10dp</dimen>
     <dimen name="settings_help_icon_size">@dimen/icon_tier_24</dimen>
     <dimen name="settings_help_icon_margin">4dp</dimen>
+    <dimen name="settings_value_gap">12dp</dimen>
+    <dimen name="focus_decoration_stroke_width">3dp</dimen>
     <!-- S5185: a 48dp help target around the 24dp glyph - inner padding, and the outset that keeps the glyph in place. -->
     <dimen name="settings_help_target_inset">12dp</dimen>
     <dimen name="settings_help_target_outset">-12dp</dimen>
@@ -69,6 +71,8 @@
     <dimen name="tourist_coords_text_size_land">32sp</dimen>
     <dimen name="tourist_counter_plus_height">120dp</dimen>
     <dimen name="tourist_counter_minus_width">96dp</dimen>
+    <dimen name="tourist_counter_portrait_max_width">600dp</dimen>
+    <dimen name="tourist_counter_land_max_width">960dp</dimen>
     <!-- Geometry of the lights and the color picker (FastMediaSorter pins, S0005). -->
     <dimen name="water_flashlight_clock_text_size">36sp</dimen>
     <dimen name="water_flashlight_hint_text_size">28sp</dimen>
@@ -81,6 +85,9 @@
     <dimen name="front_flashlight_level_bar_height_3">40dp</dimen>
     <dimen name="front_flashlight_level_bar_height_4">52dp</dimen>
     <dimen name="front_flashlight_level_bar_height_5">64dp</dimen>
+    <dimen name="dialog_min_width">150dp</dimen>
+    <dimen name="dialog_max_width">300dp</dimen>
+    <dimen name="dialog_wide_max_width">560dp</dimen>
     <dimen name="dialog_field_spacing">2dp</dimen>
     <dimen name="dialog_action_button_gap">16dp</dimen>
     <dimen name="dialog_color_item_size">32dp</dimen>
@@ -114,4 +121,11 @@
     <dimen name="stopwatch_reading_text_size_min">20sp</dimen>
     <dimen name="stopwatch_reading_text_size_max">96sp</dimen>
     <dimen name="stopwatch_reading_text_size_step">2sp</dimen>
+    <dimen name="stopwatch_region_button_min_width">88dp</dimen>
+    <dimen name="stopwatch_region_button_min_height">@dimen/touch_target_min_height</dimen>
+    <dimen name="stopwatch_region_button_text_size">@dimen/text_size_normal</dimen>
+    <dimen name="stopwatch_region_button_corner_radius">24dp</dimen>
+    <dimen name="stopwatch_lap_text_size">@dimen/text_size_small</dimen>
+    <dimen name="tv_overscan_horizontal">48dp</dimen>
+    <dimen name="tv_overscan_vertical">27dp</dimen>
 </resources>

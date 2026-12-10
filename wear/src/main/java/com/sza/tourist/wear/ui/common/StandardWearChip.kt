@@ -7,18 +7,21 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.material.Chip
 import androidx.wear.compose.material.ChipDefaults
+import androidx.wear.compose.material.LocalTextStyle
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.Text
 
 // Wear Material keeps its own chip metrics internal, so the standard row restates them once here
 // instead of letting every screen invent its own icon box (S3259).
 private val CHIP_ICON_SIZE = 24.dp
+private const val CHIP_LABEL_MAX_LINES = 2
 
 /**
  * The standard Wear list row: one label, an optional subtitle and an optional icon, drawn with the
@@ -55,12 +58,12 @@ fun StandardWearChip(
             }
         },
         label = {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.caption1,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.caption1) {
+                WearCaptionText(
+                    text = label,
+                    maxLines = CHIP_LABEL_MAX_LINES
+                )
+            }
         },
         secondaryLabel = secondaryLabel?.let { secondary ->
             {
@@ -95,12 +98,12 @@ fun StandardWearLongPressChip(
         onClick = onClick,
         onLongClick = onLongClick,
         label = {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.caption1,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.caption1) {
+                WearCaptionText(
+                    text = label,
+                    maxLines = CHIP_LABEL_MAX_LINES
+                )
+            }
         },
         modifier = modifier.fillMaxWidth(),
         icon = icon?.let { iconSlot ->

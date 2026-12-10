@@ -16,6 +16,7 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -31,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.wear.compose.foundation.lazy.ScalingLazyListScope
 import androidx.wear.compose.material.Icon
+import androidx.wear.compose.material.LocalTextStyle
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.PositionIndicator
 import androidx.wear.compose.material.Text
@@ -40,6 +42,7 @@ import com.sza.tourist.wear.domain.onboarding.WearOnboardingPlannedStep
 import com.sza.tourist.wear.ui.brand.LauncherIconImage
 import com.sza.tourist.wear.ui.common.StandardWearChip
 import com.sza.tourist.wear.ui.common.WEAR_LIST_NO_ANCHOR
+import com.sza.tourist.wear.ui.common.WearCaptionText
 import com.sza.tourist.wear.ui.common.WearListColumn
 import com.sza.tourist.wear.ui.common.WearScreenScaffold
 import com.sza.tourist.wear.ui.common.rememberWearListState
@@ -212,13 +215,15 @@ private fun ScalingLazyListScope.stepItems(
 
 private fun ScalingLazyListScope.titleAndBody(@StringRes title: Int, @StringRes body: Int) {
     item {
-        Text(
-            text = stringResource(title),
-            style = MaterialTheme.typography.title3,
-            textAlign = TextAlign.Center,
-            color = MaterialTheme.colors.onBackground,
-            modifier = Modifier.fillMaxWidth()
-        )
+        CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.title3) {
+            WearCaptionText(
+                text = stringResource(title),
+                maxLines = TITLE_MAX_LINES,
+                textAlign = TextAlign.Center,
+                color = MaterialTheme.colors.onBackground,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
     }
     item {
         Text(
@@ -277,6 +282,7 @@ private fun Context.isGranted(permission: String): Boolean =
 
 private const val WELCOME_ONLY = 1
 private const val WELCOME_AND_INTRO = 2
+private const val TITLE_MAX_LINES = 2
 private val ICON_SIZE = 48.dp
 
 /**

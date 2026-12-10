@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
@@ -16,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.wear.compose.material.Chip
 import androidx.wear.compose.material.ChipColors
 import androidx.wear.compose.material.ChipDefaults
+import androidx.wear.compose.material.LocalTextStyle
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.PositionIndicator
 import androidx.wear.compose.material.Text
@@ -26,6 +28,7 @@ import com.sza.tourist.wear.R
 // title (8 dp) and its message (12 dp).
 private val ALERT_TITLE_GAP = 4.dp
 private val ALERT_MESSAGE_GAP = 8.dp
+private const val ACTION_LABEL_MAX_LINES = 2
 
 /**
  * The standard full-screen alert of the watch module, drawn with the typography and button styling
@@ -145,11 +148,14 @@ private fun AlertActionChip(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
         label = {
-            Text(
-                text = label,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
-            )
+            CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.caption1) {
+                WearCaptionText(
+                    text = label,
+                    maxLines = ACTION_LABEL_MAX_LINES,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
         },
         colors = colors
     )

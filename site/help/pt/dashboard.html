@@ -24,13 +24,12 @@
 </header>
 <figure class="shot">
   <div class="frame">
-    <img class="on-dark" src="img/dashboard-dark.jpg" width="540" height="1200" alt="A tela Painel do turista: a linha de atalhos com Lanternas, Cron&#244;metro e Configura&#231;&#245;es, o cart&#227;o grande com Velocidade e seu bot&#227;o de reiniciar, a grade de blocos menores abaixo, os bot&#245;es Mapa, Partilhar, Reiniciar Viagem e Sinal SOS embaixo, e o bot&#227;o de ajuda no canto superior direito.">
+    <img class="on-dark" src="img/dashboard-dark.jpg" width="540" height="1200" alt="A tela Painel do turista: a linha de atalhos com Lanternas, Cron&#244;metro e Configura&#231;&#245;es, o cart&#227;o grande com Velocidade, a grade de blocos menores abaixo, os bot&#245;es Mapa, Partilhar, Reiniciar Viagem e Sinal SOS embaixo, e o bot&#227;o de ajuda no canto superior direito.">
     <img class="on-light" src="img/dashboard-light.jpg" width="540" height="1200" alt="">
       <a class="pin" style="--x:14.17%;--y:15.42%" href="#e-lights" aria-label="1, Lanternas">1</a>
       <a class="pin" style="--x:41.9%;--y:15.42%" href="#e-stopwatch" aria-label="2, Cron&#244;metro">2</a>
       <a class="pin" style="--x:72.69%;--y:15.42%" href="#e-settings" aria-label="3, Configura&#231;&#245;es">3</a>
       <a class="pin" style="--x:91.06%;--y:28.29%" href="#e-hero" aria-label="4, O cart&#227;o grande">4</a>
-      <a class="pin" style="--x:91.2%;--y:22.04%" href="#e-hero-reset" aria-label="5, Redefinir">5</a>
       <a class="pin" style="--x:93%;--y:43.46%" href="#e-tiles" aria-label="6, A grade de blocos">6</a>
       <a class="pin" style="--x:20.93%;--y:88.38%" href="#e-map" aria-label="7, Mapa">7</a>
       <a class="pin" style="--x:42.59%;--y:88.38%" href="#e-share" aria-label="8, Partilhar">8</a>
@@ -47,7 +46,7 @@
   <li>Percorra a grade <a class="ref" href="#e-tiles">6</a> e toque no bloco que deseja ler em grande: ele assume o lugar do cart&#227;o grande.</li>
   <li>Use <a class="ref" href="#e-lights">1</a>, <a class="ref" href="#e-stopwatch">2</a> e <a class="ref" href="#e-settings">3</a> acima do cart&#227;o grande para abrir <b>Lanternas</b>, <b>Cron&#244;metro</b> ou <b>Configura&#231;&#245;es</b>; Voltar traz de volta.</li>
   <li>O bot&#227;o <b>Mapa</b> <a class="ref" href="#e-map">7</a> mostra voc&#234; em um app de mapas, e <b>Partilhar</b> <a class="ref" href="#e-share">8</a> envia a posi&#231;&#227;o como texto; ambos saem do app.</li>
-  <li>No in&#237;cio de um novo trecho toque em <b>Reiniciar Viagem</b> <a class="ref" href="#e-reset-trip">9</a>, ou no bot&#227;o de reiniciar <a class="ref" href="#e-hero-reset">5</a> no cart&#227;o grande, para que o percurso conte do zero.</li>
+  <li>No in&#237;cio de um novo trecho toque em <b>Reiniciar Viagem</b> <a class="ref" href="#e-reset-trip">9</a> para que o percurso conte do zero, ou use o bot&#227;o de reiniciar <a class="ref" href="#e-hero-reset">5</a> no cart&#227;o grande quando <b>Passos</b> estiver vis&#237;vel para zerar somente os passos.</li>
   <li>Toque em <b>Sinal SOS</b> <a class="ref" href="#e-sos">10</a> quando precisar ser notado; toque em <a class="ref" href="#e-help">11</a> para ler esta p&#225;gina novamente.</li>
 </ol>
 <h2>Os elementos</h2>
@@ -97,12 +96,12 @@
     </div>
   </details>
   <details class="el" id="e-hero-reset">
-    <summary><span class="mk">5</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(12 12) translate(-10.55 -12)"><path d="M14,12c0,-1.1 -0.9,-2 -2,-2s-2,0.9 -2,2 0.9,2 2,2 2,-0.9 2,-2zM12,3c-4.97,0 -9,4.03 -9,9L0,12l4,4 4,-4L5,12c0,-3.87 3.13,-7 7,-7s7,3.13 7,7 -3.13,7 -7,7c-1.51,0 -2.91,-0.49 -4.06,-1.3l-1.42,1.44C8.04,20.3 9.94,21 12,21c4.97,0 9,-4.03 9,-9s-4.03,-9 -9,-9z" fill="currentColor"/></g></svg><span class="name">Redefinir</span><span class="one">Reinicia o percurso ou a contagem de passos.</span></span></summary>
+    <summary><span class="mk">5</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(12 12) translate(-10.55 -12)"><path d="M14,12c0,-1.1 -0.9,-2 -2,-2s-2,0.9 -2,2 0.9,2 2,2 2,-0.9 2,-2zM12,3c-4.97,0 -9,4.03 -9,9L0,12l4,4 4,-4L5,12c0,-3.87 3.13,-7 7,-7s7,3.13 7,7 -3.13,7 -7,7c-1.51,0 -2.91,-0.49 -4.06,-1.3l-1.42,1.44C8.04,20.3 9.94,21 12,21c4.97,0 9,-4.03 9,-9s-4.03,-9 -9,-9z" fill="currentColor"/></g></svg><span class="name">Redefinir</span> <span class="pill">Exibido apenas quando necess&#225;rio</span><span class="one">Reinicia a contagem de passos.</span></span></summary>
     <div class="full">
-      <p>Aparece apenas quando o cart&#227;o grande mostra um bloco do percurso: <b>Velocidade</b>, <b>Dist&#226;ncia da Viagem</b>, <b>Tempo de viagem</b>, <b>Tempo em movimento</b>, <b>Subida</b>, <b>Velocidade m&#233;dia</b> ou <b>Passos</b>. Em <b>Passos</b> zera somente os passos; nos demais zera todo o percurso: dist&#226;ncia, tempo total e em movimento, subida e descida, velocidade m&#233;dia e m&#225;xima.</p>
+      <p>Aparece apenas quando o cart&#227;o grande mostra <b>Passos</b> e zera somente a contagem de passos; os n&#250;meros do percurso n&#227;o mudam.</p>
       <dl class="facts">
-        <dt>Por qu&#234;</dt><dd>Use no in&#237;cio de um novo trecho para que os n&#250;meros descrevam apenas aquele trecho.</dd>
-        <dt>A seguir</dt><dd>Os n&#250;meros do percurso voltam a zero e contam a partir da pr&#243;xima leitura; a contagem de passos come&#231;a do zero no pr&#243;ximo passo informado pelo telefone.</dd>
+        <dt>Por qu&#234;</dt><dd>Use no in&#237;cio de um novo trecho para que os passos descrevam apenas aquele trecho.</dd>
+        <dt>A seguir</dt><dd>A contagem de passos come&#231;a do zero no pr&#243;ximo passo informado pelo telefone.</dd>
         <dt>Desfazer</dt><dd>N&#227;o. N&#227;o pede confirma&#231;&#227;o e o rein&#237;cio n&#227;o pode ser desfeito.</dd>
       </dl>
     </div>
@@ -144,13 +143,13 @@
   <details class="el" id="e-reset-trip">
     <summary><span class="mk">9</span><span><svg class="el-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(12 12) translate(-10.55 -12)"><path d="M14,12c0,-1.1 -0.9,-2 -2,-2s-2,0.9 -2,2 0.9,2 2,2 2,-0.9 2,-2zM12,3c-4.97,0 -9,4.03 -9,9L0,12l4,4 4,-4L5,12c0,-3.87 3.13,-7 7,-7s7,3.13 7,7 -3.13,7 -7,7c-1.51,0 -2.91,-0.49 -4.06,-1.3l-1.42,1.44C8.04,20.3 9.94,21 12,21c4.97,0 9,-4.03 9,-9s-4.03,-9 -9,-9z" fill="currentColor"/></g></svg><span class="name">Reiniciar Viagem</span><span class="one">Reinicia o percurso a partir do zero.</span></span></summary>
     <div class="full">
-      <p>Zera todo o percurso, n&#227;o s&#243; a dist&#226;ncia - tempo total e em movimento, subida e descida, velocidade m&#233;dia e m&#225;xima - qualquer que seja o cart&#227;o grande. A &#250;nica exce&#231;&#227;o &#233; <b>Passos</b>: quando aparece no cart&#227;o grande, este bot&#227;o zera apenas os passos.</p>
+      <p>Zera todo o percurso, n&#227;o s&#243; a dist&#226;ncia - tempo total e em movimento, subida e descida, velocidade m&#233;dia e m&#225;xima - qualquer que seja o cart&#227;o grande, incluindo <b>Passos</b>.</p>
       <dl class="facts">
         <dt>Por qu&#234;</dt><dd>Pressione ao iniciar um novo trecho para que os n&#250;meros contem somente esse trecho.</dd>
-        <dt>A seguir</dt><dd>Os n&#250;meros do percurso voltam a zero e contam a partir da pr&#243;xima leitura; a contagem de passos come&#231;a do zero quando o telefone registrar um novo passo.</dd>
+        <dt>A seguir</dt><dd>Os n&#250;meros do percurso voltam a zero e contam a partir da pr&#243;xima leitura.</dd>
         <dt>Desfazer</dt><dd>N&#227;o. N&#227;o pede confirma&#231;&#227;o e o rein&#237;cio n&#227;o pode ser desfeito.</dd>
       </dl>
-      <div class="note"><span class="tag">Dica</span><p>O percurso &#233; mantido entre visitas e ap&#243;s reiniciar o app, e cresce apenas enquanto o painel estiver aberto. Este bot&#227;o e o rein&#237;cio no cart&#227;o grande s&#227;o as formas de recome&#231;&#225;-lo.</p></div>
+      <div class="note"><span class="tag">Dica</span><p>O percurso &#233; mantido entre visitas e ap&#243;s reiniciar o app, e cresce apenas enquanto o painel estiver aberto. Este bot&#227;o &#233; a forma de recome&#231;&#225;-lo.</p></div>
     </div>
   </details>
   <details class="el" id="e-sos">
@@ -210,7 +209,7 @@
   <li><a href="index.html"><b>&#205;ndice de ajuda</b><small>Voltar retorna &#224; tela anterior.</small></a></li>
 </ul>
 <footer class="help-foot">
-  <span>Capturado em Turista 2.61.2082.110-DEBUG, 2026-12-08.</span>
+  <span>Capturado em Turista 2.61.2101.759-DEBUG, 2026-12-10.</span>
   <a href="index.html">&#205;ndice de ajuda</a>
 </footer>
 </main>

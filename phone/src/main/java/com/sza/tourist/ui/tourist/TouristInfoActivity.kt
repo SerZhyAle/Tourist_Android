@@ -97,7 +97,7 @@ class TouristInfoActivity : BaseActivity<ActivityTouristInfoBinding>() {
         heroTileManager = TouristHeroTileManager(
             binding,
             contentManager,
-            onResetClicked = { focusedTile -> viewModel.resetFor(focusedTile) },
+            onStepsResetClicked = { viewModel.resetSteps() },
             // The STOPWATCH tile runs inline; the row's three buttons are its whole control surface.
             onStopwatchToggleClicked = { viewModel.toggleStopwatch() },
             onStopwatchResetClicked = { viewModel.resetStopwatch() },
@@ -136,7 +136,7 @@ class TouristInfoActivity : BaseActivity<ActivityTouristInfoBinding>() {
             actionsManager.shareLocation(state.latitude, state.longitude)
         }
 
-        binding.btnResetTrip.setOnClickListener { viewModel.resetFor(viewModel.state.value.focusedTile) }
+        binding.btnResetTrip.setOnClickListener { viewModel.resetTrip() }
 
         // The dashboard is the phone start screen, so the distress signal stays one tap away.
         binding.btnSos.setOnClickListener { actionsManager.launchSos() }

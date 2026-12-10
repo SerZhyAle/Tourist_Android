@@ -27,11 +27,11 @@
     <img class="on-dark" src="img/counter-dark.jpg" width="540" height="844" alt="L&#39;&#233;cran Compteur : le total en grands chiffres avec le nombre de d&#233;part dessous, les boutons -1 et +1, l&#39;interrupteur Autres boutons : +3 &#224; +1000, les boutons Nombre de d&#233;part et R&#233;initialiser, et la liste Historique ; le bouton d&#39;aide est en haut &#224; droite.">
     <img class="on-light" src="img/counter-light.jpg" width="540" height="844" alt="">
       <a class="pin" style="--x:90.04%;--y:25.36%" href="#e-value" aria-label="1, Le compteur">1</a>
-      <a class="pin" style="--x:27.27%;--y:49.26%" href="#e-plus-one" aria-label="2, Ajouter un">2</a>
-      <a class="pin" style="--x:8.8%;--y:49.26%" href="#e-minus-one" aria-label="3, Soustraire un">3</a>
+      <a class="pin" style="--x:90.04%;--y:49.26%" href="#e-plus-one" aria-label="2, Ajouter un">2</a>
+      <a class="pin" style="--x:14.63%;--y:49.26%" href="#e-minus-one" aria-label="3, Soustraire un">3</a>
       <a class="pin" style="--x:90.04%;--y:63.57%" href="#e-extra-steps" aria-label="4, Autres boutons : +3 &#224; +1000">4</a>
-      <a class="pin" style="--x:20.74%;--y:72.27%" href="#e-start" aria-label="5, Nombre de d&#233;part">5</a>
-      <a class="pin" style="--x:53.29%;--y:72.27%" href="#e-reset" aria-label="6, R&#233;initialiser">6</a>
+      <a class="pin" style="--x:41.98%;--y:72.27%" href="#e-start" aria-label="5, Nombre de d&#233;part">5</a>
+      <a class="pin" style="--x:90.04%;--y:72.27%" href="#e-reset" aria-label="6, R&#233;initialiser">6</a>
       <a class="pin" style="--x:90.04%;--y:84.06%" href="#e-history" aria-label="7, Historique">7</a>
       <a class="pin" style="--x:94.12%;--y:12.5%" href="#e-help" aria-label="8, Aide (F1)">8</a>
   </div>
@@ -97,11 +97,11 @@
   <details class="el" id="e-start">
     <summary><span class="mk">5</span><span><span class="name">Nombre de d&#233;part</span><span class="one">D&#233;finit le nombre d&#39;o&#249; part le comptage.</span></span></summary>
     <div class="full">
-      <p>Ouvre une petite fen&#234;tre avec un champ pour un entier &#224; partir de 0, neuf chiffres au maximum ; <b>OK</b> valide et <b>Annuler</b> ferme sans changement. Ce nombre devient le point de d&#233;part <b>et le total actuel sur-le-champ</b>, et l&#39;ancien total n&#39;est pas enregistr&#233; dans l&#39;historique.</p>
+      <p>Ouvre une petite fen&#234;tre avec un champ d&#233;j&#224; actif pour un entier &#224; partir de 0, neuf chiffres au maximum, et explique ce qu&#39;il advient d&#39;un comptage en cours ; <b>OK</b> valide et <b>Annuler</b> ferme sans changement. Ce nombre devient le point de d&#233;part <b>et le total actuel sur-le-champ</b> ; si un comptage est d&#233;j&#224; en cours, il est d&#39;abord enregistr&#233; dans l&#39;historique.</p>
       <dl class="facts">
         <dt>Pourquoi</dt><dd>&#192; utiliser quand le compte ne doit pas partir de 0, par exemple pour reprendre &#224; partir d&#39;un chiffre not&#233; plus t&#244;t.</dd>
         <dt>Ensuite</dt><dd>Le grand chiffre passe &#224; cette valeur et <b>R&#233;initialiser</b> y reviendra ensuite. Un champ vide laisse la fen&#234;tre ouverte avec le message <b>Saisissez un nombre entier &#224; partir de 0</b>.</dd>
-        <dt>Annuler</dt><dd>Aucune annulation possible, et le compte remplac&#233; ne va pas dans l&#39;historique.</dd>
+        <dt>Annuler</dt><dd>Aucune annulation possible, mais tout comptage en cours est enregistr&#233; dans l&#39;historique avant d&#39;&#234;tre remplac&#233;.</dd>
       </dl>
       <div class="note"><span class="tag">Astuce</span><p>La fen&#234;tre poss&#232;de son propre bouton d&#39;aide, et <kbd>F1</kbd> y ouvre aussi cette entr&#233;e.</p></div>
     </div>
@@ -160,7 +160,7 @@
   <li><a href="index.html"><b>Index de l&#39;aide</b><small>Retour ram&#232;ne &#224; l&#39;&#233;cran pr&#233;c&#233;dent.</small></a></li>
 </ul>
 <footer class="help-foot">
-  <span>Captur&#233; avec Touriste 2.61.2082.110-DEBUG, 2026-12-08.</span>
+  <span>Captur&#233; avec Touriste 2.61.2101.759-DEBUG, 2026-12-10.</span>
   <a href="index.html">Index de l&#39;aide</a>
 </footer>
 </main>

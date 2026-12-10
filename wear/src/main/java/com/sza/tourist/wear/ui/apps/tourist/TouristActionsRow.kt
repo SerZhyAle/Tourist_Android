@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -12,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.material.ChipDefaults
 import androidx.wear.compose.material.CompactChip
@@ -19,6 +19,7 @@ import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.Text
 import com.sza.tourist.wear.R
 import com.sza.tourist.wear.ui.common.wearDestructiveChipColors
+import com.sza.tourist.wear.ui.common.wearIsCompactScreen
 
 private val ATHLETE_H_PADDING = 14.dp
 private val ATHLETE_V_PADDING = 6.dp
@@ -39,24 +40,43 @@ fun TouristActionsRow(
     onLaunchSos: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val isCompact = wearIsCompactScreen()
     Column(
         modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(COLUMN_SPACING),
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(ROW_SPACING, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+        // On compact 192 dp screens, splitting the 132 dp list row in half leaves ~47 dp for text,
+        // tearing French "Réinitialiser" and German "zurücksetzen" mid-word; stacking full-width gives
+        // both labels clean word breaks while 227 dp+ watches keep the side-by-side pair.
+        if (isCompact) {
             ResetChip(
                 onClick = onResetTrip,
                 label = stringResource(R.string.wear_tourist_action_reset_trip),
+                modifier = Modifier.fillMaxWidth(),
             )
             ResetChip(
                 onClick = onResetSteps,
                 label = stringResource(R.string.wear_tourist_action_reset_steps),
+                modifier = Modifier.fillMaxWidth(),
             )
+        } else {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(ROW_SPACING, Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                ResetChip(
+                    onClick = onResetTrip,
+                    label = stringResource(R.string.wear_tourist_action_reset_trip),
+                    modifier = Modifier.weight(1f),
+                )
+                ResetChip(
+                    onClick = onResetSteps,
+                    label = stringResource(R.string.wear_tourist_action_reset_steps),
+                    modifier = Modifier.weight(1f),
+                )
+            }
         }
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -113,9 +133,10 @@ fun TouristActionsRow(
  * centred lines, so a long translation wraps in both chips alike instead of overflowing one.
  */
 @Composable
-private fun RowScope.ResetChip(
+private fun ResetChip(
     onClick: () -> Unit,
     label: String,
+    modifier: Modifier = Modifier,
 ) {
     CompactChip(
         onClick = onClick,
@@ -125,10 +146,12 @@ private fun RowScope.ResetChip(
                 style = MaterialTheme.typography.caption3,
                 textAlign = TextAlign.Center,
                 maxLines = RESET_LABEL_MAX_LINES,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.fillMaxWidth(),
             )
         },
         colors = wearDestructiveChipColors(),
         contentPadding = PaddingValues(horizontal = RESET_CHIP_H_PADDING),
-        modifier = Modifier.weight(1f),
+        modifier = modifier,
     )
 }

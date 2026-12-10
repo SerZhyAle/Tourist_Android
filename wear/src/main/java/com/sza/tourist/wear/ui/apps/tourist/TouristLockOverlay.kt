@@ -17,6 +17,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.invisibleToUser
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.Text
@@ -94,10 +95,13 @@ fun TouristLockOverlay(
  * the owner how to leave it.
  */
 @Composable
-fun TouristUnlockHint(modifier: Modifier = Modifier) {
+fun TouristUnlockHint(
+    modifier: Modifier = Modifier,
+    style: TextStyle = MaterialTheme.typography.caption2,
+) {
     Text(
         text = stringResource(R.string.wear_tourist_lock_exit_hint),
-        style = MaterialTheme.typography.caption2,
+        style = style,
         color = WearAppTheme.colors.unlockHint,
         textAlign = TextAlign.Center,
         modifier = modifier.fillMaxWidth(),
