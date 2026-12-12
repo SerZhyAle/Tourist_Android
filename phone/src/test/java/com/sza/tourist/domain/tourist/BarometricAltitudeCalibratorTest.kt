@@ -40,4 +40,17 @@ class BarometricAltitudeCalibratorTest {
         assertEquals(200.0, later.metres, 0.5)
         assertFalse(later.approximate)
     }
+
+    @Test
+    fun `an anchor that arrives moves the altitude and not the standard height`() {
+        val calibrator = BarometricAltitudeCalibrator()
+        val cold = calibrator.altitude(1013.25f, null, null, null)
+        val byFix = calibrator.altitude(1013.25f, null, 200.0, 5f)
+        val byWeather = calibrator.altitude(1013.25f, 1020.0, 200.0, 5f)
+
+        assertEquals(200.0, byFix.metres, 0.5)
+        assertEquals(56.0, byWeather.metres, 2.0)
+        assertEquals(cold.standardMetres, byFix.standardMetres, 0.0)
+        assertEquals(cold.standardMetres, byWeather.standardMetres, 0.0)
+    }
 }

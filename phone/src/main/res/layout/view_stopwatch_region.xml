@@ -53,7 +53,10 @@
             android:textSize="@dimen/stopwatch_lap_text_size" />
     </ScrollView>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <!-- The panel raises both buttons to the largest target the region has room for (TOURST-0175); the sizes
+         below are the floor. -->
+    <com.sza.tourist.ui.stopwatch.helpers.StopwatchRegionButtonPanel
+        android:id="@+id/stopwatchRegionButtons"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
@@ -79,6 +82,8 @@
             android:layout_height="wrap_content"
             android:clickable="true"
             android:focusable="true"
+            android:insetTop="@dimen/dimension_zero"
+            android:insetBottom="@dimen/dimension_zero"
             android:minWidth="@dimen/stopwatch_region_button_min_width"
             android:minHeight="@dimen/stopwatch_region_button_min_height"
             android:text="@string/stopwatch_action_start"
@@ -97,5 +102,5 @@
             android:text="@string/stopwatch_action_reset"
             android:textSize="@dimen/stopwatch_region_button_text_size"
             app:cornerRadius="@dimen/stopwatch_region_button_corner_radius" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.sza.tourist.ui.stopwatch.helpers.StopwatchRegionButtonPanel>
 </LinearLayout>

@@ -56,6 +56,7 @@ data class MotionReading(
     val altitudeMeters: Double?,
     val distanceDeltaMeters: Double,
     val takenAtMillis: Long,
+    val speedErrorKmh: Float? = null,
     val horizontalAccuracyMeters: Float? = null,
     val verticalAccuracyMeters: Float? = null,
     val bearingDegrees: Float? = null,
@@ -73,8 +74,10 @@ data class MotionReading(
             altitudeMeters: Double?,
             distanceDeltaMeters: Double,
             takenAtMillis: Long,
+            rawSpeedError: Float? = null,
         ): MotionReading = MotionReading(
             speedKmh = rawSpeed?.times(KMH_PER_PLATFORM_UNIT),
+            speedErrorKmh = rawSpeedError?.times(KMH_PER_PLATFORM_UNIT),
             altitudeMeters = altitudeMeters,
             distanceDeltaMeters = distanceDeltaMeters,
             takenAtMillis = takenAtMillis,

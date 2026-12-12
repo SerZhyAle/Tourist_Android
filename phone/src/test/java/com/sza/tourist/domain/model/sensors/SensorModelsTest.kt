@@ -75,4 +75,55 @@ class SensorModelsTest {
         assertEquals(GpsAccuracyGrade.POOR, TripMotionPolicy.gpsAccuracyGrade(30.1f))
         assertNull(TripMotionPolicy.gpsAccuracyGrade(null))
     }
+
+    @Test
+    fun `the platform speed error is converted like the speed`() {
+        val reading = MotionReading.fromPlatformSpeed(
+            rawSpeed = 1f,
+            altitudeMeters = null,
+            distanceDeltaMeters = 0.0,
+            takenAtMillis = 0L,
+            rawSpeedError = 0.5f,
+        )
+
+        assertEquals(1.8f, reading.speedErrorKmh!!, 1e-4f)
+    }
+
+    @Test
+    fun `a speed inside its own error is standing still`() {
+        // Measured on a watch lying on its charger: 0.67 m/s with an error of 1.27 m/s.
+        assertEquals(0f, TripMotionPolicy.credibleSpeedKmh(2.4f, 4.6f, lastStepAtMillis = null, atMillis = NOW)!!, 0f)
+        assertEquals(0f, TripMotionPolicy.credibleSpeedKmh(2.4f, 4.6f, lastStepAtMillis = 0L, atMillis = NOW)!!, 0f)
+    }
+
+    @Test
+    fun `without a step the speed has to be twice its error`() {
+        assertEquals(0f, TripMotionPolicy.credibleSpeedKmh(5f, 4.6f, lastStepAtMillis = 0L, atMillis = NOW)!!, 0f)
+        assertEquals(5f, TripMotionPolicy.credibleSpeedKmh(5f, 4.6f, lastStepAtMillis = null, atMillis = NOW)!!, 0f)
+        assertEquals(18f, TripMotionPolicy.credibleSpeedKmh(18f, 4.6f, lastStepAtMillis = 0L, atMillis = NOW)!!, 0f)
+    }
+
+    @Test
+    fun `a recent step keeps a slow walk under a poor sky`() {
+        assertEquals(
+            3f,
+            TripMotionPolicy.credibleSpeedKmh(3f, 4.6f, lastStepAtMillis = NOW - 5_000L, atMillis = NOW)!!,
+            0f,
+        )
+        assertEquals(
+            0f,
+            TripMotionPolicy.credibleSpeedKmh(3f, 4.6f, lastStepAtMillis = NOW - 16_000L, atMillis = NOW)!!,
+            0f,
+        )
+    }
+
+    @Test
+    fun `a speed with no reported error passes as it is`() {
+        assertEquals(3f, TripMotionPolicy.credibleSpeedKmh(3f, null, lastStepAtMillis = 0L, atMillis = NOW)!!, 0f)
+        assertNull(TripMotionPolicy.credibleSpeedKmh(null, 1f, lastStepAtMillis = 0L, atMillis = NOW))
+    }
+
+    private companion object {
+        const val NOW = 1_000_000L
+    }
 }

@@ -338,6 +338,34 @@ class AndroidWearTouristRepositoryTest {
         verify(exactly = 0) { sensorManager.registerListener(any<SensorEventListener>(), skin, any<Int>()) }
     }
 
+    @Test
+    fun `a fix whose speed is inside its error reads as standing still`() = runTest {
+        offer(stepSensor)
+        val states = collectTelemetry(repository())
+        val noise = location(
+            provider = LocationManager.GPS_PROVIDER,
+            speedMetresPerSecond = 1.2f,
+            accuracy = 8f,
+            latitude = 50.45,
+            longitude = 30.52,
+            altitude = 123.0,
+        )
+        every { noise.hasSpeedAccuracy() } returns true
+        every { noise.speedAccuracyMetersPerSecond } returns 1.27f
+
+        sensorListeners.first().onSensorChanged(sensorEvent(stepSensor, 1_000f))
+        locationListeners.first().onLocationChanged(noise)
+        deliver()
+        assertEquals(0f, states.last().speedKmh!!, 0f)
+        verify(exactly = 1) { tripTracker.onMotion(0f, 0.0, 8f, any()) }
+
+        sensorListeners.first().onSensorChanged(sensorEvent(stepSensor, 1_004f))
+        locationListeners.first().onLocationChanged(noise)
+        advanceTimeBy(THROTTLE_MS + 1L)
+        runCurrent()
+        assertEquals(1.2f * MS_TO_KMH, states.last().speedKmh!!, 0f)
+    }
+
     private companion object {
         /** The repository samples its output every 500 ms. */
         const val THROTTLE_MS = 500L

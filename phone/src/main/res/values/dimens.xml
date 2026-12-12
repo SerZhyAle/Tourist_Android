@@ -125,6 +125,11 @@
     <dimen name="stopwatch_region_button_min_height">@dimen/touch_target_min_height</dimen>
     <dimen name="stopwatch_region_button_text_size">@dimen/text_size_normal</dimen>
     <dimen name="stopwatch_region_button_corner_radius">24dp</dimen>
+    <!-- Start/Lap and Stop/Reset are pressed on the run: the target they grow to where the region has room
+         (TOURST-0175); the counter's +1 is as tall. -->
+    <dimen name="stopwatch_region_button_large_width">192dp</dimen>
+    <dimen name="stopwatch_region_button_large_height">120dp</dimen>
+    <dimen name="stopwatch_region_button_large_text_size">24sp</dimen>
     <dimen name="stopwatch_lap_text_size">@dimen/text_size_small</dimen>
     <dimen name="tv_overscan_horizontal">48dp</dimen>
     <dimen name="tv_overscan_vertical">27dp</dimen>

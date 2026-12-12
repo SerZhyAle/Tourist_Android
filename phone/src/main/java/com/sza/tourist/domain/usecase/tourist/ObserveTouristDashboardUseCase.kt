@@ -75,6 +75,10 @@ class ObserveTouristDashboardUseCase @Inject constructor(
     @Volatile
     private var baseStepCount: Long? = null
 
+    /** When the counter last grew; 0 once it has answered without growing, null while it never answered. */
+    @Volatile
+    private var lastStepAtMillis: Long? = null
+
     suspend fun resetTrip() {
         tripTracker.reset()
     }
@@ -191,7 +195,15 @@ class ObserveTouristDashboardUseCase @Inject constructor(
         gpsFix: MutableStateFlow<GpsAltitudeFix?>,
     ) {
         launch {
-            motionReadingSource.readings().collect { motion ->
+            motionReadingSource.readings().collect { reading ->
+                val motion = reading.copy(
+                    speedKmh = TripMotionPolicy.credibleSpeedKmh(
+                        speedKmh = reading.speedKmh,
+                        speedErrorKmh = reading.speedErrorKmh,
+                        lastStepAtMillis = lastStepAtMillis,
+                        atMillis = reading.takenAtMillis,
+                    ),
+                )
                 tripTracker.onMotion(
                     speedKmh = motion.speedKmh,
                     distanceDeltaMeters = motion.distanceDeltaMeters,
@@ -263,6 +275,9 @@ class ObserveTouristDashboardUseCase @Inject constructor(
                 }
                 val currentBase = baseStepCount ?: stepReading.stepsSinceBoot
                 val sessionSteps = (stepReading.stepsSinceBoot - currentBase).coerceAtLeast(0L)
+                val previous = window.lastOrNull()
+                val stepped = previous != null && stepReading.stepsSinceBoot > previous.stepsSinceBoot
+                lastStepAtMillis = if (stepped) stepReading.takenAtMillis else lastStepAtMillis ?: 0L
                 window.addLast(stepReading)
                 while (stepReading.takenAtMillis - window.first().takenAtMillis > CADENCE_WINDOW_MS) {
                     window.removeFirst()

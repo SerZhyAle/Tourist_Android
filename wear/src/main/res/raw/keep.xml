@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The watch capability is read by Google Play services by name, never through R, so the resource shrinker saw it
+  as unused and emptied it: the phone then offered to install Tourist on a watch that already carries it.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@array/android_wear_capabilities" />

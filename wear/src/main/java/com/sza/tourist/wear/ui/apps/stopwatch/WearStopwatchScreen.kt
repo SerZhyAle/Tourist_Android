@@ -34,6 +34,7 @@ import com.sza.tourist.wear.ui.common.RectangularButton
 import com.sza.tourist.wear.ui.common.WearFitText
 import com.sza.tourist.wear.ui.common.WearScreenScaffold
 import com.sza.tourist.wear.ui.common.rememberWearListState
+import com.sza.tourist.wear.ui.common.wearBandEdgeOffset
 import com.sza.tourist.wear.ui.common.wearMaxSquareSide
 import com.sza.tourist.wear.ui.common.wearRingInset
 import com.sza.tourist.wear.ui.player.common.rotaryActionSwallow
@@ -42,12 +43,21 @@ import java.util.Locale
 private val MENU_BUTTON_HEIGHT = 26.dp
 private val MENU_BUTTON_TOP_GAP = 2.dp
 
+/** Widest word of the 13 locales with room around it, as a share of the regions' width. */
+private const val MENU_BUTTON_WIDTH_FRACTION = 0.5f
+
+/** Room between the menu button's lower corners and the arc of the glass, on each side. */
+private val MENU_BUTTON_ARC_CLEARANCE = 4.dp
+
 /**
  * The watch stopwatch: one, two or four independent measurements on one surface.
  *
  * The regions take the largest square the round glass holds whole, and everything that acts on the
  * whole measurement sits behind the single menu control below them - a mis-tap on the main surface must
  * not be able to stop four measurements at once (strategic §5).
+ *
+ * TOURST-0176: the menu control is narrow and stands as low as the arc admits it. As wide as the regions it
+ * could not go below the inscribed square, and the strip under it was height the Lap and Stop buttons lacked.
  *
  * The screen owns no measurement of its own: every button is one call into the view model, which reads
  * the clock at the tap and hands the change to the app-wide stopwatch session (S3555).
@@ -63,6 +73,7 @@ fun WearStopwatchScreen(
     var resultText by remember { mutableStateOf<String?>(null) }
     val menuScrollState = rememberScrollState()
     val resultListState = rememberWearListState()
+    val menuButtonWidth = wearMaxSquareSide() * MENU_BUTTON_WIDTH_FRACTION
     // The two words are resolved here, as format strings, and filled in when the result is rendered:
     // the renderer is plain Kotlin and its label lambdas run outside composition, where a resource
     // lookup cannot happen at all.
@@ -93,7 +104,10 @@ fun WearStopwatchScreen(
                 // focus stack, or the turn reaches whichever list was focused before this program
                 // opened and scrolls it out of sight behind the stopwatch.
                 .rotaryActionSwallow()
-                .padding(top = wearRingInset(), bottom = wearRingInset()),
+                .padding(
+                    top = wearRingInset(),
+                    bottom = wearBandEdgeOffset(menuButtonWidth + MENU_BUTTON_ARC_CLEARANCE * 2)
+                ),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             WearStopwatchRegions(
@@ -111,7 +125,7 @@ fun WearStopwatchScreen(
                 onClick = { menuOpen = true },
                 onLongClick = onLeave,
                 modifier = Modifier
-                    .width(wearMaxSquareSide())
+                    .width(menuButtonWidth)
                     .padding(top = MENU_BUTTON_TOP_GAP)
                     .height(MENU_BUTTON_HEIGHT),
                 colors = ButtonDefaults.secondaryButtonColors()

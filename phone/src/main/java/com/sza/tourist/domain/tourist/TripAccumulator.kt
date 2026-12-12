@@ -35,7 +35,8 @@ class TripAccumulator {
 
     /**
      * Once the barometer has spoken it owns the trip's elevation: mixing in GPS altitude would add the
-     * offset between the two sources as a climb.
+     * offset between the two sources as a climb. For the barometer [metres] is the height from the pressure
+     * alone ([BarometricAltitudeCalibrator.BaroAltitude.standardMetres]), so a new anchor is no climb either.
      */
     fun onElevation(snapshot: TouristTripSnapshot, metres: Double, source: ElevationSource): TouristTripSnapshot {
         val anchor = snapshot.lastElevationMeters
@@ -44,6 +45,22 @@ class TripAccumulator {
             anchor == null || snapshot.elevationSource != source ->
                 snapshot.copy(elevationSource = source, lastElevationMeters = metres)
             else -> accumulate(snapshot, anchor, metres, hysteresisFor(source))
+        }
+    }
+
+    /**
+     * The barometer cannot tell a climb from a change of weather, so while the trip stands still its anchor
+     * follows the reading [metres] as far as the weather could have moved it in [elapsedMillis]. Only the rest
+     * can be a climb: a resting device adds none, over one hour or over a night with the dashboard closed, and
+     * a real climb made with the screen off loses no more than the weather's share.
+     */
+    fun followWeather(snapshot: TouristTripSnapshot, metres: Double, elapsedMillis: Long): TouristTripSnapshot {
+        val anchor = snapshot.lastElevationMeters
+        return if (anchor == null || snapshot.elevationSource != ElevationSource.BAROMETER) {
+            snapshot
+        } else {
+            val reach = WEATHER_METRES_PER_HOUR * elapsedMillis.coerceAtLeast(0L) / MILLIS_PER_HOUR
+            snapshot.copy(lastElevationMeters = anchor + (metres - anchor).coerceIn(-reach, reach))
         }
     }
 
@@ -83,6 +100,11 @@ class TripAccumulator {
 
     private companion object {
         const val BAROMETER_HYSTERESIS_M = 3.0
+
+        /** Pressure that falls 1.2 hPa an hour; an ordinary front moves it by less. */
+        const val WEATHER_METRES_PER_HOUR = 10.0
+        const val MILLIS_PER_HOUR = 3_600_000.0
+
         const val GPS_HYSTERESIS_M = 10.0
         const val MIN_SLOPE_RUN_M = 20.0
         const val PERCENT = 100.0

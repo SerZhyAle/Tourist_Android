@@ -20,10 +20,10 @@ class BarometricAltitudeCalibrator {
         gpsAltitudeM: Double?,
         gpsVerticalAccuracyM: Float?,
     ): BaroAltitude {
-        if (seaLevelHpa != null && seaLevelHpa > 0.0) {
-            return BaroAltitude(altitudeFor(pressureHpa.toDouble(), seaLevelHpa), approximate = false)
-        }
         val standard = altitudeFor(pressureHpa.toDouble(), STANDARD_SEA_LEVEL_HPA)
+        if (seaLevelHpa != null && seaLevelHpa > 0.0) {
+            return BaroAltitude(altitudeFor(pressureHpa.toDouble(), seaLevelHpa), standard, approximate = false)
+        }
         val trustedFix = gpsAltitudeM != null &&
             gpsVerticalAccuracyM != null &&
             gpsVerticalAccuracyM <= TripMotionPolicy.TRUSTED_VERTICAL_ACCURACY_M
@@ -32,17 +32,23 @@ class BarometricAltitudeCalibrator {
         }
         val offset = gpsOffsetMeters
         return if (offset != null) {
-            BaroAltitude(standard + offset, approximate = false)
+            BaroAltitude(standard + offset, standard, approximate = false)
         } else {
-            BaroAltitude(standard, approximate = true)
+            BaroAltitude(standard, standard, approximate = true)
         }
     }
 
     private fun altitudeFor(pressureHpa: Double, seaLevelHpa: Double): Double =
         FORMULA_SCALE_M * (1.0 - (pressureHpa / seaLevelHpa).pow(1.0 / FORMULA_EXPONENT))
 
+    /**
+     * [standardMetres] is the height in the standard atmosphere, with no anchor applied. It is no altitude to
+     * show, but its differences are climbs whatever the anchor does: an anchor that arrives or changes moves
+     * [metres] while nobody moved.
+     */
     data class BaroAltitude(
         val metres: Double,
+        val standardMetres: Double,
         val approximate: Boolean,
     )
 

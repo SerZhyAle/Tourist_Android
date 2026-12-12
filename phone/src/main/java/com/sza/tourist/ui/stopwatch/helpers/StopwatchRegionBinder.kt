@@ -39,8 +39,14 @@ class StopwatchRegionBinder(
         }
         reserve(binding.btnStopwatchStartAll, R.string.stopwatch_action_start_all, R.string.stopwatch_action_stop_all)
         regions.forEach { region ->
-            reserve(region.btnStopwatchRegionPrimary, R.string.stopwatch_action_start, R.string.stopwatch_action_lap)
-            reserve(region.btnStopwatchRegionSecondary, R.string.stopwatch_action_reset, R.string.stopwatch_action_stop)
+            region.stopwatchRegionButtons.reserveStates(
+                primaryButton = region.btnStopwatchRegionPrimary,
+                primaryLabels = listOf(R.string.stopwatch_action_start, R.string.stopwatch_action_lap)
+                    .map(context::getString),
+                secondaryButton = region.btnStopwatchRegionSecondary,
+                secondaryLabels = listOf(R.string.stopwatch_action_reset, R.string.stopwatch_action_stop)
+                    .map(context::getString),
+            )
         }
     }
 

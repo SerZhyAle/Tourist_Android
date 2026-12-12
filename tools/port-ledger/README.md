@@ -114,22 +114,24 @@ unchanged.
   followed, so a dimen that only a watched style uses is watched too. The port's renaming is read back: `Widget.Tourist.Button`
   is `Widget.FastMediaSorter.Button` there. Not watched: ids (no value), the platform's own names, the qualified tables (night,
   sizes, `-v31`) and FastMediaSorter's translations - this product's ru and uk wording is its own, and a changed default value is
-  the signal to read them.
+  the signal to read them. The one qualified table that is read is `values-night`, for the watched colours only: 17 dashboard
+  colours were once carried without their night half, and the dark dashboard showed light text on light tiles (TOURST-0176).
 - **Anchor.** `docs/port-values.jsonl`, one line per watched key: `module`, `key` (`<type>:<name>`, a style's dots written as
   underscores, the way R names it), `source` (the sorter's table that defines it), `sourceSha256` (SHA-256 of the normalised
   source element: comments and `tools:` attributes dropped, whitespace runs collapsed, so a reformatted table is no change and a
   changed word, placeholder, unit or item is), `anchoredOn`; optional `carriedOn` and a `decision` pinned to one value, as on a
   ledger row. Written by `record-values.ps1` only; the hash is computed, never typed.
 - **Statuses** (`check-values.ps1`): in step, decided, `VALUE DRIFT` (the source value changed), `VALUE GONE` (the source no longer
-  defines a key a ported file still uses), `UNANCHORED` (a ported file started to use a key nobody anchored), and `unused` (an
+  defines a key a ported file still uses), `NIGHT MISSING` (a watched colour has a value in FastMediaSorter's `values-night` and none in this product's), `UNANCHORED` (a
+  ported file started to use a key nobody anchored), and `unused` (an
   anchor no ported file needs; informative). A changed string also prints `cited by help:`, the prose files of `docs/help/src`
   that name it as `{ui:..}` or `{wear:..}` (CLAUDE.md section 2 rule 7). The age of a drifted key is the age of its table's current
   version (`Get-SourceChangeDate`), a lower bound of the key's own, since a table changes for other keys too.
 - **Answering a line.** Carry or check the new value, then `record-values.ps1 -Refresh -Key phone/string:foo`; or
   `record-values.ps1 -Decide -Key phone/string:foo -Note "<why>"`; for `UNANCHORED`, run `record-values.ps1` with no argument,
-  which anchors every new key at its current value and prunes the unused anchors.
+  which anchors every new key at its current value and prunes the unused anchors; for `NIGHT MISSING`, add the night value.
 - **Cadence.** `tools/fast-check.ps1 -Area drift` runs `check-values.ps1 -MaxAgeDays 7` before `check-drift.ps1` and exits with the
-  greater code: a drifted value past the budget or undated, or an `UNANCHORED` key (no age), fails the area like a file row.
+  greater code: a drifted value past the budget or undated, a `NIGHT MISSING` colour or an `UNANCHORED` key (no age), fails the area like a file row.
   `tools/release/preflight.ps1` runs it with no budget (check `values`). The self-test is `test-port-ledger.ps1 -Section values`.
 
 On 2026-11-14 the first anchor held 502 keys (phone: 243 strings, 81 dimens, 29 colours, 15 styles, 2 styleables, 1 integer;

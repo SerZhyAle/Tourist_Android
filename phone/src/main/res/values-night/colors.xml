@@ -17,6 +17,25 @@
     <color name="item_hovered">#FF2A2A2A</color>
     <color name="item_pressed">#FF0D47A1</color>
     <color name="focus_indicator">#FF64B5F6</color>
+    <color name="focus_button_stroke">#FF64B5F6</color>
+    <color name="info_color">#FF4FC3F7</color>
+
+    <!-- Night half of the dashboard tile backgrounds (FastMediaSorter values, TOURST-0176). -->
+    <color name="tourist_tile_bg_speed">#332B00</color>
+    <color name="tourist_tile_bg_compass">#0B2B11</color>
+    <color name="tourist_tile_bg_altitude">#002B33</color>
+    <color name="tourist_tile_bg_coordinates">#331F00</color>
+    <color name="tourist_tile_bg_satellites">#221133</color>
+    <color name="tourist_tile_bg_sun_time">#332800</color>
+    <color name="tourist_tile_bg_steps">#1A2B09</color>
+    <color name="tourist_tile_bg_trip_distance">#330018</color>
+    <color name="tourist_tile_bg_weather">#002233</color>
+    <color name="tourist_tile_bg_dew_point">#002B26</color>
+    <color name="tourist_tile_bg_group_navigation">#00302A</color>
+    <color name="tourist_tile_bg_group_trip">#2A1233</color>
+    <color name="tourist_tile_bg_group_pressure">#14193A</color>
+    <color name="tourist_tile_bg_group_weather">#0A2240</color>
+    <color name="tourist_tile_bg_group_environment">#2E2A00</color>
 
     <!-- Night half of the sub-program accent palette (FastMediaSorter values, TOURST-0134). -->
     <color name="color_program_accent_red">#FFEF9A9A</color>

@@ -68,6 +68,8 @@ class MotionReadingSource @Inject constructor(
                             altitudeMeters = altitude,
                             distanceDeltaMeters = delta,
                             takenAtMillis = System.currentTimeMillis(),
+                            rawSpeedError = LocationCompat.getSpeedAccuracyMetersPerSecond(location)
+                                .takeIf { LocationCompat.hasSpeedAccuracy(location) },
                         ).copy(
                             horizontalAccuracyMeters = location.accuracy.takeIf { location.hasAccuracy() },
                             // LocationCompat answers false below API 26, where the field does not exist.

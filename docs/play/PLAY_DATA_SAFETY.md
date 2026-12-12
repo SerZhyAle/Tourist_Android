@@ -193,3 +193,5 @@ Every App content item saved ("You're all caught up"): privacy policy as above; 
 ID No; government No; financial none; health none; target audience 13-15, 16-17, 18 and over; Data safety "no data
 collected, no data shared"; IARC All Other App Types, every answer No: ESRB Everyone, ClassInd all ages (the same
 authority set as the main app).
+
+- **IARC Live Rating Notice (2026-12-11, 19:57 UTC):** Global Rating ID (IARC Certificate ID) `8cddbbc1-170a-8b9b-86e0-3fd7caf4ec90`, Product Title "Tourist Watch Face", Company "S.Z.A.", Storefront Google Play; ratings generated from the questionnaire are now live.

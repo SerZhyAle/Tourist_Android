@@ -39,6 +39,10 @@ class WearTouristTripTracker @Inject constructor(
     @Volatile
     private var lastPersistedAtMillis = 0L
 
+    /** Time and distance of the last pressure reading; null until this process has had one. */
+    @Volatile
+    private var lastPressure: PressureMark? = null
+
     val snapshot: StateFlow<WearTripSnapshot> = state.asStateFlow()
 
     suspend fun ensureLoaded() {
@@ -62,7 +66,22 @@ class WearTouristTripTracker @Inject constructor(
     }
 
     fun onPressure(sample: WearPressureSample) {
-        state.update { it.copy(pressureSamples = trendCalculator.append(it.pressureSamples, sample)) }
+        val metres = calibrator
+            .altitude(sample.hectopascals, null, null, null, gpsAltitudeIsEllipsoid = true)
+            .standardMetres
+        val previous = lastPressure
+        val updated = state.updateAndGet {
+            // Ground covered since the last reading is a walk, and its whole climb counts.
+            val standing = previous == null || it.distanceMeters <= previous.distanceMeters
+            val since = previous?.atMillis ?: it.pressureSamples.lastOrNull()?.atMillis
+            val settled = if (standing && since != null) {
+                accumulator.followWeather(it, metres, sample.atMillis - since)
+            } else {
+                it
+            }
+            settled.copy(pressureSamples = trendCalculator.append(it.pressureSamples, sample))
+        }
+        lastPressure = PressureMark(sample.atMillis, updated.distanceMeters)
     }
 
     fun pressureTrend(nowMillis: Long): WearPressureTrendResult =
@@ -108,6 +127,8 @@ class WearTouristTripTracker @Inject constructor(
         slopeWindow.value = emptyList()
         persist()
     }
+
+    private class PressureMark(val atMillis: Long, val distanceMeters: Double)
 
     private companion object {
         const val SLOPE_WINDOW_SIZE = 30

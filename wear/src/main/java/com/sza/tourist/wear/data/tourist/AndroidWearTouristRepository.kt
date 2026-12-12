@@ -92,6 +92,10 @@ class AndroidWearTouristRepository @Inject constructor(
     private val sessionSteps = AtomicLong(0L)
     private val cadenceMeter = WearCadenceMeter()
 
+    /** When a step was last counted; 0 once the sensor has answered without one, null while it never answered. */
+    @Volatile
+    private var lastStepAtMillis: Long? = null
+
     @Volatile
     private var lastGpsLocation: Location? = null
 
@@ -214,7 +218,16 @@ class AndroidWearTouristRepository @Inject constructor(
     ): LocationListener {
         return object : LocationListener {
             override fun onLocationChanged(location: Location) {
-                val speed = if (location.hasSpeed()) location.speed * MS_TO_KMH else null
+                val speed = WearTripMotionPolicy.credibleSpeedKmh(
+                    speedKmh = if (location.hasSpeed()) location.speed * MS_TO_KMH else null,
+                    speedErrorKmh = if (location.hasSpeedAccuracy()) {
+                        location.speedAccuracyMetersPerSecond * MS_TO_KMH
+                    } else {
+                        null
+                    },
+                    lastStepAtMillis = lastStepAtMillis,
+                    atMillis = System.currentTimeMillis(),
+                )
                 val accuracy = if (location.hasAccuracy()) location.accuracy else null
                 val isGps = location.provider == LocationManager.GPS_PROVIDER
                 if (isGps) {
@@ -413,10 +426,14 @@ class AndroidWearTouristRepository @Inject constructor(
                             baseStepCount.set(rawSteps)
                         }
                         val steps = (rawSteps - baseStepCount.get()).coerceAtLeast(0L)
-                        sessionSteps.set(steps)
+                        val stepped = steps > sessionSteps.getAndSet(steps)
+                        lastStepAtMillis = if (stepped) System.currentTimeMillis() else lastStepAtMillis ?: 0L
                         onSteps(steps, updateAndEmit)
                     }
-                    Sensor.TYPE_STEP_DETECTOR -> onSteps(sessionSteps.incrementAndGet(), updateAndEmit)
+                    Sensor.TYPE_STEP_DETECTOR -> {
+                        lastStepAtMillis = System.currentTimeMillis()
+                        onSteps(sessionSteps.incrementAndGet(), updateAndEmit)
+                    }
                     Sensor.TYPE_HEART_RATE -> {
                         val bpm = event.values[0].roundToInt()
                         if (bpm > 0) {
@@ -452,7 +469,7 @@ class AndroidWearTouristRepository @Inject constructor(
             gpsVerticalAccuracyM = fix?.verticalAccuracyMeters,
             gpsAltitudeIsEllipsoid = fix?.isEllipsoid ?: true,
         )
-        tripTracker.onElevation(baro.metres, WearElevationSource.BAROMETER)
+        tripTracker.onElevation(baro.standardMetres, WearElevationSource.BAROMETER)
         val trend = tripTracker.pressureTrend(now)
         updateAndEmit {
             it.copy(

@@ -12,5 +12,8 @@
     <dimen name="stopwatch_region_button_min_height">64dp</dimen>
     <dimen name="stopwatch_region_button_text_size">22sp</dimen>
     <dimen name="stopwatch_region_button_corner_radius">32dp</dimen>
+    <dimen name="stopwatch_region_button_large_width">240dp</dimen>
+    <dimen name="stopwatch_region_button_large_height">144dp</dimen>
+    <dimen name="stopwatch_region_button_large_text_size">28sp</dimen>
     <dimen name="stopwatch_lap_text_size">20sp</dimen>
 </resources>

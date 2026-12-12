@@ -97,9 +97,38 @@ class TripAccumulatorTest {
         assertEquals(10f, accumulator.slopePercent(listOf(0.0 to 100.0, 100.0 to 110.0))!!, DELTA.toFloat())
     }
 
+    @Test
+    fun `the weather of a silence is no climb`() {
+        val anchored = accumulator.onElevation(TouristTripSnapshot.EMPTY, 100.0, ElevationSource.BAROMETER)
+
+        val settled = accumulator.followWeather(anchored, 104.0, HOUR_MS)
+        val next = accumulator.onElevation(settled, 104.0, ElevationSource.BAROMETER)
+
+        assertEquals(0.0, next.gainMeters, DELTA)
+        assertEquals(104.0, next.lastElevationMeters ?: 0.0, DELTA)
+    }
+
+    @Test
+    fun `a climb with the screen off counts less the share of the weather`() {
+        val anchored = accumulator.onElevation(TouristTripSnapshot.EMPTY, 100.0, ElevationSource.BAROMETER)
+
+        val settled = accumulator.followWeather(anchored, 300.0, HOUR_MS)
+        val next = accumulator.onElevation(settled, 300.0, ElevationSource.BAROMETER)
+
+        assertEquals(190.0, next.gainMeters, DELTA)
+    }
+
+    @Test
+    fun `the weather never moves the anchor of a GPS altitude`() {
+        val anchored = accumulator.onElevation(TouristTripSnapshot.EMPTY, 100.0, ElevationSource.GPS)
+
+        assertEquals(100.0, accumulator.followWeather(anchored, 104.0, HOUR_MS).lastElevationMeters ?: 0.0, DELTA)
+    }
+
     private companion object {
         const val T0 = 1_000_000L
         const val STEP_MS = 1_000L
+        const val HOUR_MS = 3_600_000L
         const val GAP_MS = 31_000L
         const val WALK_KMH = 5f
         const val GOOD_ACCURACY = 5f

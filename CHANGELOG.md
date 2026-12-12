@@ -7,6 +7,14 @@ and this project adheres to the `PACKAGE-VERSIONING` contract.
 
 ## [Unreleased]
 
+### Changed
+- Stopwatch, phone and watch: the Start/Lap and Stop/Reset buttons are as large as each participant's area allows, and both have the same height.
+
+### Fixed
+- Dashboard, phone: the tiles have dark backgrounds in the dark theme, so their text is readable.
+- Trip, phone and watch: a device lying still no longer gains ascent when the altitude is corrected or the weather moves the air pressure, and no longer shows a speed or adds distance from GPS noise.
+- The phone no longer offers to install Tourist on a watch that already has it.
+
 ## [2.61.2101.913] - 2026-12-10
 
 ### Added

@@ -22,10 +22,10 @@ class WearBarometricAltitudeCalibrator {
         gpsVerticalAccuracyM: Float?,
         gpsAltitudeIsEllipsoid: Boolean,
     ): WearBaroAltitude {
-        if (seaLevelHpa != null && seaLevelHpa > 0.0) {
-            return WearBaroAltitude(altitudeFor(pressureHpa.toDouble(), seaLevelHpa), approximate = false)
-        }
         val standard = altitudeFor(pressureHpa.toDouble(), STANDARD_SEA_LEVEL_HPA)
+        if (seaLevelHpa != null && seaLevelHpa > 0.0) {
+            return WearBaroAltitude(altitudeFor(pressureHpa.toDouble(), seaLevelHpa), standard, approximate = false)
+        }
         val trustedFix = !gpsAltitudeIsEllipsoid &&
             gpsAltitudeM != null &&
             gpsVerticalAccuracyM != null &&
@@ -35,9 +35,9 @@ class WearBarometricAltitudeCalibrator {
         }
         val offset = gpsOffsetMeters
         return if (offset != null) {
-            WearBaroAltitude(standard + offset, approximate = false)
+            WearBaroAltitude(standard + offset, standard, approximate = false)
         } else {
-            WearBaroAltitude(standard, approximate = true)
+            WearBaroAltitude(standard, standard, approximate = true)
         }
     }
 
@@ -51,7 +51,13 @@ class WearBarometricAltitudeCalibrator {
     }
 }
 
+/**
+ * [standardMetres] is the height in the standard atmosphere, with no anchor applied. It is no altitude to
+ * show, but its differences are climbs whatever the anchor does: an anchor that arrives or changes moves
+ * [metres] while nobody moved.
+ */
 data class WearBaroAltitude(
     val metres: Double,
+    val standardMetres: Double,
     val approximate: Boolean,
 )
