@@ -101,6 +101,12 @@ class TouristTileConfigAdapter(
         private val binding: ItemTouristTileConfigBinding,
     ) : RecyclerView.ViewHolder(binding.root) {
 
+        init {
+            // The row has no title of its own. Left in its stretch layout it takes the whole remaining width,
+            // and the tile label before it (weight 1) measures to zero.
+            binding.switchTileVisible.setHugsTextContent(true)
+        }
+
         @SuppressLint("ClickableViewAccessibility")
         fun bind(
             row: TouristTileConfigRow,
