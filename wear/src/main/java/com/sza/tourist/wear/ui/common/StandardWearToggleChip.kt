@@ -43,7 +43,7 @@ private val CHECKBOX_CAPTION_GAP = 8.dp
 
 private val CHECKBOX_ROW_PADDING = PaddingValues(start = 14.dp, top = 6.dp, end = 12.dp, bottom = 6.dp)
 private val COMPACT_CHECKBOX_ROW_PADDING = PaddingValues(start = 12.dp, top = 6.dp, end = 10.dp, bottom = 6.dp)
-private val COMPACT_RADIO_ROW_PADDING = PaddingValues(start = 10.dp, top = 6.dp, end = 10.dp, bottom = 6.dp)
+private val COMPACT_RADIO_ROW_PADDING = PaddingValues(start = 8.dp, top = 6.dp, end = 8.dp, bottom = 6.dp)
 
 /**
  * The standard Wear toggle row: one label and a checkbox or radio glyph, drawn with the geometry and
@@ -121,7 +121,8 @@ fun StandardWearToggleChip(
                         maxLines = labelMaxLines,
                         modifier = Modifier
                             .weight(1f)
-                            .align(Alignment.CenterVertically)
+                            .align(Alignment.CenterVertically),
+                        hyphenateAtFloor = true
                     )
                 }
             }
@@ -147,7 +148,8 @@ fun StandardWearToggleChip(
             CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.caption1) {
                 WearCaptionText(
                     text = label,
-                    maxLines = labelMaxLines
+                    maxLines = labelMaxLines,
+                    hyphenateAtFloor = true
                 )
             }
         },

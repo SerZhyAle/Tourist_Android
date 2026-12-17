@@ -63,6 +63,7 @@ import com.sza.tourist.wear.ui.apps.stopwatch.WearStopwatchScreen
 import com.sza.tourist.wear.ui.apps.tourist.TouristScreen
 import com.sza.tourist.wear.ui.apps.tourist.TouristViewModel
 import com.sza.tourist.wear.ui.apps.tourist.counter.TouristCounterScreen
+import com.sza.tourist.wear.ui.apps.tourist.spots.TouristSpotsScreen
 import com.sza.tourist.wear.ui.apps.waterflashlight.WaterFlashlightScreen
 import com.sza.tourist.wear.ui.battery.WearBatteryStatusScreen
 import com.sza.tourist.wear.ui.brand.BrandFrameScreen
@@ -699,6 +700,7 @@ private fun NavGraphBuilder.programRoutes(
                     onLaunchSos = { navigateGuarded(navController, WearRoutes.SOS) },
                     onLaunchStopwatch = { navigateGuarded(navController, WearRoutes.STOPWATCH) },
                     onLaunchCounter = { navigateGuarded(navController, WearRoutes.TOURIST_COUNTER) },
+                    onOpenSpots = { navigateGuarded(navController, WearRoutes.TOURIST_SPOTS) },
                     offersBodySensorReadings = capabilities.offersBodySensorReadings,
                     viewModel = viewModel,
                 )
@@ -711,6 +713,15 @@ private fun NavGraphBuilder.programRoutes(
                 onDim = onDim,
             ) {
                 TouristCounterScreen()
+            }
+        }
+        composable(WearRoutes.TOURIST_SPOTS) {
+            WithBackAffordance(
+                navController = navController,
+                dimmed = dimmed,
+                onDim = onDim,
+            ) {
+                TouristSpotsScreen()
             }
         }
     }

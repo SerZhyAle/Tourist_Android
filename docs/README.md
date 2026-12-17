@@ -38,6 +38,9 @@
   run replaces it (TOURST-0104).
 - `github/social-preview-1280x640.png` - the repository's social preview, a render target of the same script, uploaded
   in the repository settings by the owner.
+- `demo/` - the silent product demo (`tourist-demo.mp4`, `tourist-demo-poster.png`, `tourist-demo.gif`), captured from
+  the released phone and Wear OS APKs on emulators (TOURST-0012 P7): the MP4 and poster are copied into
+  `site/assets/demo/` by `tools/site/build-site.ps1`, and the GIF is linked from `README.md`.
 - The hosted privacy pages are hand-written HTML in `site/` (`privacy.html` and `privacy-{ar,bn,de,es,fr,hi,it,pt,ru,uk,ur,zh-Hans}.html`),
   checked by `tools/site/check-site.ps1` and published by `.github/workflows/pages.yml`.
 

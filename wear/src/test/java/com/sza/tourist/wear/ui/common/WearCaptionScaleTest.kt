@@ -124,6 +124,36 @@ class WearCaptionScaleTest {
         assertTrue(captionSettled(needsStep = true, canStepDown = false, torn = false))
     }
 
+    @Test
+    fun `floor hyphenation requests one hyphenated pass before settling`() {
+        assertEquals(
+            CaptionFloorFallback.Hyphenate,
+            captionFloorFallback(maxLines = 2, hyphenateAtFloor = true, alreadyHyphenated = false)
+        )
+        assertFalse(
+            captionSettled(needsStep = true, canStepDown = false, torn = true, hyphenated = false)
+        )
+        assertEquals(
+            CaptionFloorFallback.None,
+            captionFloorFallback(maxLines = 2, hyphenateAtFloor = true, alreadyHyphenated = true)
+        )
+        assertTrue(
+            captionSettled(needsStep = true, canStepDown = false, torn = true, hyphenated = true)
+        )
+    }
+
+    @Test
+    fun `single-line or opt-out captions collapse instead of hyphenating at the floor`() {
+        assertEquals(
+            CaptionFloorFallback.Collapse,
+            captionFloorFallback(maxLines = 2, hyphenateAtFloor = false, alreadyHyphenated = false)
+        )
+        assertEquals(
+            CaptionFloorFallback.Collapse,
+            captionFloorFallback(maxLines = 1, hyphenateAtFloor = true, alreadyHyphenated = false)
+        )
+    }
+
     /**
      * FastMediaSorter S4469: the grid's shared size is only right if a late or stale report cannot lift what another
      * cell already lowered, so the property is asserted without a composition.

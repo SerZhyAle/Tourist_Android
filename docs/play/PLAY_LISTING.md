@@ -23,6 +23,9 @@ Tourist puts the tools of a day hike in one app on your phone and your Wear OS w
 Dashboard
 Tourist opens on the dashboard, with quick access to lights, SOS, the stopwatch and settings. A compass hero tile with your heading, then speed, altitude, coordinates, satellites, sunrise and sunset, steps and cadence, the trip distance with the climb and descent, and the weather at your position. With a barometer, the magnetic-field tile shows the air pressure in millibars, and the gyroscope tile draws a 3D phone that turns with yours.
 
+Saved spots, daylight and hike log
+Save where you are in one tap - the car, the camp, the trailhead - and follow an arrow back with the distance, on the phone or the watch. The sun tile counts down the daylight left and, during a trip, estimates when to turn back. Keep finished walks in the hike log, and hide or reorder the dashboard tiles.
+
 SOS
 One button starts a loud siren and a bright Morse strobe. Started on the phone, the signal also starts on your paired watch, and the other way round, so the people near you can find you. It sends no SMS and makes no call.
 
@@ -36,10 +39,10 @@ Stopwatch
 A stopwatch for several participants with laps and results, music of your choice while it runs, and a home screen widget. On the watch it keeps running as an ongoing activity.
 
 On your watch
-The Wear OS app brings the Tourist dashboard with the compass, speed, the trip, steps and the weather from your phone, SOS, the water flashlight and the stopwatch to your wrist, with or without the phone nearby. It includes a Programs Wear OS tile with a shortcut grid to launch Tourist, the water flashlight, SOS and the stopwatch, plus watch face complications: shortcuts for Tourist, the water flashlight, SOS, the stopwatch and Screen off, six configurable watch-face button slots (a kit shortcut or watch battery, date or next alarm), and a clock style data source for the Tourist watch face. The Tourist watch face is a separate package for the watch.
+The Wear OS app brings the Tourist dashboard with the compass, speed, the trip, steps and the weather from your phone, SOS, the water flashlight and the stopwatch to your wrist, with or without the phone nearby. It includes a Programs Wear OS tile with a shortcut grid to launch Tourist, the water flashlight, SOS and the stopwatch, plus watch face complications: shortcuts for Tourist, the water flashlight, SOS, the stopwatch and Screen off, six configurable watch-face button slots (a kit shortcut, a live hiking reading - sunset/sunrise, barometer, altitude or trip distance - or watch battery, date or next alarm), four standalone live hiking complications for any watch face (sunset/sunrise, barometer, altitude and trip distance), and a clock style data source for the Tourist watch face. The Tourist watch face is a separate package for the watch.
 
 Privacy
-The developer receives none of your data: no account, no analytics, no advertising, no tracking. Location is read only while a Tourist screen is open, and only the weather requests leave the phone, to the Open-Meteo weather service.
+The developer receives none of your data: no account, no analytics, no advertising, no tracking. Location is read only while a Tourist screen is open. What you save stays on your phone and your own watch; on its own, only the weather request to the Open-Meteo weather service leaves your devices.
 
 Help is built into every screen of the phone app, offline. Interface languages: English, Arabic, Bengali, Chinese (Simplified), French, German, Hindi, Italian, Portuguese, Russian, Spanish, Ukrainian and Urdu.
 

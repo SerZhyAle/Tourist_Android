@@ -19,18 +19,21 @@ class TouristTileContentManager(
 
     private val motion = TouristMotionTileContentBuilder(context, formatter)
     private val navigation = TouristNavigationTileContentBuilder(context, formatter)
+    private val sun = TouristSunTileContentBuilder(context, formatter)
     private val weather = TouristWeatherTileContentBuilder(context, formatter)
     private val watch = TouristWatchTileContentBuilder(context, formatter)
+    private val waypoint = TouristWaypointTileContentBuilder(context, formatter)
 
     fun content(tile: TouristTileType, state: TouristDashboardState): TouristTileContent = when (tile) {
         TouristTileType.SPEED -> motion.speed(state)
         TouristTileType.ALTITUDE -> motion.altitude(state)
         TouristTileType.COMPASS -> navigation.compass(state)
         TouristTileType.COORDINATES -> navigation.coordinates(state)
+        TouristTileType.WAYPOINTS -> waypoint.waypoint(state)
         TouristTileType.SATELLITES -> navigation.satellites(state)
         TouristTileType.STEPS -> motion.steps(state)
         TouristTileType.TRIP_DISTANCE -> motion.tripDistance(state)
-        TouristTileType.SUN_TIME -> weather.sunTime(state)
+        TouristTileType.SUN_TIME -> sun.sunTime(state)
         TouristTileType.WEATHER -> weather.weather(state)
         TouristTileType.DEW_POINT -> weather.dewPoint(state)
         TouristTileType.PRESSURE -> motion.pressure(state)

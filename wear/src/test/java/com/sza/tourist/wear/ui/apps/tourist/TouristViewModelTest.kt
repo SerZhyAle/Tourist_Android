@@ -4,17 +4,27 @@ import com.sza.tourist.wear.domain.model.UnitSystem
 import com.sza.tourist.wear.domain.model.WearTouristWeatherPayload
 import com.sza.tourist.wear.domain.repository.WearInteractiveStateRepository
 import com.sza.tourist.wear.domain.repository.WearPreferencesRepository
+import com.sza.tourist.wear.domain.repository.WearTouristDashboardFeeds
 import com.sza.tourist.wear.domain.repository.WearTouristRepository
+import com.sza.tourist.wear.domain.repository.WearTouristTileConfigRepository
 import com.sza.tourist.wear.domain.tourist.TouristMetricType
 import com.sza.tourist.wear.domain.tourist.WearTouristCounterState
+import com.sza.tourist.wear.domain.tourist.WearTouristFocusRequests
+import com.sza.tourist.wear.domain.tourist.WearTouristHike
 import com.sza.tourist.wear.domain.tourist.WearTouristState
+import com.sza.tourist.wear.domain.tourist.WearTouristTileConfig
+import com.sza.tourist.wear.domain.tourist.WearTouristTileMapper
+import com.sza.tourist.wear.domain.tourist.WearTouristTilePreset
 import com.sza.tourist.wear.domain.tourist.WearWeatherPosition
 import com.sza.tourist.wear.domain.usecase.ObserveWearTouristCounterUseCase
 import com.sza.tourist.wear.domain.usecase.ObserveWearTouristDashboardUseCase
+import com.sza.tourist.wear.domain.usecase.ObserveWearTouristWaypointUseCase
 import com.sza.tourist.wear.domain.usecase.ObserveWearTouristWeatherUseCase
 import com.sza.tourist.wear.domain.usecase.PublishTouristHealthUseCase
 import com.sza.tourist.wear.domain.usecase.ResetWearTouristStepsUseCase
-import com.sza.tourist.wear.domain.usecase.ResetWearTouristTripUseCase
+import com.sza.tourist.wear.domain.usecase.SaveWearTouristHikeUseCase
+import com.sza.tourist.wear.domain.usecase.SaveWearTouristSpotUseCase
+import com.sza.tourist.wear.domain.tourist.WearSaveSpotResult
 import io.mockk.Runs
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -29,6 +39,7 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
@@ -60,20 +71,30 @@ class TouristViewModelTest {
     private val testDispatcher = UnconfinedTestDispatcher()
 
     private val dashboard = mockk<ObserveWearTouristDashboardUseCase>()
-    private val resetTrip = mockk<ResetWearTouristTripUseCase>()
+    private val saveHikeUseCase = mockk<SaveWearTouristHikeUseCase>()
     private val resetSteps = mockk<ResetWearTouristStepsUseCase>()
     private val preferences = mockk<WearPreferencesRepository>()
     private val publishHealth = mockk<PublishTouristHealthUseCase>()
     private val weatherUseCase = mockk<ObserveWearTouristWeatherUseCase>()
     private val counterUseCase = mockk<ObserveWearTouristCounterUseCase>()
+    private val saveSpotUseCase = mockk<SaveWearTouristSpotUseCase>()
+    private val observeWaypointUseCase = mockk<ObserveWearTouristWaypointUseCase>()
+    private val tileConfigRepository = mockk<WearTouristTileConfigRepository>()
 
     private val positionsSlot = slot<Flow<WearWeatherPosition?>>()
+    private val focusRequests = WearTouristFocusRequests()
+    private val recentHikesFlow = MutableStateFlow<List<WearTouristHike>>(emptyList())
+    private val tileConfigFlow = MutableStateFlow(WearTouristTileConfig())
     private var telemetrySubscriptions = 0
 
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-        coEvery { resetTrip() } just Runs
+        every { saveHikeUseCase.hikes } returns recentHikesFlow
+        every { tileConfigRepository.config } returns tileConfigFlow
+        coEvery { tileConfigRepository.ensureLoaded() } just Runs
+        coEvery { saveHikeUseCase.reconcile() } just Runs
+        coEvery { saveHikeUseCase.resetWithoutSaving() } just Runs
         every { resetSteps() } just Runs
         coEvery { publishHealth(any(), any()) } just Runs
     }
@@ -96,14 +117,22 @@ class TouristViewModelTest {
         every { preferences.unitSystem } returns MutableStateFlow(unitSystem)
         every { counterUseCase() } returns MutableStateFlow(counter)
         every { weatherUseCase(capture(positionsSlot)) } returns weather
+        every { observeWaypointUseCase(any()) } answers { firstArg() }
+        val feeds = WearTouristDashboardFeeds(
+            observeTelemetry = dashboard,
+            observeWeather = weatherUseCase,
+            observeCounter = counterUseCase,
+            observeWaypoint = observeWaypointUseCase,
+            tileConfigRepository = tileConfigRepository,
+        )
         return TouristViewModel(
-            observeTelemetryUseCase = dashboard,
-            resetTripUseCase = resetTrip,
+            feeds = feeds,
+            saveHikeUseCase = saveHikeUseCase,
             resetStepsUseCase = resetSteps,
             preferencesRepository = preferences,
             publishTouristHealthUseCase = publishHealth,
-            observeWeatherUseCase = weatherUseCase,
-            observeCounterUseCase = counterUseCase,
+            saveSpotUseCase = saveSpotUseCase,
+            focusRequests = focusRequests,
         ).also { created += it }
     }
 
@@ -237,8 +266,64 @@ class TouristViewModelTest {
         viewModel.resetTrip()
         viewModel.resetSteps()
 
-        coVerify(exactly = 1) { resetTrip() }
+        coVerify(exactly = 1) { saveHikeUseCase.resetWithoutSaving() }
         verify(exactly = 1) { resetSteps() }
+    }
+
+    @Test
+    fun `requestResetTrip emits Empty or ConfirmReset and ignores while screen locked`() = runViewModelTest {
+        coEvery { saveHikeUseCase.isTripEmpty() } returnsMany listOf(true, false)
+        val viewModel = createViewModel()
+        collectUiState(viewModel)
+
+        viewModel.requestResetTrip()
+        runCurrent()
+        assertEquals(WearTripResetEvent.Empty, viewModel.tripResetEvents.first())
+
+        viewModel.requestResetTrip()
+        runCurrent()
+        assertEquals(WearTripResetEvent.ConfirmReset, viewModel.tripResetEvents.first())
+
+        viewModel.setScreenLocked(true)
+        viewModel.requestResetTrip()
+        runCurrent()
+        coVerify(exactly = 2) { saveHikeUseCase.isTripEmpty() }
+    }
+
+    @Test
+    fun `saveAndResetTrip emits Saved or SaveFailed and ignores while screen locked`() = runViewModelTest {
+        val savedHike = WearTouristHike(
+            id = "WATCH-1",
+            title = "2026-12-16 hike",
+            startedAtMillis = 1_000L,
+            endedAtMillis = 2_000L,
+            distanceMeters = 500.0,
+            gainMeters = 10.0,
+            lossMeters = 5.0,
+            movingMillis = 1_000L,
+            maxSpeedKmh = 4f,
+            elevationSource = null,
+            delivered = false,
+        )
+        coEvery { saveHikeUseCase.saveAndReset("2026-12-16 hike", any()) } returnsMany listOf(
+            Result.success(savedHike),
+            Result.failure(IllegalStateException("disk full")),
+        )
+        val viewModel = createViewModel()
+        collectUiState(viewModel)
+
+        viewModel.saveAndResetTrip("2026-12-16 hike")
+        runCurrent()
+        assertEquals(WearTripResetEvent.Saved, viewModel.tripResetEvents.first())
+
+        viewModel.saveAndResetTrip("2026-12-16 hike")
+        runCurrent()
+        assertEquals(WearTripResetEvent.SaveFailed, viewModel.tripResetEvents.first())
+
+        viewModel.setScreenLocked(true)
+        viewModel.saveAndResetTrip("2026-12-16 hike")
+        runCurrent()
+        coVerify(exactly = 2) { saveHikeUseCase.saveAndReset(any(), any()) }
     }
 
     @Test
@@ -306,6 +391,71 @@ class TouristViewModelTest {
         runCurrent()
 
         coVerify(exactly = 0) { publishHealth(any(), any()) }
+    }
+
+    @Test
+    fun `a pending focus request selects the metric and consumes the request`() = runViewModelTest {
+        focusRequests.request(TouristMetricType.PRESSURE)
+        val viewModel = createViewModel()
+        collectUiState(viewModel)
+
+        assertEquals(TouristMetricType.PRESSURE, viewModel.uiState.value.telemetry.focusedMetric)
+        assertNull(focusRequests.requests.value)
+    }
+
+    @Test
+    fun `saveSpot delegates to use case and emits outcome event`() = runViewModelTest {
+        coEvery { saveSpotUseCase(any(), "Spot 12:00", any()) } returns WearSaveSpotResult.NoFix
+        val viewModel = createViewModel()
+        collectUiState(viewModel)
+
+        viewModel.saveSpot("Spot 12:00")
+        runCurrent()
+
+        assertEquals(WearSaveSpotResult.NoFix, viewModel.spotEvents.first())
+        coVerify(exactly = 1) { saveSpotUseCase(any(), "Spot 12:00", any()) }
+    }
+
+    @Test
+    fun `saveSpot does nothing while screen lock is active`() = runViewModelTest {
+        val viewModel = createViewModel()
+        collectUiState(viewModel)
+        viewModel.setScreenLocked(true)
+
+        viewModel.saveSpot("Spot 12:00")
+        runCurrent()
+
+        coVerify(exactly = 0) { saveSpotUseCase(any(), any(), any()) }
+    }
+
+    @Test
+    fun `visibleMetrics reflects tileConfig order and hidden set`() = runViewModelTest {
+        val viewModel = createViewModel()
+        collectUiState(viewModel)
+
+        tileConfigFlow.value = WearTouristTileMapper.fromWatchPreset(
+            WearTouristTilePreset.DAY_HIKE,
+            nowMillis = 100L,
+        )
+        runCurrent()
+
+        assertEquals(WearTouristTileMapper.DAY_HIKE_METRICS, viewModel.uiState.value.visibleMetrics)
+    }
+
+    @Test
+    fun `effectiveFocus falls back to first visible metric when selected metric is hidden`() = runViewModelTest {
+        val viewModel = createViewModel()
+        collectUiState(viewModel)
+        viewModel.selectMetric(TouristMetricType.STEPS)
+        assertEquals(TouristMetricType.STEPS, viewModel.uiState.value.telemetry.focusedMetric)
+
+        tileConfigFlow.value = WearTouristTileMapper.fromWatchPreset(
+            WearTouristTilePreset.DAY_HIKE,
+            nowMillis = 100L,
+        )
+        runCurrent()
+
+        assertEquals(TouristMetricType.COMPASS, viewModel.uiState.value.telemetry.focusedMetric)
     }
 
     private companion object {

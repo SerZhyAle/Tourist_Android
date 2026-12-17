@@ -1,9 +1,11 @@
 package com.sza.tourist.wear.domain.usecase
 
 import com.sza.tourist.wear.domain.capability.WearRestrictedCapabilities
+import com.sza.tourist.wear.domain.capability.offersTouristProgram
 import com.sza.tourist.wear.domain.model.WearDestinationId
 import com.sza.tourist.wear.domain.model.WearLaunchAddress
 import com.sza.tourist.wear.domain.model.WearLaunchTarget
+import com.sza.tourist.wear.domain.tourist.WearTouristFocusRequests
 import javax.inject.Inject
 
 /**
@@ -22,10 +24,13 @@ import javax.inject.Inject
  */
 class ResolveWearLaunchAddressUseCase @Inject constructor(
     private val capabilities: WearRestrictedCapabilities,
+    private val focusRequests: WearTouristFocusRequests,
 ) {
 
     operator fun invoke(target: WearLaunchTarget): WearLaunchAddress? = when (target) {
         is WearLaunchTarget.Destination -> screenFor(target.id)
+        is WearLaunchTarget.TouristFocus ->
+            screenFor(WearDestinationId.TOURIST)?.also { focusRequests.request(target.metric) }
     }
 
     /**
@@ -49,7 +54,7 @@ class ResolveWearLaunchAddressUseCase @Inject constructor(
      */
     private fun offers(id: WearDestinationId): Boolean = when (id) {
         // S4147: the dashboard reports activity and heart rate, which the store policy files under health.
-        WearDestinationId.TOURIST -> capabilities.offersHealthFeatures
+        WearDestinationId.TOURIST -> capabilities.offersTouristProgram()
 
         // S3362: the two screens a swipe cannot leave. WO-V3 is about the gesture, not the manifest.
         WearDestinationId.WATER_FLASHLIGHT,

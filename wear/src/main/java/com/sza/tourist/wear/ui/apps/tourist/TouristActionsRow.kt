@@ -36,8 +36,10 @@ private const val RESET_LABEL_MAX_LINES = 2
 fun TouristActionsRow(
     onResetTrip: () -> Unit,
     onResetSteps: () -> Unit,
+    onOpenRecentHikes: () -> Unit,
     onToggleAthleteMode: () -> Unit,
     onLaunchSos: () -> Unit,
+    onSaveSpot: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val isCompact = wearIsCompactScreen()
@@ -46,6 +48,8 @@ fun TouristActionsRow(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(COLUMN_SPACING),
     ) {
+        // FMSAND-5665: first in the column, because saving the spot is the one action taken before leaving it.
+        SaveSpotRow(onSaveSpot = onSaveSpot)
         // On compact 192 dp screens, splitting the 132 dp list row in half leaves ~47 dp for text,
         // tearing French "Réinitialiser" and German "zurücksetzen" mid-word; stacking full-width gives
         // both labels clean word breaks while 227 dp+ watches keep the side-by-side pair.
@@ -78,6 +82,8 @@ fun TouristActionsRow(
                 )
             }
         }
+        // FMSAND-5666: recent hikes list sits directly under the reset chips that populate it.
+        RecentHikesRow(onOpenRecentHikes = onOpenRecentHikes)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(ROW_SPACING, Alignment.CenterHorizontally),
@@ -123,6 +129,56 @@ fun TouristActionsRow(
                 ),
             )
         }
+    }
+}
+
+/** FMSAND-5666: opens the bounded recent-hikes dialog from the actions stack. */
+@Composable
+private fun RecentHikesRow(onOpenRecentHikes: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(ROW_SPACING, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        CompactChip(
+            onClick = onOpenRecentHikes,
+            label = {
+                Text(
+                    text = stringResource(R.string.wear_tourist_hike_recent_action),
+                    style = MaterialTheme.typography.caption2,
+                )
+            },
+            colors = ChipDefaults.secondaryChipColors(),
+            contentPadding = PaddingValues(
+                horizontal = ATHLETE_H_PADDING,
+                vertical = ATHLETE_V_PADDING,
+            ),
+        )
+    }
+}
+
+/** FMSAND-5665: the one-tap Save spot chip, on a row of its own above the athlete toggle. */
+@Composable
+private fun SaveSpotRow(onSaveSpot: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(ROW_SPACING, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        CompactChip(
+            onClick = onSaveSpot,
+            label = {
+                Text(
+                    text = stringResource(R.string.wear_tourist_action_save_spot),
+                    style = MaterialTheme.typography.caption2,
+                )
+            },
+            colors = ChipDefaults.primaryChipColors(),
+            contentPadding = PaddingValues(
+                horizontal = ATHLETE_H_PADDING,
+                vertical = ATHLETE_V_PADDING,
+            ),
+        )
     }
 }
 

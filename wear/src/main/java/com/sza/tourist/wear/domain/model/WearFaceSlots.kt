@@ -14,7 +14,7 @@ enum class WearFaceSystemItem {
  * S3558: what one watch-face slot shows, as chosen on the phone.
  *
  * The wire id is the whole contract with the phone's publisher: `dest:<WearDestinationId>`,
- * `sys:<WearFaceSystemItem>` or `none`. Enum names rather than ordinals, so a value added on either side
+ * `sys:<WearFaceSystemItem>`, `hike:<WearHikingReading>` or `none`. Enum names rather than ordinals, so a value added on either side
  * reads as unknown on the other instead of as a different option.
  *
  * Trimmed to the kit (TOURST-0133): FastMediaSorter's `data:` choices (favourites count, last resource,
@@ -32,6 +32,10 @@ sealed interface WearFaceSlotOption {
         override val wireId: String get() = PREFIX_SYSTEM + item.name
     }
 
+    data class Hiking(val reading: WearHikingReading) : WearFaceSlotOption {
+        override val wireId: String get() = PREFIX_HIKING + reading.name
+    }
+
     data object None : WearFaceSlotOption {
         override val wireId: String get() = WIRE_NONE
     }
@@ -39,6 +43,7 @@ sealed interface WearFaceSlotOption {
     companion object {
         const val PREFIX_DESTINATION = "dest:"
         const val PREFIX_SYSTEM = "sys:"
+        const val PREFIX_HIKING = "hike:"
         const val WIRE_NONE = "none"
 
         /** Null for an id this build does not know, so the caller picks the slot's own default. */
@@ -49,6 +54,8 @@ sealed interface WearFaceSlotOption {
                 enumOrNull<WearDestinationId>(wireId.removePrefix(PREFIX_DESTINATION))?.let(::Destination)
             wireId.startsWith(PREFIX_SYSTEM) ->
                 enumOrNull<WearFaceSystemItem>(wireId.removePrefix(PREFIX_SYSTEM))?.let(::System)
+            wireId.startsWith(PREFIX_HIKING) ->
+                enumOrNull<WearHikingReading>(wireId.removePrefix(PREFIX_HIKING))?.let(::Hiking)
             else -> null
         }
 

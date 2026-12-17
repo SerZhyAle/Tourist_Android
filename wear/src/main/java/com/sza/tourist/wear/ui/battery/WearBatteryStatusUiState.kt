@@ -1,8 +1,8 @@
 package com.sza.tourist.wear.ui.battery
 
 import com.sza.tourist.wear.domain.model.PhoneBatteryReport
+import com.sza.tourist.wear.domain.model.WatchBatteryRuntimeSnapshot
 import com.sza.tourist.wear.domain.repository.WearPhoneBatteryRepository
-import com.sza.tourist.wear.domain.usecase.WatchBatteryRuntimeSnapshot
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 import kotlin.math.abs

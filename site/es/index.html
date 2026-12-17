@@ -121,6 +121,9 @@
       <li><img src="../assets/shots/en/stopwatch.png" width="1080" height="1920" alt="El cron&#243;metro en tel&#233;fono midiendo cuatro participantes con sus vueltas." loading="lazy"></li>
       <li><img src="../assets/shots/en/watch.png" width="454" height="454" alt="Lista de programas Tourist en reloj: Linterna de agua, SOS y Cron&#243;metro." loading="lazy"></li>
     </ul>
+    <figure class="demo">
+      <video src="../assets/demo/tourist-demo.mp4" poster="../assets/demo/tourist-demo-poster.png" width="960" height="720" controls muted loop playsinline preload="metadata" aria-label="Demo sin sonido de Tourist en tel&#233;fono y reloj Wear OS"></video>
+    </figure>
   </section>
   <section class="get" id="get" aria-labelledby="get-h">
     <h2 id="get-h">Obtener</h2>
@@ -153,7 +156,7 @@
       <button type="button" class="btn btn-ghost" data-expand="none">Contraer todo</button>
     </div>
     <details class="sec" id="dashboard"><summary><span class="secnum">01</span> Un panel para el sendero</summary>
-<p>Tourist se abre en el panel con acceso rápido a <strong>Linternas</strong>, <strong>Cronómetro</strong> y <strong>Ajustes</strong> sobre la tarjeta principal. Mosaico principal de brújula con tu rumbo, más velocidad, altitud, coordenadas, satélites, amanecer y atardecer, pasos y cadencia, distancia con ascenso y descenso, y clima en tu posición. Si hay barómetro, el campo magnético muestra la presión en milibares y el giroscopio dibuja un teléfono 3D que gira contigo.</p><p>Los botones inferiores abren un mapa, comparten tu posición como texto, reinician el recorrido y abren SOS.</p>
+<p>Tourist se abre en el panel con acceso rápido a <strong>Linternas</strong>, <strong>Cronómetro</strong> y <strong>Ajustes</strong> sobre la tarjeta principal. Mosaico principal de brújula con tu rumbo, más velocidad, altitud, coordenadas, satélites, amanecer y atardecer, pasos y cadencia, distancia con ascenso y descenso, y clima en tu posición. Si hay barómetro, el campo magnético muestra la presión en milibares y el giroscopio dibuja un teléfono 3D que gira contigo.</p><p>Los botones inferiores abren un mapa, comparten tu posición como texto, reinician el recorrido y abren SOS.</p><p>Guarda dónde estás - el coche, el campamento, el inicio del sendero - y vuelve siguiendo una flecha. La tarjeta del sol cuenta la luz que queda y, durante un recorrido, estima cuándo dar la vuelta. Conserva las caminatas en el registro, y oculta o reordena las tarjetas.</p>
     </details>
     <details class="sec" id="sos"><summary><span class="secnum">02</span> Una se&#241;al SOS para encontrarte</summary>
 <p>Un botón inicia una sirena fuerte y un destello Morse brillante. Al iniciarla en el teléfono también empieza en tu reloj emparejado y viceversa, para que quienes estén cerca puedan ubicarte. Elige sonido y luz, solo sonido o solo luz.</p><p>SOS suena, parpadea y llega a tu dispositivo emparejado. No envía SMS ni hace llamadas.</p>
@@ -168,7 +171,7 @@
 <p>Cronómetro para uno, dos o cuatro participantes con vueltas y resultados, música elegida mientras corre y un widget. En el reloj continúa como actividad en curso.</p>
     </details>
     <details class="sec" id="watch"><summary><span class="secnum">06</span> Tel&#233;fono y reloj juntos</summary>
-<p>La app Wear OS lleva a tu muñeca el panel Tourist con brújula, velocidad, recorrido, pasos y clima del teléfono, SOS, linterna de agua y cronómetro, con o sin el teléfono cerca. La esfera Tourist es un paquete separado. Sus seis botones y el estilo de la hora se ajustan desde Ajustes en el teléfono.</p>
+<p>La app Wear OS lleva a tu muñeca el panel Tourist con brújula, velocidad, recorrido, pasos y clima del teléfono, SOS, linterna de agua y cronómetro, con o sin el teléfono cerca. La esfera Tourist es un paquete separado. Sus seis botones y el estilo de la hora se ajustan desde Ajustes en el teléfono. En la esfera pueden verse en vivo la puesta o salida del sol, el barómetro, la altitud y la distancia recorrida.</p>
     </details>
   </section>
   <section class="section" aria-labelledby="guides">
@@ -181,7 +184,7 @@
 <ul><li>App de teléfono: Android 8.0 (nivel de API 26) o posterior.</li><li>App Wear OS: reloj con Android 9 (nivel de API 28) o posterior.</li><li>Esfera de reloj: reloj con Android 16 (nivel de API 36) o posterior.</li><li>Idiomas de interfaz: alemán, árabe, bengalí, chino (simplificado), español, francés, hindi, inglés, italiano, portugués, ruso, ucraniano y urdu.</li></ul>
     </details>
     <details class="sec" id="permissions"><summary><span class="secnum">08</span> Qu&#233; pide Tourist al tel&#233;fono</summary>
-<ul><li>Ubicación, solo mientras una pantalla de Tourist esté abierta, para el panel. Nunca la lee en segundo plano.</li><li>Cámara, solo para encender y apagar el flash como linterna. Tourist no toma fotos.</li><li>Notificaciones, solo para los accesos que actives y el botón Detener de la señal.</li></ul><p>El desarrollador no recibe ningún dato tuyo. La <a href="../privacy-es.html">política de privacidad</a> lista cada permiso y la única solicitud saliente: el clima a Open-Meteo.</p>
+<ul><li>Ubicación, solo mientras una pantalla de Tourist esté abierta, para el panel. Nunca la lee en segundo plano.</li><li>Cámara, solo para encender y apagar el flash como linterna. Tourist no toma fotos.</li><li>Notificaciones, solo para los accesos que actives y el botón Detener de la señal.</li></ul><p>El desarrollador no recibe ningún dato tuyo. La <a href="../privacy-es.html">política de privacidad</a> lista cada permiso y la única solicitud saliente: el clima a Open-Meteo. Las caminatas guardadas no incluyen coordenadas, permanecen en el dispositivo con la copia de seguridad de Android desactivada y pasan del reloj únicamente entre tus dispositivos emparejados.</p>
     </details>
     <details class="sec" id="caveats"><summary><span class="secnum">09</span> Advertencias</summary>
 <ul><li>Velocidad, altitud, rumbo y coordenadas son lecturas de sensores del teléfono y reloj y de satélites. No son un instrumento certificado.</li><li>SOS suena, parpadea y llega a tu dispositivo emparejado. No envía SMS, no llama y no sustituye a los servicios de emergencia.</li><li>La linterna de agua evita que toques mojados apaguen la luz. No vuelve el teléfono resistente al agua.</li><li>El cronómetro es para uso cotidiano, no un dispositivo de cronometraje oficial.</li></ul>
@@ -206,6 +209,8 @@
     <a href="https://serzhyale.github.io/universal-agent-kit/" rel="noopener"><b>Universal Agent Kit</b><span>Metodolog&#237;a de desarrollo con IA</span></a>
     <a href="https://serzhyale.github.io/DeviceInfo_Android/" rel="noopener"><b>DeviceInfo</b><span>Informaci&#243;n de dispositivos Android y Wear OS</span></a>
     <a href="https://serzhyale.github.io/Filler_Android/" rel="noopener"><b>Filler</b><span>Rellenador de almacenamiento para Android y Wear OS</span></a>
+    <a href="https://knc.sza.od.ua/" rel="noopener"><b>KnC: Kryvavitsa and the Monster</b><span>Rompecabezas de supervivencia por turnos</span></a>
+    <a href="https://serzhyale.github.io/sza-windows-suite/" rel="noopener"><b>SZA Windows Suite</b><span>Cat&#225;logo e instalador de aplicaciones de Windows</span></a>
     <a href="https://sza.od.ua" rel="noopener"><b>SZA (hub)</b><span>Portafolio</span></a>
   </div>
   <nav class="footer-nav" aria-label="Sitio"><a href="./">Inicio</a> &middot; <a href="guide.html">Gu&#237;a</a> &middot; <a href="whats-new.html">Novedades</a> &middot; <a href="trust.html">Instalaci&#243;n APK</a> &middot; <a href="support.html">Soporte</a> &middot; <a href="../privacy-es.html">Privacidad</a></nav>

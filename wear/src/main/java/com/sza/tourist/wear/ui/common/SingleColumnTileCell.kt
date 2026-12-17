@@ -40,7 +40,9 @@ private const val SQUARE_RATIO = 1f
 
 private val SINGLE_COLUMN_ROW_MIN_HEIGHT: Dp = GridColumnFit.DEFAULT_MIN_TARGET_DP.dp
 private val SINGLE_COLUMN_TEXT_START_PADDING: Dp = 8.dp
+private val COMPACT_SINGLE_COLUMN_TEXT_START_PADDING: Dp = 4.dp
 private val SINGLE_COLUMN_ROW_PADDING_HORIZONTAL: Dp = 4.dp
+private val COMPACT_SINGLE_COLUMN_ROW_PADDING_HORIZONTAL: Dp = 0.dp
 private val SINGLE_COLUMN_ROW_PADDING_VERTICAL: Dp = 2.dp
 private val SELECTION_BORDER_WIDTH: Dp = 2.dp
 
@@ -113,6 +115,18 @@ fun SingleColumnTileCell(
     enabled: Boolean = true,
     fallback: @Composable (Modifier) -> Unit
 ) {
+    val compact = wearIsCompactScreen()
+    val rowHorizontalPadding = if (compact) {
+        COMPACT_SINGLE_COLUMN_ROW_PADDING_HORIZONTAL
+    } else {
+        SINGLE_COLUMN_ROW_PADDING_HORIZONTAL
+    }
+    val textStartPadding = if (compact) {
+        COMPACT_SINGLE_COLUMN_TEXT_START_PADDING
+    } else {
+        SINGLE_COLUMN_TEXT_START_PADDING
+    }
+    val textEndPadding = if (compact) 0.dp else SINGLE_COLUMN_ROW_PADDING_HORIZONTAL
     val containerShape = WearCellShape
     val borderModifier = if (selected) {
         Modifier.border(SELECTION_BORDER_WIDTH, MaterialTheme.colors.primary, containerShape)
@@ -141,7 +155,7 @@ fun SingleColumnTileCell(
             )
             .semantics { contentDescription = description }
             .padding(
-                horizontal = SINGLE_COLUMN_ROW_PADDING_HORIZONTAL,
+                horizontal = rowHorizontalPadding,
                 vertical = SINGLE_COLUMN_ROW_PADDING_VERTICAL
             ),
         verticalAlignment = Alignment.CenterVertically,
@@ -184,7 +198,7 @@ fun SingleColumnTileCell(
                     // moved away from. The weight is still declared so a long caption is capped by
                     // the row instead of pushing the tile off the glass.
                     .weight(1f, fill = false)
-                    .padding(start = SINGLE_COLUMN_TEXT_START_PADDING, end = SINGLE_COLUMN_ROW_PADDING_HORIZONTAL),
+                    .padding(start = textStartPadding, end = textEndPadding),
                 verticalArrangement = Arrangement.Center
             ) {
                 WearCaptionText(
@@ -193,7 +207,8 @@ fun SingleColumnTileCell(
                     maxLines = captionLayout.maxLines.coerceAtLeast(1),
                     textAlign = TextAlign.Start,
                     color = glyphColor,
-                    outlineColor = glyphOutlineColor
+                    outlineColor = glyphOutlineColor,
+                    hyphenateAtFloor = captionLayout.maxLines > 1
                 )
                 if (!secondaryText.isNullOrEmpty()) {
                     Text(

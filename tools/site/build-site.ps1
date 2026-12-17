@@ -27,6 +27,8 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
+$_fileDoCli = Join-Path $PSScriptRoot '..\filedo-cli.ps1'
+if (Test-Path -LiteralPath $_fileDoCli -PathType Leaf) { . $_fileDoCli }
 
 function Stop-Verify([string]$Message) {
     Write-Host "build-site: COULD NOT VERIFY ($Message)"
@@ -516,6 +518,9 @@ $scen
     <ul class="shots" aria-label="$(Enc $ui.shotsLabel)">
 $shots
     </ul>
+    <figure class="demo">
+      <video src="${prefix}assets/demo/tourist-demo.mp4" poster="${prefix}assets/demo/tourist-demo-poster.png" width="960" height="720" controls muted loop playsinline preload="metadata" aria-label="$(Enc $ui.demoLabel)"></video>
+    </figure>
   </section>
   <section class="get" id="get" aria-labelledby="get-h">
     <h2 id="get-h">$(Enc $d.getTitle)</h2>
@@ -696,6 +701,8 @@ foreach ($k in $locKeys) {
     New-Changelog $k
 }
 $copies.Add(@{ From = 'docs/github/social-preview-1280x640.png'; To = 'site/assets/social-1280x640.png' })
+$copies.Add(@{ From = 'docs/demo/tourist-demo.mp4'; To = 'site/assets/demo/tourist-demo.mp4' })
+$copies.Add(@{ From = 'docs/demo/tourist-demo-poster.png'; To = 'site/assets/demo/tourist-demo-poster.png' })
 
 # ---- the in-app help, published at help/<locale>/ (S0057, CONTEXT-HELP items F and G) ----
 # The generated pages of phone/src/main/assets/help stay the only source: each page is copied whole with one line added
@@ -753,17 +760,53 @@ foreach ($rel in $outputs.Keys) {
         [IO.File]::WriteAllText($full, $want, $utf8)
     }
 }
+$copyHashCache = @{}
+if ($Check -and (Get-Command Get-FileDoDirSha256Map -ErrorAction SilentlyContinue)) {
+    $batchDirs = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+    foreach ($c in $copies) {
+        foreach ($relPath in @($c.From, $c.To)) {
+            $norm = ($relPath -replace '\\', '/').Trim('/')
+            $prefix = if ($norm.StartsWith('phone/src/main/assets/help/', [StringComparison]::OrdinalIgnoreCase)) { 'phone/src/main/assets/help' }
+                      elseif ($norm.StartsWith('docs/play/screenshots/', [StringComparison]::OrdinalIgnoreCase)) { 'docs/play/screenshots' }
+                      else {
+                          $parts = @($norm -split '/')
+                          if ($parts.Count -ge 3) { "$($parts[0])/$($parts[1])" }
+                          elseif ($parts.Count -eq 2) { $parts[0] }
+                          else { '' }
+                      }
+            if ($prefix) { [void]$batchDirs.Add([IO.Path]::GetFullPath((Join-Path $Root ($prefix -replace '/', '\')))) }
+        }
+    }
+    foreach ($d in $batchDirs) {
+        if (-not (Test-Path -LiteralPath $d -PathType Container)) { continue }
+        $sub = Get-FileDoDirSha256Map -Path $d
+        foreach ($k in $sub.Keys) {
+            if ([IO.Path]::IsPathRooted($k)) { $copyHashCache[$k] = $sub[$k] }
+        }
+    }
+}
 foreach ($c in $copies) {
-    $src = Join-Path $Root $c.From
-    $dst = Join-Path $Root $c.To
+    $src = [IO.Path]::GetFullPath((Join-Path $Root $c.From))
+    $dst = [IO.Path]::GetFullPath((Join-Path $Root $c.To))
     if (-not (Test-Path -LiteralPath $src)) { Stop-Verify "missing source $($c.From)" }
     if ($Check) {
         if (-not (Test-Path -LiteralPath $dst)) { $stale.Add("$($c.To) (missing)"); continue }
-        if ((Get-FileHash -LiteralPath $src -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath $dst -Algorithm SHA256).Hash) { $stale.Add($c.To) }
+        $srcSha = if ($copyHashCache.ContainsKey($src)) { $copyHashCache[$src] }
+                  elseif (Get-Command Get-FileDoSha256 -ErrorAction SilentlyContinue) { Get-FileDoSha256 -Path $src }
+                  else { (Get-FileHash -LiteralPath $src -Algorithm SHA256).Hash.ToLowerInvariant() }
+        $dstSha = if ($copyHashCache.ContainsKey($dst)) { $copyHashCache[$dst] }
+                  elseif (Get-Command Get-FileDoSha256 -ErrorAction SilentlyContinue) { Get-FileDoSha256 -Path $dst }
+                  else { (Get-FileHash -LiteralPath $dst -Algorithm SHA256).Hash.ToLowerInvariant() }
+        if ($srcSha -ne $dstSha) { $stale.Add($c.To) }
     }
     else {
-        New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dst) | Out-Null
-        Copy-Item -LiteralPath $src -Destination $dst -Force
+        if (Get-Command Copy-FileDoItem -ErrorAction SilentlyContinue) {
+            Copy-FileDoItem -Source $src -Destination $dst -Replace -Permanent
+        }
+        else {
+            New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dst) | Out-Null
+            Copy-Item -LiteralPath $src -Destination $dst -Force
+        }
     }
 }
 

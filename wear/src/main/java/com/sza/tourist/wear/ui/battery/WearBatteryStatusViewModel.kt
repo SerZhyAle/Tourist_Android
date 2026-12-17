@@ -3,9 +3,9 @@ package com.sza.tourist.wear.ui.battery
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sza.tourist.wear.data.wear.WatchBatteryReportSender
+import com.sza.tourist.wear.domain.model.WatchBatteryRuntimeSnapshot
 import com.sza.tourist.wear.domain.repository.WearPhoneBatteryRepository
 import com.sza.tourist.wear.domain.usecase.ReadWatchBatteryRuntimeUseCase
-import com.sza.tourist.wear.domain.usecase.WatchBatteryRuntimeSnapshot
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted

@@ -37,6 +37,11 @@ object WearRoutes {
     const val TOURIST_COUNTER = "tourist_counter"
 
     /**
+     * FMSAND-5665: the Tourist saved-spot list, opened from the Waypoint hero on [TOURIST] and registered beside it.
+     */
+    const val TOURIST_SPOTS = "tourist_spots"
+
+    /**
      * S3216: the distress signal. Carries its `canonicalKey` like the programs above, and that key is
      * the phone's route key too - one program on two devices.
      *

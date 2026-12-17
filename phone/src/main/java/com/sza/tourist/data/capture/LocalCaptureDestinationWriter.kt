@@ -2,10 +2,10 @@ package com.sza.tourist.data.capture
 
 import android.content.Context
 import androidx.documentfile.provider.DocumentFile
+import com.sza.tourist.core.storage.openSyncedOutputStream
 import com.sza.tourist.data.transfer.FileExistsException
 import com.sza.tourist.data.transfer.local.LocalDestinationClassifier
 import com.sza.tourist.data.transfer.local.LocalDestinationWriter
-import com.sza.tourist.data.transfer.openSyncedOutputStream
 import com.sza.tourist.util.CaptureFileNamer
 import com.sza.tourist.utils.SafHelper
 import dagger.hilt.android.qualifiers.ApplicationContext

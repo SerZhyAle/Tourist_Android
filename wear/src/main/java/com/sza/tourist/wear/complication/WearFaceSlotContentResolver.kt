@@ -9,6 +9,7 @@ import com.sza.tourist.wear.domain.catalog.WearAppCatalog
 import com.sza.tourist.wear.domain.model.WearDestinationId
 import com.sza.tourist.wear.domain.model.WearFaceSlotOption
 import com.sza.tourist.wear.domain.model.WearFaceSystemItem
+import com.sza.tourist.wear.domain.model.WearHikingReading
 import com.sza.tourist.wear.domain.model.destinationFor
 import com.sza.tourist.wear.tile.tileShortcutIconFor
 
@@ -40,6 +41,9 @@ sealed interface WearFaceSlotPlan {
 
     /** S5266: day/month date text with no glyph; the tap opens the watch's calendar when one answers. */
     data object Date : WearFaceSlotPlan
+
+    /** FMSAND-5669 / TOURST-0190: a passive hiking reading; the tap opens Tourist on that reading. */
+    data class Hiking(val reading: WearHikingReading) : WearFaceSlotPlan
 }
 
 /**
@@ -52,6 +56,7 @@ object WearFaceSlotContentResolver {
         WearFaceSlotOption.None -> WearFaceSlotPlan.Blank
         is WearFaceSlotOption.Destination -> WearFaceSlotPlan.Shortcut(tileShortcutIconFor(option.id), option.id)
         is WearFaceSlotOption.System -> systemPlanFor(option.item)
+        is WearFaceSlotOption.Hiking -> WearFaceSlotPlan.Hiking(option.reading)
     }
 
     // NEXT_ALARM keeps its value when no alarm screen answers - only the tap goes, while the two

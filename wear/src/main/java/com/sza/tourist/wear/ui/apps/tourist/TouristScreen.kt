@@ -1,6 +1,7 @@
 package com.sza.tourist.wear.ui.apps.tourist
 
 import android.Manifest
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,6 +22,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -40,6 +42,9 @@ import com.sza.tourist.wear.domain.tourist.TouristMetricType
 import com.sza.tourist.wear.domain.tourist.WearTouristState
 import com.sza.tourist.wear.domain.tourist.isBodySensorReading
 import com.sza.tourist.wear.domain.tourist.isOffered
+import com.sza.tourist.wear.domain.tourist.WearSaveSpotResult
+import com.sza.tourist.wear.ui.common.LocalWearDateTimeFormatter
+import com.sza.tourist.wear.ui.common.LocalWearUnitSystem
 import com.sza.tourist.wear.ui.common.WearListColumn
 import com.sza.tourist.wear.ui.common.WearScreenScaffold
 import com.sza.tourist.wear.ui.common.rememberWearListState
@@ -65,6 +70,7 @@ fun TouristScreen(
     onLaunchSos: () -> Unit,
     onLaunchStopwatch: () -> Unit,
     onLaunchCounter: () -> Unit,
+    onOpenSpots: () -> Unit,
     offersBodySensorReadings: Boolean,
     viewModel: TouristViewModel = hiltViewModel(),
     listState: ScalingLazyListState = rememberWearListState(positionKey = WearRoutes.TOURIST),
@@ -72,6 +78,14 @@ fun TouristScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val telemetry = state.telemetry
     val coroutineScope = rememberCoroutineScope()
+    val saveSpot = rememberSaveSpotAction(viewModel)
+    var showResetDialog by remember { mutableStateOf(false) }
+    var showRecentHikesDialog by remember { mutableStateOf(false) }
+
+    TouristResetEventEffects(
+        viewModel = viewModel,
+        onShowResetConfirm = { showResetDialog = true },
+    )
 
     // Location is what the dashboard cannot work without. The heart rate and the step sensor are asked with it,
     // in the context of the screen that shows them: FastMediaSorter asks for those two in its first-run
@@ -115,6 +129,7 @@ fun TouristScreen(
 
     // A watch without the sensor drops the metric entirely rather than showing a dash or a zero.
     val secondaryMetrics = remember(
+        state.visibleMetrics,
         telemetry.focusedMetric,
         telemetry.hasBodyTemperatureSensor,
         telemetry.hasPressureSensor,
@@ -122,9 +137,10 @@ fun TouristScreen(
         telemetry.hasLevelSensor,
         telemetry.hasLightSensor,
         telemetry.hasMagneticSensor,
+        telemetry.weather,
         offersBodySensorReadings,
     ) {
-        TouristMetricType.entries.filter {
+        state.visibleMetrics.filter {
             it != telemetry.focusedMetric && it.isOffered(telemetry) &&
                 (offersBodySensorReadings || !it.isBodySensorReading())
         }
@@ -162,13 +178,16 @@ fun TouristScreen(
                 listState = listState,
                 onRequestLocationPermission = { permissionsState.launchMultiplePermissionRequest() },
                 onSelectMetric = promoteMetric,
-                onResetTrip = { viewModel.resetTrip() },
+                onResetTrip = { viewModel.requestResetTrip() },
                 onResetSteps = { viewModel.resetSteps() },
+                onOpenRecentHikes = { showRecentHikesDialog = true },
                 onToggleAthleteMode = { viewModel.toggleAthleteMode() },
                 onLockScreen = { viewModel.setScreenLocked(true) },
                 onLaunchSos = onLaunchSos,
                 onLaunchStopwatch = onLaunchStopwatch,
                 onLaunchCounter = onLaunchCounter,
+                onSaveSpot = saveSpot,
+                onOpenSpots = onOpenSpots,
                 counterValue = state.counterValue,
             )
         }
@@ -178,6 +197,83 @@ fun TouristScreen(
                 onUnlock = { viewModel.setScreenLocked(false) },
             )
         }
+        TouristHikeDialogs(
+            state = state,
+            showResetDialog = showResetDialog,
+            showRecentHikesDialog = showRecentHikesDialog,
+            onDismissReset = { showResetDialog = false },
+            onDismissRecent = { showRecentHikesDialog = false },
+            onSaveAndReset = { title -> viewModel.saveAndResetTrip(title) },
+            onResetWithoutSaving = { viewModel.resetTrip() },
+        )
+    }
+}
+
+@Composable
+private fun TouristResetEventEffects(
+    viewModel: TouristViewModel,
+    onShowResetConfirm: () -> Unit,
+) {
+    val context = LocalContext.current
+    LaunchedEffect(viewModel) {
+        viewModel.tripResetEvents.collect { event ->
+            when (event) {
+                WearTripResetEvent.Empty -> Toast.makeText(
+                    context,
+                    R.string.wear_tourist_hike_trip_empty,
+                    Toast.LENGTH_SHORT,
+                ).show()
+                WearTripResetEvent.ConfirmReset -> onShowResetConfirm()
+                WearTripResetEvent.Saved -> Toast.makeText(
+                    context,
+                    R.string.wear_tourist_hike_saved,
+                    Toast.LENGTH_SHORT,
+                ).show()
+                WearTripResetEvent.SaveFailed -> Toast.makeText(
+                    context,
+                    R.string.wear_tourist_hike_save_failed,
+                    Toast.LENGTH_SHORT,
+                ).show()
+            }
+        }
+    }
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun TouristHikeDialogs(
+    state: TouristUiState,
+    showResetDialog: Boolean,
+    showRecentHikesDialog: Boolean,
+    onDismissReset: () -> Unit,
+    onDismissRecent: () -> Unit,
+    onSaveAndReset: (String) -> Unit,
+    onResetWithoutSaving: () -> Unit,
+) {
+    if (state.isScreenLocked) return
+    val context = LocalContext.current
+    val dateFormatter = LocalWearDateTimeFormatter.current
+    val unitSystem = LocalWearUnitSystem.current
+    if (showResetDialog) {
+        TouristTripResetDialog(
+            onSaveAndReset = {
+                onDismissReset()
+                val date = dateFormatter.formatDate(System.currentTimeMillis(), unitSystem)
+                onSaveAndReset(context.getString(R.string.wear_tourist_hike_default_title, date))
+            },
+            onResetWithoutSaving = {
+                onDismissReset()
+                onResetWithoutSaving()
+            },
+            onDismiss = onDismissReset,
+        )
+    }
+    if (showRecentHikesDialog) {
+        TouristRecentHikesDialog(
+            hikes = state.recentHikes,
+            isMetric = state.isMetricSystem,
+            onDismiss = onDismissRecent,
+        )
     }
 }
 
@@ -194,11 +290,14 @@ private fun TouristDashboardContent(
     onSelectMetric: (TouristMetricType) -> Unit,
     onResetTrip: () -> Unit,
     onResetSteps: () -> Unit,
+    onOpenRecentHikes: () -> Unit,
     onToggleAthleteMode: () -> Unit,
     onLockScreen: () -> Unit,
     onLaunchSos: () -> Unit,
     onLaunchStopwatch: () -> Unit,
     onLaunchCounter: () -> Unit,
+    onSaveSpot: () -> Unit,
+    onOpenSpots: () -> Unit,
     counterValue: Long,
 ) {
     if (isScreenLocked) {
@@ -248,6 +347,7 @@ private fun TouristDashboardContent(
                     isMetric = isMetricSystem,
                     isScreenLocked = false,
                     onLockScreen = onLockScreen,
+                    onOpenSpots = onOpenSpots,
                     modifier = Modifier.padding(horizontal = TILE_SPACING),
                 )
             }
@@ -256,10 +356,12 @@ private fun TouristDashboardContent(
                 TouristActionsRow(
                     onResetTrip = onResetTrip,
                     onResetSteps = onResetSteps,
+                    onOpenRecentHikes = onOpenRecentHikes,
                     onToggleAthleteMode = onToggleAthleteMode,
                     onLaunchSos = {
                         onLaunchSos()
                     },
+                    onSaveSpot = onSaveSpot,
                     modifier = Modifier.padding(vertical = TILE_SPACING),
                 )
             }
@@ -332,6 +434,7 @@ private fun TouristLockedDashboardContent(
                     isMetric = isMetricSystem,
                     isScreenLocked = true,
                     onLockScreen = {},
+                    onOpenSpots = {},
                     compactLocked = isCompact,
                     modifier = Modifier.padding(horizontal = cardHorizontalInset),
                 )
@@ -346,6 +449,33 @@ private fun TouristLockedDashboardContent(
             }
         }
     }
+}
+
+/**
+ * FMSAND-5665: shows each save outcome as a short toast and returns the Save spot action. The watch asks
+ * for no typing, so a spot is named after the time it was saved.
+ */
+@Composable
+private fun rememberSaveSpotAction(viewModel: TouristViewModel): () -> Unit {
+    val context = LocalContext.current
+    val timeFormatter = LocalWearDateTimeFormatter.current
+    val unitSystem = LocalWearUnitSystem.current
+    LaunchedEffect(viewModel) {
+        viewModel.spotEvents.collect { result ->
+            Toast.makeText(context, spotResultTextRes(result), Toast.LENGTH_SHORT).show()
+        }
+    }
+    return {
+        val time = timeFormatter.formatTime(System.currentTimeMillis(), unitSystem)
+        viewModel.saveSpot(context.getString(R.string.wear_tourist_spot_label_time, time))
+    }
+}
+
+private fun spotResultTextRes(result: WearSaveSpotResult): Int = when (result) {
+    is WearSaveSpotResult.Saved -> R.string.wear_tourist_spot_saved
+    WearSaveSpotResult.NoFix -> R.string.wear_tourist_spot_no_fix
+    WearSaveSpotResult.ApproximateOnly -> R.string.wear_tourist_spot_approximate
+    WearSaveSpotResult.Full -> R.string.wear_tourist_spot_full
 }
 
 /** S4186: the wrapping cloud of secondary metric tiles, closed by the program-launch tiles. */

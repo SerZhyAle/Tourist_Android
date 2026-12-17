@@ -7,13 +7,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.wear.compose.material.LocalTextStyle
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.PositionIndicator
 import androidx.wear.compose.material.Text
@@ -21,14 +24,19 @@ import com.sza.tourist.wear.BuildConfig
 import com.sza.tourist.wear.R
 import com.sza.tourist.wear.domain.model.WearAboutLinks
 import com.sza.tourist.wear.ui.common.StandardWearCard
+import com.sza.tourist.wear.ui.common.WearCaptionText
+import com.sza.tourist.wear.ui.common.WearCardDefaultPadding
 import com.sza.tourist.wear.ui.common.WearListColumn
 import com.sza.tourist.wear.ui.common.WearScreenScaffold
 import com.sza.tourist.wear.ui.common.rememberWearListState
+import com.sza.tourist.wear.ui.common.wearIsCompactScreen
 import com.sza.tourist.wear.ui.settings.SettingsRoutes
 import java.util.Locale
 
 private val TITLE_VERTICAL_PADDING = 16.dp
 private val LINE_GAP = 4.dp
+private const val HEADING_MAX_LINES = 2
+private val COMPACT_CARD_PADDING = PaddingValues(horizontal = 6.dp, vertical = 8.dp)
 
 /**
  * ABOUT-PAGE 1.1 rules 1 to 7 on Wear OS (TOURST-0114, TOURST-0115, TOURST-0131).
@@ -124,25 +132,31 @@ private fun AboutInfoCard(
     body: String,
     detail: String? = null
 ) {
+    val cardPadding = if (wearIsCompactScreen()) COMPACT_CARD_PADDING else WearCardDefaultPadding
+    val bodyStyle = MaterialTheme.typography.caption2.copy(hyphens = Hyphens.Auto)
     StandardWearCard(
+        contentPadding = cardPadding,
         title = {
-            Text(
-                text = heading,
-                style = MaterialTheme.typography.caption1,
-                color = MaterialTheme.colors.onSurface
-            )
+            CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.caption1) {
+                WearCaptionText(
+                    text = heading,
+                    maxLines = HEADING_MAX_LINES,
+                    color = MaterialTheme.colors.onSurface,
+                    hyphenateAtFloor = true
+                )
+            }
         }
     ) {
         Text(
             text = body,
-            style = MaterialTheme.typography.caption2,
+            style = bodyStyle,
             color = MaterialTheme.colors.onSurfaceVariant
         )
         if (detail != null) {
             Spacer(modifier = Modifier.height(LINE_GAP))
             Text(
                 text = detail,
-                style = MaterialTheme.typography.caption2,
+                style = bodyStyle,
                 color = MaterialTheme.colors.onSurfaceVariant
             )
         }

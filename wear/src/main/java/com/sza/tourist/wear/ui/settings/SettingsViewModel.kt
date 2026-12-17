@@ -9,6 +9,8 @@ import com.sza.tourist.wear.domain.model.WearBackgroundMode
 import com.sza.tourist.wear.domain.model.WearColorScheme
 import com.sza.tourist.wear.domain.model.WearViewMode
 import com.sza.tourist.wear.domain.repository.WearPreferencesRepository
+import com.sza.tourist.wear.domain.repository.WearTouristTileConfigRepository
+import com.sza.tourist.wear.domain.tourist.WearTouristTilePreset
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
@@ -16,6 +18,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -26,6 +29,7 @@ private const val INDEX_BACKGROUND_MODE = 3
 private const val INDEX_COLOR_SCHEME = 4
 private const val INDEX_DISABLE_ANIMATIONS = 5
 private const val INDEX_POWER_SAVING_TRIGGER = 6
+private const val INDEX_TOURIST_DAY_HIKE_PRESET = 7
 
 /**
  * ViewModel for the watch Settings screens (Screen, Other, and root destination list).
@@ -33,7 +37,8 @@ private const val INDEX_POWER_SAVING_TRIGGER = 6
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     @ApplicationContext context: Context,
-    private val preferencesRepository: WearPreferencesRepository
+    private val preferencesRepository: WearPreferencesRepository,
+    private val touristTileConfigRepository: WearTouristTileConfigRepository,
 ) : ViewModel() {
 
     private val hasAccelerometer =
@@ -45,6 +50,9 @@ class SettingsViewModel @Inject constructor(
     val uiState: StateFlow<SettingsUiState> = _uiState.asStateFlow()
 
     init {
+        viewModelScope.launch {
+            touristTileConfigRepository.ensureLoaded()
+        }
         loadSettings()
     }
 
@@ -60,7 +68,8 @@ class SettingsViewModel @Inject constructor(
         preferencesRepository.backgroundMode,
         preferencesRepository.colorScheme,
         preferencesRepository.isAnimationsDisabled,
-        preferencesRepository.powerSavingTrigger
+        preferencesRepository.powerSavingTrigger,
+        touristTileConfigRepository.config.map { it.activePreset == WearTouristTilePreset.DAY_HIKE },
     )
 
     private fun loadSettings() {
@@ -73,6 +82,7 @@ class SettingsViewModel @Inject constructor(
                 val colorScheme = values[INDEX_COLOR_SCHEME] as WearColorScheme
                 val disableAnimations = values[INDEX_DISABLE_ANIMATIONS] as Boolean
                 val powerSaving = values[INDEX_POWER_SAVING_TRIGGER] as PowerSavingTrigger
+                val touristDayHikePreset = values[INDEX_TOURIST_DAY_HIKE_PRESET] as Boolean
                 _uiState.value.copy(
                     viewMode = viewMode,
                     keepScreenAwakeOutsidePlayers = keepAwake,
@@ -82,6 +92,7 @@ class SettingsViewModel @Inject constructor(
                     colorScheme = colorScheme,
                     isAnimationsDisabled = disableAnimations,
                     powerSavingTrigger = powerSaving,
+                    touristDayHikePresetEnabled = touristDayHikePreset,
                     isLoading = false
                 )
             }.collect { combinedState ->
@@ -140,6 +151,18 @@ class SettingsViewModel @Inject constructor(
     fun setColorScheme(scheme: WearColorScheme) {
         viewModelScope.launch {
             preferencesRepository.setColorScheme(scheme)
+        }
+    }
+
+    /** FMSAND-5668: switches the watch Tourist dashboard between Day hike and All tiles. */
+    fun toggleTouristDayHikePreset() {
+        viewModelScope.launch {
+            val target = if (_uiState.value.touristDayHikePresetEnabled) {
+                WearTouristTilePreset.ALL_TILES
+            } else {
+                WearTouristTilePreset.DAY_HIKE
+            }
+            touristTileConfigRepository.setPreset(target)
         }
     }
 }

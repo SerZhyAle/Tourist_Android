@@ -24,7 +24,7 @@ help gate's (`tools/help/check-help.ps1`); rule 7 (offline safety) is held by re
   range) and names `NN_<what>.<image>` in the folder that carries the citing ticket's name. A tracked document
   may not cite a git-ignored asset.
 
-The checked registry is `docs/DOCUMENT_REGISTRY.jsonl`; the local specification workspace keeps its own
+The checked registry is `dev/DOCUMENT_REGISTRY.jsonl` (the registry of the local, ignored corpus is `dev/DOCUMENT_REGISTRY.local.jsonl`); the local specification workspace keeps its own
 `PLAN/DOCUMENT_REGISTRY.jsonl` outside this gate. A new maintained document either matches an existing record's glob
 or gets a record of its own; `generated: true` marks a render that is regenerated, never hand-edited.
 

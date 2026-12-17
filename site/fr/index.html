@@ -121,6 +121,9 @@
       <li><img src="../assets/shots/en/stopwatch.png" width="1080" height="1920" alt="Chronom&#232;tre sur t&#233;l&#233;phone mesurant quatre participants avec leurs tours." loading="lazy"></li>
       <li><img src="../assets/shots/en/watch.png" width="454" height="454" alt="Liste des programmes Tourist sur montre : Lampe d&#39;eau, SOS et Chronom&#232;tre." loading="lazy"></li>
     </ul>
+    <figure class="demo">
+      <video src="../assets/demo/tourist-demo.mp4" poster="../assets/demo/tourist-demo-poster.png" width="960" height="720" controls muted loop playsinline preload="metadata" aria-label="D&#233;mo muette de Tourist sur t&#233;l&#233;phone et montre Wear OS"></video>
+    </figure>
   </section>
   <section class="get" id="get" aria-labelledby="get-h">
     <h2 id="get-h">Obtenir</h2>
@@ -153,7 +156,7 @@
       <button type="button" class="btn btn-ghost" data-expand="none">Tout r&#233;duire</button>
     </div>
     <details class="sec" id="dashboard"><summary><span class="secnum">01</span> Un tableau de bord pour le sentier</summary>
-<p>Tourist s'ouvre sur le tableau de bord, avec accès rapide à <strong>Lampes</strong>, <strong>Chronomètre</strong> et <strong>Paramètres</strong> au-dessus de la carte principale. Une grande tuile boussole avec votre cap, puis vitesse, altitude, coordonnées, satellites, lever et coucher, pas et cadence, distance avec dénivelés et météo locale. Avec un baromètre, la tuile magnétique affiche la pression en millibars et le gyroscope dessine un téléphone 3D qui pivote avec vous.</p><p>Les boutons du bas ouvrent une carte, partagent votre position en texte, réinitialisent le trajet et ouvrent SOS.</p>
+<p>Tourist s'ouvre sur le tableau de bord, avec accès rapide à <strong>Lampes</strong>, <strong>Chronomètre</strong> et <strong>Paramètres</strong> au-dessus de la carte principale. Une grande tuile boussole avec votre cap, puis vitesse, altitude, coordonnées, satellites, lever et coucher, pas et cadence, distance avec dénivelés et météo locale. Avec un baromètre, la tuile magnétique affiche la pression en millibars et le gyroscope dessine un téléphone 3D qui pivote avec vous.</p><p>Les boutons du bas ouvrent une carte, partagent votre position en texte, réinitialisent le trajet et ouvrent SOS.</p><p>Enregistrez où vous êtes - la voiture, le camp, le départ du sentier - et revenez en suivant une flèche. La carte du soleil décompte la lumière restante et, pendant un trajet, estime quand faire demi-tour. Gardez les marches terminées dans le journal, et masquez ou réordonnez les cartes.</p>
     </details>
     <details class="sec" id="sos"><summary><span class="secnum">02</span> Un signal SOS pour vous localiser</summary>
 <p>Un bouton lance une sirène puissante et un flash Morse vif. Lancé sur le téléphone, le signal démarre aussi sur la montre appairée et inversement, afin que les personnes proches puissent vous trouver. Choisissez son et lumière, son seul ou lumière seule.</p><p>SOS sonne, clignote et atteint votre appareil appairé. Il n'envoie ni SMS ni appel.</p>
@@ -168,7 +171,7 @@
 <p>Un chronomètre pour un, deux ou quatre participants avec tours et résultats, musique au choix pendant le décompte et widget. Sur montre, il continue comme activité en cours.</p>
     </details>
     <details class="sec" id="watch"><summary><span class="secnum">06</span> T&#233;l&#233;phone et montre ensemble</summary>
-<p>L'app Wear OS apporte au poignet le tableau de bord Tourist avec boussole, vitesse, trajet, pas et météo du téléphone, ainsi que SOS, lampe d'eau et chronomètre, avec ou sans téléphone proche. Le cadran Tourist est un paquet séparé. Ses six boutons et le style de l'heure se règlent depuis Paramètres sur le téléphone.</p>
+<p>L'app Wear OS apporte au poignet le tableau de bord Tourist avec boussole, vitesse, trajet, pas et météo du téléphone, ainsi que SOS, lampe d'eau et chronomètre, avec ou sans téléphone proche. Le cadran Tourist est un paquet séparé. Ses six boutons et le style de l'heure se règlent depuis Paramètres sur le téléphone. Le cadran peut afficher en direct le coucher ou le lever du soleil, le baromètre, l'altitude et la distance du trajet.</p>
     </details>
   </section>
   <section class="section" aria-labelledby="guides">
@@ -181,7 +184,7 @@
 <ul><li>App téléphone : Android 8.0 (niveau d'API 26) ou ultérieur.</li><li>App Wear OS : montre sous Android 9 (niveau d'API 28) ou ultérieur.</li><li>Cadran : montre sous Android 16 (niveau d'API 36) ou ultérieur.</li><li>Langues d'interface : allemand, anglais, arabe, bengali, chinois (simplifié), espagnol, français, hindi, italien, portugais, russe, ukrainien et ourdou.</li></ul>
     </details>
     <details class="sec" id="permissions"><summary><span class="secnum">08</span> Ce que Tourist demande au t&#233;l&#233;phone</summary>
-<ul><li>Position, uniquement lorsqu'un écran Tourist est ouvert, pour le tableau de bord. Jamais lue en arrière-plan.</li><li>Caméra, uniquement pour allumer et éteindre le flash. Tourist ne prend aucune photo.</li><li>Notifications, uniquement pour les raccourcis activés et le bouton Arrêter du signal.</li></ul><p>Le développeur ne reçoit aucune donnée. La <a href="../privacy-fr.html">politique de confidentialité</a> liste chaque autorisation et la seule requête sortante : la météo vers Open-Meteo.</p>
+<ul><li>Position, uniquement lorsqu'un écran Tourist est ouvert, pour le tableau de bord. Jamais lue en arrière-plan.</li><li>Caméra, uniquement pour allumer et éteindre le flash. Tourist ne prend aucune photo.</li><li>Notifications, uniquement pour les raccourcis activés et le bouton Arrêter du signal.</li></ul><p>Le développeur ne reçoit aucune donnée. La <a href="../privacy-fr.html">politique de confidentialité</a> liste chaque autorisation et la seule requête sortante : la météo vers Open-Meteo. Les marches enregistrées ne contiennent aucune coordonnée, restent sur l'appareil avec la sauvegarde Android désactivée et ne sont transférées depuis la montre qu'entre vos appareils appairés.</p>
     </details>
     <details class="sec" id="caveats"><summary><span class="secnum">09</span> Pr&#233;cisions</summary>
 <ul><li>Vitesse, altitude, cap et coordonnées viennent des capteurs du téléphone et de la montre et des satellites. Ce ne sont pas des instruments certifiés.</li><li>SOS sonne, clignote et atteint l'appareil appairé. Il n'envoie aucun SMS, ne passe aucun appel et ne remplace pas les secours.</li><li>La lampe d'eau empêche les touches humides d'éteindre l'écran. Elle ne rend pas le téléphone étanche.</li><li>Le chronomètre est conçu pour un usage courant, non officiel.</li></ul>
@@ -206,6 +209,8 @@
     <a href="https://serzhyale.github.io/universal-agent-kit/" rel="noopener"><b>Universal Agent Kit</b><span>M&#233;thodologie de dev IA</span></a>
     <a href="https://serzhyale.github.io/DeviceInfo_Android/" rel="noopener"><b>DeviceInfo</b><span>Infos appareil Android et Wear OS</span></a>
     <a href="https://serzhyale.github.io/Filler_Android/" rel="noopener"><b>Filler</b><span>Remplisseur de stockage Android et Wear OS</span></a>
+    <a href="https://knc.sza.od.ua/" rel="noopener"><b>KnC: Kryvavitsa and the Monster</b><span>Casse-t&#234;te de survie au tour par tour</span></a>
+    <a href="https://serzhyale.github.io/sza-windows-suite/" rel="noopener"><b>SZA Windows Suite</b><span>Catalogue et installateur d&#39;applications Windows</span></a>
     <a href="https://sza.od.ua" rel="noopener"><b>SZA (hub)</b><span>Portfolio</span></a>
   </div>
   <nav class="footer-nav" aria-label="Site"><a href="./">Accueil</a> &middot; <a href="guide.html">Guide</a> &middot; <a href="whats-new.html">Nouveaut&#233;s</a> &middot; <a href="trust.html">Installation APK</a> &middot; <a href="support.html">Support</a> &middot; <a href="../privacy-fr.html">Confidentialit&#233;</a></nav>

@@ -5,9 +5,12 @@ Run from the repository root with `pwsh -NoProfile -File tools/help/<script>.ps1
 
 | Script | What it does |
 | --- | --- |
-| `check-help.ps1` | **The gate** (rule 19, rung 1 and the static half of rung 2): surfaces from the manifest, the dialog classes and the dialog call sites against `help-map.json`; the pages per shipped locale, their anatomy, links, request-free rule, house style, promises; the capture against the layouts and strings it shows; the viewer's no-script, no-network settings; the port ledger's mapping to help (S0049: every `docs` entry of `docs/port-ledger.jsonl` names a page of the map or an existing file, and every page of the map is named by a row, except the pages exempted with a reason under `portedBehaviour.exemptPages` of `docs/help/help.config.json`; `-Ledger <path>` tries the gate on a copy); `docs/help/baseline.json` (accepted debt, may only fall). |
+| `check-help.ps1` | **The gate** (rule 19, rung 1 and the static half of rung 2): surfaces from the manifest, the dialog classes and the dialog call sites against `help-map.json`; the pages per shipped locale, their anatomy, links, request-free rule, house style, promises; per-surface capture freshness (plus `CONTEXT-HELP` 0.8 hash-bound carry-forward and legacy v1 support); the viewer's no-script, no-network settings; the port ledger's mapping to help (S0049: every `docs` entry of `docs/port-ledger.jsonl` names a page of the map or an existing file, and every page of the map is named by a row, except the pages exempted with a reason under `portedBehaviour.exemptPages` of `docs/help/help.config.json`; `-Ledger <path>` tries the gate on a copy); `docs/help/baseline.json` (accepted debt, may only fall). |
 | `build-help.ps1` | Renders `<locale>/<help>.html` and `index.html` from the map, `docs/help/src/*.json`, the UI's own `strings.xml` and the capture records. Exit 1 when a source is inconsistent. |
-| `capture-help.ps1 -Serial emulator-NNNN` | Drives an emulator over adb: per-app language, night mode, pinned status bar, the screen reached by intent and taps, element bounds from the UI dump, screenshots to JPEG. Writes `img/` and `docs/help/shots/`. Emulator only; puts the language, theme and status bar back. |
+| `capture-help.ps1 [-Serial emulator-NNNN] [-OnlyStale] [-PlanOnly]` | Drives an emulator over adb: per-app language, night mode, pinned status bar, the screen reached by intent and taps, element bounds from the UI dump, screenshots to JPEG. Writes `img/` and `docs/help/shots/` with `freshnessVersion: 2` per-surface hashes. `-OnlyStale` skips slices already fresh; `-PlanOnly` prints the plan offline without adb. Emulator only; puts the language, theme and status bar back. |
+| `carry-help-shots.ps1 -TargetVersion <v> -Reason <text> [-BaseCommit <ref>]` | Records hash-bound `CONTEXT-HELP` 0.8 `carryForward` attestations on unchanged `(locale, page)` capture records while preserving the original capture version, date, and bounds; refuses sentinel versions, missing captures, or changed surface inputs. |
+| `walk-help.ps1 [-Serial emulator-NNNN] [-BaseRef <ref>] [-IncludeWorkingTree] [-PlanOnly]` | Live help walk (`CONTEXT-HELP` rung 3): with `-BaseRef`, re-walks only `(locale, surface)` slices whose layouts, UI sources, strings, or help prose changed since the last valid walk and carries unchanged rows forward with the diff reason. |
+| `test-help-freshness.ps1` | Offline self-test (`<= 5 s`) covering per-surface closure, single-surface/single-locale isolation, `carryForward` attestation/invalidation, `-PlanOnly` scoping, and Wear round target guards. |
 
 **The watch (S0061, `CONTEXT-HELP` 0.4 items L and M).** A screen of the Wear OS app is a surface, but the watch shows no
 help page, carries no button and answers no key. Its rows live in the same `help-map.json`, marked `"app": "wear"`: `inherit`
@@ -22,8 +25,11 @@ every `StandardWearAlertDialog` call site), fails on a surface without a row, a 
 `inherit` or `none`, and on a page entry that does not carry the watch string of its row in every shipped locale.
 
 After a screen change, inspect the changed sources and run `pwsh -NoProfile -File tools/fast-check.ps1 -Area help`.
-The existing capture and baseline findings are tracked with S0014. At release, install the debug build on the
-emulator, run `capture-help.ps1`, `build-help.ps1` and `check-help.ps1`, and rebuild the app with the pages.
+The existing capture and baseline findings are tracked with S0014. Per-surface freshness inputs live under `freshness`
+in `docs/help/help.config.json` (`TOURST-0172`): at release, install the debug build on the emulator, inspect stale
+slices with `capture-help.ps1 -OnlyStale -PlanOnly`, run `capture-help.ps1 -Serial <emu> -OnlyStale` for changed
+surfaces (and `carry-help-shots.ps1` for unchanged slices if needed), then run `build-help.ps1` and `check-help.ps1`
+and rebuild the app with the pages.
 
 `phone/src/main/assets/help/sza-kit.css` and `help.css` are copies of the catalog's reference files
 (`product-web-pages/reference/sza-kit.css` and `in-app-help/reference/help.css`, `help.css` re-read 2026-11-23); they make

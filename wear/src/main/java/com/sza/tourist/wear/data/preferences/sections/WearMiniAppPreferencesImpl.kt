@@ -60,6 +60,14 @@ class WearMiniAppPreferencesImpl @Inject constructor(
         writeNullableString(WearPreferenceKeys.TOURIST_TRIP, value)
     }
 
+    override val hikingSnapshot: Flow<String?> = store.data.map { prefs ->
+        prefs[WearPreferenceKeys.HIKING_SNAPSHOT]
+    }
+
+    override suspend fun setHikingSnapshot(value: String?) {
+        writeNullableString(WearPreferenceKeys.HIKING_SNAPSHOT, value)
+    }
+
     // S3116: which program this wrist opened last is local behaviour, not a setting to replicate to
     // the phone. A name this build no longer knows is dropped on the way out, so the home list never
     // addresses a screen that no longer exists.

@@ -7,6 +7,8 @@ import com.google.android.gms.wearable.DataMapItem
 import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.WearableListenerService
 import com.sza.tourist.wear.MainActivity
+import com.sza.tourist.wear.data.tourist.WearTouristSpotsReceiver
+import com.sza.tourist.wear.data.tourist.WearTouristTilesReceiver
 import com.sza.tourist.wear.di.ApplicationScope
 import com.sza.tourist.wear.domain.capability.WearRestrictedCapabilities
 import com.sza.tourist.wear.domain.model.SosMode
@@ -62,6 +64,12 @@ class WatchWearListenerService : WearableListenerService() {
     // S5265: Lazy - only an on-demand battery refresh request needs the estimator and DataClient.
     @Inject lateinit var watchBatteryReportSender: dagger.Lazy<WatchBatteryReportSender>
 
+    // FMSAND-5665: Lazy for S2626's reason - only a saved-spot set needs the store and the merge.
+    @Inject lateinit var touristSpotsReceiver: dagger.Lazy<WearTouristSpotsReceiver>
+
+    // FMSAND-5668: Lazy for S2626's reason - only a tile config packet needs the store and mapping.
+    @Inject lateinit var touristTilesReceiver: dagger.Lazy<WearTouristTilesReceiver>
+
     // S2915: the receivers' writes and face refreshes must outlive this callback. The platform destroys
     // this service shortly after it returns, so the work runs on the application-owned scope.
     @Inject
@@ -95,6 +103,8 @@ class WatchWearListenerService : WearableListenerService() {
             WearDataLayerPaths.CLOCK_STYLE -> handleClockStyle(payloadBytes)
             WearDataLayerPaths.FACE_SLOTS -> handleFaceSlots(payloadBytes)
             WearDataLayerPaths.PHONE_BATTERY -> handlePhoneBattery(payloadBytes)
+            WearDataLayerPaths.TOURIST_SPOTS_FROM_PHONE -> handleTouristSpots(payloadBytes)
+            WearDataLayerPaths.TOURIST_TILES_FROM_PHONE -> handleTouristTiles(payloadBytes)
         }
     }
 
@@ -120,6 +130,20 @@ class WatchWearListenerService : WearableListenerService() {
     private fun handlePhoneBattery(payloadBytes: ByteArray) {
         applicationScope.launch {
             phoneBatteryReportReceiver.get().handle(payloadBytes)
+        }
+    }
+
+    /** FMSAND-5665: on the application scope for S2915's reason - the write outlives this callback. */
+    private fun handleTouristSpots(payloadBytes: ByteArray) {
+        applicationScope.launch {
+            touristSpotsReceiver.get().handle(payloadBytes)
+        }
+    }
+
+    /** FMSAND-5668: on the application scope for S2915's reason - the write outlives this callback. */
+    private fun handleTouristTiles(payloadBytes: ByteArray) {
+        applicationScope.launch {
+            touristTilesReceiver.get().handle(payloadBytes)
         }
     }
 

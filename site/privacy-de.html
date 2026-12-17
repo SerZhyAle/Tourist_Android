@@ -90,7 +90,7 @@
   <noscript><p class="lang-links"><a href="privacy-ru.html" hreflang="ru">Русский</a> &middot; <a href="privacy.html" hreflang="en">English</a> &middot; <a href="privacy-uk.html" hreflang="uk">Українська</a> &middot; <a href="privacy-ar.html" hreflang="ar">العربية</a> &middot; <a href="privacy-bn.html" hreflang="bn">বাংলা</a> &middot; <a href="privacy-de.html" hreflang="de">Deutsch</a> &middot; <a href="privacy-es.html" hreflang="es">Español</a> &middot; <a href="privacy-fr.html" hreflang="fr">Français</a> &middot; <a href="privacy-hi.html" hreflang="hi">हिन्दी</a> &middot; <a href="privacy-it.html" hreflang="it">Italiano</a> &middot; <a href="privacy-pt.html" hreflang="pt">Português</a> &middot; <a href="privacy-ur.html" hreflang="ur">اردو</a> &middot; <a href="privacy-zh-Hans.html" hreflang="zh-Hans">简体中文</a></p></noscript>
   <article class="policy-card">
 <h1 id="privacy-policy-for-tourist">Datenschutzerklärung für Tourist</h1>
-<p><strong>Zuletzt aktualisiert: 14. November 2026</strong></p>
+<p><strong>Zuletzt aktualisiert: 17. November 2026</strong></p>
 <p>Tourist ist eine Wanderausrüstung für Android-Telefone und Wear-OS-Uhren: ein Dashboard mit Richtung, Geschwindigkeit, Höhe, Koordinaten, Satelliten, Sonnenauf- und -untergang, Schritten und Strecke; ein SOS-Signal; eine Wasserlampe, die keine nasse Berührung ausschalten kann; Bildschirm- und Kameralampe; sowie eine Gruppenstoppuhr. Veröffentlicht wird sie von Serhii Zhyhunenko (SerZhyAle) bei Google Play in drei Paketen: Telefon-App und Wear-OS-App unter der gemeinsamen Kennung <code>com.sza.tourist</code> sowie das Zifferblatt <code>com.sza.tourist.watchface</code>. Diese Erklärung gilt für alle drei Pakete und benennt Unterschiede.</p>
 <p>Kurz gesagt:</p>
 <ul>
@@ -116,7 +116,8 @@
 </ul>
 <h2 id="what-the-apps-store">3. Was die Apps speichern</h2>
 <ul>
-<li><strong>Telefon:</strong> deine Einstellungen (Design, Sprache, Einheiten, Bildschirm wach halten), der Zähler, die aktuelle Tourzusammenfassung (Strecke, An- und Abstieg, Höchstgeschwindigkeit, Bewegungszeit), Stoppuhr- und Widget-Zustand, beantwortete Berechtigungsfragen sowie das letzte Wetter je Ort. Das Wetter wird unter auf zwei Nachkommastellen gerundeten Koordinaten (etwa ein Kilometer) gespeichert.</li>
+<li><strong>Telefon:</strong> deine Einstellungen (Design, Sprache, Einheiten, Bildschirm wach halten), der Zähler, die aktuelle Tourzusammenfassung (Strecke, An- und Abstieg, Höchstgeschwindigkeit, Bewegungszeit), Stoppuhr- und Widget-Zustand, beantwortete Berechtigungsfragen sowie das letzte Wetter je Ort. Gespeicherte Wanderungen (Titel, Distanz, Anstieg, Abstieg, Dauer und Geschwindigkeit ohne Koordinaten) werden ebenfalls nur lokal gespeichert. Das Wetter wird unter auf zwei Nachkommastellen gerundeten Koordinaten (etwa ein Kilometer) gespeichert.</li>
+<li><strong>Gespeicherte Orte und Wanderungen:</strong> ein Ort enthält Name, Koordinaten, Höhe und Zeit. Er wird auf Telefon und Uhr gespeichert und nur zwischen deinen gekoppelten Geräten kopiert; eine auf der Uhr gespeicherte Wanderung geht an das Wanderlog des Telefons. Nichts davon wird an den Entwickler oder einen Dienst gesendet; ein Ort verlässt das Gerät nur, wenn du ihn in einer Karten-App öffnest oder teilst.</li>
 <li><strong>Uhr:</strong> ihre Einstellungen, der Zähler und der Stoppuhr-Zustand. Das Zifferblatt speichert nichts.</li>
 <li>Android Backup ist für alle drei Pakete deaktiviert, sodass nichts in dein Google-Konto kopiert wird. Beim Deinstallieren wird alles gelöscht.</li>
 </ul>
@@ -131,7 +132,7 @@
 <ul>
 <li><strong>Karte</strong> öffnet deine Karten-App an deinen Koordinaten. <strong>Teilen</strong> übergibt den Text „Coordinates:" samt Koordinaten und Kartenlink an die im Android-Teilen-Menü gewählte App. Tourist wählt das Ziel nicht und sieht es nicht.</li>
 <li><strong>SOS</strong>, das auf dem Telefon startet, startet auf deiner gekoppelten Uhr und umgekehrt. Start- und Stoppbefehle laufen über den Wearable Data Layer der Google Play-Dienste, eine Verbindung zwischen deinen eigenen Geräten.</li>
-<li><strong>Uhr und Telefon</strong> tauschen über dieselbe Verbindung auch gemeinsam genutzte Einstellungen aus. Nichts läuft über einen Server des Entwicklers.</li>
+<li><strong>Uhr und Telefon</strong> tauschen über dieselbe Verbindung gemeinsam genutzte Einstellungen sowie gespeicherte Uhr-Wanderungen an das Telefonprotokoll aus. Nichts läuft über einen Server des Entwicklers.</li>
 <li><strong>Diagnosedatei:</strong> Unter Einstellungen, Über lässt sich eine ZIP-Datei mit Build- und Plattformwerten an einem im Android-Dateiauswahldialog gewählten Ort speichern. Sie enthält keinen Standort, keinen Verlauf, keine Musikpfade und keinen eingegebenen Text und wird von der App niemals hochgeladen.</li>
 </ul>
 <h2 id="permissions">5. Berechtigungen</h2>

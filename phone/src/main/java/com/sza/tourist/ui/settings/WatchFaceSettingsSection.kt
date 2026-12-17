@@ -261,6 +261,7 @@ private fun WearFaceSlot.labelRes(): Int = when (this) {
 @StringRes
 private fun WearFaceSlotOptionGroup.labelRes(): Int = when (this) {
     WearFaceSlotOptionGroup.WATCH_PROGRAMS -> R.string.wear_face_slot_section_watch_programs
+    WearFaceSlotOptionGroup.HIKING_READINGS -> R.string.wear_face_slot_section_hiking_readings
     WearFaceSlotOptionGroup.SYSTEM -> R.string.wear_face_slot_section_system
     WearFaceSlotOptionGroup.NONE -> R.string.wear_face_slot_section_none
 }
@@ -274,6 +275,10 @@ private fun WearFaceSlotOption.iconRes(): Int = when (this) {
     WearFaceSlotOption.DEST_SOS -> R.drawable.ic_sos
     WearFaceSlotOption.DEST_STOPWATCH -> R.drawable.ic_stopwatch
     WearFaceSlotOption.DEST_HOME -> R.drawable.ic_apps
+    WearFaceSlotOption.HIKE_SUN -> R.drawable.ic_sunset
+    WearFaceSlotOption.HIKE_PRESSURE -> R.drawable.ic_air_pressure
+    WearFaceSlotOption.HIKE_ALTITUDE -> R.drawable.ic_altitude
+    WearFaceSlotOption.HIKE_TRIP_DISTANCE -> R.drawable.ic_route_distance
     WearFaceSlotOption.SYS_BATTERY -> R.drawable.ic_battery
     WearFaceSlotOption.SYS_DATE -> R.drawable.ic_gesture_action_calendar
     WearFaceSlotOption.SYS_NEXT_ALARM,
@@ -290,6 +295,10 @@ private fun WearFaceSlotOption.labelRes(): Int = when (this) {
     WearFaceSlotOption.DEST_SOS -> R.string.wear_face_slot_opt_sos
     WearFaceSlotOption.DEST_STOPWATCH -> R.string.wear_face_slot_opt_stopwatch
     WearFaceSlotOption.DEST_HOME -> R.string.wear_face_slot_opt_home
+    WearFaceSlotOption.HIKE_SUN -> R.string.wear_face_slot_opt_hike_sun
+    WearFaceSlotOption.HIKE_PRESSURE -> R.string.wear_face_slot_opt_hike_pressure
+    WearFaceSlotOption.HIKE_ALTITUDE -> R.string.wear_face_slot_opt_hike_altitude
+    WearFaceSlotOption.HIKE_TRIP_DISTANCE -> R.string.wear_face_slot_opt_hike_trip_distance
     WearFaceSlotOption.SYS_BATTERY -> R.string.wear_face_slot_opt_battery
     WearFaceSlotOption.SYS_DATE -> R.string.wear_face_slot_opt_date
     WearFaceSlotOption.SYS_NEXT_ALARM -> R.string.wear_face_slot_opt_next_alarm
@@ -307,6 +316,10 @@ private fun WearFaceSlotOption.behaviorRes(): Int = when (this) {
     WearFaceSlotOption.DEST_SOS,
     WearFaceSlotOption.DEST_STOPWATCH,
     WearFaceSlotOption.DEST_HOME -> R.string.wear_face_slot_behavior_shortcut
+    WearFaceSlotOption.HIKE_SUN,
+    WearFaceSlotOption.HIKE_PRESSURE,
+    WearFaceSlotOption.HIKE_ALTITUDE,
+    WearFaceSlotOption.HIKE_TRIP_DISTANCE -> R.string.wear_face_slot_behavior_hiking
     WearFaceSlotOption.SYS_BATTERY -> R.string.wear_face_slot_behavior_battery
     WearFaceSlotOption.SYS_DATE -> R.string.wear_face_slot_behavior_date
     WearFaceSlotOption.SYS_NEXT_ALARM -> R.string.wear_face_slot_behavior_next_alarm

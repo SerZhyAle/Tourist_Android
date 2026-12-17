@@ -20,5 +20,7 @@ data class SettingsUiState(
     val powerSavingTrigger: PowerSavingTrigger = PowerSavingTrigger.DEFAULT,
     val backgroundMode: WearBackgroundMode = WearBackgroundMode.BRANDED_ANIMATION,
     /** S2522: the scheme the interface is drawn in. The default reproduces today's appearance. */
-    val colorScheme: WearColorScheme = WearColorScheme.DEFAULT
+    val colorScheme: WearColorScheme = WearColorScheme.DEFAULT,
+    /** FMSAND-5668: true when the watch Tourist dashboard uses the standalone Day hike preset. */
+    val touristDayHikePresetEnabled: Boolean = false,
 )

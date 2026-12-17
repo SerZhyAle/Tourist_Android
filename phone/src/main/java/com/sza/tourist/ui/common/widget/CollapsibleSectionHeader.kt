@@ -43,7 +43,7 @@ class CollapsibleSectionHeader @JvmOverloads constructor(
     private val chevronView: ImageView
     private val iconView: ImageView
     private val prefixView: TextView
-    private val titleView: TextView
+    internal val titleView: TextView
     private val summaryView: TextView
     private val trailingSlot: FrameLayout
 
@@ -274,6 +274,14 @@ class CollapsibleSectionHeader @JvmOverloads constructor(
      */
     fun setTitleBreakStrategy(strategy: Int) {
         titleView.breakStrategy = strategy
+    }
+
+    /**
+     * Sets how the title hyphenates words wider than the caption column (a [android.text.Layout]
+     * HYPHENATION_FREQUENCY_* constant).
+     */
+    fun setTitleHyphenationFrequency(frequency: Int) {
+        titleView.hyphenationFrequency = frequency
     }
 
     /**

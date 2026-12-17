@@ -4,5 +4,165 @@
   "portedBehaviour": {
     "$comment": "S0049: tools/help/check-help.ps1 expects every page of the help map to be named by at least one row of docs/port-ledger.jsonl in its `docs` field (PORT-LEDGER 0.1 rule 2), so a carried FastMediaSorter change finds the help it may stale. A page listed here has no ported behaviour behind it and says why; an exemption that a row now contradicts fails the gate.",
     "exemptPages": []
+  },
+  "freshness": {
+    "$comment": "TOURST-0172 (CONTEXT-HELP 0.8): per-surface rendering inputs for help capture freshness. Layouts are relative to phone/src/main/res/ and sources are relative to phone/src/main/java/com/sza/tourist/. Transitive layouts, menus, drawables, styles, colors, dimens, and string keys are resolved from these roots.",
+    "schemaVersion": 2,
+    "sharedStyles": [
+      "Theme.Tourist"
+    ],
+    "sharedGroups": {
+      "toolbar": {
+        "layouts": [
+          "menu/menu_help.xml"
+        ],
+        "sources": [
+          "ui/common/widget/StandardToolbar.kt",
+          "ui/common/widget/CommandFlowLayout.kt",
+          "ui/common/widget/FocusMaterialCardView.kt",
+          "help/HelpUi.kt"
+        ]
+      },
+      "helpButton": {
+        "layouts": [],
+        "sources": [
+          "help/HelpButton.kt",
+          "ui/common/widget/HelpTargetPlacer.kt"
+        ]
+      },
+      "dialogChrome": {
+        "layouts": [
+          "layout/view_help_dialog_title.xml"
+        ],
+        "sources": [
+          "help/HelpUi.kt",
+          "help/HelpButton.kt",
+          "ui/common/dialog/DialogWindowSizer.kt",
+          "ui/common/widget/DialogCommandPolicy.kt"
+        ]
+      }
+    },
+    "surfaces": {
+      "dashboard": {
+        "groups": [
+          "toolbar"
+        ],
+        "layouts": [
+          "layout/activity_tourist_info.xml",
+          "layout/item_tourist_tile.xml"
+        ],
+        "sources": [
+          "ui/tourist/TouristInfoActivity.kt",
+          "ui/tourist/helpers/TouristHeroTileManager.kt",
+          "ui/tourist/helpers/TouristTileContentManager.kt",
+          "ui/tourist/helpers/TouristMotionTileContentBuilder.kt",
+          "ui/tourist/helpers/TouristNavigationTileContentBuilder.kt",
+          "ui/tourist/helpers/TouristWatchTileContentBuilder.kt",
+          "ui/tourist/helpers/TouristWeatherTileContentBuilder.kt",
+          "ui/tourist/helpers/TouristWaypointTileContentBuilder.kt",
+          "ui/tourist/helpers/TouristTileValueFormatter.kt",
+          "ui/tourist/helpers/TouristSecondaryTilesAdapter.kt",
+          "ui/tourist/view/AttitudeBoxView.kt",
+          "ui/tourist/view/AttitudeBoxProjector.kt"
+        ]
+      },
+      "counter": {
+        "groups": [
+          "toolbar"
+        ],
+        "layouts": [
+          "layout/activity_tourist_counter.xml"
+        ],
+        "sources": [
+          "ui/tourist/counter/TouristCounterActivity.kt",
+          "ui/tourist/counter/helpers/TouristCounterHistoryAdapter.kt"
+        ]
+      },
+      "lights": {
+        "groups": [
+          "toolbar"
+        ],
+        "layouts": [
+          "layout/activity_lights.xml"
+        ],
+        "sources": [
+          "ui/flashlight/LightsActivity.kt"
+        ]
+      },
+      "sos": {
+        "groups": [
+          "helpButton"
+        ],
+        "layouts": [
+          "layout/activity_sos.xml"
+        ],
+        "sources": [
+          "ui/sos/SosActivity.kt"
+        ]
+      },
+      "stopwatch": {
+        "groups": [
+          "toolbar"
+        ],
+        "layouts": [
+          "layout/activity_stopwatch.xml"
+        ],
+        "sources": [
+          "ui/stopwatch/StopwatchActivity.kt",
+          "ui/stopwatch/helpers/StopwatchRegionBinder.kt",
+          "ui/stopwatch/helpers/StopwatchRegionButtonPanel.kt",
+          "ui/stopwatch/helpers/StopwatchRegionButtonSizer.kt",
+          "ui/stopwatch/helpers/StopwatchTimeFormatter.kt"
+        ]
+      },
+      "stopwatch-settings": {
+        "groups": [
+          "dialogChrome"
+        ],
+        "layouts": [
+          "layout/dialog_stopwatch_settings.xml"
+        ],
+        "sources": [
+          "ui/stopwatch/StopwatchSettingsDialogFragment.kt"
+        ]
+      },
+      "stopwatch-result": {
+        "groups": [
+          "dialogChrome"
+        ],
+        "layouts": [
+          "layout/dialog_stopwatch_result.xml"
+        ],
+        "sources": [
+          "ui/stopwatch/StopwatchResultDialogFragment.kt",
+          "ui/stopwatch/helpers/StopwatchResultRenderer.kt"
+        ]
+      },
+      "settings": {
+        "groups": [
+          "helpButton"
+        ],
+        "layouts": [
+          "layout/view_settings_dropdown_row.xml",
+          "layout/view_settings_selection_row.xml",
+          "layout/view_settings_toggle_row.xml",
+          "layout/view_collapsible_section_header.xml"
+        ],
+        "sources": [
+          "ui/settings/SettingsActivity.kt",
+          "ui/settings/SettingsPages.kt",
+          "ui/settings/WatchFaceSettingsSection.kt",
+          "ui/common/widget/SettingsDropdownRow.kt",
+          "ui/common/widget/SettingsSelectionRow.kt",
+          "ui/common/widget/SettingsToggleRow.kt",
+          "ui/common/widget/SettingsTitleLine.kt",
+          "ui/common/widget/SettingsValueRowGroup.kt",
+          "ui/common/widget/SettingsValueStackPolicy.kt",
+          "ui/common/widget/CollapsibleSectionHeader.kt",
+          "ui/common/widget/CollapsibleMarker.kt",
+          "ui/common/widget/StandardToolbar.kt"
+        ]
+      }
+    }
   }
 }

@@ -21,6 +21,7 @@ class WearFaceWireParityTest {
     private val wearSlots = File(root, "wear/src/main/java/com/sza/tourist/wear/domain/model/WearFaceSlots.kt").readText()
     private val wearStyle = File(root, "wear/src/main/java/com/sza/tourist/wear/domain/model/WearClockStyle.kt").readText()
     private val wearDestinations = File(root, "wear/src/main/java/com/sza/tourist/wear/domain/model/WearDestinationId.kt").readText()
+    private val wearHikingReadings = File(root, "wear/src/main/java/com/sza/tourist/wear/domain/model/WearHikingReading.kt").readText()
 
     /** The phone's option constants with their wire ids, in declaration order. */
     private fun phoneOptions(): Map<String, String> =
@@ -32,6 +33,7 @@ class WearFaceWireParityTest {
     fun `every option id the phone sends names something the watch knows`() {
         val destinations = enumNames(wearDestinations, "enum class WearDestinationId")
         val systemItems = enumNames(wearSlots, "enum class WearFaceSystemItem")
+        val hikingReadings = enumNames(wearHikingReadings, "enum class WearHikingReading")
         val options = phoneOptions()
         assertTrue("no option parsed from the phone table", options.isNotEmpty())
 
@@ -42,7 +44,9 @@ class WearFaceWireParityTest {
                     assertTrue("$wireId is not a WearDestinationId", wireId.removePrefix("dest:") in destinations)
                 wireId.startsWith("sys:") ->
                     assertTrue("$wireId is not a WearFaceSystemItem", wireId.removePrefix("sys:") in systemItems)
-                else -> error("$wireId is outside the three families of the wire")
+                wireId.startsWith("hike:") ->
+                    assertTrue("$wireId is not a WearHikingReading", wireId.removePrefix("hike:") in hikingReadings)
+                else -> error("$wireId is outside the four families of the wire")
             }
         }
     }

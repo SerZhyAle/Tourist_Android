@@ -12,6 +12,8 @@ import com.sza.tourist.R
 import com.sza.tourist.databinding.DialogBatteryRuntimeBinding
 import com.sza.tourist.domain.model.WatchBatteryReport
 import com.sza.tourist.domain.model.devicestatus.BatteryRuntimeSnapshot
+import com.sza.tourist.ui.common.dialog.DialogWindowSizer
+import com.sza.tourist.ui.common.dialog.applyDialogInsets
 import com.sza.tourist.utils.collectOnLifecycle
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -45,14 +47,11 @@ class BatteryRuntimeDialogFragment : DialogFragment() {
 
     override fun onStart() {
         super.onStart()
-        // Full width only while the window is narrow; on a tablet two short cards would float in empty space.
-        val maxWidth = resources.getDimensionPixelSize(R.dimen.dialog_wide_max_width)
-        val width = if (resources.displayMetrics.widthPixels > maxWidth) {
-            maxWidth
-        } else {
-            ViewGroup.LayoutParams.MATCH_PARENT
+        dialog?.let { shown ->
+            // Full width only while the window is narrow; on a tablet two short cards would float in empty space.
+            DialogWindowSizer.applyTo(shown, wide = true)
+            shown.applyDialogInsets()
         }
-        dialog?.window?.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT)
     }
 
     override fun onDestroyView() {

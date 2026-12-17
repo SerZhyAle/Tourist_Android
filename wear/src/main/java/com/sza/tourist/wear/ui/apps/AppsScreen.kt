@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.colorResource
@@ -30,11 +31,14 @@ import com.sza.tourist.wear.domain.model.WearAppId
 import com.sza.tourist.wear.domain.model.WearThumbnail
 import com.sza.tourist.wear.domain.model.destinationFor
 import com.sza.tourist.wear.ui.common.CellCaption
+import com.sza.tourist.wear.ui.common.LocalWearCaptionGroup
 import com.sza.tourist.wear.ui.common.SingleColumnTileCell
 import com.sza.tourist.wear.ui.common.ThumbnailCell
 import com.sza.tourist.wear.ui.common.WearListColumn
 import com.sza.tourist.wear.ui.common.WearScreenScaffold
+import com.sza.tourist.wear.ui.common.rememberWearCaptionGroup
 import com.sza.tourist.wear.ui.common.rememberWearListState
+import com.sza.tourist.wear.ui.common.rememberWidestCaptionWordDp
 import com.sza.tourist.wear.ui.common.wearListRowWidth
 import com.sza.tourist.wear.ui.home.HomeCommandBar
 import com.sza.tourist.wear.ui.navigation.WearLaunchRoutes
@@ -53,67 +57,78 @@ fun AppsScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val listState = rememberWearListState(positionKey = WearRoutes.HOME)
+    val appLabels = uiState.apps.map { app -> stringResource(app.labelRes) }
+    val captionGroup = rememberWearCaptionGroup(appLabels)
+    val widestLabelDp = rememberWidestCaptionWordDp(appLabels)
 
     WearScreenScaffold(
         contentPadding = PaddingValues(0.dp),
         scrollState = listState,
         positionIndicator = { PositionIndicator(listState) }
     ) {
-        // The column count comes from the width this composable actually gets, so the Apps list and
-        // the home screen never disagree about how many columns fit the same display.
+        // The column count comes from the width this composable actually gets, lowered when the
+        // widest single program word at the 12 sp floor would otherwise truncate (FastMediaSorter
+        // S4469 / TOURST-0174).
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-            val columns = GridColumnFit.columnsFor(uiState.viewMode, wearListRowWidth(maxWidth).value.toInt())
-            WearListColumn(
-                modifier = Modifier.fillMaxSize(),
-                state = listState
-            ) {
-                item {
-                    Text(
-                        text = stringResource(R.string.wear_section_apps),
-                        style = MaterialTheme.typography.title2,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = TITLE_VERTICAL_PADDING),
-                        textAlign = TextAlign.Center
-                    )
-                }
+            val rowWidthDp = wearListRowWidth(maxWidth).value.toInt()
+            val columns = GridColumnFit.columnsFittingLabel(
+                columns = GridColumnFit.columnsFor(uiState.viewMode, rowWidthDp),
+                availableWidthDp = rowWidthDp,
+                widestLabelDp = widestLabelDp
+            )
+            CompositionLocalProvider(LocalWearCaptionGroup provides captionGroup) {
+                WearListColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    state = listState
+                ) {
+                    item {
+                        Text(
+                            text = stringResource(R.string.wear_section_apps),
+                            style = MaterialTheme.typography.title2,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = TITLE_VERTICAL_PADDING),
+                            textAlign = TextAlign.Center
+                        )
+                    }
 
-                val lastUsed = uiState.lastUsedApp
-                val remainingApps = if (lastUsed == null) {
-                    uiState.apps
-                } else {
-                    uiState.apps.filterNot { it.id == lastUsed.id }
-                }
-                val openApp: (WearApp) -> Unit = { app ->
-                    navController.navigate(
-                        WearLaunchRoutes.routeFor(destinationFor(app.id))
-                    )
-                }
-
-                // S3116: the program opened most recently sits at the top of the home list, under
-                // its own name, icon and accent, opening the exact route its catalog entry opens.
-                if (lastUsed != null) {
-                    if (columns == SINGLE_COLUMN) {
-                        item(key = "last_used_${lastUsed.id.name}") {
-                            AppChip(app = lastUsed, onClick = { openApp(lastUsed) })
-                        }
+                    val lastUsed = uiState.lastUsedApp
+                    val remainingApps = if (lastUsed == null) {
+                        uiState.apps
                     } else {
-                        item(key = "last_used_${lastUsed.id.name}") {
-                            AppRow(apps = listOf(lastUsed), columns = columns, onAppClick = openApp)
+                        uiState.apps.filterNot { it.id == lastUsed.id }
+                    }
+                    val openApp: (WearApp) -> Unit = { app ->
+                        navController.navigate(
+                            WearLaunchRoutes.routeFor(destinationFor(app.id))
+                        )
+                    }
+
+                    // S3116: the program opened most recently sits at the top of the home list, under
+                    // its own name, icon and accent, opening the exact route its catalog entry opens.
+                    if (lastUsed != null) {
+                        if (columns == SINGLE_COLUMN) {
+                            item(key = "last_used_${lastUsed.id.name}") {
+                                AppChip(app = lastUsed, onClick = { openApp(lastUsed) })
+                            }
+                        } else {
+                            item(key = "last_used_${lastUsed.id.name}") {
+                                AppRow(apps = listOf(lastUsed), columns = columns, onAppClick = openApp)
+                            }
                         }
                     }
-                }
 
-                appItems(
-                    apps = remainingApps,
-                    columns = columns,
-                    onAppClick = openApp
-                )
-
-                item {
-                    HomeCommandBar(
-                        onSettingsClick = { navController.navigate(WearRoutes.SETTINGS) }
+                    appItems(
+                        apps = remainingApps,
+                        columns = columns,
+                        onAppClick = openApp
                     )
+
+                    item {
+                        HomeCommandBar(
+                            onSettingsClick = { navController.navigate(WearRoutes.SETTINGS) }
+                        )
+                    }
                 }
             }
         }
@@ -146,6 +161,7 @@ private fun AppChip(
         thumbnail = WearThumbnail.Unavailable,
         caption = label,
         onClick = onClick,
+        captionLayout = CellCaption(maxLines = APP_LABEL_MAX_LINES),
         fallback = { glyphModifier ->
             Icon(
                 painter = painterResource(iconFor(app.id)),

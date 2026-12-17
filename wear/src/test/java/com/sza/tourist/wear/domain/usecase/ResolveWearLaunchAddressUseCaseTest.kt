@@ -4,6 +4,8 @@ import com.sza.tourist.wear.domain.capability.WearRestrictedCapabilities
 import com.sza.tourist.wear.domain.model.WearDestinationId
 import com.sza.tourist.wear.domain.model.WearLaunchAddress
 import com.sza.tourist.wear.domain.model.WearLaunchTarget
+import com.sza.tourist.wear.domain.tourist.TouristMetricType
+import com.sza.tourist.wear.domain.tourist.WearTouristFocusRequests
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -22,8 +24,12 @@ private data class Capabilities(
  */
 class ResolveWearLaunchAddressUseCaseTest {
 
-    private fun resolve(capabilities: Capabilities, destination: WearDestinationId): WearLaunchAddress? =
-        ResolveWearLaunchAddressUseCase(capabilities).invoke(WearLaunchTarget.Destination(destination))
+    private fun resolve(
+        capabilities: Capabilities,
+        destination: WearDestinationId,
+        focusRequests: WearTouristFocusRequests = WearTouristFocusRequests(),
+    ): WearLaunchAddress? =
+        ResolveWearLaunchAddressUseCase(capabilities, focusRequests).invoke(WearLaunchTarget.Destination(destination))
 
     @Test
     fun `the offering build resolves every destination`() {
@@ -79,5 +85,27 @@ class ResolveWearLaunchAddressUseCaseTest {
             WearLaunchAddress.Screen(WearDestinationId.STOPWATCH),
             resolve(capabilities, WearDestinationId.STOPWATCH)
         )
+    }
+
+    @Test
+    fun `a hiking focus opens Tourist and records the requested metric when offered`() {
+        val focusRequests = WearTouristFocusRequests()
+        val resolver = ResolveWearLaunchAddressUseCase(Capabilities(), focusRequests)
+
+        val address = resolver(WearLaunchTarget.TouristFocus(TouristMetricType.SUN_TIME))
+
+        assertEquals(WearLaunchAddress.Screen(WearDestinationId.TOURIST), address)
+        assertEquals(TouristMetricType.SUN_TIME, focusRequests.requests.value)
+    }
+
+    @Test
+    fun `without health features a hiking focus is refused and records nothing`() {
+        val focusRequests = WearTouristFocusRequests()
+        val resolver = ResolveWearLaunchAddressUseCase(Capabilities(offersHealthFeatures = false), focusRequests)
+
+        val address = resolver(WearLaunchTarget.TouristFocus(TouristMetricType.PRESSURE))
+
+        assertNull(address)
+        assertNull(focusRequests.requests.value)
     }
 }

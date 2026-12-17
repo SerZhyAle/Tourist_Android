@@ -297,6 +297,76 @@
                 android:value="600" />
         </service>
 
+        <!-- FMSAND-5669 / TOURST-0190: stand-alone hiking complication sources for any Wear OS watch face.
+             Both Tourist editions ship the Tourist dashboard, so these live in the shared manifest. -->
+        <service
+            android:name=".complication.WearHikingSunComplicationService"
+            android:exported="true"
+            android:icon="@drawable/ic_complication_sunset"
+            android:label="@string/wear_hiking_label_sun"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+                android:value="SHORT_TEXT" />
+            <meta-data
+                android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+                android:value="900" />
+        </service>
+
+        <service
+            android:name=".complication.WearHikingPressureComplicationService"
+            android:exported="true"
+            android:icon="@drawable/ic_complication_pressure"
+            android:label="@string/wear_hiking_label_pressure"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+                android:value="SHORT_TEXT" />
+            <meta-data
+                android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+                android:value="900" />
+        </service>
+
+        <service
+            android:name=".complication.WearHikingAltitudeComplicationService"
+            android:exported="true"
+            android:icon="@drawable/ic_complication_altitude"
+            android:label="@string/wear_hiking_label_altitude"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+                android:value="SHORT_TEXT" />
+            <meta-data
+                android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+                android:value="900" />
+        </service>
+
+        <service
+            android:name=".complication.WearHikingTripDistanceComplicationService"
+            android:exported="true"
+            android:icon="@drawable/ic_complication_trip_distance"
+            android:label="@string/wear_hiking_label_trip_distance"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data
+                android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+                android:value="SHORT_TEXT" />
+            <meta-data
+                android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+                android:value="900" />
+        </service>
+
         <!-- Wearable Data Layer: the phone's SOS start and stop (messages), its unit-system push, the clock
              style and the six face-slot choices, and the
              Tourist weather answer (data items). The prefixes are this product's own (S0006); the paths

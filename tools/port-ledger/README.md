@@ -24,7 +24,7 @@ The ledger format is `PORT-LEDGER` 0.1 (rules 2, 4, 7 and 10 of the catalog cont
 | `test-port-ledger.ps1 [-Section ledger\|local\|age\|docs\|scope]` | at release after editing these scripts | self-test on a throw-away tree; touches neither repository |
 
 Paths are relative to their repository root, with forward slashes. The FastMediaSorter root is
-`P:\ANDROID\FastMediaSorter_mob_v2` unless `-SourceRoot` or `$env:TOURIST_FMS_ROOT` says otherwise.
+found in the order of PORT-LEDGER rule 8: `-SourceRoot`, `$env:SZA_PORT_SOURCE_ROOT`, the registry entry `fms-a` of the portfolio registry (`repos.json` under `$env:SZA_PORTFOLIO_ROOT`, else the `.sza\portfolio` folder of the user profile), then the legacy `$env:TOURIST_FMS_ROOT`.
 
 ## Drift: what FastMediaSorter changed
 

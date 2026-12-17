@@ -51,6 +51,7 @@ data class WearTouristState(
     val sunriseMillis: Long? = null,
     val sunsetMillis: Long? = null,
     val isDaylight: Boolean = true,
+    val daylight: WearDaylightStatus? = null,
     val hasLocationPermission: Boolean = false,
     val hasPreciseLocationPermission: Boolean = false,
     val hasCompassSensor: Boolean = true,
@@ -62,8 +63,17 @@ data class WearTouristState(
     val hasMagneticSensor: Boolean = false,
     val hasLevelSensor: Boolean = false,
     val weather: WearTouristWeatherPayload? = null,
+    val waypoint: WearWaypointStats = WearWaypointStats(),
 ) {
     /** S4724: coarse location is granted without fine location, so GPS-only readings cannot arrive. */
     val isApproximateLocationOnly: Boolean
         get() = hasLocationPermission && !hasPreciseLocationPermission
 }
+
+/** FMSAND-5665: the active saved spot and the way back to it; [reading] is null until a fix arrives. */
+data class WearWaypointStats(
+    val active: WearSavedSpot? = null,
+    val reading: WearBacktrackReading? = null,
+    val liveCount: Int = 0,
+    val isFull: Boolean = false,
+)

@@ -355,6 +355,13 @@
         <item name="buttonBarNeutralButtonStyle">@style/Widget.Tourist.Button.DialogCancel</item>
     </style>
 
+    <style name="ThemeOverlay.Tourist.MaterialAlertDialog.Destructive" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="alertDialogStyle">@style/MaterialAlertDialog.Tourist</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Tourist.Button.DialogDestructive</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.Tourist.Button.DialogCancel</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.Tourist.Button.DialogCancel</item>
+    </style>
+
     <!-- Canonical on/off switch look (FastMediaSorter S0536): a bare MaterialSwitch matches the one
          inside a settings row; parent-only, the app theme binds it via materialSwitchStyle. -->
     <style name="Widget.Tourist.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch" />
@@ -410,4 +417,12 @@
     </style>
 
     <style name="TextAppearance.Tourist.Dialog.Body" parent="TextAppearance.Material3.BodyMedium" />
+
+    <style name="TextAppearance.Tourist.Dialog.InlineTitle" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Tourist.Flashlight.ExitHint" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">@dimen/text_size_large</item>
+    </style>
 </resources>

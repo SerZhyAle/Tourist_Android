@@ -33,7 +33,6 @@ import com.sza.tourist.wear.ui.common.wearEdgeAffordanceClearance
 import com.sza.tourist.wear.ui.common.wearIsCompactScreen
 import com.sza.tourist.wear.ui.common.wearScreenInsets
 import com.sza.tourist.wear.ui.theme.WearAppTheme
-import java.util.Locale
 
 private const val SHORT_LABEL_LENGTH = 3
 private val SQUARE_VERTICAL_PADDING = 4.dp
@@ -145,7 +144,7 @@ private fun AthleteTitle(
     horizontalInset: Dp,
 ) {
     WearFitText(
-        text = title.uppercase(Locale.getDefault()),
+        text = title.uppercase(LocalConfiguration.current.locales[0]),
         style = MaterialTheme.typography.caption2.copy(
             color = accentColor,
             fontWeight = FontWeight.Bold,
@@ -297,6 +296,7 @@ private fun athleteShortLabel(metric: TouristMetricType): String = when (metric)
     TouristMetricType.GPS_ACCURACY,
     TouristMetricType.COURSE,
     TouristMetricType.DECLINATION,
+    TouristMetricType.WAYPOINT,
     TouristMetricType.LEVEL,
     TouristMetricType.LIGHT,
     TouristMetricType.MAGNETIC_FIELD,
@@ -323,7 +323,7 @@ private fun formatAthleteMetric(
         TouristMetricType.STEPS -> Triple(
             stringResource(R.string.wear_tourist_metric_steps),
             "${state.stepCount}",
-            stringResource(R.string.wear_tourist_metric_steps).lowercase(Locale.getDefault()),
+            stringResource(R.string.wear_tourist_metric_steps).lowercase(LocalConfiguration.current.locales[0]),
         )
         TouristMetricType.TRIP_DISTANCE -> formatAthleteDistance(state.tripDistanceMeters, isMetric)
         TouristMetricType.HEART_RATE -> Triple(
@@ -353,6 +353,7 @@ private fun formatAthleteMetric(
         TouristMetricType.GPS_ACCURACY,
         TouristMetricType.COURSE,
         TouristMetricType.DECLINATION,
+        TouristMetricType.WAYPOINT,
         TouristMetricType.LEVEL,
         TouristMetricType.LIGHT,
         TouristMetricType.MAGNETIC_FIELD,

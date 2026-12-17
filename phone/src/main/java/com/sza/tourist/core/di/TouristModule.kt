@@ -1,9 +1,15 @@
 package com.sza.tourist.core.di
 
 import com.sza.tourist.data.tourist.TouristCounterRepositoryImpl
+import com.sza.tourist.data.tourist.TouristHikeRepositoryImpl
+import com.sza.tourist.data.tourist.TouristSavedSpotsRepositoryImpl
+import com.sza.tourist.data.tourist.TouristTileConfigRepositoryImpl
 import com.sza.tourist.data.tourist.TouristTripRepositoryImpl
 import com.sza.tourist.data.tourist.WatchHealthRepositoryImpl
 import com.sza.tourist.domain.repository.TouristCounterRepository
+import com.sza.tourist.domain.repository.TouristHikeRepository
+import com.sza.tourist.domain.repository.TouristSavedSpotsRepository
+import com.sza.tourist.domain.repository.TouristTileConfigRepository
 import com.sza.tourist.domain.repository.TouristTripRepository
 import com.sza.tourist.domain.repository.WatchHealthRepository
 import dagger.Binds
@@ -37,4 +43,22 @@ abstract class TouristModule {
     abstract fun bindWatchHealthRepository(
         impl: WatchHealthRepositoryImpl,
     ): WatchHealthRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindTouristSavedSpotsRepository(
+        impl: TouristSavedSpotsRepositoryImpl,
+    ): TouristSavedSpotsRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindTouristHikeRepository(
+        impl: TouristHikeRepositoryImpl,
+    ): TouristHikeRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindTouristTileConfigRepository(
+        impl: TouristTileConfigRepositoryImpl,
+    ): TouristTileConfigRepository
 }

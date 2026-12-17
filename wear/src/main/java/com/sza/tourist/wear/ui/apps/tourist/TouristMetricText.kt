@@ -8,7 +8,9 @@ import com.sza.tourist.wear.core.util.WearUnitScale
 import com.sza.tourist.wear.domain.model.WearTouristWeatherPayload
 import com.sza.tourist.wear.domain.tourist.TouristMetricType
 import com.sza.tourist.wear.domain.tourist.WearCardinalPoint
+import com.sza.tourist.wear.domain.tourist.WearDaylightPhase
 import com.sza.tourist.wear.domain.tourist.WearGpsAccuracyGrade
+import com.sza.tourist.wear.domain.tourist.WearPolarSolarState
 import com.sza.tourist.wear.domain.tourist.WearPressureTrend
 import com.sza.tourist.wear.domain.tourist.WearTouristState
 import com.sza.tourist.wear.domain.tourist.WearTripMotionPolicy
@@ -19,6 +21,9 @@ import java.util.concurrent.TimeUnit
 import kotlin.math.roundToInt
 
 private const val MINUTES_PER_HOUR = 60.0
+private const val MINUTES_PER_HOUR_LONG = 60L
+private const val MILLIS_PER_MINUTE = 60_000L
+private const val ROUND_HALF_MINUTE_MS = 30_000L
 private const val SECONDS_PER_MINUTE = 60
 
 /**
@@ -50,6 +55,7 @@ fun TouristMetricType.labelRes(): Int = when (this) {
     TouristMetricType.GPS_ACCURACY -> R.string.wear_tourist_metric_gps_accuracy
     TouristMetricType.COURSE -> R.string.wear_tourist_metric_course
     TouristMetricType.DECLINATION -> R.string.wear_tourist_metric_declination
+    TouristMetricType.WAYPOINT -> R.string.wear_tourist_metric_waypoint
     TouristMetricType.LEVEL -> R.string.wear_tourist_metric_level
     TouristMetricType.LIGHT -> R.string.wear_tourist_metric_light
     TouristMetricType.MAGNETIC_FIELD -> R.string.wear_tourist_metric_magnetic_field
@@ -70,10 +76,10 @@ fun touristMetricLabel(metric: TouristMetricType): String = stringResource(metri
 fun touristMetricValue(metric: TouristMetricType, state: WearTouristState, isMetric: Boolean): String =
     when (metric) {
         TouristMetricType.SPEED -> formatSpeedText(state.speedKmh, isMetric)
-        TouristMetricType.ALTITUDE -> formatAltitudeText(state.altitudeMeters, isMetric, gpsMissingTextRes(state))
+        TouristMetricType.ALTITUDE ->
+            formatAltitudeText(state.altitudeMeters, isMetric, gpsMissingTextRes(state))
         TouristMetricType.COMPASS -> formatCompassText(state.azimuthDegrees, state.cardinalDirection)
-        TouristMetricType.COORDINATES ->
-            formatCoordinatesText(state.latitude, state.longitude, coordinatesMissingTextRes(state))
+        TouristMetricType.COORDINATES -> formatCoordinatesText(state.latitude, state.longitude, state)
         TouristMetricType.SATELLITES -> if (state.isApproximateLocationOnly) {
             stringResource(R.string.wear_tourist_precise_needed)
         } else {
@@ -81,7 +87,7 @@ fun touristMetricValue(metric: TouristMetricType, state: WearTouristState, isMet
         }
         TouristMetricType.STEPS -> "${state.stepCount}"
         TouristMetricType.TRIP_DISTANCE -> formatDistanceText(state.tripDistanceMeters, isMetric)
-        TouristMetricType.SUN_TIME -> formatSunTimeText(state.sunriseMillis, state.sunsetMillis)
+        TouristMetricType.SUN_TIME -> formatSunTimeText(state)
         TouristMetricType.HEART_RATE -> state.heartRateBpm?.let {
             "$it ${stringResource(R.string.wear_tourist_unit_bpm)}"
         } ?: "--"
@@ -109,13 +115,14 @@ fun touristMetricValue(metric: TouristMetricType, state: WearTouristState, isMet
         TouristMetricType.CADENCE -> state.cadenceStepsPerMinute?.let {
             "$it ${stringResource(R.string.wear_tourist_unit_steps_per_minute)}"
         } ?: stringResource(R.string.wear_tourist_status_accumulating)
-        TouristMetricType.GPS_ACCURACY ->
-            formatGpsAccuracyText(state.gpsAccuracyMeters, isMetric, gpsMissingTextRes(state))
+        TouristMetricType.GPS_ACCURACY -> formatGpsAccuracyText(state.gpsAccuracyMeters, isMetric, state)
         TouristMetricType.COURSE -> state.courseDegrees?.let { "${it.toInt()}°" }
             ?: stringResource(R.string.wear_tourist_status_course_undetermined)
         TouristMetricType.DECLINATION -> state.declinationDegrees?.let {
             "${formatDecimal(it.toDouble(), 1, signed = true)}°"
         } ?: stringResource(gpsMissingTextRes(state))
+        TouristMetricType.WAYPOINT -> state.waypoint.reading?.let { formatDistanceText(it.distanceMeters, isMetric) }
+            ?: "--"
         TouristMetricType.LEVEL -> formatLevelText(state.pitchDegrees, state.rollDegrees)
         TouristMetricType.LIGHT -> state.lightLux?.let {
             "${String.format(Locale.US, "%.0f", it)} ${stringResource(R.string.wear_tourist_unit_lux)}"
@@ -209,24 +216,18 @@ private fun formatGainLossText(state: WearTouristState, isMetric: Boolean): Stri
 }
 
 /**
- * S4724: when only approximate location is granted, GPS-only readings (`ALTITUDE`, `GPS_ACCURACY`,
- * `DECLINATION`, `SATELLITES`) cannot arrive until precise location is granted, while `COORDINATES`
- * can still resolve from a coarse provider and therefore says it is searching for a location rather
- * than searching for GPS.
+ * What a row that only a GPS fix can fill reads while it is empty: an approximate-only grant never
+ * produces one, so promising a GPS search there would wait for ever.
  */
 @StringRes
 fun gpsMissingTextRes(state: WearTouristState): Int =
     if (state.isApproximateLocationOnly) R.string.wear_tourist_precise_needed else R.string.wear_tourist_no_fix
 
-@StringRes
-fun coordinatesMissingTextRes(state: WearTouristState): Int =
-    if (state.isApproximateLocationOnly) R.string.wear_tourist_no_fix_approximate else R.string.wear_tourist_no_fix
-
 @Composable
-private fun formatGpsAccuracyText(accuracyM: Float?, isMetric: Boolean, @StringRes missingRes: Int): String {
+private fun formatGpsAccuracyText(accuracyM: Float?, isMetric: Boolean, state: WearTouristState): String {
     val grade = WearTripMotionPolicy.gpsAccuracyGrade(accuracyM)
     return if (accuracyM == null || grade == null) {
-        stringResource(missingRes)
+        stringResource(gpsMissingTextRes(state))
     } else {
         val value = if (isMetric) accuracyM.toInt() else WearUnitScale.metresToFeet(accuracyM.toDouble()).toInt()
         "$value ${lengthUnit(isMetric)} • ${gpsAccuracyWord(grade)}"
@@ -303,17 +304,22 @@ fun formatDecimal(value: Double, decimals: Int, signed: Boolean = false): String
     String.format(Locale.getDefault(), if (signed) "%+.${decimals}f" else "%.${decimals}f", value)
 
 @Composable
-private fun formatCoordinatesText(lat: Double?, lon: Double?, @StringRes missingRes: Int): String {
+private fun formatCoordinatesText(lat: Double?, lon: Double?, state: WearTouristState): String {
     return if (lat != null && lon != null) {
         String.format(Locale.US, "%.3f, %.3f", lat, lon)
     } else {
-        stringResource(missingRes)
+        stringResource(coordinatesMissingTextRes(state))
     }
 }
 
+/** Coordinates also come from a network or fused fix, so only the search wording depends on the grant. */
+@StringRes
+fun coordinatesMissingTextRes(state: WearTouristState): Int =
+    if (state.isApproximateLocationOnly) R.string.wear_tourist_no_fix_approximate else R.string.wear_tourist_no_fix
+
 /** Below the large unit the reading switches to the small one, or a short walk reads as a zero. */
 @Composable
-private fun formatDistanceText(distMeters: Double, isMetric: Boolean): String {
+fun formatDistanceText(distMeters: Double, isMetric: Boolean): String {
     return if (isMetric) {
         val kilometres = WearUnitScale.metresToKilometres(distMeters)
         if (kilometres >= 1.0) {
@@ -332,14 +338,75 @@ private fun formatDistanceText(distMeters: Double, isMetric: Boolean): String {
     }
 }
 
+/** FMSAND-5667: formats remaining daylight or time to sunrise in compact hours/minutes form. */
+@Composable
+fun formatSunCountdownText(millis: Long): String {
+    val safeMillis = millis.coerceAtLeast(0L)
+    return if (safeMillis < MILLIS_PER_MINUTE) {
+        stringResource(R.string.wear_tourist_sun_less_than_minute)
+    } else {
+        val totalMinutes = (safeMillis + ROUND_HALF_MINUTE_MS) / MILLIS_PER_MINUTE
+        val hours = totalMinutes / MINUTES_PER_HOUR_LONG
+        val minutes = totalMinutes % MINUTES_PER_HOUR_LONG
+        if (hours > 0L) {
+            stringResource(R.string.wear_tourist_sun_hours_minutes, hours, minutes)
+        } else {
+            stringResource(R.string.wear_tourist_sun_minutes_only, minutes)
+        }
+    }
+}
+
 /** The clock length and the AM/PM marker are the watch seam's decision, so this delegates to it. */
 @Composable
-private fun formatSunTimeText(sunriseMillis: Long?, sunsetMillis: Long?): String {
+private fun formatSunTimeText(state: WearTouristState): String {
+    val daylight = state.daylight
+    return when {
+        daylight == null -> stringResource(coordinatesMissingTextRes(state))
+        daylight.polarState == WearPolarSolarState.POLAR_DAY ->
+            stringResource(R.string.wear_tourist_sun_polar_day)
+        daylight.polarState == WearPolarSolarState.POLAR_NIGHT ->
+            stringResource(R.string.wear_tourist_sun_polar_night)
+        daylight.phase == WearDaylightPhase.DAYLIGHT -> formatDaylightTileText(daylight)
+        daylight.phase == WearDaylightPhase.CIVIL_TWILIGHT_DUSK -> formatDuskTileText(daylight)
+        else -> formatNightTileText(daylight)
+    }
+}
+
+@Composable
+private fun formatDaylightTileText(daylight: com.sza.tourist.wear.domain.tourist.WearDaylightStatus): String {
     val formatter = LocalWearDateTimeFormatter.current
     val system = LocalWearUnitSystem.current
-    val sr = sunriseMillis?.let { formatter.formatTime(it, system) } ?: "--"
-    val ss = sunsetMillis?.let { formatter.formatTime(it, system) } ?: "--"
-    return "$sr / $ss"
+    val sunset = daylight.sunsetMillis?.let { formatter.formatTime(it, system) } ?: "--"
+    val countdown = daylight.countdownMillis?.let { formatSunCountdownText(it) }
+    return when {
+        countdown == null -> sunset
+        daylight.isLowLight -> stringResource(R.string.wear_tourist_sun_tile_low_light, sunset, countdown)
+        else -> stringResource(R.string.wear_tourist_sun_tile_countdown, sunset, countdown)
+    }
+}
+
+@Composable
+private fun formatDuskTileText(daylight: com.sza.tourist.wear.domain.tourist.WearDaylightStatus): String {
+    val remaining = daylight.remainingCivilTwilightMillis?.let { formatSunCountdownText(it) }
+    return if (remaining != null) {
+        stringResource(R.string.wear_tourist_sun_tile_dusk, remaining)
+    } else {
+        stringResource(R.string.wear_tourist_sun_tile_twilight)
+    }
+}
+
+@Composable
+private fun formatNightTileText(daylight: com.sza.tourist.wear.domain.tourist.WearDaylightStatus): String {
+    val formatter = LocalWearDateTimeFormatter.current
+    val system = LocalWearUnitSystem.current
+    val sunrise = (daylight.nextSunriseMillis ?: daylight.sunriseMillis)
+        ?.let { formatter.formatTime(it, system) } ?: "--"
+    val countdown = daylight.countdownMillis?.let { formatSunCountdownText(it) }
+    return if (countdown != null) {
+        stringResource(R.string.wear_tourist_sun_tile_countdown, sunrise, countdown)
+    } else {
+        sunrise
+    }
 }
 
 /**

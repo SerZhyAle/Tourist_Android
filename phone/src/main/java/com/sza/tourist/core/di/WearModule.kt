@@ -6,15 +6,21 @@ import com.sza.tourist.data.settings.WearClockStyleRepositoryImpl
 import com.sza.tourist.data.settings.WearFaceSlotsRepositoryImpl
 import com.sza.tourist.data.wear.WatchFaceInstallRepositoryImpl
 import com.sza.tourist.data.wear.WearPhoneBatteryReportSender
+import com.sza.tourist.data.wear.WearTouristSpotSyncPublisher
+import com.sza.tourist.data.wear.WearTouristTileSyncPublisher
 import com.sza.tourist.data.wear.WearWatchBatteryReportRepositoryImpl
 import com.sza.tourist.data.wear.WearableDataLayerRepositoryImpl
 import com.sza.tourist.domain.repository.BatteryRuntimeEstimator
 import com.sza.tourist.domain.repository.PhoneBatteryReportSender
+import com.sza.tourist.domain.repository.TouristSpotSyncPublisher
+import com.sza.tourist.domain.repository.TouristTileSyncPublisher
 import com.sza.tourist.domain.repository.WatchBatteryReportRepository
 import com.sza.tourist.domain.repository.WatchFaceInstallRepository
 import com.sza.tourist.domain.repository.WearClockStyleRepository
 import com.sza.tourist.domain.repository.WearFaceSlotsRepository
 import com.sza.tourist.domain.repository.WearableDataLayerRepository
+import com.sza.tourist.domain.tourist.WatchHikeInbox
+import com.sza.tourist.service.WearTouristHikeReceiver
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -79,6 +85,24 @@ abstract class WearModule {
     abstract fun bindPhoneBatteryReportSender(
         impl: WearPhoneBatteryReportSender,
     ): PhoneBatteryReportSender
+
+    @Binds
+    @Singleton
+    abstract fun bindTouristSpotSyncPublisher(
+        impl: WearTouristSpotSyncPublisher,
+    ): TouristSpotSyncPublisher
+
+    @Binds
+    @Singleton
+    abstract fun bindWatchHikeInbox(
+        impl: WearTouristHikeReceiver,
+    ): WatchHikeInbox
+
+    @Binds
+    @Singleton
+    abstract fun bindTouristTileSyncPublisher(
+        impl: WearTouristTileSyncPublisher,
+    ): TouristTileSyncPublisher
 
     companion object {
 

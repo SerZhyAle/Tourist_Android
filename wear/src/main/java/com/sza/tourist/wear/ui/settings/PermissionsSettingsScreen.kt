@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -57,7 +58,7 @@ import timber.log.Timber
 
 private val ROW_ICON_SIZE = 24.dp
 private const val CHIP_LABEL_MAX_LINES = 2
-private val COMPACT_CHIP_PADDING = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
+private val COMPACT_CHIP_PADDING = PaddingValues(horizontal = 6.dp, vertical = 6.dp)
 private val STANDARD_CHIP_PADDING = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
 private val REASON_HORIZONTAL_PADDING = 4.dp
 private val REASON_VERTICAL_PADDING = 4.dp
@@ -130,7 +131,8 @@ fun PermissionsSettingsScreen(
                                 text = stringResource(R.string.wear_permissions_open_system_settings),
                                 maxLines = CHIP_LABEL_MAX_LINES,
                                 textAlign = TextAlign.Center,
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier.fillMaxWidth(),
+                                hyphenateAtFloor = true
                             )
                         }
                     },
@@ -170,7 +172,8 @@ private fun PermissionRow(row: WearPermissionRow, onGrant: () -> Unit) {
                     WearCaptionText(
                         text = stringResource(look.title),
                         maxLines = CHIP_LABEL_MAX_LINES,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
+                        hyphenateAtFloor = true
                     )
                 }
             },
@@ -191,7 +194,7 @@ private fun PermissionRow(row: WearPermissionRow, onGrant: () -> Unit) {
         )
         Text(
             text = stringResource(look.reason),
-            style = MaterialTheme.typography.caption3,
+            style = MaterialTheme.typography.caption3.copy(hyphens = Hyphens.Auto),
             textAlign = TextAlign.Center,
             color = MaterialTheme.colors.onSurfaceVariant,
             modifier = Modifier

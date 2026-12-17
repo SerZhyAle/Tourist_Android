@@ -6,6 +6,7 @@ import com.sza.tourist.wear.domain.model.WearEventEnvelopeCodec
 import com.sza.tourist.wear.domain.model.WearFaceSlotOption
 import com.sza.tourist.wear.domain.model.WearFaceSlots
 import com.sza.tourist.wear.domain.model.WearFaceSystemItem
+import com.sza.tourist.wear.domain.model.WearHikingReading
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -105,6 +106,27 @@ class WearFaceSlotsCodecTest {
             ),
             WearFaceSlots.DEFAULT_OPTIONS.map { it.wireId }
         )
+    }
+
+    @Test
+    fun `hiking choices round-trip and unknown ones fall back to default`() {
+        val slots = WearFaceSlots(
+            listOf(
+                WearFaceSlotOption.Hiking(WearHikingReading.SUN),
+                WearFaceSlotOption.Hiking(WearHikingReading.PRESSURE),
+                WearFaceSlotOption.Hiking(WearHikingReading.ALTITUDE),
+                WearFaceSlotOption.Hiking(WearHikingReading.TRIP_DISTANCE),
+                WearFaceSlotOption.None,
+                WearFaceSlotOption.System(WearFaceSystemItem.SCREEN_OFF),
+            ),
+            sentAt = 88L,
+        )
+        assertEquals(slots, WearFaceSlotsCodec.decode(WearFaceSlotsCodec.encode(slots)))
+
+        val unknown = """{"slot1":"hike:UNKNOWN","slot2":"hike:PRESSURE"}"""
+        val decoded = requireNotNull(WearFaceSlotsCodec.decodeEnvelope(packet(unknown)))
+        assertEquals(WearFaceSlots.DEFAULT_OPTIONS[0], decoded.optionFor(1))
+        assertEquals(WearFaceSlotOption.Hiking(WearHikingReading.PRESSURE), decoded.optionFor(2))
     }
 
     @Test

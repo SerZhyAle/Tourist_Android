@@ -67,6 +67,47 @@ object WearDataLayerPaths {
     const val TOURIST_WEATHER = "/tourist/phone/tourist_weather"
 
     /**
+     * Data Item, phone to watch. The phone's whole Tourist saved-spot set (FMSAND-5665).
+     *
+     * State, not an event: the set includes deletion marks and is merged by spot id on arrival, so an
+     * item that waited out a disconnection still converges. Mirrored verbatim in the phone module.
+     */
+    const val TOURIST_SPOTS_FROM_PHONE = "/tourist/phone/tourist_spots"
+
+    /**
+     * Data Item, watch to phone. The watch's whole Tourist saved-spot set (FMSAND-5665).
+     *
+     * State, not an event: the set includes deletion marks and is merged by spot id on arrival. Covered
+     * by the `/tourist/watch` listener prefix; mirrored verbatim in the phone module.
+     */
+    const val TOURIST_SPOTS_FROM_WATCH = "/tourist/watch/tourist_spots"
+
+    /**
+     * Data Item prefix, watch to phone. One item per saved hike, `<prefix><hike id>` (FMSAND-5666).
+     *
+     * State, not an event: the item stays until [TOURIST_HIKE_ACK] lists its id, so a hike saved while
+     * the phone was away arrives later, and the phone imports by id, so a repeat is harmless. Covered by
+     * the `/tourist/watch` listener prefix; mirrored verbatim in the phone module.
+     */
+    const val TOURIST_HIKE_PREFIX = "/tourist/watch/tourist_hike/"
+
+    /**
+     * Data Item, phone to watch. The ids of the watch hikes the phone's log holds (FMSAND-5666).
+     *
+     * Covered by the `/tourist/phone` listener prefix on the watch; mirrored verbatim in the phone module.
+     */
+    const val TOURIST_HIKE_ACK = "/tourist/phone/tourist_hike_ack"
+
+    /**
+     * Data Item, phone to watch. Carries the phone's Tourist dashboard tile visibility and ordering
+     * config (FMSAND-5668).
+     *
+     * State, not an event: survives disconnection and applies on reconnect. Covered by `/tourist/phone`;
+     * mirrored verbatim in the phone module.
+     */
+    const val TOURIST_TILES_FROM_PHONE = "/tourist/phone/tourist_tiles"
+
+    /**
      * Data Item, phone -> watch. Carries the clock style the phone's Settings picker chose: typeface,
      * seconds and wave palette (S3557, TOURST-0133).
      *
@@ -126,6 +167,18 @@ object WearDataLayerPaths {
 
     /** eventType value for TOURIST_WEATHER envelopes (S4152). */
     const val EVENT_TOURIST_WEATHER = "TOURIST_WEATHER"
+
+    /** eventType value for TOURIST_SPOTS_FROM_PHONE and TOURIST_SPOTS_FROM_WATCH envelopes (FMSAND-5665). */
+    const val EVENT_TOURIST_SPOTS = "TOURIST_SPOTS"
+
+    /** eventType value for TOURIST_HIKE_PREFIX envelopes (FMSAND-5666). */
+    const val EVENT_TOURIST_HIKE = "TOURIST_HIKE"
+
+    /** eventType value for TOURIST_HIKE_ACK envelopes (FMSAND-5666). */
+    const val EVENT_TOURIST_HIKE_ACK = "TOURIST_HIKE_ACK"
+
+    /** eventType value for TOURIST_TILES_FROM_PHONE envelopes (FMSAND-5668). */
+    const val EVENT_TOURIST_TILES = "TOURIST_TILES"
 
     /** eventType value for CLOCK_STYLE envelopes (S3557). */
     const val EVENT_CLOCK_STYLE = "CLOCK_STYLE"

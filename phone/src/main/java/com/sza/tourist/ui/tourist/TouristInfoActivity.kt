@@ -4,13 +4,19 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.core.view.MenuItemCompat
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.SimpleItemAnimator
+import com.sza.tourist.R
 import com.sza.tourist.core.format.QuantityFormatter
 import com.sza.tourist.core.ui.BaseActivity
 import com.sza.tourist.databinding.ActivityTouristInfoBinding
+import com.sza.tourist.domain.model.tourist.SavedSpot
 import com.sza.tourist.domain.model.tourist.TouristTileType
 import com.sza.tourist.domain.unit.UnitSystemProvider
+import com.sza.tourist.help.HelpLauncher
+import com.sza.tourist.help.HelpUi
 import com.sza.tourist.ui.flashlight.LightsActivity
 import com.sza.tourist.ui.main.helpers.MainWatchInstallOfferDependencies
 import com.sza.tourist.ui.main.helpers.MainWatchInstallOfferManager
@@ -21,12 +27,17 @@ import com.sza.tourist.ui.tourist.counter.TouristCounterActivity
 import com.sza.tourist.ui.tourist.helpers.TouristActionsManager
 import com.sza.tourist.ui.tourist.helpers.TouristHeroTileManager
 import com.sza.tourist.ui.tourist.helpers.TouristPermissionManager
+import com.sza.tourist.ui.tourist.helpers.TouristSavedSpotsSheetManager
 import com.sza.tourist.ui.tourist.helpers.TouristSecondaryTilesAdapter
+import com.sza.tourist.ui.tourist.helpers.TouristSpotDialogsManager
+import com.sza.tourist.ui.tourist.helpers.TouristSpotFeedbackManager
 import com.sza.tourist.ui.tourist.helpers.TouristTileContentManager
 import com.sza.tourist.ui.tourist.helpers.TouristTileValueFormatter
+import com.sza.tourist.ui.tourist.helpers.TouristTripResetDialogManager
 import com.sza.tourist.utils.applySystemBarInsetPadding
 import com.sza.tourist.utils.collectOnLifecycle
 import dagger.hilt.android.AndroidEntryPoint
+import timber.log.Timber
 import javax.inject.Inject
 
 /**
@@ -51,6 +62,15 @@ class TouristInfoActivity : BaseActivity<ActivityTouristInfoBinding>() {
     private lateinit var secondaryTilesAdapter: TouristSecondaryTilesAdapter
     private lateinit var actionsManager: TouristActionsManager
     private lateinit var permissionManager: TouristPermissionManager
+    private lateinit var savedSpotsSheetManager: TouristSavedSpotsSheetManager
+    private lateinit var spotDialogsManager: TouristSpotDialogsManager
+    private lateinit var spotFeedbackManager: TouristSpotFeedbackManager
+    private lateinit var tripResetDialogManager: TouristTripResetDialogManager
+
+    private val tripResetCallbacks = object : TouristTripResetDialogManager.Callbacks {
+        override fun onSaveAndReset(title: String) = viewModel.saveAndResetTrip(title)
+        override fun onResetWithoutSaving() = viewModel.resetTripWithoutSaving()
+    }
 
     private val permissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
@@ -102,9 +122,14 @@ class TouristInfoActivity : BaseActivity<ActivityTouristInfoBinding>() {
             onStopwatchToggleClicked = { viewModel.toggleStopwatch() },
             onStopwatchResetClicked = { viewModel.resetStopwatch() },
             onStopwatchOpenClicked = { actionsManager.launchStopwatch() },
+            onWaypointSaveClicked = { saveSpot() },
+            onWaypointListClicked = { showSavedSpots() },
+            onSunLightsClicked = { actionsManager.launchLights() },
         )
         actionsManager = TouristActionsManager(this)
+        setupToolbarMenu()
         permissionManager = TouristPermissionManager(this, binding) { permissionLauncher.launch(it) }
+        setupSavedSpots(valueFormatter)
 
         secondaryTilesAdapter = TouristSecondaryTilesAdapter(contentManager) { tileType ->
             viewModel.selectTile(tileType)
@@ -136,7 +161,12 @@ class TouristInfoActivity : BaseActivity<ActivityTouristInfoBinding>() {
             actionsManager.shareLocation(state.latitude, state.longitude)
         }
 
-        binding.btnResetTrip.setOnClickListener { viewModel.resetTrip() }
+        binding.btnSaveSpot.setOnClickListener { saveSpot() }
+
+        tripResetDialogManager = TouristTripResetDialogManager(this, valueFormatter)
+        binding.btnResetTrip.setOnClickListener { viewModel.requestTripReset() }
+        binding.btnHikeLog.setOnClickListener { actionsManager.launchHikeLog() }
+        binding.btnHiddenTilesFooter.setOnClickListener { actionsManager.launchTileCustomization() }
 
         // The dashboard is the phone start screen, so the distress signal stays one tap away.
         binding.btnSos.setOnClickListener { actionsManager.launchSos() }
@@ -147,6 +177,7 @@ class TouristInfoActivity : BaseActivity<ActivityTouristInfoBinding>() {
                 TouristTileType.COORDINATES -> actionsManager.copyCoordinates(state.latitude, state.longitude)
                 // The COUNTER tile opens its own screen; the STOPWATCH tile is a stopwatch itself.
                 TouristTileType.COUNTER -> actionsManager.launchCounter()
+                TouristTileType.TRIP_DISTANCE -> actionsManager.launchHikeLog()
                 else -> Unit
             }
         }
@@ -166,6 +197,84 @@ class TouristInfoActivity : BaseActivity<ActivityTouristInfoBinding>() {
         collectOnLifecycle(unitSystemProvider.current) {
             renderDashboard()
         }
+        collectOnLifecycle(viewModel.spotEvents) { result ->
+            spotFeedbackManager.render(result, binding.root)
+        }
+        collectOnLifecycle(viewModel.tripResetEvents) { event ->
+            tripResetDialogManager.render(event, binding.root, tripResetCallbacks)
+        }
+        collectOnLifecycle(viewModel.savedSpots) { snapshot ->
+            savedSpotsSheetManager.update(snapshot, viewModel.state.value)
+        }
+    }
+
+    /** FMSAND-5665: the save, list, rename and delete wiring; every decision is the ViewModel's. */
+    private fun setupSavedSpots(valueFormatter: TouristTileValueFormatter) {
+        spotDialogsManager = TouristSpotDialogsManager(this)
+        savedSpotsSheetManager = TouristSavedSpotsSheetManager(
+            this,
+            valueFormatter,
+            actionsManager,
+            object : TouristSavedSpotsSheetManager.Callbacks {
+                override fun onSelect(id: String) = viewModel.selectSpot(id)
+                override fun onRename(spot: SavedSpot) = renameSpot(spot)
+                override fun onDelete(spot: SavedSpot) =
+                    spotDialogsManager.confirmDelete(spot.label) { viewModel.deleteSpot(spot.id) }
+            },
+        )
+        spotFeedbackManager = TouristSpotFeedbackManager(
+            permissionManager,
+            onRename = { renameSpot(it) },
+            onManage = { showSavedSpots() },
+        )
+    }
+
+    private fun saveSpot() {
+        Timber.d("TOURST-0203: save spot")
+        viewModel.saveSpot(spotDialogsManager.timeLabel())
+    }
+
+    private fun renameSpot(spot: SavedSpot) {
+        spotDialogsManager.showLabel(spot.label) { viewModel.renameSpot(spot.id, it) }
+    }
+
+    private fun showSavedSpots() {
+        savedSpotsSheetManager.show(viewModel.savedSpots.value, viewModel.state.value)
+    }
+
+    override fun onDestroy() {
+        if (::savedSpotsSheetManager.isInitialized) savedSpotsSheetManager.dismiss()
+        if (::spotDialogsManager.isInitialized) spotDialogsManager.dismiss()
+        if (::tripResetDialogManager.isInitialized) tripResetDialogManager.dismiss()
+        super.onDestroy()
+    }
+
+    private fun setupToolbarMenu() {
+        val helpTarget = HelpUi.targetFor(this, null)
+        binding.toolbar.inflateMenu(R.menu.menu_tourist_info)
+        if (helpTarget != null && binding.toolbar.menu.findItem(R.id.action_help) == null) {
+            binding.toolbar.inflateMenu(R.menu.menu_help)
+        }
+        binding.toolbar.barIconTint?.let { tint ->
+            listOf(R.id.action_customize_tiles, R.id.action_help).forEach { itemId ->
+                binding.toolbar.menu.findItem(itemId)?.let { item ->
+                    MenuItemCompat.setIconTintList(item, tint)
+                }
+            }
+        }
+        binding.toolbar.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                R.id.action_customize_tiles -> {
+                    actionsManager.launchTileCustomization()
+                    true
+                }
+                R.id.action_help -> {
+                    helpTarget?.let { HelpLauncher.open(this, it) }
+                    helpTarget != null
+                }
+                else -> false
+            }
+        }
     }
 
     private fun renderDashboard() {
@@ -173,6 +282,14 @@ class TouristInfoActivity : BaseActivity<ActivityTouristInfoBinding>() {
         heroTileManager.bind(state, this)
         secondaryTilesAdapter.updateState(state)
         permissionManager.bind(state)
+        binding.btnHiddenTilesFooter.isVisible = state.hiddenTilesCount > 0
+        if (state.hiddenTilesCount > 0) {
+            binding.btnHiddenTilesFooter.text = resources.getQuantityString(
+                R.plurals.tourist_hidden_tiles_footer,
+                state.hiddenTilesCount,
+                state.hiddenTilesCount,
+            )
+        }
     }
 
     // A grant changed in system settings, or a dialog that can no longer be shown, returns through here.

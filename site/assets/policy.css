@@ -43,6 +43,8 @@ html[data-ui-profile=touch] .site-nav a{min-height:44px}
 .shots{display:flex;flex-wrap:wrap;gap:1rem;list-style:none;padding:0;margin:1.5rem 0 0}
 .shots li{flex:none}
 .shots img{display:block;height:clamp(12rem,34vw,27rem);width:auto;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--card)}
+.demo{margin:1.5rem 0 0}
+.demo video{display:block;max-width:100%;width:auto;height:auto;max-height:clamp(14rem,42vw,27rem);border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--card)}
 .get h2{margin:0;font-size:1.4rem}
 .get h3{margin:.4rem 0 0;font-size:1rem}
 .get .quickstart{padding:0;margin:.4rem 0 0}

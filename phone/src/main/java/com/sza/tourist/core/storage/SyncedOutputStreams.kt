@@ -1,4 +1,4 @@
-package com.sza.tourist.data.transfer
+package com.sza.tourist.core.storage
 
 import android.content.ContentResolver
 import android.net.Uri

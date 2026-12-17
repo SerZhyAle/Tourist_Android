@@ -60,6 +60,9 @@ internal object WearPreferenceKeys {
     /** S4146: the Tourist trip and its pressure samples, opaque to the store. */
     val TOURIST_TRIP = stringPreferencesKey("wear_tourist_trip")
 
+    /** FMSAND-5669 / TOURST-0190: the last Tourist position and passive pressure samples, opaque to the store. */
+    val HIKING_SNAPSHOT = stringPreferencesKey("wear_hiking_snapshot")
+
     /** S3116: the last opened kit program id on this watch; absent before any program is opened. */
     val LAST_USED_APP = stringPreferencesKey("wear_last_used_app")
 }

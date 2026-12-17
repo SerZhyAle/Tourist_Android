@@ -36,6 +36,10 @@ interface WearMiniAppPreferences {
     val touristTrip: Flow<String?>
     suspend fun setTouristTrip(value: String?)
 
+    /** FMSAND-5669 / TOURST-0190: the last Tourist position and passive pressure samples, opaque here - WearHikingSnapshotCodec owns the format. */
+    val hikingSnapshot: Flow<String?>
+    suspend fun setHikingSnapshot(value: String?)
+
     /** S3116: the kit program opened most recently on this watch, or null before any has been opened. */
     val lastUsedApp: Flow<WearAppId?>
     suspend fun setLastUsedApp(id: WearAppId)

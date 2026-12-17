@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sza.tourist.domain.model.WatchBatteryReport
 import com.sza.tourist.domain.model.devicestatus.BatteryRuntimeSnapshot
-import com.sza.tourist.domain.repository.WatchBatteryReportRepository
+import com.sza.tourist.domain.usecase.devicestatus.ObserveWatchBatteryReportUseCase
 import com.sza.tourist.domain.usecase.devicestatus.ReadBatteryRuntimeSnapshotUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
@@ -38,7 +38,7 @@ data class BatteryRuntimeUiState(
 @HiltViewModel
 class BatteryRuntimeViewModel @Inject constructor(
     private val readBatteryRuntimeSnapshot: ReadBatteryRuntimeSnapshotUseCase,
-    private val watchBatteryReportRepository: WatchBatteryReportRepository
+    private val observeWatchBatteryReport: ObserveWatchBatteryReportUseCase
 ) : ViewModel() {
 
     private val localSnapshot = MutableStateFlow<BatteryRuntimeSnapshot?>(null)
@@ -46,11 +46,11 @@ class BatteryRuntimeViewModel @Inject constructor(
 
     val uiState: StateFlow<BatteryRuntimeUiState> = combine(
         localSnapshot,
-        watchBatteryReportRepository.report,
+        observeWatchBatteryReport(),
         refreshing
     ) { phone, watch, isRefreshing ->
         val nowMs = System.currentTimeMillis()
-        val isStale = watch != null && (nowMs - watch.timestampMs) >= WatchBatteryReportRepository.STALE_AFTER_MS
+        val isStale = watch != null && observeWatchBatteryReport.isStale(watch, nowMs)
         BatteryRuntimeUiState(
             phone = phone,
             watch = watch,
@@ -67,7 +67,7 @@ class BatteryRuntimeViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            watchBatteryReportRepository.requestWatchBatteryRefresh()
+            observeWatchBatteryReport.requestRefresh()
             while (true) {
                 localSnapshot.value = readBatteryRuntimeSnapshot()
                 delay(POLL_INTERVAL_MS)
@@ -81,7 +81,7 @@ class BatteryRuntimeViewModel @Inject constructor(
             refreshing.value = true
             try {
                 localSnapshot.value = readBatteryRuntimeSnapshot()
-                watchBatteryReportRepository.requestWatchBatteryRefresh()
+                observeWatchBatteryReport.requestRefresh()
             } finally {
                 refreshing.value = false
             }

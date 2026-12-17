@@ -54,6 +54,12 @@ class WearTouristTripTracker @Inject constructor(
         }
     }
 
+    /** FMSAND-5666 / TOURST-0190: current snapshot after loading any persisted trip from disk. */
+    suspend fun current(): WearTripSnapshot {
+        ensureLoaded()
+        return state.value
+    }
+
     fun onMotion(speedKmh: Float?, distanceDeltaMeters: Double, horizontalAccuracyM: Float?, atMillis: Long) {
         state.update { accumulator.onMotion(it, speedKmh, distanceDeltaMeters, horizontalAccuracyM, atMillis) }
     }

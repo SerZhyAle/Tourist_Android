@@ -50,6 +50,10 @@ data class CompassReading(
  *
  * The accuracy pair and the bearing default to null so a reading can be built without them; the
  * Tourist trip needs them to judge a fix.
+ *
+ * FMSAND-5665: [altitudeIsEllipsoid] says which reference [altitudeMeters] uses - false for mean sea
+ * level, true for the raw WGS84 ellipsoid, null when there is no altitude - because a saved spot's
+ * elevation difference may only subtract altitudes of the same reference.
  */
 data class MotionReading(
     val speedKmh: Float?,
@@ -62,6 +66,7 @@ data class MotionReading(
     val bearingDegrees: Float? = null,
     val latitude: Double? = null,
     val longitude: Double? = null,
+    val altitudeIsEllipsoid: Boolean? = null,
 ) {
     companion object {
 

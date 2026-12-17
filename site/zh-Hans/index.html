@@ -121,6 +121,9 @@
       <li><img src="../assets/shots/en/stopwatch.png" width="1080" height="1920" alt="手机端秒表正在为四位参与者计时并各自计圈。" loading="lazy"></li>
       <li><img src="../assets/shots/en/watch.png" width="454" height="454" alt="手表端 Tourist 程序列表：水下手电、SOS 与秒表。" loading="lazy"></li>
     </ul>
+    <figure class="demo">
+      <video src="../assets/demo/tourist-demo.mp4" poster="../assets/demo/tourist-demo-poster.png" width="960" height="720" controls muted loop playsinline preload="metadata" aria-label="Tourist 在手机与 Wear OS 手表上的静音演示"></video>
+    </figure>
   </section>
   <section class="get" id="get" aria-labelledby="get-h">
     <h2 id="get-h">获取</h2>
@@ -153,7 +156,7 @@
       <button type="button" class="btn btn-ghost" data-expand="none">全部折叠</button>
     </div>
     <details class="sec" id="dashboard"><summary><span class="secnum">01</span> 步道仪表盘</summary>
-<p>Tourist 启动后进入仪表盘，主卡片上方有<strong>手电筒</strong>、<strong>秒表</strong>和<strong>设置</strong>快捷按钮。主指南针磁贴显示航向，随后是速度、海拔、坐标、卫星、日出日落、步数与步频、含累计爬升与下降的行程距离以及当地天气。若设备带气压计，磁场磁贴还会显示毫巴气压，陀螺仪磁贴则绘制随手机旋转的 3D 手机模型。</p><p>底部按钮可打开地图、以文本分享位置、重置行程或打开 SOS。</p>
+<p>Tourist 启动后进入仪表盘，主卡片上方有<strong>手电筒</strong>、<strong>秒表</strong>和<strong>设置</strong>快捷按钮。主指南针磁贴显示航向，随后是速度、海拔、坐标、卫星、日出日落、步数与步频、含累计爬升与下降的行程距离以及当地天气。若设备带气压计，磁场磁贴还会显示毫巴气压，陀螺仪磁贴则绘制随手机旋转的 3D 手机模型。</p><p>底部按钮可打开地图、以文本分享位置、重置行程或打开 SOS。</p><p>保存当前位置（停车处、营地、步道起点），再跟随箭头返回。太阳磁贴倒数剩余日照时间，并在行程中估算何时折返。走完的路程可存入徒步记录，磁贴可隐藏或重新排序。</p>
     </details>
     <details class="sec" id="sos"><summary><span class="secnum">02</span> 让人找到你的 SOS 信号</summary>
 <p>一键开启响亮警报与明亮莫尔斯频闪。手机端开启时配对手表也会同步启动，反之亦然，方便附近的人找到你。可选声音与灯光、仅声音或仅灯光。</p><p>SOS 只发声、闪烁并与配对设备联动，不会发送短信或拨打电话。</p>
@@ -168,7 +171,7 @@
 <p>支持一、二或四人的秒表，带计圈与结果文本、运行时自选音乐以及桌面微件。在手表端可作为持续活动运行。</p>
     </details>
     <details class="sec" id="watch"><summary><span class="secnum">06</span> 手机与手表协同</summary>
-<p>Wear OS 应用将带有指南针、速度、行程、步数和手机天气的 Tourist 仪表盘以及 SOS、水下手电和秒表带到腕上，无论手机是否在身边。Tourist 表盘为独立安装包。其六个按钮和时间样式可在手机的设置中调整。</p>
+<p>Wear OS 应用将带有指南针、速度、行程、步数和手机天气的 Tourist 仪表盘以及 SOS、水下手电和秒表带到腕上，无论手机是否在身边。Tourist 表盘为独立安装包。其六个按钮和时间样式可在手机的设置中调整。表盘上可以实时显示日落或日出、气压、海拔和行程距离。</p>
     </details>
   </section>
   <section class="section" aria-labelledby="guides">
@@ -181,7 +184,7 @@
 <ul><li>手机应用：Android 8.0 (API 级别 26) 及以上。</li><li>Wear OS 应用：Android 9 (API 级别 28) 及以上手表。</li><li>表盘：Android 16 (API 级别 36) 及以上手表。</li><li>界面语言：英语、阿拉伯语、孟加拉语、简体中文、法语、德语、印地语、意大利语、葡萄牙语、俄语、西班牙语、乌克兰语和乌尔都语。</li></ul>
     </details>
     <details class="sec" id="permissions"><summary><span class="secnum">08</span> Tourist 向手机申请的权限</summary>
-<ul><li>位置：仅在 Tourist 界面打开时用于仪表盘，从不在后台读取。</li><li>相机：仅用于开关相机闪光灯，Tourist 不拍摄照片。</li><li>通知：仅用于你开启的快捷方式及停止信号按钮。</li></ul><p>开发者不会收到你的任何数据。<a href="../privacy-zh-Hans.html">隐私政策</a>列出了全部权限及唯一离机请求：向 Open-Meteo 请求天气。</p>
+<ul><li>位置：仅在 Tourist 界面打开时用于仪表盘，从不在后台读取。</li><li>相机：仅用于开关相机闪光灯，Tourist 不拍摄照片。</li><li>通知：仅用于你开启的快捷方式及停止信号按钮。</li></ul><p>开发者不会收到你的任何数据。<a href="../privacy-zh-Hans.html">隐私政策</a>列出了全部权限及唯一离机请求：向 Open-Meteo 请求天气。 已保存的徒步不含坐标，在关闭 Android 备份的情况下仅保留在设备上，且手表同步仅在你自己的已配对设备之间进行。</p>
     </details>
     <details class="sec" id="caveats"><summary><span class="secnum">09</span> 注意事项</summary>
 <ul><li>速度、海拔、航向和坐标来自手机与手表传感器及卫星定位，并非经过认证的测量仪表。</li><li>SOS 会发声、闪烁并联动配对设备，不会发短信、打电话或替代紧急求助电话。</li><li>水下手电防止湿手误触关灯，但不会让手机具备防水能力。</li><li>秒表适合日常计时，不是官方竞赛计时设备。</li></ul>
@@ -206,6 +209,8 @@
     <a href="https://serzhyale.github.io/universal-agent-kit/" rel="noopener"><b>Universal Agent Kit</b><span>AI 开发方法论</span></a>
     <a href="https://serzhyale.github.io/DeviceInfo_Android/" rel="noopener"><b>DeviceInfo</b><span>Android 与 Wear OS 设备信息</span></a>
     <a href="https://serzhyale.github.io/Filler_Android/" rel="noopener"><b>Filler</b><span>Android 与 Wear OS 存储填充工具</span></a>
+    <a href="https://knc.sza.od.ua/" rel="noopener"><b>KnC: Kryvavitsa and the Monster</b><span>回合制生存解谜游戏</span></a>
+    <a href="https://serzhyale.github.io/sza-windows-suite/" rel="noopener"><b>SZA Windows Suite</b><span>Windows 应用目录与安装器</span></a>
     <a href="https://sza.od.ua" rel="noopener"><b>SZA (hub)</b><span>作品集</span></a>
   </div>
   <nav class="footer-nav" aria-label="网站"><a href="./">首页</a> &middot; <a href="guide.html">指南</a> &middot; <a href="whats-new.html">更新日志</a> &middot; <a href="trust.html">APK 安装说明</a> &middot; <a href="support.html">支持</a> &middot; <a href="../privacy-zh-Hans.html">隐私</a></nav>

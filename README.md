@@ -14,6 +14,10 @@ the published contracts.
 Website, with a guide, What's new, install trust guide and support, in 13 languages (`en`, `ar`, `bn`, `de`, `es`, `fr`, `hi`, `it`, `pt`, `ru`, `uk`, `ur`, `zh-Hans`):
 [serzhyale.github.io/Tourist_Android](https://serzhyale.github.io/Tourist_Android/).
 
+## Demo
+
+![Tourist silent demo on an Android phone and a Wear OS watch](docs/demo/tourist-demo.gif)
+
 ## Install and changelog
 
 Signed `noLegal` sideload APKs for phone and Wear OS ship with `.sha256` checksums on

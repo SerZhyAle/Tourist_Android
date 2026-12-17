@@ -69,7 +69,7 @@ class TouristMotionTileContentBuilder(
         }
         return tileContent(
             context,
-            R.drawable.ic_tune,
+            R.drawable.ic_air_pressure,
             R.string.tourist_tile_pressure,
             formatter.pressure(state.pressure.hectopascals),
             detail,

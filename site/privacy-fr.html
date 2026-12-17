@@ -90,7 +90,7 @@
   <noscript><p class="lang-links"><a href="privacy-ru.html" hreflang="ru">Русский</a> &middot; <a href="privacy.html" hreflang="en">English</a> &middot; <a href="privacy-uk.html" hreflang="uk">Українська</a> &middot; <a href="privacy-ar.html" hreflang="ar">العربية</a> &middot; <a href="privacy-bn.html" hreflang="bn">বাংলা</a> &middot; <a href="privacy-de.html" hreflang="de">Deutsch</a> &middot; <a href="privacy-es.html" hreflang="es">Español</a> &middot; <a href="privacy-fr.html" hreflang="fr">Français</a> &middot; <a href="privacy-hi.html" hreflang="hi">हिन्दी</a> &middot; <a href="privacy-it.html" hreflang="it">Italiano</a> &middot; <a href="privacy-pt.html" hreflang="pt">Português</a> &middot; <a href="privacy-ur.html" hreflang="ur">اردو</a> &middot; <a href="privacy-zh-Hans.html" hreflang="zh-Hans">简体中文</a></p></noscript>
   <article class="policy-card">
 <h1 id="privacy-policy-for-tourist">Politique de confidentialité de Tourist</h1>
-<p><strong>Dernière mise à jour : 14 novembre 2026</strong></p>
+<p><strong>Dernière mise à jour : 17 novembre 2026</strong></p>
 <p>Tourist est un kit de randonnée pour téléphone Android et montre Wear OS : tableau de bord avec cap, vitesse, altitude, coordonnées, satellites, lever et coucher du soleil, pas et distance ; signal SOS ; lampe d'eau qu'un toucher mouillé ne peut éteindre ; lampes écran et caméra ; et chronomètre multi-participants. Il est publié par Serhii Zhyhunenko (SerZhyAle) sur Google Play en trois paquets : l'app téléphone et l'app Wear OS, qui partagent l'identifiant <code>com.sza.tourist</code>, et le cadran <code>com.sza.tourist.watchface</code>. Cette politique couvre les trois et précise lorsqu'ils diffèrent.</p>
 <p>En bref :</p>
 <ul>
@@ -116,7 +116,8 @@
 </ul>
 <h2 id="what-the-apps-store">3. Ce que les applications stockent</h2>
 <ul>
-<li><strong>Téléphone :</strong> vos réglages (thème, langue, unités, maintien de l'écran), compteur, résumé du trajet (distance, dénivelé, vitesse max, durée en mouvement), état du chronomètre et des widgets, réponses aux permissions et dernière météo reçue par lieu (sous coordonnées arrondies à deux décimales, environ un kilomètre).</li>
+<li><strong>Téléphone :</strong> vos réglages (thème, langue, unités, maintien de l'écran), compteur, résumé du trajet (distance, dénivelé, vitesse max, durée en mouvement), état du chronomètre et des widgets, réponses aux permissions et dernière météo reçue par lieu (sous coordonnées arrondies à deux décimales, environ un kilomètre). Les marches enregistrées (titre, distance, dénivelé, durée et vitesse sans coordonnées) sont également conservées uniquement en local.</li>
+<li><strong>Points et marches enregistrés :</strong> un point contient son nom, ses coordonnées, son altitude et l'heure. Il est conservé sur le téléphone et la montre et copié uniquement entre vos appareils associés ; une marche enregistrée sur la montre est transmise au journal du téléphone. Rien n'est envoyé au développeur ni à un service ; un point ne sort que si vous l'ouvrez dans une carte ou le partagez.</li>
 <li><strong>Montre :</strong> ses réglages, compteur et état du chronomètre. Le cadran ne stocke rien.</li>
 <li>La sauvegarde Android est désactivée pour les trois paquets : rien n'est copié vers votre compte Google. La désinstallation supprime tout.</li>
 </ul>
@@ -131,7 +132,7 @@
 <ul>
 <li><strong>Carte</strong> ouvre votre app cartographique à vos coordonnées. <strong>Partager</strong> transmet "Coordinates:" avec vos coordonnées et un lien carte à l'app choisie dans la feuille de partage Android. Tourist ne choisit ni ne voit la destination.</li>
 <li><strong>SOS</strong> lancé sur téléphone démarre sur votre montre appairée et inversement via Wearable Data Layer des services Google Play entre vos propres appareils.</li>
-<li><strong>Montre et téléphone</strong> échangent également les réglages partagés sur ce même lien. Rien ne transite par un serveur du développeur.</li>
+<li><strong>Montre et téléphone</strong> échangent également les réglages partagés et les marches enregistrées de la montre vers le journal du téléphone sur ce même lien. Rien ne transite par un serveur du développeur.</li>
 <li><strong>Fichier de diagnostic :</strong> Paramètres, À propos peut écrire un ZIP de valeurs système et build à l'emplacement choisi dans le sélecteur Android. Aucun lieu, historique, chemin musical ni texte saisi n'y figure, et rien n'est téléversé.</li>
 </ul>
 <h2 id="permissions">5. Autorisations</h2>

@@ -33,6 +33,7 @@ import com.sza.tourist.ui.common.widget.SettingsSelectionRow
 import com.sza.tourist.ui.settings.fragments.PermissionsManagementFragment
 import com.sza.tourist.ui.settings.helpers.HomeWidgetSettingsHelper
 import com.sza.tourist.ui.stopwatch.StopwatchSettingsDialogFragment
+import com.sza.tourist.ui.tourist.customization.TouristTileCustomizationActivity
 import com.sza.tourist.util.showBoundToHost
 import com.sza.tourist.widget.registry.HomeWidgetCatalog
 import com.sza.tourist.widget.registry.HomeWidgetPinner
@@ -167,6 +168,16 @@ internal class SettingsPages(
      */
     fun operationsPage(settings: AppSettings): ScrollView = page(R.id.settings_operations_page) { body ->
         body.addView(card("operations.programs", R.string.settings_category_additional_programs, R.drawable.ic_tourist, R.id.settings_group_programs) { programs ->
+            programs.addView(SettingsSelectionRow(host).apply {
+                id = R.id.settings_customize_tourist_tiles
+                setIcon(R.drawable.ic_tune)
+                setTitle(R.string.tourist_customize_tiles_title)
+                setSubtitle(R.string.tourist_customize_tiles_desc)
+                setChevronVisible(true)
+                setOnRowClickListener {
+                    host.startActivity(TouristTileCustomizationActivity.createIntent(host))
+                }
+            })
             programs.addView(SettingsSelectionRow(host).apply {
                 id = R.id.settings_open_stopwatch_settings
                 setIcon(R.drawable.ic_settings)

@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
@@ -99,23 +100,57 @@ internal fun breaksMidWord(text: String, lineEnds: List<Int>): Boolean = lineEnd
         text[end - 1] !in BREAK_AFTER_CHARS
 }
 
+/** What a caption does when a word still tears at [WearCaptionScale.Floor] (TOURST-0174). */
+internal enum class CaptionFloorFallback {
+    /** Already running with floor hyphenation; accept the hyphenated layout as settled. */
+    None,
+
+    /** Retry once at the floor with [Hyphens.Auto] so narrow UI labels wrap at syllable boundaries. */
+    Hyphenate,
+
+    /** Collapse to a single ellipsized line (default S4468 behaviour for arbitrary file names). */
+    Collapse
+}
+
+/**
+ * Picks the floor fallback for a caption whose word still tore at [WearCaptionScale.Floor].
+ *
+ * Pure so the transition between shrinking, opt-in hyphenation, and one-line collapse is testable
+ * without a composition.
+ */
+internal fun captionFloorFallback(
+    maxLines: Int,
+    hyphenateAtFloor: Boolean,
+    alreadyHyphenated: Boolean
+): CaptionFloorFallback = when {
+    !hyphenateAtFloor || maxLines <= 1 -> CaptionFloorFallback.Collapse
+    alreadyHyphenated -> CaptionFloorFallback.None
+    else -> CaptionFloorFallback.Hyphenate
+}
+
 /**
  * Whether one layout report is the caption's last at the size and line budget it was laid out with (S5051).
  *
  * The shrink loop steps one size per recomposition, so every size between the ceiling and the settled
  * one is laid out and, unless held back, drawn - a first frame at the ceiling is where a word shows torn.
- * A report is final when the caption fits, or when it cannot step down and keeps its word whole: the
- * ellipsis it ends with at the floor is the settled look. A report that will still step down, or that
- * will collapse a torn word to one line, is not.
+ * A report is final when the caption fits, when it cannot step down and keeps its word whole (the
+ * ellipsis it ends with at the floor is the settled look), or when it has already retried at the floor
+ * with [Hyphens.Auto] enabled ([hyphenated]). A report that will still step down, trigger floor
+ * hyphenation, or collapse a torn word to one line is not.
  *
  * Pure so the rule is checkable without a composition.
  *
  * @param needsStep the layout overflowed or tore a word.
  * @param canStepDown [WearCaptionScale.nextSmaller] has a smaller size to answer.
  * @param torn the layout broke a word across lines ([breaksMidWord]).
+ * @param hyphenated true once this layout pass ran with [Hyphens.Auto] at [WearCaptionScale.Floor].
  */
-internal fun captionSettled(needsStep: Boolean, canStepDown: Boolean, torn: Boolean): Boolean =
-    !needsStep || (!canStepDown && !torn)
+internal fun captionSettled(
+    needsStep: Boolean,
+    canStepDown: Boolean,
+    torn: Boolean,
+    hyphenated: Boolean = false
+): Boolean = !needsStep || (!canStepDown && (!torn || hyphenated))
 
 /**
  * A caption that starts at [WearCaptionScale.Ceiling] and steps down until it fits.
@@ -151,6 +186,11 @@ internal fun captionSettled(needsStep: Boolean, canStepDown: Boolean, torn: Bool
  * take their size from the one [WearCaptionScale] state below, which is the whole reason this lives
  * here and not in the calling cell: two separate calls would each shrink on their own measurement and
  * the outline would slide off the fill on the first long file name.
+ * @param hyphenateAtFloor when true and [maxLines] > 1, a word that still tears at
+ * [WearCaptionScale.Floor] retries with [Hyphens.Auto] instead of collapsing to one ellipsized line
+ * (TOURST-0174). Intended for localized UI labels on compact round watches (192 dp) so long compound
+ * or hyphenated words remain readable in full at the 12 sp WO-V14 floor; default false preserves
+ * S4468's one-line collapse for arbitrary file names.
  */
 @Composable
 fun WearCaptionText(
@@ -159,11 +199,13 @@ fun WearCaptionText(
     maxLines: Int = 1,
     textAlign: TextAlign? = null,
     color: Color = Color.Unspecified,
-    outlineColor: Color = Color.Unspecified
+    outlineColor: Color = Color.Unspecified,
+    hyphenateAtFloor: Boolean = false
 ) {
     val group = LocalWearCaptionGroup.current
     var ownSize by remember(text, maxLines) { mutableStateOf(WearCaptionScale.Ceiling) }
     var collapsed by remember(text, maxLines) { mutableStateOf(false) }
+    var hyphenated by remember(text, maxLines, hyphenateAtFloor) { mutableStateOf(false) }
     val size = group?.size ?: ownSize
     val lines = if (collapsed) 1 else maxLines
     val lowerSize: (TextUnit) -> Unit = { smaller ->
@@ -173,17 +215,27 @@ fun WearCaptionText(
             ownSize = smaller
         }
     }
-    var settled by remember(text, maxLines) { mutableStateOf(false) }
+    var settled by remember(text, maxLines, hyphenateAtFloor) { mutableStateOf(false) }
     val shrinkOnOverflow: (TextLayoutResult) -> Unit = { result ->
         val torn = breaksMidWord(text, (0 until result.lineCount - 1).map { line -> result.getLineEnd(line) })
         val needsStep = result.hasVisualOverflow || torn
         val smaller = if (needsStep) WearCaptionScale.nextSmaller(size) else null
+        val wasHyphenated = hyphenated
         if (smaller != null) {
             lowerSize(smaller)
         } else if (needsStep && torn) {
-            collapsed = true
+            when (captionFloorFallback(maxLines, hyphenateAtFloor, wasHyphenated)) {
+                CaptionFloorFallback.Hyphenate -> hyphenated = true
+                CaptionFloorFallback.Collapse -> collapsed = true
+                CaptionFloorFallback.None -> Unit
+            }
         }
-        settled = captionSettled(needsStep = needsStep, canStepDown = smaller != null, torn = torn)
+        settled = captionSettled(
+            needsStep = needsStep,
+            canStepDown = smaller != null,
+            torn = torn,
+            hyphenated = wasHyphenated
+        )
     }
     // Read in the draw phase, so a report flipping it redraws the caption without recomposing it.
     val hideUntilSettled = Modifier.drawWithContent {
@@ -191,6 +243,8 @@ fun WearCaptionText(
             drawContent()
         }
     }
+    val baseStyle = LocalTextStyle.current
+    val activeStyle = if (hyphenated) baseStyle.copy(hyphens = Hyphens.Auto) else baseStyle
     if (outlineColor == Color.Unspecified) {
         Text(
             text = text,
@@ -199,12 +253,13 @@ fun WearCaptionText(
             maxLines = lines,
             overflow = TextOverflow.Ellipsis,
             textAlign = textAlign,
+            style = activeStyle,
             modifier = modifier.then(hideUntilSettled),
             onTextLayout = shrinkOnOverflow
         )
         return
     }
-    val outlineStyle = LocalTextStyle.current.copy(
+    val outlineStyle = activeStyle.copy(
         drawStyle = Stroke(
             width = with(LocalDensity.current) { OUTLINE_WIDTH.toPx() },
             cap = StrokeCap.Round,
@@ -235,6 +290,7 @@ fun WearCaptionText(
             maxLines = lines,
             overflow = TextOverflow.Ellipsis,
             textAlign = textAlign,
+            style = activeStyle,
             onTextLayout = shrinkOnOverflow
         )
     }

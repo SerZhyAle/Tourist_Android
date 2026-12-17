@@ -1,5 +1,6 @@
 package com.sza.tourist.service
 
+import android.content.Intent
 import com.google.android.gms.wearable.DataEvent
 import com.google.android.gms.wearable.DataEventBuffer
 import com.google.android.gms.wearable.DataMapItem
@@ -30,6 +31,12 @@ class PhoneWearListenerService : WearableListenerService() {
 
     @Inject
     lateinit var wearTouristHealthReceiver: WearTouristHealthReceiver
+
+    @Inject
+    lateinit var wearTouristSpotsReceiver: WearTouristSpotsReceiver
+
+    @Inject
+    lateinit var wearTouristHikeReceiver: WearTouristHikeReceiver
 
     @Inject
     lateinit var wearTouristWeatherRequestHandler: WearTouristWeatherRequestHandler
@@ -75,7 +82,21 @@ class PhoneWearListenerService : WearableListenerService() {
             WearDataLayerPaths.TOURIST_WEATHER_REQUEST -> applicationScope.launch {
                 wearTouristWeatherRequestHandler.handle(payloadBytes)
             }
+            WearDataLayerPaths.TOURIST_SPOTS_FROM_WATCH -> applicationScope.launch {
+                wearTouristSpotsReceiver.handle(payloadBytes)
+            }
             WearDataLayerPaths.WATCH_BATTERY -> wearWatchBatteryReceiver.handle(payloadBytes)
+            // FMSAND-5666: one item per watch hike, so the path carries the hike id after the prefix.
+            else -> if (event.dataItem.uri.path?.startsWith(WearDataLayerPaths.TOURIST_HIKE_PREFIX) == true) {
+                applicationScope.launch { wearTouristHikeReceiver.handle(payloadBytes) }
+            }
         }
+    }
+
+    // The Data Layer only binds this service (WearableListenerService handles no start command), so a
+    // start carries no work whatever action it names - but a foreground start must still be answered.
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        WearListenerStartGuard.answerAndStop(this, startId)
+        return START_NOT_STICKY
     }
 }

@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -46,6 +47,7 @@ import com.sza.tourist.wear.ui.common.WearCaptionText
 import com.sza.tourist.wear.ui.common.WearListColumn
 import com.sza.tourist.wear.ui.common.WearScreenScaffold
 import com.sza.tourist.wear.ui.common.rememberWearListState
+import com.sza.tourist.wear.ui.common.wearIsCompactScreen
 import kotlinx.coroutines.flow.Flow
 import timber.log.Timber
 
@@ -221,14 +223,20 @@ private fun ScalingLazyListScope.titleAndBody(@StringRes title: Int, @StringRes 
                 maxLines = TITLE_MAX_LINES,
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colors.onBackground,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                hyphenateAtFloor = true
             )
         }
     }
     item {
+        val bodyStyle = if (wearIsCompactScreen()) {
+            MaterialTheme.typography.caption2
+        } else {
+            MaterialTheme.typography.body2
+        }.copy(hyphens = Hyphens.Auto)
         Text(
             text = stringResource(body),
-            style = MaterialTheme.typography.body2,
+            style = bodyStyle,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colors.onSurfaceVariant,
             modifier = Modifier.fillMaxWidth()

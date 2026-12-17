@@ -24,7 +24,7 @@ pwsh -NoProfile -File tools/parity/check-parity.ps1 -FailOnGap  # the release fo
 Exit codes (the convention of the port-ledger scripts): 0 every in-scope record has a sound row (open gaps are counted,
 not failed); 1 a record with no row - new FastMediaSorter functionality - or an unsound row; 2 the check could not run
 (no FastMediaSorter root, no inventory, a malformed scope, map or inventory). The FastMediaSorter root is found as the
-port ledger finds it: `-SourceRoot`, `$env:TOURIST_FMS_ROOT`, then the workstation default.
+port ledger finds it: `-SourceRoot`, `$env:SZA_PORT_SOURCE_ROOT`, the portfolio registry entry `fms-a`, then the legacy `$env:TOURIST_FMS_ROOT`.
 
 ## Resolving a `NEW` line
 

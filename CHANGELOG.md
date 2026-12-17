@@ -7,10 +7,19 @@ and this project adheres to the `PACKAGE-VERSIONING` contract.
 
 ## [Unreleased]
 
+### Added
+- Saved spots, phone and watch: save your position in one tap and follow a return arrow with the distance; the list is shared between your phone and paired watch.
+- Sun tile: daylight countdown, last light and, during a trip, a turn-back time estimate.
+- Hike log: save a walk when you reset the trip and keep, review or share it.
+- Dashboard tiles can be hidden, reordered and set from presets.
+- Live hiking readings (sunset or sunrise, barometer, altitude, trip distance) as watch face complications.
+- Watch face: the Tourist emblem between the top two slots.
+
 ### Changed
 - Stopwatch, phone and watch: the Start/Lap and Stop/Reset buttons are as large as each participant's area allows, and both have the same height.
 
 ### Fixed
+- Watch: the SOS screen shows a scroll bar while you scroll it.
 - Dashboard, phone: the tiles have dark backgrounds in the dark theme, so their text is readable.
 - Trip, phone and watch: a device lying still no longer gains ascent when the altitude is corrected or the weather moves the air pressure, and no longer shows a speed or adds distance from GPS noise.
 - The phone no longer offers to install Tourist on a watch that already has it.

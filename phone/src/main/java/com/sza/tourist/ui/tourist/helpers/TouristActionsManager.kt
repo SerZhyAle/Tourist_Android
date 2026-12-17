@@ -7,9 +7,12 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import com.sza.tourist.R
+import com.sza.tourist.ui.flashlight.LightsActivity
 import com.sza.tourist.ui.sos.SosActivity
 import com.sza.tourist.ui.stopwatch.StopwatchActivity
 import com.sza.tourist.ui.tourist.counter.TouristCounterActivity
+import com.sza.tourist.ui.tourist.customization.TouristTileCustomizationActivity
+import com.sza.tourist.ui.tourist.hikes.TouristHikeLogActivity
 import java.util.Locale
 
 /**
@@ -76,9 +79,24 @@ class TouristActionsManager(
         tryStartActivity(TouristCounterActivity.createIntent(context))
     }
 
+    /** FMSAND-5666: opens the Hike Log from its button or the Trip Distance hero card. */
+    fun launchHikeLog() {
+        tryStartActivity(TouristHikeLogActivity.createIntent(context))
+    }
+
+    /** FMSAND-5668: opens the Tourist dashboard tile customization screen. */
+    fun launchTileCustomization() {
+        tryStartActivity(TouristTileCustomizationActivity.createIntent(context))
+    }
+
     /** Opens the multi-participant stopwatch from the dashboard's inline stopwatch hero card. */
     fun launchStopwatch() {
         tryStartActivity(StopwatchActivity.createIntent(context))
+    }
+
+    /** Opens the lights screen from the focused Sun Time hero card during dusk/night. */
+    fun launchLights() {
+        tryStartActivity(Intent(context, LightsActivity::class.java))
     }
 
     private fun tryStartActivity(intent: Intent, onFallback: (() -> Unit)? = null) {

@@ -32,6 +32,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.wear.compose.material.ChipDefaults
 import androidx.wear.compose.material.CompactChip
 import androidx.wear.compose.material.MaterialTheme
+import androidx.wear.compose.material.PositionIndicator
 import androidx.wear.compose.material.Text
 import com.sza.tourist.wear.R
 import com.sza.tourist.wear.domain.model.SosMode
@@ -160,6 +161,8 @@ private fun SosArmingContent(soundAvailable: Boolean, onSelect: (SosMode) -> Uni
                 textAlign = TextAlign.Center,
             )
         }
+        // Wear App Quality Guidelines: a view that scrolls shows its scroll bar while it is scrolled.
+        PositionIndicator(scrollState = scrollState)
     }
 }
 

@@ -90,7 +90,7 @@
   <noscript><p class="lang-links"><a href="privacy-ru.html" hreflang="ru">Русский</a> &middot; <a href="privacy.html" hreflang="en">English</a> &middot; <a href="privacy-uk.html" hreflang="uk">Українська</a> &middot; <a href="privacy-ar.html" hreflang="ar">العربية</a> &middot; <a href="privacy-bn.html" hreflang="bn">বাংলা</a> &middot; <a href="privacy-de.html" hreflang="de">Deutsch</a> &middot; <a href="privacy-es.html" hreflang="es">Español</a> &middot; <a href="privacy-fr.html" hreflang="fr">Français</a> &middot; <a href="privacy-hi.html" hreflang="hi">हिन्दी</a> &middot; <a href="privacy-it.html" hreflang="it">Italiano</a> &middot; <a href="privacy-pt.html" hreflang="pt">Português</a> &middot; <a href="privacy-ur.html" hreflang="ur">اردو</a> &middot; <a href="privacy-zh-Hans.html" hreflang="zh-Hans">简体中文</a></p></noscript>
   <article class="policy-card">
 <h1 id="privacy-policy-for-tourist">Política de Privacidade do Tourist</h1>
-<p><strong>Última atualização: 14 de novembro de 2026</strong></p>
+<p><strong>Última atualização: 17 de novembro de 2026</strong></p>
 <p>Tourist é um kit de trilha para celular Android e relógio Wear OS: painel com rumo, velocidade, altitude, coordenadas, satélites, nascer e pôr do sol, passos e distância; sinal SOS; lanterna de água que toques molhados não desligam; lanternas de tela e câmera; e cronômetro para vários participantes. É publicado por Serhii Zhyhunenko (SerZhyAle) no Google Play em três pacotes: o app de celular e o app Wear OS, que compartilham o identificador <code>com.sza.tourist</code>, e o mostrador <code>com.sza.tourist.watchface</code>. Esta política cobre os três e especifica quando diferem.</p>
 <p>Em resumo:</p>
 <ul>
@@ -116,7 +116,8 @@
 </ul>
 <h2 id="what-the-apps-store">3. O que armazenam</h2>
 <ul>
-<li><strong>Celular:</strong> configurações (tema, idioma, unidades, manter tela ativa), contador, resumo da viagem atual (distância, ganho e perda de elevação, velocidade máxima, tempo em movimento), estado do cronômetro e widgets, perguntas de permissão respondidas e último clima por local (sob coordenadas arredondadas para duas casas decimais, cerca de um quilômetro).</li>
+<li><strong>Celular:</strong> configurações (tema, idioma, unidades, manter tela ativa), contador, resumo da viagem atual (distância, ganho e perda de elevação, velocidade máxima, tempo em movimento), estado do cronômetro e widgets, perguntas de permissão respondidas e último clima por local (sob coordenadas arredondadas para duas casas decimais, cerca de um quilômetro). As caminhadas salvas (título, distância, subida, descida, duração e velocidade sem coordenadas) também ficam armazenadas apenas localmente.</li>
+<li><strong>Locais e caminhadas salvos:</strong> um local guarda nome, coordenadas, altitude e horário. Fica armazenado no celular e no relógio e é copiado somente entre seus aparelhos pareados; uma caminhada salva no relógio é passada ao registro do celular. Nada é enviado ao desenvolvedor nem a qualquer serviço; um local só sai quando você o abre num mapa ou o compartilha.</li>
 <li><strong>Relógio:</strong> configurações, contador e estado do cronômetro. O mostrador nada armazena.</li>
 <li>O backup do Android está desativado nos três pacotes: nada vai para sua conta Google. Desinstalar remove tudo.</li>
 </ul>
@@ -131,7 +132,7 @@
 <ul>
 <li><strong>Mapa</strong> abre seu app de mapas nas suas coordenadas. <strong>Partilhar</strong> envia o texto "Coordinates:" com latitude, longitude e link de mapa ao app escolhido na folha de compartilhamento do Android. Tourist não escolhe nem vê o destino.</li>
 <li><strong>SOS</strong> iniciado no celular começa no relógio pareado e vice-versa via Wearable Data Layer do Google Play Services, entre seus próprios dispositivos.</li>
-<li><strong>Relógio e celular</strong> também trocam configurações compartilhadas por esse enlace. Nada passa por servidores do desenvolvedor.</li>
+<li><strong>Relógio e celular</strong> trocam configurações compartilhadas e as caminhadas salvas do relógio para o registro do telefone por esse enlace. Nada passa por servidores do desenvolvedor.</li>
 <li><strong>Arquivo de diagnóstico:</strong> em Configurações, Sobre é possível salvar um ZIP com valores de compilação e plataforma no local escolhido pelo seletor do Android. Não contém localização, histórico, músicas ou texto digitado e nunca é enviado automaticamente.</li>
 </ul>
 <h2 id="permissions">5. Permissões</h2>

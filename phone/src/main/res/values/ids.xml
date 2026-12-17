@@ -57,6 +57,7 @@
     <item name="settings_watch_battery_runtime" type="id" />
     <item name="settings_group_programs" type="id" />
     <item name="settings_group_system" type="id" />
+    <item name="settings_customize_tourist_tiles" type="id" />
     <item name="settings_open_stopwatch_settings" type="id" />
     <item name="settings_license" type="id" />
     <item name="settings_privacy" type="id" />

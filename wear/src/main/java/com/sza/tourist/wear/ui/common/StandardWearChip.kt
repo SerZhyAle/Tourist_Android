@@ -61,7 +61,8 @@ fun StandardWearChip(
             CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.caption1) {
                 WearCaptionText(
                     text = label,
-                    maxLines = CHIP_LABEL_MAX_LINES
+                    maxLines = CHIP_LABEL_MAX_LINES,
+                    hyphenateAtFloor = true
                 )
             }
         },
@@ -101,7 +102,8 @@ fun StandardWearLongPressChip(
             CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.caption1) {
                 WearCaptionText(
                     text = label,
-                    maxLines = CHIP_LABEL_MAX_LINES
+                    maxLines = CHIP_LABEL_MAX_LINES,
+                    hyphenateAtFloor = true
                 )
             }
         },

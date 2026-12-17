@@ -6,6 +6,7 @@ import com.sza.tourist.wear.domain.model.WearAppId
 import com.sza.tourist.wear.domain.model.WearDestinationId
 import com.sza.tourist.wear.domain.model.WearLaunchAddress
 import com.sza.tourist.wear.domain.model.WearLaunchTarget
+import com.sza.tourist.wear.domain.tourist.WearTouristFocusRequests
 import com.sza.tourist.wear.domain.usecase.ResolveWearLaunchAddressUseCase
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -38,7 +39,7 @@ class NoLegalBoundaryTest {
 
     @Test
     fun `an outside caller can reach every destination in the sideload build`() {
-        val resolver = ResolveWearLaunchAddressUseCase(capabilities)
+        val resolver = ResolveWearLaunchAddressUseCase(capabilities, WearTouristFocusRequests())
 
         WearDestinationId.entries.forEach { destination ->
             assertEquals(

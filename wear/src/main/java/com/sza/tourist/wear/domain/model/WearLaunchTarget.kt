@@ -1,6 +1,7 @@
 package com.sza.tourist.wear.domain.model
 
 import android.content.Intent
+import com.sza.tourist.wear.domain.tourist.TouristMetricType
 
 /**
  * S1955: what an outside caller can ask the watch app to open.
@@ -25,6 +26,11 @@ sealed interface WearLaunchTarget {
      * so the id alone is the whole address.
      */
     data class Destination(val id: WearDestinationId) : WearLaunchTarget
+
+    /**
+     * FMSAND-5669 / TOURST-0190: open Tourist focused on [metric] (from a hiking watch-face complication tap).
+     */
+    data class TouristFocus(val metric: TouristMetricType) : WearLaunchTarget
 }
 
 /**
@@ -51,6 +57,10 @@ fun WearLaunchTarget.extras(): Map<String, WearLaunchExtra> = buildMap {
             put(EXTRA_MODE, WearLaunchExtra.Text(MODE_DESTINATION))
             put(EXTRA_DESTINATION, WearLaunchExtra.Text(id.name))
         }
+        is WearLaunchTarget.TouristFocus -> {
+            put(EXTRA_MODE, WearLaunchExtra.Text(MODE_TOURIST_FOCUS))
+            put(EXTRA_TOURIST_METRIC, WearLaunchExtra.Text(metric.name))
+        }
     }
 }
 
@@ -75,6 +85,7 @@ fun readWearLaunchTarget(intent: Intent): WearLaunchTarget? {
     val mode = intent.getStringExtra(EXTRA_MODE)
     return when (mode) {
         MODE_DESTINATION -> intent.readDestinationTarget()
+        MODE_TOURIST_FOCUS -> intent.readTouristFocusTarget()
         else -> null
     }
 }
@@ -85,9 +96,16 @@ private fun Intent.readDestinationTarget(): WearLaunchTarget.Destination? =
         ?.let { name -> WearDestinationId.entries.firstOrNull { it.name == name } }
         ?.let(WearLaunchTarget::Destination)
 
+private fun Intent.readTouristFocusTarget(): WearLaunchTarget.TouristFocus? =
+    getStringExtra(EXTRA_TOURIST_METRIC)
+        ?.let { name -> TouristMetricType.entries.firstOrNull { it.name == name } }
+        ?.let(WearLaunchTarget::TouristFocus)
+
 private const val PREFIX = "com.sza.tourist.wear.launch."
 
 private const val EXTRA_MODE = PREFIX + "mode"
 private const val EXTRA_DESTINATION = PREFIX + "destination"
+private const val EXTRA_TOURIST_METRIC = PREFIX + "tourist_metric"
 
 private const val MODE_DESTINATION = "destination"
+private const val MODE_TOURIST_FOCUS = "tourist_focus"

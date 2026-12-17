@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!--
+            FMS 589a24ea1 / S5460: only noLegal declares shortService for PhoneWearListenerService so
+            the Play store build does not gain a new foreground-service type (play-fgs, GOOGLE-PLAY rule 22).
+            On store API 34+, WearListenerStartGuard catches ForegroundServiceTypeException and stops.
+        -->
+        <service
+            android:name=".service.PhoneWearListenerService"
+            android:foregroundServiceType="shortService" />
+    </application>
+
+</manifest>

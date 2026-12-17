@@ -73,6 +73,8 @@
     <dimen name="tourist_counter_minus_width">96dp</dimen>
     <dimen name="tourist_counter_portrait_max_width">600dp</dimen>
     <dimen name="tourist_counter_land_max_width">960dp</dimen>
+    <!-- A saved-spot row carries a label and a distance line, so it keeps the two-line list height. -->
+    <dimen name="tourist_saved_spot_min_height">56dp</dimen>
     <!-- Geometry of the lights and the color picker (FastMediaSorter pins, S0005). -->
     <dimen name="water_flashlight_clock_text_size">36sp</dimen>
     <dimen name="water_flashlight_hint_text_size">28sp</dimen>

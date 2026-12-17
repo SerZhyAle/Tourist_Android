@@ -7,10 +7,10 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
+import com.sza.tourist.core.storage.SyncedFileOutputStream
+import com.sza.tourist.core.storage.openSyncedOutputStream
 import com.sza.tourist.core.util.rethrowIfCancellation
 import com.sza.tourist.data.transfer.FileExistsException
-import com.sza.tourist.data.transfer.SyncedFileOutputStream
-import com.sza.tourist.data.transfer.openSyncedOutputStream
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable

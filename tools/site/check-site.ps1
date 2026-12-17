@@ -33,6 +33,8 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
+$_fileDoCli = Join-Path $PSScriptRoot '..\filedo-cli.ps1'
+if (Test-Path -LiteralPath $_fileDoCli -PathType Leaf) { . $_fileDoCli }
 $site = Join-Path $Root 'site'
 $deckPath = Join-Path $PSScriptRoot 'deck.json'
 $manifestPath = Join-Path $PSScriptRoot 'release-manifest.json'
@@ -141,7 +143,7 @@ foreach ($rel in ($onDisk.Keys | Sort-Object)) {
     foreach ($m in [regex]::Matches($html, '\s(?:href|src)="([^"]+)"')) {
         $ref = $m.Groups[1].Value
         if ($ref -match '^(https?:|mailto:|#)') {
-            if ($ref -match '^https?:' -and $ref -notmatch '^https://(serzhyale\.github\.io|sza\.od\.ua|github\.com|open-meteo\.com|play\.google\.com)(/|$)') { $findings.Add("${rel}: link to an origin the privacy page does not name: $ref") }
+            if ($ref -match '^https?:' -and $ref -notmatch '^https://(serzhyale\.github\.io|(?:knc\.)?sza\.od\.ua|github\.com|open-meteo\.com|play\.google\.com)(/|$)') { $findings.Add("${rel}: link to an origin the privacy page does not name: $ref") }
             continue
         }
         $target = Join-Path $dir (($ref -split '[#?]')[0])
@@ -305,7 +307,7 @@ $kit = Join-Path $site 'assets/sza-kit.css'
 $provenance = Join-Path $site 'assets/PROVENANCE.txt'
 if ((Test-Path -LiteralPath $kit) -and (Test-Path -LiteralPath $provenance)) {
     $recorded = [regex]::Match([IO.File]::ReadAllText($provenance, $utf8), 'sza-kit\.css sha256 ([0-9a-f]{64})').Groups[1].Value
-    $actual = (Get-FileHash -LiteralPath $kit -Algorithm SHA256).Hash.ToLowerInvariant()
+    $actual = if (Get-Command Get-FileDoSha256 -ErrorAction SilentlyContinue) { Get-FileDoSha256 -Path $kit } else { (Get-FileHash -LiteralPath $kit -Algorithm SHA256).Hash.ToLowerInvariant() }
     if ($recorded -ne $actual) { $findings.Add("assets/sza-kit.css: sha256 $actual, PROVENANCE.txt records '$recorded'") }
 }
 else { $findings.Add('assets/sza-kit.css or assets/PROVENANCE.txt: missing') }

@@ -347,6 +347,44 @@
       }
     },
     {
+      "tool": "KnC: Kryvavitsa and the Monster",
+      "url": "https://knc.sza.od.ua/",
+      "type": {
+        "en": "Turn-based survival puzzle",
+        "ru": "Пошаговая головоломка на выживание",
+        "uk": "Покрокова головоломка на виживання",
+        "ar": "لغز بقاء قائم على الأدوار",
+        "bn": "টার্ন-ভিত্তিক সারভাইভাল পাজল",
+        "de": "Rundenbasiertes Überlebensrätsel",
+        "es": "Rompecabezas de supervivencia por turnos",
+        "fr": "Casse-tête de survie au tour par tour",
+        "hi": "टर्न-आधारित सर्वाइवल पहेली",
+        "it": "Rompicapo di sopravvivenza a turni",
+        "pt": "Quebra-cabeça de sobrevivência por turnos",
+        "ur": "باری پر مبنی بقا کی پہیلی",
+        "zh-Hans": "回合制生存解谜游戏"
+      }
+    },
+    {
+      "tool": "SZA Windows Suite",
+      "url": "https://serzhyale.github.io/sza-windows-suite/",
+      "type": {
+        "en": "Windows application catalog and installer",
+        "ru": "Каталог и установщик приложений Windows",
+        "uk": "Каталог і інсталятор застосунків Windows",
+        "ar": "كتالوج ومثبّت تطبيقات Windows",
+        "bn": "Windows অ্যাপ্লিকেশন ক্যাটালগ ও ইনস্টলার",
+        "de": "Windows-Anwendungskatalog und Installer",
+        "es": "Catálogo e instalador de aplicaciones de Windows",
+        "fr": "Catalogue et installateur d'applications Windows",
+        "hi": "Windows एप्लिकेशन कैटलॉग और इंस्टॉलर",
+        "it": "Catalogo e programma di installazione di app Windows",
+        "pt": "Catálogo e instalador de aplicativos Windows",
+        "ur": "Windows ایپلیکیشن کیٹلاگ اور انسٹالر",
+        "zh-Hans": "Windows 应用目录与安装器"
+      }
+    },
+    {
       "tool": "SZA (hub)",
       "url": "https://sza.od.ua",
       "type": {
@@ -388,6 +426,7 @@
         "apiFmt": "Android {0} (API level {1})",
         "moreTools": "More tools by SZA",
         "shotsLabel": "Captures of the phone and the watch",
+        "demoLabel": "Silent demo of Tourist on a phone and a Wear OS watch",
         "changelog": "What's new",
         "trust": "Install trust",
         "downloadPhone": "Download Phone APK",
@@ -483,7 +522,7 @@
           {
             "id": "dashboard",
             "t": "A dashboard for the trail",
-            "x": "<p>Tourist opens on the dashboard, with quick access to <strong>Lights</strong>, <strong>Stopwatch</strong> and <strong>Settings</strong> above the hero card. A compass hero tile with your heading, then speed, altitude, coordinates, satellites, sunrise and sunset, steps and cadence, the trip distance with the climb and descent, and the weather at your position. With a barometer, the magnetic-field tile shows the air pressure in millibars, and the gyroscope tile draws a 3D phone that turns with yours.</p><p>The buttons below open a map, share your position as text, reset the trip and open SOS.</p>"
+            "x": "<p>Tourist opens on the dashboard, with quick access to <strong>Lights</strong>, <strong>Stopwatch</strong> and <strong>Settings</strong> above the hero card. A compass hero tile with your heading, then speed, altitude, coordinates, satellites, sunrise and sunset, steps and cadence, the trip distance with the climb and descent, and the weather at your position. With a barometer, the magnetic-field tile shows the air pressure in millibars, and the gyroscope tile draws a 3D phone that turns with yours.</p><p>The buttons below open a map, share your position as text, reset the trip and open SOS.</p><p>Save where you are - a car, a camp, a trailhead - and follow an arrow back. The sun tile counts down the daylight left and, during a trip, estimates when to turn back. Keep finished walks in the hike log, and hide or reorder the tiles.</p>"
           },
           {
             "id": "sos",
@@ -508,7 +547,7 @@
           {
             "id": "watch",
             "t": "Phone and watch together",
-            "x": "<p>The Wear OS app brings the Tourist dashboard with the compass, speed, the trip, steps and the weather from your phone, SOS, the water flashlight and the stopwatch to your wrist, with or without the phone nearby. The Tourist watch face is a separate package for the watch. Its six buttons and its clock style are set from Settings on the phone.</p>"
+            "x": "<p>The Wear OS app brings the Tourist dashboard with the compass, speed, the trip, steps and the weather from your phone, SOS, the water flashlight and the stopwatch to your wrist, with or without the phone nearby. The Tourist watch face is a separate package for the watch. Its six buttons and its clock style are set from Settings on the phone. On the watch face, sunset or sunrise, barometer, altitude and trip distance can show as live complications.</p>"
           }
         ],
         "guidesTitle": "Guides",
@@ -523,7 +562,7 @@
           {
             "id": "permissions",
             "t": "What Tourist asks the phone for",
-            "x": "<ul><li>Location, only while a Tourist screen is open, for the dashboard. Tourist never reads it in the background.</li><li>Camera, only to switch the camera flash on and off as a flashlight. Tourist takes no pictures.</li><li>Notifications, only for the shortcuts you switch on and the Stop button of the signal.</li></ul><p>The developer receives none of your data. The <a href=\"{{privacy}}\">privacy policy</a> lists every permission and the one request that leaves the phone: the weather request to Open-Meteo.</p>"
+            "x": "<ul><li>Location, only while a Tourist screen is open, for the dashboard. Tourist never reads it in the background.</li><li>Camera, only to switch the camera flash on and off as a flashlight. Tourist takes no pictures.</li><li>Notifications, only for the shortcuts you switch on and the Stop button of the signal.</li></ul><p>The developer receives none of your data. The <a href=\"{{privacy}}\">privacy policy</a> lists every permission and the one request that leaves the phone: the weather request to Open-Meteo. Saved hikes hold no coordinates, stay on the device with Android backup switched off, and travel from the watch only between your own paired devices.</p>"
           },
           {
             "id": "caveats",
@@ -576,6 +615,8 @@
               "<strong>Compass</strong>: the big card draws a compass rose that turns as you turn the phone, with the heading in degrees, the cardinal direction and the accuracy of the sensor.",
               "<strong>Coordinates</strong>: tap the big card while it shows Coordinates to copy the position.",
               "Altitude, satellites, sunrise and sunset, steps, trip distance and the weather at your position are tiles of their own. For the weather the coordinates of your position go to the weather service Open-Meteo, the one request that leaves the phone on its own.",
+              "<strong>Saved spot</strong>: save your precise position with one tap, then follow the arrow back to it. Rename or delete spots in the list of your spots.",
+              "<strong>Sun / Daylight</strong>: the sun tile counts down to sunset and shows last light. During a trip it estimates when to turn back, assuming the way back takes as long as the walk so far.",
               "<strong>Map</strong> shows you in a maps app and <strong>Share</strong> passes the position on as text. Both leave Tourist."
             ]
           },
@@ -878,6 +919,7 @@
         "apiFmt": "Android {0} (уровень API {1})",
         "moreTools": "Другие инструменты SZA",
         "shotsLabel": "Снимки экрана телефона и часов",
+        "demoLabel": "Беззвучное демо Tourist на телефоне и часах Wear OS",
         "changelog": "Что нового",
         "trust": "Установка APK",
         "downloadPhone": "Скачать APK для телефона",
@@ -973,7 +1015,7 @@
           {
             "id": "dashboard",
             "t": "Панель для тропы",
-            "x": "<p>Tourist открывается сразу на дашборде с быстрыми кнопками <strong>Фонари</strong>, <strong>Секундомер</strong> и <strong>Настройки</strong> над главной карточкой. Главная плитка - компас с вашим направлением, дальше скорость, высота, координаты, спутники, восход и закат, шаги и темп, пройденное расстояние с набором и сбросом высоты и погода в вашем месте. Если в телефоне есть барометр, плитка магнитного поля показывает давление воздуха в миллибарах, а плитка гироскопа рисует трёхмерный телефон, который поворачивается вместе с вашим.</p><p>Кнопки внизу открывают карту, отправляют вашу позицию текстом, сбрасывают дистанцию и открывают SOS.</p>"
+            "x": "<p>Tourist открывается сразу на дашборде с быстрыми кнопками <strong>Фонари</strong>, <strong>Секундомер</strong> и <strong>Настройки</strong> над главной карточкой. Главная плитка - компас с вашим направлением, дальше скорость, высота, координаты, спутники, восход и закат, шаги и темп, пройденное расстояние с набором и сбросом высоты и погода в вашем месте. Если в телефоне есть барометр, плитка магнитного поля показывает давление воздуха в миллибарах, а плитка гироскопа рисует трёхмерный телефон, который поворачивается вместе с вашим.</p><p>Кнопки внизу открывают карту, отправляют вашу позицию текстом, сбрасывают дистанцию и открывают SOS.</p><p>Сохраните, где вы стоите - машину, лагерь, начало тропы, - и вернитесь по стрелке. Плитка солнца отсчитывает остаток светового дня и во время поездки подсказывает, когда поворачивать назад. Завершённые прогулки остаются в журнале походов, а плитки можно скрывать и переставлять.</p>"
           },
           {
             "id": "sos",
@@ -998,7 +1040,7 @@
           {
             "id": "watch",
             "t": "Телефон и часы вместе",
-            "x": "<p>Приложение для Wear OS приносит на запястье панель Tourist с компасом, скоростью, поездкой, шагами и погодой с телефона, SOS, водный фонарь и секундомер - с телефоном рядом или без него. Циферблат Tourist - отдельный пакет для часов. Шесть его кнопок и стиль часов задаются в разделе «Настройки» на телефоне.</p>"
+            "x": "<p>Приложение для Wear OS приносит на запястье панель Tourist с компасом, скоростью, поездкой, шагами и погодой с телефона, SOS, водный фонарь и секундомер - с телефоном рядом или без него. Циферблат Tourist - отдельный пакет для часов. Шесть его кнопок и стиль часов задаются в разделе «Настройки» на телефоне. На циферблате можно вывести живые усложнения: закат или восход, барометр, высоту и пройденную дистанцию.</p>"
           }
         ],
         "guidesTitle": "Руководства",
@@ -1013,7 +1055,7 @@
           {
             "id": "permissions",
             "t": "Что Tourist просит у телефона",
-            "x": "<ul><li>Местоположение - только пока открыт экран Tourist, для панели. В фоне Tourist его не читает.</li><li>Камера - только чтобы включать и выключать вспышку камеры как фонарик. Tourist не делает снимков.</li><li>Уведомления - только для ярлыков, которые вы включили, и кнопки остановки сигнала.</li></ul><p>Разработчик не получает никаких ваших данных. <a href=\"{{privacy}}\">Политика конфиденциальности</a> перечисляет каждое разрешение и единственный запрос, который покидает телефон: запрос погоды к Open-Meteo.</p>"
+            "x": "<ul><li>Местоположение - только пока открыт экран Tourist, для панели. В фоне Tourist его не читает.</li><li>Камера - только чтобы включать и выключать вспышку камеры как фонарик. Tourist не делает снимков.</li><li>Уведомления - только для ярлыков, которые вы включили, и кнопки остановки сигнала.</li></ul><p>Разработчик не получает никаких ваших данных. <a href=\"{{privacy}}\">Политика конфиденциальности</a> перечисляет каждое разрешение и единственный запрос, который покидает телефон: запрос погоды к Open-Meteo. Сохранённые прогулки не содержат координат, остаются на устройстве с выключенным резервным копированием Android и передаются с часов только между вашими сопряжёнными устройствами.</p>"
           },
           {
             "id": "caveats",
@@ -1066,6 +1108,8 @@
               "<strong>Компас</strong>: на большой карточке рисуется роза ветров, которая поворачивается вместе с телефоном, с направлением в градусах, стороной света и точностью датчика.",
               "<strong>Координаты</strong>: коснитесь большой карточки, пока на ней координаты, чтобы скопировать позицию.",
               "Высота, спутники, восход и закат, шаги, пройденное расстояние и погода в вашем месте - отдельные плитки. Для погоды координаты вашей позиции уходят к сервису погоды Open-Meteo - это единственный запрос, который телефон отправляет сам.",
+              "<strong>Место</strong>: сохраните точное положение одним касанием и вернитесь к нему по стрелке. Переименовать или удалить место можно в списке мест.",
+              "<strong>Солнце / День</strong>: плитка солнца отсчитывает время до заката и показывает конец сумерек. Во время поездки она оценивает, когда повернуть назад, считая, что обратный путь займёт столько же, сколько уже пройдено.",
               "<strong>Карта</strong> показывает вас в приложении карт, а <strong>Отправить</strong> передаёт позицию текстом. Оба действия выходят из Tourist."
             ]
           },
@@ -1368,6 +1412,7 @@
         "apiFmt": "Android {0} (рівень API {1})",
         "moreTools": "Інші інструменти SZA",
         "shotsLabel": "Знімки екрана телефона й годинника",
+        "demoLabel": "Беззвучне демо Tourist на телефоні й годиннику Wear OS",
         "changelog": "Що нового",
         "trust": "Встановлення APK",
         "downloadPhone": "Завантажити APK для телефона",
@@ -1463,7 +1508,7 @@
           {
             "id": "dashboard",
             "t": "Панель для стежки",
-            "x": "<p>Tourist відкривається одразу на дашборді зі швидкими кнопками <strong>Ліхтарики</strong>, <strong>Секундомір</strong> і <strong>Налаштування</strong> над головною карткою. Головна плитка - компас із вашим напрямком, далі швидкість, висота, координати, супутники, схід і захід сонця, кроки й темп, пройдена відстань із набором і скиданням висоти та погода у вашому місці. Якщо в телефоні є барометр, плитка магнітного поля показує тиск повітря в мілібарах, а плитка гіроскопа малює тривимірний телефон, який повертається разом із вашим.</p><p>Кнопки внизу відкривають карту, надсилають вашу позицію текстом, скидають дистанцію та відкривають SOS.</p>"
+            "x": "<p>Tourist відкривається одразу на дашборді зі швидкими кнопками <strong>Ліхтарики</strong>, <strong>Секундомір</strong> і <strong>Налаштування</strong> над головною карткою. Головна плитка - компас із вашим напрямком, далі швидкість, висота, координати, супутники, схід і захід сонця, кроки й темп, пройдена відстань із набором і скиданням висоти та погода у вашому місці. Якщо в телефоні є барометр, плитка магнітного поля показує тиск повітря в мілібарах, а плитка гіроскопа малює тривимірний телефон, який повертається разом із вашим.</p><p>Кнопки внизу відкривають карту, надсилають вашу позицію текстом, скидають дистанцію та відкривають SOS.</p><p>Збережіть, де ви стоїте - машину, табір, початок стежки, - і поверніться за стрілкою. Плитка сонця відлічує залишок світлового дня й під час подорожі підказує, коли повертати назад. Завершені прогулянки лишаються в журналі походів, а плитки можна ховати й переставляти.</p>"
           },
           {
             "id": "sos",
@@ -1488,7 +1533,7 @@
           {
             "id": "watch",
             "t": "Телефон і годинник разом",
-            "x": "<p>Застосунок для Wear OS приносить на зап'ясток панель Tourist із компасом, швидкістю, подорожжю, кроками й погодою з телефона, SOS, водний ліхтар і секундомір - із телефоном поруч чи без нього. Циферблат Tourist - окремий пакет для годинника. Шість його кнопок і стиль годинника задаються в розділі «Налаштування» на телефоні.</p>"
+            "x": "<p>Застосунок для Wear OS приносить на зап'ясток панель Tourist із компасом, швидкістю, подорожжю, кроками й погодою з телефона, SOS, водний ліхтар і секундомір - із телефоном поруч чи без нього. Циферблат Tourist - окремий пакет для годинника. Шість його кнопок і стиль годинника задаються в розділі «Налаштування» на телефоні. На циферблаті можна вивести живі ускладнення: захід або схід сонця, барометр, висоту та пройдену дистанцію.</p>"
           }
         ],
         "guidesTitle": "Посібники",
@@ -1503,7 +1548,7 @@
           {
             "id": "permissions",
             "t": "Що Tourist просить у телефона",
-            "x": "<ul><li>Місцезнаходження - лише поки відкритий екран Tourist, для панелі. У фоні Tourist його не читає.</li><li>Камера - лише щоб вмикати й вимикати спалах камери як ліхтарик. Tourist не робить знімків.</li><li>Сповіщення - лише для ярликів, які ви ввімкнули, і кнопки зупинки сигналу.</li></ul><p>Розробник не отримує жодних ваших даних. <a href=\"{{privacy}}\">Політика конфіденційності</a> перелічує кожен дозвіл і єдиний запит, який залишає телефон: запит погоди до Open-Meteo.</p>"
+            "x": "<ul><li>Місцезнаходження - лише поки відкритий екран Tourist, для панелі. У фоні Tourist його не читає.</li><li>Камера - лише щоб вмикати й вимикати спалах камери як ліхтарик. Tourist не робить знімків.</li><li>Сповіщення - лише для ярликів, які ви ввімкнули, і кнопки зупинки сигналу.</li></ul><p>Розробник не отримує жодних ваших даних. <a href=\"{{privacy}}\">Політика конфіденційності</a> перелічує кожен дозвіл і єдиний запит, який залишає телефон: запит погоди до Open-Meteo. Збережені прогулянки не містять координат, лишаються на пристрої з вимкненим резервним копіюванням Android і передаються з годинника лише між вашими спареними пристроями.</p>"
           },
           {
             "id": "caveats",
@@ -1556,6 +1601,8 @@
               "<strong>Компас</strong>: на великій картці малюється роза вітрів, яка повертається разом із телефоном, з напрямком у градусах, стороною світу й точністю датчика.",
               "<strong>Координати</strong>: торкніться великої картки, поки на ній координати, щоб скопіювати позицію.",
               "Висота, супутники, схід і захід сонця, кроки, пройдена відстань і погода у вашому місці - окремі плитки. Для погоди координати вашої позиції йдуть до сервісу погоди Open-Meteo - це єдиний запит, який телефон надсилає сам.",
+              "<strong>Місце</strong>: збережіть точне положення одним дотиком і поверніться до нього за стрілкою. Перейменувати чи видалити місце можна в списку місць.",
+              "<strong>Сонце / День</strong>: плитка сонця відлічує час до заходу й показує кінець сутінків. Під час подорожі вона оцінює, коли повернути назад, вважаючи, що зворотний шлях триватиме стільки ж, скільки вже пройдено.",
               "<strong>Карта</strong> показує вас у застосунку карт, а <strong>Поділитися</strong> передає позицію текстом. Обидві дії виходять із Tourist."
             ]
           },
@@ -1858,6 +1905,7 @@
         "apiFmt": "Android {0} (مستوى API {1})",
         "moreTools": "المزيد من أدوات SZA",
         "shotsLabel": "لقطات الهاتف والساعة",
+        "demoLabel": "عرض صامت لتطبيق Tourist على الهاتف وساعة Wear OS",
         "changelog": "ما الجديد",
         "trust": "تثبيت APK",
         "downloadPhone": "تنزيل APK للهاتف",
@@ -1953,7 +2001,7 @@
           {
             "id": "dashboard",
             "t": "لوحة للمسار",
-            "x": "<p>يفتح Tourist على اللوحة مع أزرار سريعة لـ <strong>المصابيح</strong> و<strong>ساعة الإيقاف</strong> و<strong>الإعدادات</strong> فوق البطاقة الكبيرة. بطاقة بوصلة رئيسية لاتجاهك، ثم السرعة، الارتفاع، الإحداثيات، الأقمار، الشروق والغروب، الخطوات والإيقاع، مسافة الرحلة مع الصعود والهبوط، والطقس في موقعك. مع البارومتر تعرض بلاطة المجال المغناطيسي ضغط الهواء بالميليبار، وترسم بلاطة الجيروسكوب هاتفا ثلاثي الأبعاد يدور مع هاتفك.</p><p>الأزرار بالأسفل تفتح الخريطة، وتشارك موقعك كنص، وتعيد تعيين الرحلة وتفتح SOS.</p>"
+            "x": "<p>يفتح Tourist على اللوحة مع أزرار سريعة لـ <strong>المصابيح</strong> و<strong>ساعة الإيقاف</strong> و<strong>الإعدادات</strong> فوق البطاقة الكبيرة. بطاقة بوصلة رئيسية لاتجاهك، ثم السرعة، الارتفاع، الإحداثيات، الأقمار، الشروق والغروب، الخطوات والإيقاع، مسافة الرحلة مع الصعود والهبوط، والطقس في موقعك. مع البارومتر تعرض بلاطة المجال المغناطيسي ضغط الهواء بالميليبار، وترسم بلاطة الجيروسكوب هاتفا ثلاثي الأبعاد يدور مع هاتفك.</p><p>الأزرار بالأسفل تفتح الخريطة، وتشارك موقعك كنص، وتعيد تعيين الرحلة وتفتح SOS.</p><p>احفظ مكانك - السيارة أو المخيم أو بداية الدرب - واتبع سهم العودة. تعدّ بطاقة الشمس ما تبقى من ضوء النهار وتقدّر أثناء الرحلة موعد الرجوع. احتفظ بالجولات المنتهية في السجل، وأخفِ البطاقات أو أعد ترتيبها.</p>"
           },
           {
             "id": "sos",
@@ -1978,7 +2026,7 @@
           {
             "id": "watch",
             "t": "الهاتف والساعة معا",
-            "x": "<p>يجلب تطبيق Wear OS إلى معصمك لوحة Tourist مع البوصلة والسرعة والرحلة والخطوات والطقس من هاتفك، إضافة إلى SOS ومصباح الماء وساعة الإيقاف، مع وجود الهاتف قريبا أو بدونه. واجهة ساعة Tourist حزمة مستقلة للساعة. تُضبط أزرارها الستة ونمط عرض الوقت فيها من الإعدادات على الهاتف.</p>"
+            "x": "<p>يجلب تطبيق Wear OS إلى معصمك لوحة Tourist مع البوصلة والسرعة والرحلة والخطوات والطقس من هاتفك، إضافة إلى SOS ومصباح الماء وساعة الإيقاف، مع وجود الهاتف قريبا أو بدونه. واجهة ساعة Tourist حزمة مستقلة للساعة. تُضبط أزرارها الستة ونمط عرض الوقت فيها من الإعدادات على الهاتف. يمكن أن تعرض واجهة الساعة قراءات حية: الغروب أو الشروق والبارومتر والارتفاع ومسافة الرحلة.</p>"
           }
         ],
         "guidesTitle": "الأدلة",
@@ -1993,7 +2041,7 @@
           {
             "id": "permissions",
             "t": "ما يطلبه Tourist من الهاتف",
-            "x": "<ul><li>الموقع، فقط ما دامت شاشة Tourist مفتوحة، من أجل اللوحة. لا يقرؤه Tourist في الخلفية أبدا.</li><li>الكاميرا، فقط لتشغيل فلاش الكاميرا وإطفائه كمصباح. لا يلتقط Tourist أي صور.</li><li>الإشعارات، فقط للاختصارات التي تفعّلها وزر إيقاف الإشارة.</li></ul><p>لا يتلقى المطور أي بيانات عنك. تسرد <a href=\"{{privacy}}\">سياسة الخصوصية</a> كل إذن والطلب الوحيد الذي يغادر الهاتف: طلب الطقس إلى Open-Meteo.</p>"
+            "x": "<ul><li>الموقع، فقط ما دامت شاشة Tourist مفتوحة، من أجل اللوحة. لا يقرؤه Tourist في الخلفية أبدا.</li><li>الكاميرا، فقط لتشغيل فلاش الكاميرا وإطفائه كمصباح. لا يلتقط Tourist أي صور.</li><li>الإشعارات، فقط للاختصارات التي تفعّلها وزر إيقاف الإشارة.</li></ul><p>لا يتلقى المطور أي بيانات عنك. تسرد <a href=\"{{privacy}}\">سياسة الخصوصية</a> كل إذن والطلب الوحيد الذي يغادر الهاتف: طلب الطقس إلى Open-Meteo. لا تحتوي الجولات المحفوظة على إحداثيات، وتبقى على الجهاز مع إيقاف نسخ Android الاحتياطي، وتنتقل من الساعة فقط بين أجهزتك المقترنة.</p>"
           },
           {
             "id": "caveats",
@@ -2046,6 +2094,8 @@
               "<strong>البوصلة</strong>: ترسم البطاقة الكبيرة وردة بوصلة تدور مع دوران الهاتف، مع الاتجاه بالدرجات والجهة الأصلية ودقة المستشعر.",
               "<strong>الإحداثيات</strong>: اضغط البطاقة الكبيرة عندما تعرض الإحداثيات لنسخ الموقع.",
               "الارتفاع والأقمار الصناعية والشروق والغروب والخطوات ومسافة الرحلة والطقس في موقعك لها بلاطات مستقلة. للطقس تذهب إحداثيات موقعك إلى خدمة الطقس Open-Meteo، وهو الطلب الوحيد الذي يغادر الهاتف تلقائيا.",
+              "<strong>مكان محفوظ</strong>: احفظ موقعك الدقيق بلمسة واحدة ثم اتبع السهم للعودة إليه. أعد تسمية الأماكن أو احذفها من قائمة أماكنك.",
+              "<strong>الشمس / ضوء النهار</strong>: تعدّ بطاقة الشمس الوقت حتى الغروب وتعرض آخر ضوء. أثناء الرحلة تقدّر موعد الرجوع بافتراض أن العودة تستغرق ما استغرقه المشي حتى الآن.",
               "<strong>الخريطة</strong> يفتح موقعك في تطبيق الخرائط، و<strong>مشاركة</strong> يمرر الموقع كنص. كلاهما يخرج من Tourist."
             ]
           },
@@ -2348,6 +2398,7 @@
         "apiFmt": "Android {0} (API লেভেল {1})",
         "moreTools": "SZA-র আরও টুল",
         "shotsLabel": "ফোন ও ঘড়ির স্ক্রিনশট",
+        "demoLabel": "ফোন ও Wear OS ঘড়িতে Tourist-এর নিঃশব্দ ডেমো",
         "changelog": "নতুন কী",
         "trust": "APK ইনস্টল নির্দেশিকা",
         "downloadPhone": "ফোন APK ডাউনলোড",
@@ -2443,7 +2494,7 @@
           {
             "id": "dashboard",
             "t": "পথের জন্য ড্যাশবোর্ড",
-            "x": "<p>Tourist ড্যাশবোর্ডে খোলে, বড় কার্ডের উপরে <strong>আলো</strong>, <strong>স্টপওয়াচ</strong> ও <strong>সেটিংস</strong>-এর দ্রুত বোতাম থাকে। দিকনির্দেশী মূল কম্পাস টাইল, এরপর গতি, উচ্চতা, স্থানাঙ্ক, স্যাটেলাইট, সূর্যোদয় ও সূর্যাস্ত, পদক্ষেপ ও ক্যাডেন্স, আরোহণ ও অবরোহণসহ ভ্রমণের দূরত্ব এবং আপনার স্থানের আবহাওয়া। ব্যারোমিটার থাকলে চৌম্বক-ক্ষেত্র টাইল মিলিবারে বায়ুচাপ দেখায় এবং জাইরোস্কোপ টাইল আপনার ফোনের সাথে ঘোরা 3D ফোন দেখায়।</p><p>নিচের বোতামগুলো মানচিত্র খোলে, অবস্থান টেক্সট হিসেবে শেয়ার করে, ট্রিপ রিসেট করে এবং SOS খোলে।</p>"
+            "x": "<p>Tourist ড্যাশবোর্ডে খোলে, বড় কার্ডের উপরে <strong>আলো</strong>, <strong>স্টপওয়াচ</strong> ও <strong>সেটিংস</strong>-এর দ্রুত বোতাম থাকে। দিকনির্দেশী মূল কম্পাস টাইল, এরপর গতি, উচ্চতা, স্থানাঙ্ক, স্যাটেলাইট, সূর্যোদয় ও সূর্যাস্ত, পদক্ষেপ ও ক্যাডেন্স, আরোহণ ও অবরোহণসহ ভ্রমণের দূরত্ব এবং আপনার স্থানের আবহাওয়া। ব্যারোমিটার থাকলে চৌম্বক-ক্ষেত্র টাইল মিলিবারে বায়ুচাপ দেখায় এবং জাইরোস্কোপ টাইল আপনার ফোনের সাথে ঘোরা 3D ফোন দেখায়।</p><p>নিচের বোতামগুলো মানচিত্র খোলে, অবস্থান টেক্সট হিসেবে শেয়ার করে, ট্রিপ রিসেট করে এবং SOS খোলে।</p><p>নিজের অবস্থান সংরক্ষণ করুন - গাড়ি, ক্যাম্প বা পথের শুরু - আর তিরচিহ্ন ধরে ফিরে আসুন। সূর্যের টাইল বাকি দিনের আলো গোনে এবং ভ্রমণের সময় কখন ফিরতে হবে তার অনুমান দেয়। শেষ হওয়া হাঁটা লগে রাখুন, আর টাইল লুকান বা সাজান।</p>"
           },
           {
             "id": "sos",
@@ -2468,7 +2519,7 @@
           {
             "id": "watch",
             "t": "ফোন ও ঘড়ি একসাথে",
-            "x": "<p>Wear OS অ্যাপ কম্পাস, গতি, ট্রিপ, পদক্ষেপ ও ফোনের আবহাওয়াসহ Tourist ড্যাশবোর্ড এবং SOS, ওয়াটার টর্চ ও স্টপওয়াচ আপনার কব্জিতে নিয়ে আসে, ফোন কাছে থাকুক বা না থাকুক। Tourist ওয়াচ ফেস ঘড়ির জন্য আলাদা প্যাকেজ। এর ছয়টি বোতাম ও সময় দেখানোর ধরন ফোনের সেটিংস থেকে ঠিক করা হয়।</p>"
+            "x": "<p>Wear OS অ্যাপ কম্পাস, গতি, ট্রিপ, পদক্ষেপ ও ফোনের আবহাওয়াসহ Tourist ড্যাশবোর্ড এবং SOS, ওয়াটার টর্চ ও স্টপওয়াচ আপনার কব্জিতে নিয়ে আসে, ফোন কাছে থাকুক বা না থাকুক। Tourist ওয়াচ ফেস ঘড়ির জন্য আলাদা প্যাকেজ। এর ছয়টি বোতাম ও সময় দেখানোর ধরন ফোনের সেটিংস থেকে ঠিক করা হয়। ওয়াচ ফেসে সূর্যাস্ত বা সূর্যোদয়, ব্যারোমিটার, উচ্চতা ও ভ্রমণের দূরত্ব লাইভ কমপ্লিকেশন হিসেবে দেখানো যায়।</p>"
           }
         ],
         "guidesTitle": "নির্দেশিকা",
@@ -2483,7 +2534,7 @@
           {
             "id": "permissions",
             "t": "Tourist ফোনের কাছে কী চায়",
-            "x": "<ul><li>অবস্থান, কেবল কোনো Tourist স্ক্রিন খোলা থাকাকালীন ড্যাশবোর্ডের জন্য। Tourist ব্যাকগ্রাউন্ডে কখনোই এটি পড়ে না।</li><li>ক্যামেরা, কেবল ক্যামেরার ফ্ল্যাশ টর্চ হিসেবে চালু ও বন্ধ করার জন্য। Tourist কোনো ছবি তোলে না।</li><li>বিজ্ঞপ্তি, কেবল আপনার চালু করা শর্টকাট এবং সংকেত বন্ধ করার বোতামের জন্য।</li></ul><p>ডেভেলপার আপনার কোনো তথ্য পান না। <a href=\"{{privacy}}\">গোপনীয়তা নীতিতে</a> প্রতিটি অনুমতি এবং ফোন ছেড়ে যাওয়া একমাত্র অনুরোধ Open-Meteo-র আবহাওয়া অনুরোধের তালিকা রয়েছে।</p>"
+            "x": "<ul><li>অবস্থান, কেবল কোনো Tourist স্ক্রিন খোলা থাকাকালীন ড্যাশবোর্ডের জন্য। Tourist ব্যাকগ্রাউন্ডে কখনোই এটি পড়ে না।</li><li>ক্যামেরা, কেবল ক্যামেরার ফ্ল্যাশ টর্চ হিসেবে চালু ও বন্ধ করার জন্য। Tourist কোনো ছবি তোলে না।</li><li>বিজ্ঞপ্তি, কেবল আপনার চালু করা শর্টকাট এবং সংকেত বন্ধ করার বোতামের জন্য।</li></ul><p>ডেভেলপার আপনার কোনো তথ্য পান না। <a href=\"{{privacy}}\">গোপনীয়তা নীতিতে</a> প্রতিটি অনুমতি এবং ফোন ছেড়ে যাওয়া একমাত্র অনুরোধ Open-Meteo-র আবহাওয়া অনুরোধের তালিকা রয়েছে। সংরক্ষিত হাঁটায় কোনো স্থানাঙ্ক থাকে না, Android ব্যাকআপ বন্ধ অবস্থায় ডিভাইসেই থাকে এবং ঘড়ি থেকে কেবল আপনার পেয়ার করা ডিভাইসের মধ্যেই যায়।</p>"
           },
           {
             "id": "caveats",
@@ -2536,6 +2587,8 @@
               "<strong>কম্পাস</strong>: ফোন ঘোরালে বড় কার্ডে কম্পাস রোজ ঘোরে, ডিগ্রিতে দিক, মূল দিক ও সেন্সরের নির্ভুলতাসহ।",
               "<strong>স্থানাঙ্ক</strong>: অবস্থান কপি করতে স্থানাঙ্ক দেখানো বড় কার্ডে ট্যাপ করুন।",
               "উচ্চতা, স্যাটেলাইট, সূর্যোদয় ও সূর্যাস্ত, পদক্ষেপ, ভ্রমণের দূরত্ব এবং আপনার স্থানের আবহাওয়ার আলাদা টাইল আছে। আবহাওয়ার জন্য অবস্থানের স্থানাঙ্ক Open-Meteo আবহাওয়া সেবায় যায়, যা ফোন নিজে থেকে পাঠানো একমাত্র অনুরোধ।",
+              "<strong>সংরক্ষিত স্থান</strong>: এক ছোঁয়ায় সঠিক অবস্থান সংরক্ষণ করুন, তারপর তিরচিহ্ন ধরে ফিরে আসুন। স্থানের তালিকায় নাম বদলান বা মুছুন।",
+              "<strong>সূর্য / দিনের আলো</strong>: সূর্যের টাইল সূর্যাস্ত পর্যন্ত সময় গোনে ও শেষ আলো দেখায়। ভ্রমণের সময় এটি কখন ফিরতে হবে তার অনুমান দেয়, ধরে নেয় ফেরার পথে এতক্ষণ হাঁটার সমান সময় লাগবে।",
               "<strong>মানচিত্র</strong> মানচিত্র অ্যাপে আপনাকে দেখায় এবং <strong>শেয়ার</strong> অবস্থান টেক্সট হিসেবে পাঠায়। দুটিই Tourist থেকে বের হয়ে কাজ করে।"
             ]
           },
@@ -2838,6 +2891,7 @@
         "apiFmt": "Android {0} (API-Level {1})",
         "moreTools": "Weitere SZA-Tools",
         "shotsLabel": "Aufnahmen von Telefon und Uhr",
+        "demoLabel": "Stumme Demo von Tourist auf Telefon und Wear-OS-Uhr",
         "changelog": "Neuigkeiten",
         "trust": "APK-Installation",
         "downloadPhone": "Telefon-APK laden",
@@ -2933,7 +2987,7 @@
           {
             "id": "dashboard",
             "t": "Ein Dashboard für den Weg",
-            "x": "<p>Tourist öffnet im Dashboard mit Schnellzugriff auf <strong>Lampen</strong>, <strong>Stoppuhr</strong> und <strong>Einstellungen</strong> über der Hauptkarte. Eine Kompass-Hauptkachel mit deinem Kurs, dazu Geschwindigkeit, Höhe, Koordinaten, Satelliten, Sonnenauf- und -untergang, Schritte und Kadenz, Strecke mit Auf- und Abstieg sowie das Wetter am Standort. Mit Barometer zeigt die Magnetfeldkachel den Luftdruck in Millibar, und das Gyroskop zeichnet ein 3D-Telefon, das sich mit deinem dreht.</p><p>Die Tasten unten öffnen eine Karte, teilen deine Position als Text, setzen die Strecke zurück und starten SOS.</p>"
+            "x": "<p>Tourist öffnet im Dashboard mit Schnellzugriff auf <strong>Lampen</strong>, <strong>Stoppuhr</strong> und <strong>Einstellungen</strong> über der Hauptkarte. Eine Kompass-Hauptkachel mit deinem Kurs, dazu Geschwindigkeit, Höhe, Koordinaten, Satelliten, Sonnenauf- und -untergang, Schritte und Kadenz, Strecke mit Auf- und Abstieg sowie das Wetter am Standort. Mit Barometer zeigt die Magnetfeldkachel den Luftdruck in Millibar, und das Gyroskop zeichnet ein 3D-Telefon, das sich mit deinem dreht.</p><p>Die Tasten unten öffnen eine Karte, teilen deine Position als Text, setzen die Strecke zurück und starten SOS.</p><p>Speichere deinen Standort - Auto, Lager, Wegbeginn - und folge einem Pfeil zurück. Die Sonnenkachel zählt das verbleibende Tageslicht herunter und schätzt während einer Tour, wann du umkehren solltest. Beendete Wanderungen bleiben im Wanderlog, und die Kacheln lassen sich ausblenden oder umsortieren.</p>"
           },
           {
             "id": "sos",
@@ -2958,7 +3012,7 @@
           {
             "id": "watch",
             "t": "Telefon und Uhr zusammen",
-            "x": "<p>Die Wear-OS-App bringt das Tourist-Dashboard mit Kompass, Geschwindigkeit, Strecke, Schritten und Wetter vom Telefon sowie SOS, Wasserlampe und Stoppuhr ans Handgelenk, mit oder ohne Telefon in der Nähe. Das Zifferblatt ist ein eigenes Paket für die Uhr. Seine sechs Tasten und die Darstellung der Uhrzeit werden in den Einstellungen auf dem Telefon festgelegt.</p>"
+            "x": "<p>Die Wear-OS-App bringt das Tourist-Dashboard mit Kompass, Geschwindigkeit, Strecke, Schritten und Wetter vom Telefon sowie SOS, Wasserlampe und Stoppuhr ans Handgelenk, mit oder ohne Telefon in der Nähe. Das Zifferblatt ist ein eigenes Paket für die Uhr. Seine sechs Tasten und die Darstellung der Uhrzeit werden in den Einstellungen auf dem Telefon festgelegt. Auf dem Zifferblatt lassen sich Sonnenuntergang oder -aufgang, Barometer, Höhe und Tourstrecke als Live-Komplikationen anzeigen.</p>"
           }
         ],
         "guidesTitle": "Anleitungen",
@@ -2973,7 +3027,7 @@
           {
             "id": "permissions",
             "t": "Was Tourist vom Telefon erbittet",
-            "x": "<ul><li>Standort, nur solange ein Tourist-Bildschirm offen ist, für das Dashboard. Im Hintergrund liest Tourist ihn nie.</li><li>Kamera, nur um den Kamerablitz als Taschenlampe ein- und auszuschalten. Tourist nimmt keine Bilder auf.</li><li>Benachrichtigungen, nur für eingeschaltete Verknüpfungen und die Stopp-Taste des Signals.</li></ul><p>Der Entwickler erhält keine deiner Daten. Die <a href=\"{{privacy}}\">Datenschutzerklärung</a> listet jede Berechtigung und die einzige Anfrage, die das Telefon verlässt: die Wetteranfrage an Open-Meteo.</p>"
+            "x": "<ul><li>Standort, nur solange ein Tourist-Bildschirm offen ist, für das Dashboard. Im Hintergrund liest Tourist ihn nie.</li><li>Kamera, nur um den Kamerablitz als Taschenlampe ein- und auszuschalten. Tourist nimmt keine Bilder auf.</li><li>Benachrichtigungen, nur für eingeschaltete Verknüpfungen und die Stopp-Taste des Signals.</li></ul><p>Der Entwickler erhält keine deiner Daten. Die <a href=\"{{privacy}}\">Datenschutzerklärung</a> listet jede Berechtigung und die einzige Anfrage, die das Telefon verlässt: die Wetteranfrage an Open-Meteo. Gespeicherte Wanderungen enthalten keine Koordinaten, bleiben bei deaktivierter Android-Sicherung auf dem Gerät und werden von der Uhr nur zwischen Ihren eigenen gekoppelten Geräten übertragen.</p>"
           },
           {
             "id": "caveats",
@@ -3026,6 +3080,8 @@
               "<strong>Kompass</strong>: Die große Karte zeigt eine Kompassrose, die sich mit dem Telefon dreht, samt Kurs in Grad, Himmelsrichtung und Sensorgenauigkeit.",
               "<strong>Koordinaten</strong>: Tippe auf die große Karte, während sie Koordinaten zeigt, um die Position zu kopieren.",
               "Höhe, Satelliten, Sonnenauf- und -untergang, Schritte, Strecke und das Wetter am Standort sind eigene Kacheln. Für das Wetter gehen deine Koordinaten an Open-Meteo, die einzige automatische Netzanfrage des Telefons.",
+              "<strong>Ort</strong>: speichere deine genaue Position mit einem Tippen und folge dem Pfeil zurück. Umbenennen und löschen kannst du in der Liste deiner Orte.",
+              "<strong>Sonne / Tageslicht</strong>: die Sonnenkachel zählt bis zum Sonnenuntergang herunter und zeigt das letzte Licht. Während einer Tour schätzt sie, wann du umkehren solltest, falls der Rückweg so lange dauert wie der bisherige Weg.",
               "<strong>Karte</strong> zeigt dich in einer Karten-App und <strong>Teilen</strong> gibt die Position als Text weiter. Beide verlassen Tourist."
             ]
           },
@@ -3328,6 +3384,7 @@
         "apiFmt": "Android {0} (nivel de API {1})",
         "moreTools": "Más herramientas de SZA",
         "shotsLabel": "Capturas del teléfono y del reloj",
+        "demoLabel": "Demo sin sonido de Tourist en teléfono y reloj Wear OS",
         "changelog": "Novedades",
         "trust": "Instalación APK",
         "downloadPhone": "Descargar APK teléfono",
@@ -3423,7 +3480,7 @@
           {
             "id": "dashboard",
             "t": "Un panel para el sendero",
-            "x": "<p>Tourist se abre en el panel con acceso rápido a <strong>Linternas</strong>, <strong>Cronómetro</strong> y <strong>Ajustes</strong> sobre la tarjeta principal. Mosaico principal de brújula con tu rumbo, más velocidad, altitud, coordenadas, satélites, amanecer y atardecer, pasos y cadencia, distancia con ascenso y descenso, y clima en tu posición. Si hay barómetro, el campo magnético muestra la presión en milibares y el giroscopio dibuja un teléfono 3D que gira contigo.</p><p>Los botones inferiores abren un mapa, comparten tu posición como texto, reinician el recorrido y abren SOS.</p>"
+            "x": "<p>Tourist se abre en el panel con acceso rápido a <strong>Linternas</strong>, <strong>Cronómetro</strong> y <strong>Ajustes</strong> sobre la tarjeta principal. Mosaico principal de brújula con tu rumbo, más velocidad, altitud, coordenadas, satélites, amanecer y atardecer, pasos y cadencia, distancia con ascenso y descenso, y clima en tu posición. Si hay barómetro, el campo magnético muestra la presión en milibares y el giroscopio dibuja un teléfono 3D que gira contigo.</p><p>Los botones inferiores abren un mapa, comparten tu posición como texto, reinician el recorrido y abren SOS.</p><p>Guarda dónde estás - el coche, el campamento, el inicio del sendero - y vuelve siguiendo una flecha. La tarjeta del sol cuenta la luz que queda y, durante un recorrido, estima cuándo dar la vuelta. Conserva las caminatas en el registro, y oculta o reordena las tarjetas.</p>"
           },
           {
             "id": "sos",
@@ -3448,7 +3505,7 @@
           {
             "id": "watch",
             "t": "Teléfono y reloj juntos",
-            "x": "<p>La app Wear OS lleva a tu muñeca el panel Tourist con brújula, velocidad, recorrido, pasos y clima del teléfono, SOS, linterna de agua y cronómetro, con o sin el teléfono cerca. La esfera Tourist es un paquete separado. Sus seis botones y el estilo de la hora se ajustan desde Ajustes en el teléfono.</p>"
+            "x": "<p>La app Wear OS lleva a tu muñeca el panel Tourist con brújula, velocidad, recorrido, pasos y clima del teléfono, SOS, linterna de agua y cronómetro, con o sin el teléfono cerca. La esfera Tourist es un paquete separado. Sus seis botones y el estilo de la hora se ajustan desde Ajustes en el teléfono. En la esfera pueden verse en vivo la puesta o salida del sol, el barómetro, la altitud y la distancia recorrida.</p>"
           }
         ],
         "guidesTitle": "Guías",
@@ -3463,7 +3520,7 @@
           {
             "id": "permissions",
             "t": "Qué pide Tourist al teléfono",
-            "x": "<ul><li>Ubicación, solo mientras una pantalla de Tourist esté abierta, para el panel. Nunca la lee en segundo plano.</li><li>Cámara, solo para encender y apagar el flash como linterna. Tourist no toma fotos.</li><li>Notificaciones, solo para los accesos que actives y el botón Detener de la señal.</li></ul><p>El desarrollador no recibe ningún dato tuyo. La <a href=\"{{privacy}}\">política de privacidad</a> lista cada permiso y la única solicitud saliente: el clima a Open-Meteo.</p>"
+            "x": "<ul><li>Ubicación, solo mientras una pantalla de Tourist esté abierta, para el panel. Nunca la lee en segundo plano.</li><li>Cámara, solo para encender y apagar el flash como linterna. Tourist no toma fotos.</li><li>Notificaciones, solo para los accesos que actives y el botón Detener de la señal.</li></ul><p>El desarrollador no recibe ningún dato tuyo. La <a href=\"{{privacy}}\">política de privacidad</a> lista cada permiso y la única solicitud saliente: el clima a Open-Meteo. Las caminatas guardadas no incluyen coordenadas, permanecen en el dispositivo con la copia de seguridad de Android desactivada y pasan del reloj únicamente entre tus dispositivos emparejados.</p>"
           },
           {
             "id": "caveats",
@@ -3516,6 +3573,8 @@
               "<strong>Brújula</strong>: la tarjeta grande dibuja una rosa de los vientos que gira contigo, con rumbo en grados, punto cardinal y precisión del sensor.",
               "<strong>Coordenadas</strong>: toca la tarjeta grande mientras muestra Coordenadas para copiar la posición.",
               "Altitud, satélites, amanecer y atardecer, pasos, distancia y clima tienen sus propios mosaicos. Para el clima, tus coordenadas van al servicio Open-Meteo, la única petición automática del teléfono.",
+              "<strong>Punto</strong>: guarda tu posición precisa con un toque y sigue la flecha para volver. Renombra o borra puntos en la lista de tus puntos.",
+              "<strong>Sol / Luz diurna</strong>: la tarjeta del sol cuenta hasta la puesta y muestra la última luz. Durante un recorrido estima cuándo dar la vuelta, suponiendo que el regreso dura lo mismo que lo andado.",
               "<strong>Mapa</strong> te muestra en tu app de mapas y <strong>Compartir</strong> pasa la posición como texto. Ambas salen de Tourist."
             ]
           },
@@ -3818,6 +3877,7 @@
         "apiFmt": "Android {0} (niveau d'API {1})",
         "moreTools": "Autres outils SZA",
         "shotsLabel": "Captures du téléphone et de la montre",
+        "demoLabel": "Démo muette de Tourist sur téléphone et montre Wear OS",
         "changelog": "Nouveautés",
         "trust": "Installation APK",
         "downloadPhone": "Télécharger APK téléphone",
@@ -3913,7 +3973,7 @@
           {
             "id": "dashboard",
             "t": "Un tableau de bord pour le sentier",
-            "x": "<p>Tourist s'ouvre sur le tableau de bord, avec accès rapide à <strong>Lampes</strong>, <strong>Chronomètre</strong> et <strong>Paramètres</strong> au-dessus de la carte principale. Une grande tuile boussole avec votre cap, puis vitesse, altitude, coordonnées, satellites, lever et coucher, pas et cadence, distance avec dénivelés et météo locale. Avec un baromètre, la tuile magnétique affiche la pression en millibars et le gyroscope dessine un téléphone 3D qui pivote avec vous.</p><p>Les boutons du bas ouvrent une carte, partagent votre position en texte, réinitialisent le trajet et ouvrent SOS.</p>"
+            "x": "<p>Tourist s'ouvre sur le tableau de bord, avec accès rapide à <strong>Lampes</strong>, <strong>Chronomètre</strong> et <strong>Paramètres</strong> au-dessus de la carte principale. Une grande tuile boussole avec votre cap, puis vitesse, altitude, coordonnées, satellites, lever et coucher, pas et cadence, distance avec dénivelés et météo locale. Avec un baromètre, la tuile magnétique affiche la pression en millibars et le gyroscope dessine un téléphone 3D qui pivote avec vous.</p><p>Les boutons du bas ouvrent une carte, partagent votre position en texte, réinitialisent le trajet et ouvrent SOS.</p><p>Enregistrez où vous êtes - la voiture, le camp, le départ du sentier - et revenez en suivant une flèche. La carte du soleil décompte la lumière restante et, pendant un trajet, estime quand faire demi-tour. Gardez les marches terminées dans le journal, et masquez ou réordonnez les cartes.</p>"
           },
           {
             "id": "sos",
@@ -3938,7 +3998,7 @@
           {
             "id": "watch",
             "t": "Téléphone et montre ensemble",
-            "x": "<p>L'app Wear OS apporte au poignet le tableau de bord Tourist avec boussole, vitesse, trajet, pas et météo du téléphone, ainsi que SOS, lampe d'eau et chronomètre, avec ou sans téléphone proche. Le cadran Tourist est un paquet séparé. Ses six boutons et le style de l'heure se règlent depuis Paramètres sur le téléphone.</p>"
+            "x": "<p>L'app Wear OS apporte au poignet le tableau de bord Tourist avec boussole, vitesse, trajet, pas et météo du téléphone, ainsi que SOS, lampe d'eau et chronomètre, avec ou sans téléphone proche. Le cadran Tourist est un paquet séparé. Ses six boutons et le style de l'heure se règlent depuis Paramètres sur le téléphone. Le cadran peut afficher en direct le coucher ou le lever du soleil, le baromètre, l'altitude et la distance du trajet.</p>"
           }
         ],
         "guidesTitle": "Guides",
@@ -3953,7 +4013,7 @@
           {
             "id": "permissions",
             "t": "Ce que Tourist demande au téléphone",
-            "x": "<ul><li>Position, uniquement lorsqu'un écran Tourist est ouvert, pour le tableau de bord. Jamais lue en arrière-plan.</li><li>Caméra, uniquement pour allumer et éteindre le flash. Tourist ne prend aucune photo.</li><li>Notifications, uniquement pour les raccourcis activés et le bouton Arrêter du signal.</li></ul><p>Le développeur ne reçoit aucune donnée. La <a href=\"{{privacy}}\">politique de confidentialité</a> liste chaque autorisation et la seule requête sortante : la météo vers Open-Meteo.</p>"
+            "x": "<ul><li>Position, uniquement lorsqu'un écran Tourist est ouvert, pour le tableau de bord. Jamais lue en arrière-plan.</li><li>Caméra, uniquement pour allumer et éteindre le flash. Tourist ne prend aucune photo.</li><li>Notifications, uniquement pour les raccourcis activés et le bouton Arrêter du signal.</li></ul><p>Le développeur ne reçoit aucune donnée. La <a href=\"{{privacy}}\">politique de confidentialité</a> liste chaque autorisation et la seule requête sortante : la météo vers Open-Meteo. Les marches enregistrées ne contiennent aucune coordonnée, restent sur l'appareil avec la sauvegarde Android désactivée et ne sont transférées depuis la montre qu'entre vos appareils appairés.</p>"
           },
           {
             "id": "caveats",
@@ -4006,6 +4066,8 @@
               "<strong>Boussole</strong> : la grande carte trace une rose des vents qui tourne avec le téléphone, avec cap en degrés, point cardinal et précision du capteur.",
               "<strong>Coordonnées</strong> : touchez la grande carte lorsqu'elle affiche les coordonnées pour les copier.",
               "Altitude, satellites, lever et coucher du soleil, pas, distance et météo ont chacun leur tuile. Pour la météo, vos coordonnées partent vers Open-Meteo, seule requête automatique.",
+              "<strong>Point</strong> : enregistrez votre position précise d'un toucher, puis suivez la flèche pour y revenir. Renommez ou supprimez les points dans la liste.",
+              "<strong>Soleil / Lumière du jour</strong> : la carte du soleil décompte jusqu'au coucher et indique la dernière lumière. Pendant un trajet, elle estime quand faire demi-tour, en supposant que le retour dure autant que l'aller.",
               "<strong>Carte</strong> vous ouvre dans votre app de cartes et <strong>Partager</strong> transmet la position en texte. Les deux quittent Tourist."
             ]
           },
@@ -4308,6 +4370,7 @@
         "apiFmt": "Android {0} (API स्तर {1})",
         "moreTools": "SZA के अन्य टूल",
         "shotsLabel": "फ़ोन और घड़ी के स्क्रीनशॉट",
+        "demoLabel": "फ़ोन और Wear OS घड़ी पर Tourist का मूक डेमो",
         "changelog": "नया क्या है",
         "trust": "APK इंस्टॉल गाइड",
         "downloadPhone": "फ़ोन APK डाउनलोड",
@@ -4403,7 +4466,7 @@
           {
             "id": "dashboard",
             "t": "रास्ते के लिए डैशबोर्ड",
-            "x": "<p>Tourist डैशबोर्ड पर खुलता है, मुख्य कार्ड के ऊपर <strong>लाइट्स</strong>, <strong>स्टॉपवॉच</strong> और <strong>सेटिंग्स</strong> के त्वरित बटन होते हैं। दिशा के साथ मुख्य कंपास टाइल, फिर गति, ऊंचाई, निर्देशांक, उपग्रह, सूर्योदय और सूर्यास्त, कदम व गति, चढ़ाई-उतराई सहित यात्रा दूरी और आपके स्थान का मौसम। बैरोमीटर होने पर चुंबकीय-क्षेत्र टाइल मिलीबार में वायुदाब दिखाती है और जाइरोस्कोप टाइल आपके फ़ोन के साथ घूमता 3D फ़ोन बनाती है।</p><p>नीचे के बटन मानचित्र खोलते हैं, स्थिति टेक्स्ट के रूप में साझा करते हैं, ट्रिप रीसेट करते हैं और SOS खोलते हैं।</p>"
+            "x": "<p>Tourist डैशबोर्ड पर खुलता है, मुख्य कार्ड के ऊपर <strong>लाइट्स</strong>, <strong>स्टॉपवॉच</strong> और <strong>सेटिंग्स</strong> के त्वरित बटन होते हैं। दिशा के साथ मुख्य कंपास टाइल, फिर गति, ऊंचाई, निर्देशांक, उपग्रह, सूर्योदय और सूर्यास्त, कदम व गति, चढ़ाई-उतराई सहित यात्रा दूरी और आपके स्थान का मौसम। बैरोमीटर होने पर चुंबकीय-क्षेत्र टाइल मिलीबार में वायुदाब दिखाती है और जाइरोस्कोप टाइल आपके फ़ोन के साथ घूमता 3D फ़ोन बनाती है।</p><p>नीचे के बटन मानचित्र खोलते हैं, स्थिति टेक्स्ट के रूप में साझा करते हैं, ट्रिप रीसेट करते हैं और SOS खोलते हैं।</p><p>अपनी जगह सहेजें - कार, कैंप या रास्ते की शुरुआत - और तीर देखते हुए लौटें। सूरज वाली टाइल बची रोशनी गिनती है और यात्रा के दौरान अनुमान देती है कि कब लौटें। पूरी हुई सैर लॉग में रखें, और टाइलें छिपाएँ या क्रम बदलें।</p>"
           },
           {
             "id": "sos",
@@ -4428,7 +4491,7 @@
           {
             "id": "watch",
             "t": "फ़ोन और घड़ी साथ में",
-            "x": "<p>Wear OS ऐप आपकी कलाई पर फ़ोन से कंपास, गति, ट्रिप, कदम व मौसम के साथ Tourist डैशबोर्ड, SOS, वॉटर टॉर्च और स्टॉपवॉच लाता है, फ़ोन पास हो या न हो। Tourist वॉच फ़ेस अलग पैकेज है। इसके छह बटन और समय की शैली फ़ोन की सेटिंग्स से तय किए जाते हैं।</p>"
+            "x": "<p>Wear OS ऐप आपकी कलाई पर फ़ोन से कंपास, गति, ट्रिप, कदम व मौसम के साथ Tourist डैशबोर्ड, SOS, वॉटर टॉर्च और स्टॉपवॉच लाता है, फ़ोन पास हो या न हो। Tourist वॉच फ़ेस अलग पैकेज है। इसके छह बटन और समय की शैली फ़ोन की सेटिंग्स से तय किए जाते हैं। वॉच फ़ेस पर सूर्यास्त या सूर्योदय, बैरोमीटर, ऊँचाई और यात्रा दूरी लाइव कॉम्प्लिकेशन के रूप में दिख सकते हैं।</p>"
           }
         ],
         "guidesTitle": "मार्गदर्शिकाएं",
@@ -4443,7 +4506,7 @@
           {
             "id": "permissions",
             "t": "Tourist फ़ोन से क्या मांगता है",
-            "x": "<ul><li>स्थान, केवल Tourist स्क्रीन खुली रहते समय, डैशबोर्ड के लिए। Tourist इसे कभी पृष्ठभूमि में नहीं पढ़ता।</li><li>कैमरा, केवल कैमरा फ्लैश को टॉर्च की तरह चालू-बंद करने के लिए। Tourist कोई फ़ोटो नहीं लेता।</li><li>नोटिफ़िकेशन, केवल आपके चालू शॉर्टकट और संकेत रोकने के बटन के लिए।</li></ul><p>डेवलपर को आपका कोई डेटा नहीं मिलता। <a href=\"{{privacy}}\">गोपनीयता नीति</a> में हर अनुमति और फ़ोन से बाहर जाने वाला एकमात्र अनुरोध Open-Meteo मौसम अनुरोध दर्ज है।</p>"
+            "x": "<ul><li>स्थान, केवल Tourist स्क्रीन खुली रहते समय, डैशबोर्ड के लिए। Tourist इसे कभी पृष्ठभूमि में नहीं पढ़ता।</li><li>कैमरा, केवल कैमरा फ्लैश को टॉर्च की तरह चालू-बंद करने के लिए। Tourist कोई फ़ोटो नहीं लेता।</li><li>नोटिफ़िकेशन, केवल आपके चालू शॉर्टकट और संकेत रोकने के बटन के लिए।</li></ul><p>डेवलपर को आपका कोई डेटा नहीं मिलता। <a href=\"{{privacy}}\">गोपनीयता नीति</a> में हर अनुमति और फ़ोन से बाहर जाने वाला एकमात्र अनुरोध Open-Meteo मौसम अनुरोध दर्ज है। सहेजी गई सैर में कोई निर्देशांक नहीं होता, Android बैकअप बंद होने के साथ डिवाइस पर ही रहती हैं और घड़ी से केवल आपके पेयर किए गए डिवाइस के बीच ही जाती हैं।</p>"
           },
           {
             "id": "caveats",
@@ -4496,6 +4559,8 @@
               "<strong>कंपास</strong>: फ़ोन घुमाने पर बड़े कार्ड पर कंपास रोज़ घूमता है, डिग्री में दिशा, मुख्य दिशा और सेंसर सटीकता के साथ।",
               "<strong>निर्देशांक</strong>: स्थिति कॉपी करने के लिए निर्देशांक दिखा रहे बड़े कार्ड को टैप करें।",
               "ऊंचाई, उपग्रह, सूर्योदय व सूर्यास्त, कदम, यात्रा दूरी और स्थानीय मौसम की अपनी टाइलें हैं। मौसम के लिए आपके निर्देशांक Open-Meteo सेवा पर जाते हैं, जो फ़ोन का एकमात्र स्वतः अनुरोध है।",
+              "<strong>सहेजा स्थान</strong>: एक टैप से अपनी सटीक स्थिति सहेजें, फिर तीर देखते हुए लौटें। स्थानों की सूची में नाम बदलें या हटाएँ।",
+              "<strong>सूर्य / दिन का प्रकाश</strong>: सूरज वाली टाइल सूर्यास्त तक का समय गिनती है और आख़िरी रोशनी दिखाती है। यात्रा के दौरान यह अनुमान देती है कि कब लौटें, यह मानकर कि वापसी में अब तक की सैर जितना समय लगेगा।",
               "<strong>मानचित्र</strong> मानचित्र ऐप में आपको दिखाता है और <strong>शेयर करें</strong> स्थिति टेक्स्ट में भेजता है। दोनों Tourist से बाहर जाते हैं।"
             ]
           },
@@ -4798,6 +4863,7 @@
         "apiFmt": "Android {0} (livello API {1})",
         "moreTools": "Altri strumenti SZA",
         "shotsLabel": "Schermate del telefono e dell'orologio",
+        "demoLabel": "Demo muta di Tourist su telefono e orologio Wear OS",
         "changelog": "Novità",
         "trust": "Installazione APK",
         "downloadPhone": "Scarica APK telefono",
@@ -4893,7 +4959,7 @@
           {
             "id": "dashboard",
             "t": "Un pannello per il sentiero",
-            "x": "<p>Tourist si apre sul pannello con accesso rapido a <strong>Torce</strong>, <strong>Cronometro</strong> e <strong>Impostazioni</strong> sopra la scheda principale. Riquadro bussola con la direzione, poi velocità, altitudine, coordinate, satelliti, alba e tramonto, passi e cadenza, distanza con salita e discesa e meteo locale. Con un barometro il riquadro magnetico mostra la pressione in millibar e il giroscopio disegna un telefono 3D che ruota col tuo.</p><p>I pulsanti sotto aprono la mappa, condividono la posizione come testo, azzerano il percorso e avviano SOS.</p>"
+            "x": "<p>Tourist si apre sul pannello con accesso rapido a <strong>Torce</strong>, <strong>Cronometro</strong> e <strong>Impostazioni</strong> sopra la scheda principale. Riquadro bussola con la direzione, poi velocità, altitudine, coordinate, satelliti, alba e tramonto, passi e cadenza, distanza con salita e discesa e meteo locale. Con un barometro il riquadro magnetico mostra la pressione in millibar e il giroscopio disegna un telefono 3D che ruota col tuo.</p><p>I pulsanti sotto aprono la mappa, condividono la posizione come testo, azzerano il percorso e avviano SOS.</p><p>Salva dove sei - l'auto, il campo, l'inizio del sentiero - e torna seguendo una freccia. La scheda del sole conta la luce rimasta e, durante un percorso, stima quando tornare indietro. Conserva le camminate nel diario, e nascondi o riordina le schede.</p>"
           },
           {
             "id": "sos",
@@ -4918,7 +4984,7 @@
           {
             "id": "watch",
             "t": "Telefono e orologio insieme",
-            "x": "<p>L'app Wear OS porta al polso il pannello Tourist con bussola, velocità, percorso, passi e meteo dal telefono, SOS, torcia d'acqua e cronometro, con o senza telefono vicino. Il quadrante Tourist è un pacchetto separato. I suoi sei pulsanti e lo stile dell'ora si impostano da Impostazioni sul telefono.</p>"
+            "x": "<p>L'app Wear OS porta al polso il pannello Tourist con bussola, velocità, percorso, passi e meteo dal telefono, SOS, torcia d'acqua e cronometro, con o senza telefono vicino. Il quadrante Tourist è un pacchetto separato. I suoi sei pulsanti e lo stile dell'ora si impostano da Impostazioni sul telefono. Sul quadrante si possono mostrare in tempo reale tramonto o alba, barometro, altitudine e distanza percorsa.</p>"
           }
         ],
         "guidesTitle": "Guide",
@@ -4933,7 +4999,7 @@
           {
             "id": "permissions",
             "t": "Cosa chiede Tourist al telefono",
-            "x": "<ul><li>Posizione, solo mentre una schermata Tourist è aperta, per il pannello. Mai letta in background.</li><li>Fotocamera, solo per accendere e spegnere il flash come torcia. Tourist non scatta foto.</li><li>Notifiche, solo per le scorciatoie attivate e il pulsante di arresto del segnale.</li></ul><p>Lo sviluppatore non riceve alcun dato. L'<a href=\"{{privacy}}\">informativa privacy</a> elenca ogni permesso e l'unica richiesta uscente: il meteo a Open-Meteo.</p>"
+            "x": "<ul><li>Posizione, solo mentre una schermata Tourist è aperta, per il pannello. Mai letta in background.</li><li>Fotocamera, solo per accendere e spegnere il flash come torcia. Tourist non scatta foto.</li><li>Notifiche, solo per le scorciatoie attivate e il pulsante di arresto del segnale.</li></ul><p>Lo sviluppatore non riceve alcun dato. L'<a href=\"{{privacy}}\">informativa privacy</a> elenca ogni permesso e l'unica richiesta uscente: il meteo a Open-Meteo. Le escursioni salvate non contengono coordinate, restano sul dispositivo con il backup Android disattivato e passano dall'orologio solo tra i tuoi dispositivi associati.</p>"
           },
           {
             "id": "caveats",
@@ -4986,6 +5052,8 @@
               "<strong>Bussola</strong>: la scheda grande mostra una rosa dei venti che ruota col telefono, con rotta in gradi, punto cardinale e precisione del sensore.",
               "<strong>Coordinate</strong>: tocca la scheda grande mentre mostra le coordinate per copiare la posizione.",
               "Altitudine, satelliti, alba e tramonto, passi, distanza e meteo hanno riquadri dedicati. Per il meteo, le coordinate vanno a Open-Meteo, unica richiesta automatica del telefono.",
+              "<strong>Luogo</strong>: salva la posizione precisa con un tocco e segui la freccia per tornarci. Rinomina o elimina i luoghi nell'elenco.",
+              "<strong>Sole / Luce diurna</strong>: la scheda del sole conta fino al tramonto e mostra l'ultima luce. Durante un percorso stima quando tornare indietro, supponendo che il ritorno duri quanto il cammino fatto.",
               "<strong>Mappa</strong> mostra dove sei nell'app mappe e <strong>Condividi</strong> invia la posizione come testo. Entrambi escono da Tourist."
             ]
           },
@@ -5288,6 +5356,7 @@
         "apiFmt": "Android {0} (nível de API {1})",
         "moreTools": "Mais ferramentas SZA",
         "shotsLabel": "Capturas do celular e do relógio",
+        "demoLabel": "Demo silenciosa do Tourist no celular e relógio Wear OS",
         "changelog": "Novidades",
         "trust": "Instalação APK",
         "downloadPhone": "Baixar APK celular",
@@ -5383,7 +5452,7 @@
           {
             "id": "dashboard",
             "t": "Um painel para a trilha",
-            "x": "<p>Tourist abre no painel com atalhos para <strong>Lanternas</strong>, <strong>Cronômetro</strong> e <strong>Configurações</strong> acima do cartão principal. Bloco principal da bússola com rumo, depois velocidade, altitude, coordenadas, satélites, nascer e pôr do sol, passos e cadência, distância com ganho e perda de elevação e clima local. Com barômetro o campo magnético mostra pressão em milibares e o giroscópio desenha um celular 3D que gira com o seu.</p><p>Os botões abaixo abrem o mapa, compartilham sua posição em texto, reiniciam a viagem e abrem o SOS.</p>"
+            "x": "<p>Tourist abre no painel com atalhos para <strong>Lanternas</strong>, <strong>Cronômetro</strong> e <strong>Configurações</strong> acima do cartão principal. Bloco principal da bússola com rumo, depois velocidade, altitude, coordenadas, satélites, nascer e pôr do sol, passos e cadência, distância com ganho e perda de elevação e clima local. Com barômetro o campo magnético mostra pressão em milibares e o giroscópio desenha um celular 3D que gira com o seu.</p><p>Os botões abaixo abrem o mapa, compartilham sua posição em texto, reiniciam a viagem e abrem o SOS.</p><p>Salve onde você está - o carro, o acampamento, o início da trilha - e volte seguindo uma seta. O cartão do sol conta a luz que resta e, durante uma viagem, estima quando dar meia-volta. Guarde as caminhadas no registro, e oculte ou reordene os cartões.</p>"
           },
           {
             "id": "sos",
@@ -5408,7 +5477,7 @@
           {
             "id": "watch",
             "t": "Celular e relógio juntos",
-            "x": "<p>O app Wear OS leva ao pulso o painel Tourist com bússola, velocidade, percurso, passos e clima do celular, SOS, lanterna de água e cronômetro, com ou sem o celular perto. O mostrador Tourist é um pacote separado. Os seis botões do mostrador e o estilo da hora são definidos em Configurações, no celular.</p>"
+            "x": "<p>O app Wear OS leva ao pulso o painel Tourist com bússola, velocidade, percurso, passos e clima do celular, SOS, lanterna de água e cronômetro, com ou sem o celular perto. O mostrador Tourist é um pacote separado. Os seis botões do mostrador e o estilo da hora são definidos em Configurações, no celular. No mostrador podem aparecer ao vivo o pôr ou nascer do sol, o barômetro, a altitude e a distância percorrida.</p>"
           }
         ],
         "guidesTitle": "Guias",
@@ -5423,7 +5492,7 @@
           {
             "id": "permissions",
             "t": "O que o Tourist pede ao celular",
-            "x": "<ul><li>Localização, apenas com uma tela Tourist aberta, para o painel. Nunca lida em segundo plano.</li><li>Câmera, apenas para ligar e desligar o flash. Tourist não tira fotos.</li><li>Notificações, apenas para atalhos ativados e o botão de parar o sinal.</li></ul><p>O desenvolvedor não recebe nenhum dado seu. A <a href=\"{{privacy}}\">política de privacidade</a> lista cada permissão e o único pedido enviado: o clima para Open-Meteo.</p>"
+            "x": "<ul><li>Localização, apenas com uma tela Tourist aberta, para o painel. Nunca lida em segundo plano.</li><li>Câmera, apenas para ligar e desligar o flash. Tourist não tira fotos.</li><li>Notificações, apenas para atalhos ativados e o botão de parar o sinal.</li></ul><p>O desenvolvedor não recebe nenhum dado seu. A <a href=\"{{privacy}}\">política de privacidade</a> lista cada permissão e o único pedido enviado: o clima para Open-Meteo. As caminhadas salvas não contêm coordenadas, ficam no dispositivo com o backup do Android desativado e vão do relógio somente entre os seus dispositivos pareados.</p>"
           },
           {
             "id": "caveats",
@@ -5476,6 +5545,8 @@
               "<strong>Bússola</strong>: o cartão grande desenha uma rosa dos ventos que gira com o celular, com rumo em graus, ponto cardeal e precisão do sensor.",
               "<strong>Coordenadas</strong>: toque no cartão grande enquanto mostra coordenadas para copiar a posição.",
               "Altitude, satélites, nascer e pôr do sol, passos, distância e clima têm blocos próprios. Para o clima, suas coordenadas vão ao serviço Open-Meteo, único pedido automático.",
+              "<strong>Local</strong>: salve sua posição precisa com um toque e siga a seta para voltar. Renomeie ou exclua locais na lista.",
+              "<strong>Sol / Luz do Dia</strong>: o cartão do sol conta até o pôr do sol e mostra a última luz. Durante uma viagem, estima quando voltar, supondo que o retorno leve o mesmo tempo já caminhado.",
               "<strong>Mapa</strong> mostra você no app de mapas e <strong>Partilhar</strong> envia a posição em texto. Ambos saem do Tourist."
             ]
           },
@@ -5778,6 +5849,7 @@
         "apiFmt": "Android {0} (API سطح {1})",
         "moreTools": "SZA کے مزید ٹولز",
         "shotsLabel": "فون اور گھڑی کے اسکرین شاٹس",
+        "demoLabel": "فون اور Wear OS گھڑی پر Tourist کا خاموش ڈیمو",
         "changelog": "نیا کیا ہے",
         "trust": "APK انسٹالیشن",
         "downloadPhone": "فون APK ڈاؤن لوڈ",
@@ -5873,7 +5945,7 @@
           {
             "id": "dashboard",
             "t": "راستے کے لیے ڈیش بورڈ",
-            "x": "<p>Tourist ڈیش بورڈ پر کھلتا ہے، بڑے کارڈ کے اوپر <strong>لائٹس</strong>، <strong>اسٹاپ واچ</strong> اور <strong>ترتیبات</strong> کے فوری بٹن ہوتے ہیں۔ سمت والا مرکزی کمپاس ٹائل، پھر رفتار، بلندی، کوآرڈینیٹس، سیٹلائٹس، طلوع و غروب، قدم و رفتار، چڑھائی و اترائی سمیت سفر کا فاصلہ اور آپ کے مقام کا موسم۔ بیرومیٹر ہونے پر مقناطیسی فیلڈ ٹائل ملی بار میں ہوا کا دباؤ دکھاتی ہے اور جائروسکوپ ٹائل آپ کے فون کے ساتھ گھومتا 3D فون دکھاتی ہے۔</p><p>نیچے والے بٹن نقشہ کھولتے ہیں، مقام بطور متن شیئر کرتے ہیں، سفر ری سیٹ کرتے ہیں اور SOS کھولتے ہیں۔</p>"
+            "x": "<p>Tourist ڈیش بورڈ پر کھلتا ہے، بڑے کارڈ کے اوپر <strong>لائٹس</strong>، <strong>اسٹاپ واچ</strong> اور <strong>ترتیبات</strong> کے فوری بٹن ہوتے ہیں۔ سمت والا مرکزی کمپاس ٹائل، پھر رفتار، بلندی، کوآرڈینیٹس، سیٹلائٹس، طلوع و غروب، قدم و رفتار، چڑھائی و اترائی سمیت سفر کا فاصلہ اور آپ کے مقام کا موسم۔ بیرومیٹر ہونے پر مقناطیسی فیلڈ ٹائل ملی بار میں ہوا کا دباؤ دکھاتی ہے اور جائروسکوپ ٹائل آپ کے فون کے ساتھ گھومتا 3D فون دکھاتی ہے۔</p><p>نیچے والے بٹن نقشہ کھولتے ہیں، مقام بطور متن شیئر کرتے ہیں، سفر ری سیٹ کرتے ہیں اور SOS کھولتے ہیں۔</p><p>اپنی جگہ محفوظ کریں - گاڑی، کیمپ یا راستے کا آغاز - اور تیر کے پیچھے واپس آئیں۔ سورج کی ٹائل باقی روشنی گنتی ہے اور سفر کے دوران اندازہ دیتی ہے کہ کب واپس مڑیں۔ مکمل چہل قدمیاں لاگ میں رکھیں، اور ٹائلیں چھپائیں یا ترتیب بدلیں۔</p>"
           },
           {
             "id": "sos",
@@ -5898,7 +5970,7 @@
           {
             "id": "watch",
             "t": "فون اور گھڑی ساتھ ساتھ",
-            "x": "<p>Wear OS ایپ آپ کی کلائی پر فون سے کمپاس، رفتار، سفر، قدم اور موسم کے ساتھ Tourist ڈیش بورڈ، SOS، واٹر ٹارچ اور اسٹاپ واچ لاتی ہے، فون قریب ہو یا نہ ہو۔ Tourist واچ فیس الگ پیکج ہے۔ اس کے چھ بٹن اور وقت کا انداز فون کی ترتیبات سے طے کیے جاتے ہیں۔</p>"
+            "x": "<p>Wear OS ایپ آپ کی کلائی پر فون سے کمپاس، رفتار، سفر، قدم اور موسم کے ساتھ Tourist ڈیش بورڈ، SOS، واٹر ٹارچ اور اسٹاپ واچ لاتی ہے، فون قریب ہو یا نہ ہو۔ Tourist واچ فیس الگ پیکج ہے۔ اس کے چھ بٹن اور وقت کا انداز فون کی ترتیبات سے طے کیے جاتے ہیں۔ واچ فیس پر غروب یا طلوع آفتاب، بیرومیٹر، بلندی اور سفر کا فاصلہ لائیو کمپلیکیشنز کے طور پر دکھائے جا سکتے ہیں۔</p>"
           }
         ],
         "guidesTitle": "رہنما",
@@ -5913,7 +5985,7 @@
           {
             "id": "permissions",
             "t": "Tourist فون سے کیا مانگتا ہے",
-            "x": "<ul><li>مقام، صرف اس وقت جب Tourist اسکرین کھلی ہو، ڈیش بورڈ کے لیے۔ پس منظر میں کبھی نہیں پڑھا جاتا۔</li><li>کیمرہ، صرف فلیش کو ٹارچ کے طور پر آن اور آف کرنے کے لیے۔ Tourist تصاویر نہیں لیتا۔</li><li>نوٹیفیکیشنز، صرف آپ کے آن کیے ہوئے شارٹ کٹس اور اشارہ روکنے کے بٹن کے لیے۔</li></ul><p>ڈویلپر کو آپ کا کوئی ڈیٹا نہیں ملتا۔ <a href=\"{{privacy}}\">رازداری کی پالیسی</a> میں ہر اجازت اور فون سے باہر جانے والی واحد درخواست Open-Meteo موسم کی درخواست درج ہے۔</p>"
+            "x": "<ul><li>مقام، صرف اس وقت جب Tourist اسکرین کھلی ہو، ڈیش بورڈ کے لیے۔ پس منظر میں کبھی نہیں پڑھا جاتا۔</li><li>کیمرہ، صرف فلیش کو ٹارچ کے طور پر آن اور آف کرنے کے لیے۔ Tourist تصاویر نہیں لیتا۔</li><li>نوٹیفیکیشنز، صرف آپ کے آن کیے ہوئے شارٹ کٹس اور اشارہ روکنے کے بٹن کے لیے۔</li></ul><p>ڈویلپر کو آپ کا کوئی ڈیٹا نہیں ملتا۔ <a href=\"{{privacy}}\">رازداری کی پالیسی</a> میں ہر اجازت اور فون سے باہر جانے والی واحد درخواست Open-Meteo موسم کی درخواست درج ہے۔ محفوظ چہل قدمیوں میں کوئی نقاط نہیں ہوتے، Android بیک اپ بند ہونے کے ساتھ ڈیوائس پر رہتی ہیں اور گھڑی سے صرف آپ کے جوڑے گئے آلات کے درمیان منتقل ہوتی ہیں۔</p>"
           },
           {
             "id": "caveats",
@@ -5966,6 +6038,8 @@
               "<strong>قطب نما</strong>: فون گھمانے پر بڑے کارڈ پر کمپاس روز گھومتا ہے، ڈگری میں سمت، بنیادی رخ اور سینسر کی درستگی کے ساتھ۔",
               "<strong>کوآرڈینیٹس</strong>: مقام کاپی کرنے کے لیے کوآرڈینیٹس دکھانے والے بڑے کارڈ پر ٹیپ کریں۔",
               "بلندی، سیٹلائٹس، طلوع و غروب، قدم، فاصلہ اور مقام کے موسم کی الگ ٹائلیں ہیں۔ موسم کے لیے کوآرڈینیٹس Open-Meteo سروس کو جاتے ہیں، جو فون کی واحد خودکار درخواست ہے۔",
+              "<strong>محفوظ مقام</strong>: ایک ٹیپ سے اپنی درست جگہ محفوظ کریں، پھر تیر کے پیچھے واپس آئیں۔ مقامات کی فہرست میں نام بدلیں یا حذف کریں۔",
+              "<strong>سورج / دن کی روشنی</strong>: سورج کی ٹائل غروب تک کا وقت گنتی ہے اور آخری روشنی دکھاتی ہے۔ سفر کے دوران یہ اندازہ دیتی ہے کہ کب واپس مڑیں، یہ مانتے ہوئے کہ واپسی میں اب تک کی سیر جتنا وقت لگے گا۔",
               "<strong>نقشہ</strong> نقشہ ایپ میں آپ کو دکھاتا ہے اور <strong>شیئر کریں</strong> مقام بطور متن بھیجتا ہے۔ دونوں Tourist سے باہر لے جاتے ہیں۔"
             ]
           },
@@ -6268,6 +6342,7 @@
         "apiFmt": "Android {0} (API 级别 {1})",
         "moreTools": "更多 SZA 工具",
         "shotsLabel": "手机与手表截图",
+        "demoLabel": "Tourist 在手机与 Wear OS 手表上的静音演示",
         "changelog": "更新日志",
         "trust": "APK 安装说明",
         "downloadPhone": "下载手机 APK",
@@ -6363,7 +6438,7 @@
           {
             "id": "dashboard",
             "t": "步道仪表盘",
-            "x": "<p>Tourist 启动后进入仪表盘，主卡片上方有<strong>手电筒</strong>、<strong>秒表</strong>和<strong>设置</strong>快捷按钮。主指南针磁贴显示航向，随后是速度、海拔、坐标、卫星、日出日落、步数与步频、含累计爬升与下降的行程距离以及当地天气。若设备带气压计，磁场磁贴还会显示毫巴气压，陀螺仪磁贴则绘制随手机旋转的 3D 手机模型。</p><p>底部按钮可打开地图、以文本分享位置、重置行程或打开 SOS。</p>"
+            "x": "<p>Tourist 启动后进入仪表盘，主卡片上方有<strong>手电筒</strong>、<strong>秒表</strong>和<strong>设置</strong>快捷按钮。主指南针磁贴显示航向，随后是速度、海拔、坐标、卫星、日出日落、步数与步频、含累计爬升与下降的行程距离以及当地天气。若设备带气压计，磁场磁贴还会显示毫巴气压，陀螺仪磁贴则绘制随手机旋转的 3D 手机模型。</p><p>底部按钮可打开地图、以文本分享位置、重置行程或打开 SOS。</p><p>保存当前位置（停车处、营地、步道起点），再跟随箭头返回。太阳磁贴倒数剩余日照时间，并在行程中估算何时折返。走完的路程可存入徒步记录，磁贴可隐藏或重新排序。</p>"
           },
           {
             "id": "sos",
@@ -6388,7 +6463,7 @@
           {
             "id": "watch",
             "t": "手机与手表协同",
-            "x": "<p>Wear OS 应用将带有指南针、速度、行程、步数和手机天气的 Tourist 仪表盘以及 SOS、水下手电和秒表带到腕上，无论手机是否在身边。Tourist 表盘为独立安装包。其六个按钮和时间样式可在手机的设置中调整。</p>"
+            "x": "<p>Wear OS 应用将带有指南针、速度、行程、步数和手机天气的 Tourist 仪表盘以及 SOS、水下手电和秒表带到腕上，无论手机是否在身边。Tourist 表盘为独立安装包。其六个按钮和时间样式可在手机的设置中调整。表盘上可以实时显示日落或日出、气压、海拔和行程距离。</p>"
           }
         ],
         "guidesTitle": "指南",
@@ -6403,7 +6478,7 @@
           {
             "id": "permissions",
             "t": "Tourist 向手机申请的权限",
-            "x": "<ul><li>位置：仅在 Tourist 界面打开时用于仪表盘，从不在后台读取。</li><li>相机：仅用于开关相机闪光灯，Tourist 不拍摄照片。</li><li>通知：仅用于你开启的快捷方式及停止信号按钮。</li></ul><p>开发者不会收到你的任何数据。<a href=\"{{privacy}}\">隐私政策</a>列出了全部权限及唯一离机请求：向 Open-Meteo 请求天气。</p>"
+            "x": "<ul><li>位置：仅在 Tourist 界面打开时用于仪表盘，从不在后台读取。</li><li>相机：仅用于开关相机闪光灯，Tourist 不拍摄照片。</li><li>通知：仅用于你开启的快捷方式及停止信号按钮。</li></ul><p>开发者不会收到你的任何数据。<a href=\"{{privacy}}\">隐私政策</a>列出了全部权限及唯一离机请求：向 Open-Meteo 请求天气。 已保存的徒步不含坐标，在关闭 Android 备份的情况下仅保留在设备上，且手表同步仅在你自己的已配对设备之间进行。</p>"
           },
           {
             "id": "caveats",
@@ -6456,6 +6531,8 @@
               "<strong>指南针</strong>：大卡片绘制随手机转动的罗盘，显示航向度数、方位与传感器精度。",
               "<strong>坐标</strong>：大卡片显示坐标时点按即可复制位置。",
               "海拔、卫星、日出日落、步数、行程距离与当地天气各自独立显示。获取天气时会将你的坐标发往 Open-Meteo，这是手机唯一主动发出的网络请求。",
+              "<strong>地点</strong>：轻点一下保存精确位置，再跟随箭头返回。可在地点列表中重命名或删除。",
+              "<strong>太阳 / 日照</strong>：太阳磁贴倒数距日落的时间并显示最后的天光。行程中它会按返程与已走时间相同来估算何时折返。",
               "<strong>地图</strong>会在地图应用中打开位置，<strong>分享</strong>会以文本发送位置。两者都会跳出 Tourist。"
             ]
           },

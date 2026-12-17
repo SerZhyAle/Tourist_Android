@@ -12,6 +12,8 @@ import android.location.LocationManager
 import com.sza.tourist.wear.domain.capability.WearRestrictedCapabilities
 import com.sza.tourist.wear.domain.tourist.TouristMetricType
 import com.sza.tourist.wear.domain.tourist.WearElevationSource
+import com.sza.tourist.wear.domain.tourist.WearHikingReadingsRefresher
+import com.sza.tourist.wear.domain.tourist.WearHikingSnapshotTracker
 import com.sza.tourist.wear.domain.tourist.WearTouristState
 import com.sza.tourist.wear.domain.tourist.WearTouristTripTracker
 import com.sza.tourist.wear.domain.tourist.WearTripSnapshot
@@ -100,6 +102,8 @@ class AndroidWearTouristRepositoryTest {
             override val offersScreenTakeoverPrograms: Boolean = true
         },
         appScope = CoroutineScope(Job() + Dispatchers.Unconfined),
+        hikingTracker = mockk(relaxed = true),
+        hikingRefresher = mockk(relaxed = true),
     )
 
     private fun grantPermissions(granted: Boolean) {

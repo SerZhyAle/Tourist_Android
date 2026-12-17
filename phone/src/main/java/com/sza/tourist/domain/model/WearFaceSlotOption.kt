@@ -8,6 +8,7 @@ package com.sza.tourist.domain.model
  */
 enum class WearFaceSlotOptionGroup {
     WATCH_PROGRAMS,
+    HIKING_READINGS,
     SYSTEM,
     NONE,
 }
@@ -26,6 +27,10 @@ enum class WearFaceSlotOption(val wireId: String, val group: WearFaceSlotOptionG
     DEST_SOS("dest:SOS", WearFaceSlotOptionGroup.WATCH_PROGRAMS),
     DEST_STOPWATCH("dest:STOPWATCH", WearFaceSlotOptionGroup.WATCH_PROGRAMS),
     DEST_HOME("dest:HOME", WearFaceSlotOptionGroup.WATCH_PROGRAMS),
+    HIKE_SUN("hike:SUN", WearFaceSlotOptionGroup.HIKING_READINGS),
+    HIKE_PRESSURE("hike:PRESSURE", WearFaceSlotOptionGroup.HIKING_READINGS),
+    HIKE_ALTITUDE("hike:ALTITUDE", WearFaceSlotOptionGroup.HIKING_READINGS),
+    HIKE_TRIP_DISTANCE("hike:TRIP_DISTANCE", WearFaceSlotOptionGroup.HIKING_READINGS),
     SYS_BATTERY("sys:BATTERY", WearFaceSlotOptionGroup.SYSTEM),
     SYS_DATE("sys:DATE", WearFaceSlotOptionGroup.SYSTEM),
     SYS_NEXT_ALARM("sys:NEXT_ALARM", WearFaceSlotOptionGroup.SYSTEM),

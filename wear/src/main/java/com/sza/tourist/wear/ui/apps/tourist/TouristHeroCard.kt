@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -32,8 +31,6 @@ import com.sza.tourist.wear.R
 import com.sza.tourist.wear.core.util.WearUnitScale
 import com.sza.tourist.wear.domain.tourist.TouristMetricType
 import com.sza.tourist.wear.domain.tourist.WearTouristState
-import com.sza.tourist.wear.ui.common.LocalWearDateTimeFormatter
-import com.sza.tourist.wear.ui.common.LocalWearUnitSystem
 import com.sza.tourist.wear.ui.common.StandardWearCard
 import com.sza.tourist.wear.ui.common.WearCardDefaultPadding
 import com.sza.tourist.wear.ui.common.WearFitText
@@ -62,6 +59,7 @@ fun TouristHeroCard(
     isMetric: Boolean,
     isScreenLocked: Boolean,
     onLockScreen: () -> Unit,
+    onOpenSpots: () -> Unit,
     modifier: Modifier = Modifier,
     compactLocked: Boolean = false,
 ) {
@@ -108,9 +106,17 @@ fun TouristHeroCard(
                     TouristMetricType.SATELLITES -> HeroSatellitesView(state, compactLocked)
                     TouristMetricType.STEPS -> HeroStepsView(state, compactLocked)
                     TouristMetricType.TRIP_DISTANCE -> HeroTripDistanceView(state, isMetric, compactLocked)
-                    TouristMetricType.SUN_TIME -> HeroSunTimeView(state, compactLocked)
+                    TouristMetricType.SUN_TIME -> TouristSunHeroView(state)
                     TouristMetricType.HEART_RATE -> HeroHeartRateView(state, compactLocked)
                     TouristMetricType.BODY_TEMPERATURE -> HeroBodyTemperatureView(state, compactLocked)
+                    // The lock overlay consumes input only, so the arrow keeps turning under it.
+                    TouristMetricType.WAYPOINT -> TouristWaypointHeroView(
+                        state = state,
+                        isMetric = isMetric,
+                        onOpenSpots = onOpenSpots,
+                        isScreenLocked = isScreenLocked,
+                        compactLocked = compactLocked,
+                    )
                     TouristMetricType.PRESSURE,
                     TouristMetricType.BAROMETRIC_ALTITUDE,
                     TouristMetricType.ELEVATION_GAIN_LOSS,
@@ -458,41 +464,6 @@ private fun HeroTripDistanceView(state: WearTouristState, isMetric: Boolean, com
         style = heroUnitStyle(compactLocked),
         color = MaterialTheme.colors.onSurfaceVariant,
     )
-}
-
-@Composable
-private fun HeroSunTimeView(state: WearTouristState, compactLocked: Boolean) {
-    HeroMetricLabel(
-        text = stringResource(R.string.wear_tourist_metric_sun),
-        color = WearAppTheme.colors.touristAccent,
-        compactLocked = compactLocked,
-    )
-    // The clock length and the AM/PM marker are the watch seam's decision, so this delegates to it.
-    val formatter = LocalWearDateTimeFormatter.current
-    val system = LocalWearUnitSystem.current
-    val sunriseStr = state.sunriseMillis?.let { formatter.formatTime(it, system) } ?: "--:--"
-    val sunsetStr = state.sunsetMillis?.let { formatter.formatTime(it, system) } ?: "--:--"
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                text = "☀️ " + stringResource(R.string.wear_tourist_sunrise),
-                style = MaterialTheme.typography.caption3,
-                color = WearAppTheme.colors.sunrise,
-            )
-            Text(sunriseStr, style = MaterialTheme.typography.body1, fontWeight = FontWeight.Bold)
-        }
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                text = "🌙 " + stringResource(R.string.wear_tourist_sunset),
-                style = MaterialTheme.typography.caption3,
-                color = WearAppTheme.colors.sunset,
-            )
-            Text(sunsetStr, style = MaterialTheme.typography.body1, fontWeight = FontWeight.Bold)
-        }
-    }
 }
 
 @Composable

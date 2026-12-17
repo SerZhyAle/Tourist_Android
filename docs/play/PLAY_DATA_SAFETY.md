@@ -42,7 +42,16 @@ except a transfer the user starts by a specific action; data processed only on t
 | Stopwatch track (`READ_MEDIA_AUDIO`) | nothing: the file is played on the device | nobody | Nothing to declare |
 | Diagnostic ZIP (Settings, About) | build and platform values, written to a place the user picks in the system file picker | wherever the user saves it | Not declared: user-initiated, no location or user text in it |
 | Analytics, crash reports, advertising | nothing: none in the build, no `AD_ID`, no Firebase | nobody | Nothing to declare |
-| Watch app (store) and watch face | the watch has no `INTERNET` and reads no body sensor; its location leaves only as the watch weather request above; the face has no code | nobody | Nothing beyond the weather row |
+| Saved spots (name, coordinates, altitude, time) | Data Layer items between the phone and the watch; an intent only when the user opens or shares a spot | the user's own paired watch or phone | Not declared: between the user's own devices or user-initiated; nothing reaches the developer |
+| Hike log and watch walk summaries (no coordinates) | a watch walk is passed to the paired phone; a share or file export only on the user's action | the user's own paired phone, or the app the user picks | Not declared: same reading |
+| Watch app (store) and watch face | the watch has no `INTERNET` and reads no body sensor; its location leaves as the watch weather request and inside saved spots sent to the paired phone; the face has no code | nobody | Nothing beyond the weather row |
+
+Re-read on 2026-12-17 for TOURST-0218 (saved spots, daylight countdown, hike log, tile customisation, live hiking
+complications): `android:allowBackup="false"` in the phone and watch manifests, so saved places stay on the user's
+devices; the uncommitted manifest changes add only the `BIND_COMPLICATION_PROVIDER` service guard, no
+`uses-permission`; the Data safety answers below do not change. The 13 privacy pages gained a "saved spots and walks"
+item in section 3 (dated 2026-12-17) and reach the public site with the next Pages deploy. The merged release manifests
+are still read at the release.
 
 Owner decision of 2026-11-13: declare by the facts ("strictly by the facts"), not the FastMediaSorter production answer
 ("no data collected"), because Tourist sends the exact fix while FastMediaSorter sends a coordinate quantized to a map

@@ -121,6 +121,9 @@
       <li><img src="../assets/shots/en/stopwatch.png" width="1080" height="1920" alt="Il cronometro su telefono misura quattro partecipanti con i giri." loading="lazy"></li>
       <li><img src="../assets/shots/en/watch.png" width="454" height="454" alt="Elenco programmi Tourist su orologio: Torcia d&#39;acqua, SOS e Cronometro." loading="lazy"></li>
     </ul>
+    <figure class="demo">
+      <video src="../assets/demo/tourist-demo.mp4" poster="../assets/demo/tourist-demo-poster.png" width="960" height="720" controls muted loop playsinline preload="metadata" aria-label="Demo muta di Tourist su telefono e orologio Wear OS"></video>
+    </figure>
   </section>
   <section class="get" id="get" aria-labelledby="get-h">
     <h2 id="get-h">Ottieni</h2>
@@ -153,7 +156,7 @@
       <button type="button" class="btn btn-ghost" data-expand="none">Comprimi tutto</button>
     </div>
     <details class="sec" id="dashboard"><summary><span class="secnum">01</span> Un pannello per il sentiero</summary>
-<p>Tourist si apre sul pannello con accesso rapido a <strong>Torce</strong>, <strong>Cronometro</strong> e <strong>Impostazioni</strong> sopra la scheda principale. Riquadro bussola con la direzione, poi velocità, altitudine, coordinate, satelliti, alba e tramonto, passi e cadenza, distanza con salita e discesa e meteo locale. Con un barometro il riquadro magnetico mostra la pressione in millibar e il giroscopio disegna un telefono 3D che ruota col tuo.</p><p>I pulsanti sotto aprono la mappa, condividono la posizione come testo, azzerano il percorso e avviano SOS.</p>
+<p>Tourist si apre sul pannello con accesso rapido a <strong>Torce</strong>, <strong>Cronometro</strong> e <strong>Impostazioni</strong> sopra la scheda principale. Riquadro bussola con la direzione, poi velocità, altitudine, coordinate, satelliti, alba e tramonto, passi e cadenza, distanza con salita e discesa e meteo locale. Con un barometro il riquadro magnetico mostra la pressione in millibar e il giroscopio disegna un telefono 3D che ruota col tuo.</p><p>I pulsanti sotto aprono la mappa, condividono la posizione come testo, azzerano il percorso e avviano SOS.</p><p>Salva dove sei - l'auto, il campo, l'inizio del sentiero - e torna seguendo una freccia. La scheda del sole conta la luce rimasta e, durante un percorso, stima quando tornare indietro. Conserva le camminate nel diario, e nascondi o riordina le schede.</p>
     </details>
     <details class="sec" id="sos"><summary><span class="secnum">02</span> Un segnale SOS per farsi trovare</summary>
 <p>Un pulsante avvia una sirena forte e un lampo Morse luminoso. Avviato sul telefono, parte anche sull'orologio associato e viceversa, così chi è vicino può trovarti. Scegli suono e luce, solo suono o solo luce.</p><p>SOS suona, lampeggia e raggiunge il dispositivo associato. Non invia SMS né fa chiamate.</p>
@@ -168,7 +171,7 @@
 <p>Un cronometro per uno, due o quattro partecipanti con giri e risultati, musica a scelta mentre scorre e un widget. Sull'orologio continua come attività in corso.</p>
     </details>
     <details class="sec" id="watch"><summary><span class="secnum">06</span> Telefono e orologio insieme</summary>
-<p>L'app Wear OS porta al polso il pannello Tourist con bussola, velocità, percorso, passi e meteo dal telefono, SOS, torcia d'acqua e cronometro, con o senza telefono vicino. Il quadrante Tourist è un pacchetto separato. I suoi sei pulsanti e lo stile dell'ora si impostano da Impostazioni sul telefono.</p>
+<p>L'app Wear OS porta al polso il pannello Tourist con bussola, velocità, percorso, passi e meteo dal telefono, SOS, torcia d'acqua e cronometro, con o senza telefono vicino. Il quadrante Tourist è un pacchetto separato. I suoi sei pulsanti e lo stile dell'ora si impostano da Impostazioni sul telefono. Sul quadrante si possono mostrare in tempo reale tramonto o alba, barometro, altitudine e distanza percorsa.</p>
     </details>
   </section>
   <section class="section" aria-labelledby="guides">
@@ -181,7 +184,7 @@
 <ul><li>App telefono: Android 8.0 (livello API 26) o successivo.</li><li>App Wear OS: orologio con Android 9 (livello API 28) o successivo.</li><li>Quadrante: orologio con Android 16 (livello API 36) o successivo.</li><li>Lingue dell'interfaccia: arabo, bengalese, cinese (semplificato), francese, hindi, inglese, italiano, portoghese, russo, spagnolo, tedesco, ucraino e urdu.</li></ul>
     </details>
     <details class="sec" id="permissions"><summary><span class="secnum">08</span> Cosa chiede Tourist al telefono</summary>
-<ul><li>Posizione, solo mentre una schermata Tourist è aperta, per il pannello. Mai letta in background.</li><li>Fotocamera, solo per accendere e spegnere il flash come torcia. Tourist non scatta foto.</li><li>Notifiche, solo per le scorciatoie attivate e il pulsante di arresto del segnale.</li></ul><p>Lo sviluppatore non riceve alcun dato. L'<a href="../privacy-it.html">informativa privacy</a> elenca ogni permesso e l'unica richiesta uscente: il meteo a Open-Meteo.</p>
+<ul><li>Posizione, solo mentre una schermata Tourist è aperta, per il pannello. Mai letta in background.</li><li>Fotocamera, solo per accendere e spegnere il flash come torcia. Tourist non scatta foto.</li><li>Notifiche, solo per le scorciatoie attivate e il pulsante di arresto del segnale.</li></ul><p>Lo sviluppatore non riceve alcun dato. L'<a href="../privacy-it.html">informativa privacy</a> elenca ogni permesso e l'unica richiesta uscente: il meteo a Open-Meteo. Le escursioni salvate non contengono coordinate, restano sul dispositivo con il backup Android disattivato e passano dall'orologio solo tra i tuoi dispositivi associati.</p>
     </details>
     <details class="sec" id="caveats"><summary><span class="secnum">09</span> Avvertenze</summary>
 <ul><li>Velocità, altitudine, direzione e coordinate provengono dai sensori e dai satelliti. Non sono uno strumento certificato.</li><li>SOS suona, lampeggia e raggiunge il dispositivo associato. Non invia SMS, non chiama e non sostituisce i soccorsi.</li><li>La torcia d'acqua impedisce ai tocchi bagnati di spegnere la luce. Non rende il telefono resistente all'acqua.</li><li>Il cronometro è per uso quotidiano, non è uno strumento di cronometraggio ufficiale.</li></ul>
@@ -206,6 +209,8 @@
     <a href="https://serzhyale.github.io/universal-agent-kit/" rel="noopener"><b>Universal Agent Kit</b><span>Metodologia di sviluppo IA</span></a>
     <a href="https://serzhyale.github.io/DeviceInfo_Android/" rel="noopener"><b>DeviceInfo</b><span>Informazioni dispositivo Android e Wear OS</span></a>
     <a href="https://serzhyale.github.io/Filler_Android/" rel="noopener"><b>Filler</b><span>Riempitore di archiviazione Android e Wear OS</span></a>
+    <a href="https://knc.sza.od.ua/" rel="noopener"><b>KnC: Kryvavitsa and the Monster</b><span>Rompicapo di sopravvivenza a turni</span></a>
+    <a href="https://serzhyale.github.io/sza-windows-suite/" rel="noopener"><b>SZA Windows Suite</b><span>Catalogo e programma di installazione di app Windows</span></a>
     <a href="https://sza.od.ua" rel="noopener"><b>SZA (hub)</b><span>Portfolio</span></a>
   </div>
   <nav class="footer-nav" aria-label="Sito"><a href="./">Home</a> &middot; <a href="guide.html">Guida</a> &middot; <a href="whats-new.html">Novit&#224;</a> &middot; <a href="trust.html">Installazione APK</a> &middot; <a href="support.html">Supporto</a> &middot; <a href="../privacy-it.html">Privacy</a></nav>

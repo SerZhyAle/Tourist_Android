@@ -61,16 +61,34 @@
           "glyph": "action.share"
         },
         {
+          "anchor": "e-save-spot",
+          "view": "btnSaveSpot",
+          "nameRes": "tourist_action_save_spot",
+          "shot": false
+        },
+        {
           "anchor": "e-reset-trip",
           "view": "btnResetTrip",
           "nameRes": "tourist_action_reset_trip",
           "glyph": "action.reset"
         },
         {
+          "anchor": "e-hike-log",
+          "view": "btnHikeLog",
+          "nameRes": "tourist_hike_action_log",
+          "shot": false
+        },
+        {
           "anchor": "e-sos",
           "view": "btnSos",
           "nameRes": "tourist_action_sos",
           "glyph": "feature.sos"
+        },
+        {
+          "anchor": "e-customize-tiles",
+          "view": "action_customize_tiles",
+          "nameRes": "tourist_adjust_tiles_action",
+          "shot": false
         },
         {
           "anchor": "e-help",
@@ -539,6 +557,12 @@
           "shot": false
         },
         {
+          "anchor": "e-customize-tiles",
+          "view": "settings_customize_tourist_tiles",
+          "nameRes": "tourist_customize_tiles_title",
+          "shot": false
+        },
+        {
           "anchor": "e-add-widget",
           "view": "settings_add_home_widget",
           "nameRes": "settings_add_home_widget_title",
@@ -648,6 +672,90 @@
       "reason": "A one-time offer whose text is the whole explanation (CONTEXT-HELP rule 4); the dashboard page describes it under the watch."
     },
     {
+      "id": "dashboard.spot-label",
+      "name": "Spot name",
+      "nameRes": "tourist_spot_label_title",
+      "form": "inherit",
+      "parent": "dashboard",
+      "anchor": "e-save-spot",
+      "host": "com.sza.tourist.ui.tourist.helpers.TouristSpotDialogsManager#showLabel",
+      "reason": "A one-field naming dialog with quick presets opened from Save spot or Rename; the dashboard page explains saving and naming spots under Save spot."
+    },
+    {
+      "id": "dashboard.spot-delete",
+      "name": "Delete this spot?",
+      "nameRes": "tourist_spot_delete_title",
+      "form": "none",
+      "host": "com.sza.tourist.ui.tourist.helpers.TouristSpotDialogsManager#confirmDelete",
+      "reason": "A confirmation whose text is the whole explanation (CONTEXT-HELP rule 4)."
+    },
+    {
+      "id": "dashboard.trip-reset",
+      "name": "Save this walk before resetting?",
+      "nameRes": "tourist_hike_reset_title",
+      "form": "inherit",
+      "parent": "dashboard",
+      "anchor": "e-reset-trip",
+      "host": "com.sza.tourist.ui.tourist.helpers.TouristTripResetDialogManager#show",
+      "reason": "Confirmation dialog opened from Reset trip; the dashboard page explains saving, discarding and cancelling under Reset trip."
+    },
+    {
+      "id": "dashboard.hike-log",
+      "name": "Hike log",
+      "nameRes": "tourist_hike_action_log",
+      "form": "inherit",
+      "parent": "dashboard",
+      "anchor": "e-hike-log",
+      "host": "com.sza.tourist.ui.tourist.hikes.TouristHikeLogActivity",
+      "reason": "Chronological list of saved walks opened from the dashboard; the dashboard page explains the log, clearing and unit re-rendering under Hike log."
+    },
+    {
+      "id": "dashboard.hike-summary",
+      "name": "Walk summary",
+      "nameRes": "tourist_hike_summary_title",
+      "form": "inherit",
+      "parent": "dashboard",
+      "anchor": "e-hike-log",
+      "host": "com.sza.tourist.ui.tourist.hikes.TouristHikeSummaryActivity",
+      "reason": "Single saved walk opened from the Hike log; the dashboard page explains its metrics, renaming, deleting, sharing and saving to a file under Hike log."
+    },
+    {
+      "id": "dashboard.hike-rename",
+      "name": "Walk name",
+      "nameRes": "tourist_hike_rename_title",
+      "form": "inherit",
+      "parent": "dashboard",
+      "anchor": "e-hike-log",
+      "host": "com.sza.tourist.ui.tourist.hikes.helpers.TouristHikeDialogsManager#askTitle",
+      "reason": "A one-field dialog opened from Walk summary to rename a saved walk; the dashboard page explains renaming under Hike log."
+    },
+    {
+      "id": "dashboard.hike-delete",
+      "name": "Delete this walk?",
+      "nameRes": "tourist_hike_delete_title",
+      "form": "none",
+      "host": "com.sza.tourist.ui.tourist.hikes.helpers.TouristHikeDialogsManager#confirmDelete",
+      "reason": "A confirmation whose text is the whole explanation (CONTEXT-HELP rule 4)."
+    },
+    {
+      "id": "dashboard.hike-clear",
+      "name": "Clear the hike log?",
+      "nameRes": "tourist_hike_clear_log_title",
+      "form": "none",
+      "host": "com.sza.tourist.ui.tourist.hikes.helpers.TouristHikeDialogsManager#confirmClear",
+      "reason": "A confirmation whose text is the whole explanation (CONTEXT-HELP rule 4)."
+    },
+    {
+      "id": "dashboard.customize-tiles",
+      "name": "Customize tiles",
+      "nameRes": "tourist_customize_tiles_title",
+      "form": "inherit",
+      "parent": "dashboard",
+      "anchor": "e-customize-tiles",
+      "host": "com.sza.tourist.ui.tourist.customization.TouristTileCustomizationActivity",
+      "reason": "Tile visibility, ordering and quick-preset editor opened from the dashboard toolbar, the hidden-tiles footer or Settings; the dashboard page explains customizing tiles, presets, watch sync and reset under Customize tiles."
+    },
+    {
       "id": "water-flashlight.start",
       "name": "Start water flashlight",
       "nameRes": "water_flashlight_pin_title",
@@ -693,6 +801,40 @@
       "ask": "off",
       "host": "com.sza.tourist.wear.ui.apps.tourist.TouristLockOverlay",
       "reason": "While the lock is on, every touch and the bezel are consumed so that a wet or sweaty wrist changes nothing, and only three quick Back swipes or a held watch button lift it; a help control would be one more touch to spend. The dashboard page explains the lock before it is turned on."
+    },
+    {
+      "id": "watch.dashboard.spots",
+      "app": "wear",
+      "name": "Spots",
+      "nameRes": "wear_tourist_action_spots",
+      "form": "inherit",
+      "parent": "dashboard",
+      "anchor": "e-watch",
+      "route": "tourist_spots",
+      "host": "com.sza.tourist.wear.ui.apps.tourist.spots.TouristSpotsScreen",
+      "reason": "The watch carries no help button and answers no key. The watch spots list opens from the Spot hero card on the watch dashboard to switch the active target or delete a spot, and the dashboard page names it."
+    },
+    {
+      "id": "watch.dashboard.trip-reset",
+      "app": "wear",
+      "name": "Save trip before reset?",
+      "nameRes": "wear_tourist_hike_reset_title",
+      "form": "inherit",
+      "parent": "dashboard",
+      "anchor": "e-watch",
+      "host": "com.sza.tourist.wear.ui.apps.tourist.TouristTripResetDialog",
+      "reason": "The watch carries no help button and answers no key. Confirmation dialog opened from Reset trip on a non-empty watch trip; the dashboard page names it under the watch."
+    },
+    {
+      "id": "watch.dashboard.recent-hikes",
+      "app": "wear",
+      "name": "Recent hikes",
+      "nameRes": "wear_tourist_hike_recent_title",
+      "form": "inherit",
+      "parent": "dashboard",
+      "anchor": "e-watch",
+      "host": "com.sza.tourist.wear.ui.apps.tourist.TouristRecentHikesDialog",
+      "reason": "The watch carries no help button and answers no key. Bounded list of recent saved watch hikes opened from the dashboard actions; the dashboard page names it under the watch."
     },
     {
       "id": "watch.counter",

@@ -114,6 +114,24 @@ private fun otherSettingsItems(
                 }
             )
         }
+        // FMSAND-5668: standalone Tourist preset switch (both editions offer Tourist per S0064).
+        add(touristDayHikePresetRow(uiState, viewModel))
+    }
+}
+
+@Composable
+private fun touristDayHikePresetRow(
+    uiState: SettingsUiState,
+    viewModel: SettingsViewModel
+): WearSettingsItem {
+    val label = stringResource(R.string.wear_settings_tourist_day_hike_preset)
+    return WearSettingsItem { narrow ->
+        StandardWearToggleChip(
+            label = label,
+            checked = uiState.touristDayHikePresetEnabled,
+            onCheckedChange = { viewModel.toggleTouristDayHikePreset() },
+            narrow = narrow
+        )
     }
 }
 

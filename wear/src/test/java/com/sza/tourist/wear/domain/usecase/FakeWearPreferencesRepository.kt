@@ -31,6 +31,7 @@ internal class FakeWearPreferencesRepository : WearPreferencesRepository {
     private val lastResult = MutableStateFlow<String?>(null)
     private val session = MutableStateFlow<String?>(null)
     private val trip = MutableStateFlow<String?>(null)
+    private val hiking = MutableStateFlow<String?>(null)
     private val lastApp = MutableStateFlow<WearAppId?>(null)
     private val animationsDisabledFlow = MutableStateFlow(false)
     private val powerSavingTriggerFlow = MutableStateFlow(PowerSavingTrigger.DEFAULT)
@@ -46,6 +47,7 @@ internal class FakeWearPreferencesRepository : WearPreferencesRepository {
     val isAnimationsDisabledValue: Boolean get() = animationsDisabledFlow.value
     val powerSavingTriggerValue: PowerSavingTrigger get() = powerSavingTriggerFlow.value
     val touristTripValue: String? get() = trip.value
+    val hikingSnapshotValue: String? get() = hiking.value
     val lastUsedAppValue: WearAppId? get() = lastApp.value
 
     override val viewMode: Flow<WearViewMode> = viewModeFlow
@@ -101,6 +103,11 @@ internal class FakeWearPreferencesRepository : WearPreferencesRepository {
     override val touristTrip: Flow<String?> = trip
     override suspend fun setTouristTrip(value: String?) {
         trip.value = value
+    }
+
+    override val hikingSnapshot: Flow<String?> = hiking
+    override suspend fun setHikingSnapshot(value: String?) {
+        hiking.value = value
     }
 
     override val lastUsedApp: Flow<WearAppId?> = lastApp

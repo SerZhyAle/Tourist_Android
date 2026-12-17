@@ -21,6 +21,8 @@ data class TouristTileContent(
     @ColorRes val backgroundRes: Int,
     val visual: HeroVisual,
     val spokenDescription: String,
+    val tileSubtitle: String? = null,
+    val isLowLightCue: Boolean = false,
 )
 
 /** The card's optional picture; the grid ignores it. */

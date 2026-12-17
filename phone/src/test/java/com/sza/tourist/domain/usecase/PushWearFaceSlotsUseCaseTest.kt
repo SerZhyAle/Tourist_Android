@@ -126,6 +126,7 @@ class PushWearFaceSlotsUseCaseTest {
 
         val CONTRACT_IDS = setOf(
             "dest:TOURIST", "dest:WATER_FLASHLIGHT", "dest:SOS", "dest:STOPWATCH", "dest:HOME",
+            "hike:SUN", "hike:PRESSURE", "hike:ALTITUDE", "hike:TRIP_DISTANCE",
             "sys:BATTERY", "sys:DATE", "sys:NEXT_ALARM", "sys:ALARMS", "sys:TIMER", "sys:SCREEN_OFF", "none",
         )
 

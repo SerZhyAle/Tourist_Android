@@ -19,4 +19,5 @@ fun tileImageResourceId(drawableResId: Int): String = "drawable_$drawableResId"
  */
 fun WearLaunchTarget.clickId(): String = when (this) {
     is WearLaunchTarget.Destination -> "open_destination_${id.name}"
+    is WearLaunchTarget.TouristFocus -> "open_tourist_${metric.name}"
 }

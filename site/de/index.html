@@ -121,6 +121,9 @@
       <li><img src="../assets/shots/en/stopwatch.png" width="1080" height="1920" alt="Die Stoppuhr auf dem Telefon misst vier Teilnehmer mit jeweils eigenen Runden." loading="lazy"></li>
       <li><img src="../assets/shots/en/watch.png" width="454" height="454" alt="Die Programmliste von Tourist auf der Uhr: Wasserlampe, SOS und Stoppuhr." loading="lazy"></li>
     </ul>
+    <figure class="demo">
+      <video src="../assets/demo/tourist-demo.mp4" poster="../assets/demo/tourist-demo-poster.png" width="960" height="720" controls muted loop playsinline preload="metadata" aria-label="Stumme Demo von Tourist auf Telefon und Wear-OS-Uhr"></video>
+    </figure>
   </section>
   <section class="get" id="get" aria-labelledby="get-h">
     <h2 id="get-h">Holen</h2>
@@ -153,7 +156,7 @@
       <button type="button" class="btn btn-ghost" data-expand="none">Alle zuklappen</button>
     </div>
     <details class="sec" id="dashboard"><summary><span class="secnum">01</span> Ein Dashboard f&#252;r den Weg</summary>
-<p>Tourist öffnet im Dashboard mit Schnellzugriff auf <strong>Lampen</strong>, <strong>Stoppuhr</strong> und <strong>Einstellungen</strong> über der Hauptkarte. Eine Kompass-Hauptkachel mit deinem Kurs, dazu Geschwindigkeit, Höhe, Koordinaten, Satelliten, Sonnenauf- und -untergang, Schritte und Kadenz, Strecke mit Auf- und Abstieg sowie das Wetter am Standort. Mit Barometer zeigt die Magnetfeldkachel den Luftdruck in Millibar, und das Gyroskop zeichnet ein 3D-Telefon, das sich mit deinem dreht.</p><p>Die Tasten unten öffnen eine Karte, teilen deine Position als Text, setzen die Strecke zurück und starten SOS.</p>
+<p>Tourist öffnet im Dashboard mit Schnellzugriff auf <strong>Lampen</strong>, <strong>Stoppuhr</strong> und <strong>Einstellungen</strong> über der Hauptkarte. Eine Kompass-Hauptkachel mit deinem Kurs, dazu Geschwindigkeit, Höhe, Koordinaten, Satelliten, Sonnenauf- und -untergang, Schritte und Kadenz, Strecke mit Auf- und Abstieg sowie das Wetter am Standort. Mit Barometer zeigt die Magnetfeldkachel den Luftdruck in Millibar, und das Gyroskop zeichnet ein 3D-Telefon, das sich mit deinem dreht.</p><p>Die Tasten unten öffnen eine Karte, teilen deine Position als Text, setzen die Strecke zurück und starten SOS.</p><p>Speichere deinen Standort - Auto, Lager, Wegbeginn - und folge einem Pfeil zurück. Die Sonnenkachel zählt das verbleibende Tageslicht herunter und schätzt während einer Tour, wann du umkehren solltest. Beendete Wanderungen bleiben im Wanderlog, und die Kacheln lassen sich ausblenden oder umsortieren.</p>
     </details>
     <details class="sec" id="sos"><summary><span class="secnum">02</span> Ein SOS-Signal, mit dem man dich findet</summary>
 <p>Eine Taste startet eine laute Sirene und ein helles Morse-Stroboskop. Auf dem Telefon gestartet, läuft das Signal auch auf der gekoppelten Uhr und umgekehrt, damit Menschen in der Nähe dich finden. Wähle Ton und Licht, nur Ton oder nur Licht.</p><p>SOS ertönt, blinkt und erreicht das gekoppelte Gerät. Es sendet keine SMS und tätigt keinen Anruf.</p>
@@ -168,7 +171,7 @@
 <p>Eine Stoppuhr für einen, zwei oder vier Teilnehmer mit Runden und Ergebnissen, frei wählbarer Musik während sie läuft und einem Widget. Auf der Uhr läuft sie als laufende Aktivität weiter.</p>
     </details>
     <details class="sec" id="watch"><summary><span class="secnum">06</span> Telefon und Uhr zusammen</summary>
-<p>Die Wear-OS-App bringt das Tourist-Dashboard mit Kompass, Geschwindigkeit, Strecke, Schritten und Wetter vom Telefon sowie SOS, Wasserlampe und Stoppuhr ans Handgelenk, mit oder ohne Telefon in der Nähe. Das Zifferblatt ist ein eigenes Paket für die Uhr. Seine sechs Tasten und die Darstellung der Uhrzeit werden in den Einstellungen auf dem Telefon festgelegt.</p>
+<p>Die Wear-OS-App bringt das Tourist-Dashboard mit Kompass, Geschwindigkeit, Strecke, Schritten und Wetter vom Telefon sowie SOS, Wasserlampe und Stoppuhr ans Handgelenk, mit oder ohne Telefon in der Nähe. Das Zifferblatt ist ein eigenes Paket für die Uhr. Seine sechs Tasten und die Darstellung der Uhrzeit werden in den Einstellungen auf dem Telefon festgelegt. Auf dem Zifferblatt lassen sich Sonnenuntergang oder -aufgang, Barometer, Höhe und Tourstrecke als Live-Komplikationen anzeigen.</p>
     </details>
   </section>
   <section class="section" aria-labelledby="guides">
@@ -181,7 +184,7 @@
 <ul><li>Telefon-App: Android 8.0 (API-Level 26) oder neuer.</li><li>Wear-OS-App: Uhr mit Android 9 (API-Level 28) oder neuer.</li><li>Zifferblatt: Uhr mit Android 16 (API-Level 36) oder neuer.</li><li>Oberflächensprachen: Englisch, Arabisch, Bengalisch, Chinesisch (vereinfacht), Deutsch, Französisch, Hindi, Italienisch, Portugiesisch, Russisch, Spanisch, Ukrainisch und Urdu.</li></ul>
     </details>
     <details class="sec" id="permissions"><summary><span class="secnum">08</span> Was Tourist vom Telefon erbittet</summary>
-<ul><li>Standort, nur solange ein Tourist-Bildschirm offen ist, für das Dashboard. Im Hintergrund liest Tourist ihn nie.</li><li>Kamera, nur um den Kamerablitz als Taschenlampe ein- und auszuschalten. Tourist nimmt keine Bilder auf.</li><li>Benachrichtigungen, nur für eingeschaltete Verknüpfungen und die Stopp-Taste des Signals.</li></ul><p>Der Entwickler erhält keine deiner Daten. Die <a href="../privacy-de.html">Datenschutzerklärung</a> listet jede Berechtigung und die einzige Anfrage, die das Telefon verlässt: die Wetteranfrage an Open-Meteo.</p>
+<ul><li>Standort, nur solange ein Tourist-Bildschirm offen ist, für das Dashboard. Im Hintergrund liest Tourist ihn nie.</li><li>Kamera, nur um den Kamerablitz als Taschenlampe ein- und auszuschalten. Tourist nimmt keine Bilder auf.</li><li>Benachrichtigungen, nur für eingeschaltete Verknüpfungen und die Stopp-Taste des Signals.</li></ul><p>Der Entwickler erhält keine deiner Daten. Die <a href="../privacy-de.html">Datenschutzerklärung</a> listet jede Berechtigung und die einzige Anfrage, die das Telefon verlässt: die Wetteranfrage an Open-Meteo. Gespeicherte Wanderungen enthalten keine Koordinaten, bleiben bei deaktivierter Android-Sicherung auf dem Gerät und werden von der Uhr nur zwischen Ihren eigenen gekoppelten Geräten übertragen.</p>
     </details>
     <details class="sec" id="caveats"><summary><span class="secnum">09</span> Hinweise</summary>
 <ul><li>Geschwindigkeit, Höhe, Kurs und Koordinaten stammen aus Sensoren von Telefon und Uhr sowie Satellitenortung. Sie sind kein zertifiziertes Messgerät.</li><li>SOS ertönt, blinkt und erreicht das gekoppelte Gerät. Es sendet keine SMS, ruft niemanden an und ersetzt keinen Notruf.</li><li>Die Wasserlampe verhindert das Ausschalten durch nasse Berührungen. Sie macht das Telefon nicht wasserdicht.</li><li>Die Stoppuhr dient der alltäglichen Zeitmessung und ist kein offizielles Zeitmessgerät.</li></ul>
@@ -206,6 +209,8 @@
     <a href="https://serzhyale.github.io/universal-agent-kit/" rel="noopener"><b>Universal Agent Kit</b><span>KI-Entwicklungsmethodik</span></a>
     <a href="https://serzhyale.github.io/DeviceInfo_Android/" rel="noopener"><b>DeviceInfo</b><span>Android- und Wear-OS-Ger&#228;teinfos</span></a>
     <a href="https://serzhyale.github.io/Filler_Android/" rel="noopener"><b>Filler</b><span>Speicherf&#252;ller f&#252;r Android und Wear OS</span></a>
+    <a href="https://knc.sza.od.ua/" rel="noopener"><b>KnC: Kryvavitsa and the Monster</b><span>Rundenbasiertes &#220;berlebensr&#228;tsel</span></a>
+    <a href="https://serzhyale.github.io/sza-windows-suite/" rel="noopener"><b>SZA Windows Suite</b><span>Windows-Anwendungskatalog und Installer</span></a>
     <a href="https://sza.od.ua" rel="noopener"><b>SZA (hub)</b><span>Portfolio</span></a>
   </div>
   <nav class="footer-nav" aria-label="Website"><a href="./">Start</a> &middot; <a href="guide.html">Anleitung</a> &middot; <a href="whats-new.html">Neuigkeiten</a> &middot; <a href="trust.html">APK-Installation</a> &middot; <a href="support.html">Support</a> &middot; <a href="../privacy-de.html">Datenschutz</a></nav>

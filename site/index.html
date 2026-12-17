@@ -129,6 +129,9 @@
       <li><img src="assets/shots/en/stopwatch.png" width="1080" height="1920" alt="The stopwatch on a phone timing four participants, each with laps." loading="lazy"></li>
       <li><img src="assets/shots/en/watch.png" width="454" height="454" alt="The Tourist program list on a watch: Water flashlight, SOS and Stopwatch." loading="lazy"></li>
     </ul>
+    <figure class="demo">
+      <video src="assets/demo/tourist-demo.mp4" poster="assets/demo/tourist-demo-poster.png" width="960" height="720" controls muted loop playsinline preload="metadata" aria-label="Silent demo of Tourist on a phone and a Wear OS watch"></video>
+    </figure>
   </section>
   <section class="get" id="get" aria-labelledby="get-h">
     <h2 id="get-h">Get it</h2>
@@ -161,7 +164,7 @@
       <button type="button" class="btn btn-ghost" data-expand="none">Collapse all</button>
     </div>
     <details class="sec" id="dashboard"><summary><span class="secnum">01</span> A dashboard for the trail</summary>
-<p>Tourist opens on the dashboard, with quick access to <strong>Lights</strong>, <strong>Stopwatch</strong> and <strong>Settings</strong> above the hero card. A compass hero tile with your heading, then speed, altitude, coordinates, satellites, sunrise and sunset, steps and cadence, the trip distance with the climb and descent, and the weather at your position. With a barometer, the magnetic-field tile shows the air pressure in millibars, and the gyroscope tile draws a 3D phone that turns with yours.</p><p>The buttons below open a map, share your position as text, reset the trip and open SOS.</p>
+<p>Tourist opens on the dashboard, with quick access to <strong>Lights</strong>, <strong>Stopwatch</strong> and <strong>Settings</strong> above the hero card. A compass hero tile with your heading, then speed, altitude, coordinates, satellites, sunrise and sunset, steps and cadence, the trip distance with the climb and descent, and the weather at your position. With a barometer, the magnetic-field tile shows the air pressure in millibars, and the gyroscope tile draws a 3D phone that turns with yours.</p><p>The buttons below open a map, share your position as text, reset the trip and open SOS.</p><p>Save where you are - a car, a camp, a trailhead - and follow an arrow back. The sun tile counts down the daylight left and, during a trip, estimates when to turn back. Keep finished walks in the hike log, and hide or reorder the tiles.</p>
     </details>
     <details class="sec" id="sos"><summary><span class="secnum">02</span> An SOS signal people can find</summary>
 <p>One button starts a loud siren and a bright Morse strobe. Started on the phone, the signal also starts on your paired watch, and the other way round, so the people near you can find you. Choose sound and light, sound only or light only.</p><p>SOS sounds, blinks and reaches your paired device. It sends no SMS and makes no call.</p>
@@ -176,7 +179,7 @@
 <p>A stopwatch for one, two or four participants with laps and results, music of your choice while it runs, and a home screen widget. On the watch it keeps running as an ongoing activity.</p>
     </details>
     <details class="sec" id="watch"><summary><span class="secnum">06</span> Phone and watch together</summary>
-<p>The Wear OS app brings the Tourist dashboard with the compass, speed, the trip, steps and the weather from your phone, SOS, the water flashlight and the stopwatch to your wrist, with or without the phone nearby. The Tourist watch face is a separate package for the watch. Its six buttons and its clock style are set from Settings on the phone.</p>
+<p>The Wear OS app brings the Tourist dashboard with the compass, speed, the trip, steps and the weather from your phone, SOS, the water flashlight and the stopwatch to your wrist, with or without the phone nearby. The Tourist watch face is a separate package for the watch. Its six buttons and its clock style are set from Settings on the phone. On the watch face, sunset or sunrise, barometer, altitude and trip distance can show as live complications.</p>
     </details>
   </section>
   <section class="section" aria-labelledby="guides">
@@ -189,7 +192,7 @@
 <ul><li>Phone app: Android 8.0 (API level 26) or later.</li><li>Wear OS app: a watch with Android 9 (API level 28) or later.</li><li>Watch face: a watch with Android 16 (API level 36) or later.</li><li>Interface languages: English, Arabic, Bengali, Chinese (Simplified), French, German, Hindi, Italian, Portuguese, Russian, Spanish, Ukrainian and Urdu.</li></ul>
     </details>
     <details class="sec" id="permissions"><summary><span class="secnum">08</span> What Tourist asks the phone for</summary>
-<ul><li>Location, only while a Tourist screen is open, for the dashboard. Tourist never reads it in the background.</li><li>Camera, only to switch the camera flash on and off as a flashlight. Tourist takes no pictures.</li><li>Notifications, only for the shortcuts you switch on and the Stop button of the signal.</li></ul><p>The developer receives none of your data. The <a href="privacy.html">privacy policy</a> lists every permission and the one request that leaves the phone: the weather request to Open-Meteo.</p>
+<ul><li>Location, only while a Tourist screen is open, for the dashboard. Tourist never reads it in the background.</li><li>Camera, only to switch the camera flash on and off as a flashlight. Tourist takes no pictures.</li><li>Notifications, only for the shortcuts you switch on and the Stop button of the signal.</li></ul><p>The developer receives none of your data. The <a href="privacy.html">privacy policy</a> lists every permission and the one request that leaves the phone: the weather request to Open-Meteo. Saved hikes hold no coordinates, stay on the device with Android backup switched off, and travel from the watch only between your own paired devices.</p>
     </details>
     <details class="sec" id="caveats"><summary><span class="secnum">09</span> Caveats</summary>
 <ul><li>Speed, altitude, heading and coordinates are readings of the phone and watch sensors and of satellite positioning. They are not a certified instrument.</li><li>SOS sounds, blinks and reaches your paired device. It sends no SMS, makes no call and does not replace calling the emergency services.</li><li>The water flashlight keeps wet touches from switching the light off. It does not make the phone water-resistant.</li><li>The stopwatch is for everyday timing, not an official timing device.</li></ul>
@@ -214,6 +217,8 @@
     <a href="https://serzhyale.github.io/universal-agent-kit/" rel="noopener"><b>Universal Agent Kit</b><span>AI-dev methodology</span></a>
     <a href="https://serzhyale.github.io/DeviceInfo_Android/" rel="noopener"><b>DeviceInfo</b><span>Android and Wear OS device information</span></a>
     <a href="https://serzhyale.github.io/Filler_Android/" rel="noopener"><b>Filler</b><span>Android and Wear OS storage filler</span></a>
+    <a href="https://knc.sza.od.ua/" rel="noopener"><b>KnC: Kryvavitsa and the Monster</b><span>Turn-based survival puzzle</span></a>
+    <a href="https://serzhyale.github.io/sza-windows-suite/" rel="noopener"><b>SZA Windows Suite</b><span>Windows application catalog and installer</span></a>
     <a href="https://sza.od.ua" rel="noopener"><b>SZA (hub)</b><span>Portfolio</span></a>
   </div>
   <nav class="footer-nav" aria-label="Site"><a href="./">Home</a> &middot; <a href="guide.html">Guide</a> &middot; <a href="whats-new.html">What&#39;s new</a> &middot; <a href="trust.html">Install trust</a> &middot; <a href="support.html">Support</a> &middot; <a href="privacy.html">Privacy</a></nav>

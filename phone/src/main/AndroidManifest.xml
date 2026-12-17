@@ -82,6 +82,29 @@
             android:configChanges="keyboardHidden"
             android:parentActivityName=".ui.tourist.TouristInfoActivity" />
 
+        <!-- Saved hikes list and single-walk summary, opened from the dashboard (FMSAND-5666). -->
+        <activity
+            android:name=".ui.tourist.hikes.TouristHikeLogActivity"
+            android:exported="false"
+            android:label="@string/tourist_hike_action_log"
+            android:configChanges="keyboardHidden"
+            android:parentActivityName=".ui.tourist.TouristInfoActivity" />
+
+        <activity
+            android:name=".ui.tourist.hikes.TouristHikeSummaryActivity"
+            android:exported="false"
+            android:label="@string/tourist_hike_summary_title"
+            android:configChanges="keyboardHidden"
+            android:parentActivityName=".ui.tourist.TouristInfoActivity" />
+
+        <!-- Dashboard tile visibility, ordering and presets editor (FMSAND-5668). -->
+        <activity
+            android:name=".ui.tourist.customization.TouristTileCustomizationActivity"
+            android:exported="false"
+            android:label="@string/tourist_customize_tiles_title"
+            android:configChanges="keyboardHidden"
+            android:parentActivityName=".ui.tourist.TouristInfoActivity" />
+
         <!-- The lights program: the three lights and the shade-shortcut switch (S0005). -->
         <activity
             android:name=".ui.flashlight.LightsActivity"

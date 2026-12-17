@@ -175,18 +175,22 @@ class ObserveTouristDashboardUseCase @Inject constructor(
         } else {
             null
         }
-        return prev.copy(
-            tripDistanceMeters = trip.distanceMeters,
-            maxSpeedKmh = trip.maxSpeedKmh,
-            trip = prev.trip.copy(
-                elapsedMillis = trip.startedAtMillis?.let { (nowMillis - it).coerceAtLeast(0L) },
-                movingMillis = trip.movingMillis,
-                gainMeters = trip.gainMeters,
-                lossMeters = trip.lossMeters,
-                elevationSource = trip.elevationSource,
-                averageSpeedKmh = averageKmh,
-                slopePercent = tripTracker.slopePercent(),
+        return withDaylight(
+            prev.copy(
+                tripDistanceMeters = trip.distanceMeters,
+                maxSpeedKmh = trip.maxSpeedKmh,
+                trip = prev.trip.copy(
+                    startedAtMillis = trip.startedAtMillis,
+                    elapsedMillis = trip.startedAtMillis?.let { (nowMillis - it).coerceAtLeast(0L) },
+                    movingMillis = trip.movingMillis,
+                    gainMeters = trip.gainMeters,
+                    lossMeters = trip.lossMeters,
+                    elevationSource = trip.elevationSource,
+                    averageSpeedKmh = averageKmh,
+                    slopePercent = tripTracker.slopePercent(),
+                ),
             ),
+            nowMillis,
         )
     }
 
@@ -229,16 +233,24 @@ class ObserveTouristDashboardUseCase @Inject constructor(
 
     private fun applyMotion(prev: TouristDashboardState, motion: MotionReading): TouristDashboardState {
         val moving = TripMotionPolicy.isMoving(motion.speedKmh, motion.horizontalAccuracyMeters)
-        return prev.copy(
-            speedKmh = motion.speedKmh,
-            altitudeMeters = motion.altitudeMeters ?: prev.altitudeMeters,
-            latitude = motion.latitude ?: prev.latitude,
-            longitude = motion.longitude ?: prev.longitude,
-            navigation = prev.navigation.copy(
-                gpsAccuracyMeters = motion.horizontalAccuracyMeters,
-                gpsGrade = TripMotionPolicy.gpsAccuracyGrade(motion.horizontalAccuracyMeters),
-                courseDegrees = if (moving) motion.bearingDegrees else null,
+        return withDaylight(
+            prev.copy(
+                speedKmh = motion.speedKmh,
+                altitudeMeters = motion.altitudeMeters ?: prev.altitudeMeters,
+                gpsAltitudeIsEllipsoid = if (motion.altitudeMeters != null) {
+                    motion.altitudeIsEllipsoid
+                } else {
+                    prev.gpsAltitudeIsEllipsoid
+                },
+                latitude = motion.latitude ?: prev.latitude,
+                longitude = motion.longitude ?: prev.longitude,
+                navigation = prev.navigation.copy(
+                    gpsAccuracyMeters = motion.horizontalAccuracyMeters,
+                    gpsGrade = TripMotionPolicy.gpsAccuracyGrade(motion.horizontalAccuracyMeters),
+                    courseDegrees = if (moving) motion.bearingDegrees else null,
+                ),
             ),
+            motion.takenAtMillis,
         )
     }
 
@@ -275,6 +287,7 @@ class ObserveTouristDashboardUseCase @Inject constructor(
                 }
                 val currentBase = baseStepCount ?: stepReading.stepsSinceBoot
                 val sessionSteps = (stepReading.stepsSinceBoot - currentBase).coerceAtLeast(0L)
+                tripTracker.onSteps(stepReading.stepsSinceBoot)
                 val previous = window.lastOrNull()
                 val stepped = previous != null && stepReading.stepsSinceBoot > previous.stepsSinceBoot
                 lastStepAtMillis = if (stepped) stepReading.takenAtMillis else lastStepAtMillis ?: 0L
@@ -311,15 +324,6 @@ class ObserveTouristDashboardUseCase @Inject constructor(
                 val usedSats = snapshot.satellites.count { it.usedInFix }
                 val coord = snapshot.coordinate
 
-                val solar = if (coord != null) {
-                    SolarCalculator.calculateSunriseSunset(
-                        latitude = coord.latitudeDegrees,
-                        longitude = coord.longitudeDegrees,
-                    )
-                } else {
-                    null
-                }
-
                 currentState.update { prev ->
                     val declination = coord?.let {
                         environmentTelemetry.declinationDegrees(
@@ -329,17 +333,17 @@ class ObserveTouristDashboardUseCase @Inject constructor(
                             atMillis = snapshot.takenAtMillis,
                         )
                     }
-                    prev.copy(
-                        satellitesTotal = totalSats,
-                        satellitesUsed = usedSats,
-                        latitude = coord?.latitudeDegrees ?: prev.latitude,
-                        longitude = coord?.longitudeDegrees ?: prev.longitude,
-                        sunriseMillis = solar?.sunriseMillis ?: prev.sunriseMillis,
-                        sunsetMillis = solar?.sunsetMillis ?: prev.sunsetMillis,
-                        isDaylight = solar?.isDaylight ?: prev.isDaylight,
-                        navigation = prev.navigation.copy(
-                            declinationDegrees = declination ?: prev.navigation.declinationDegrees,
+                    withDaylight(
+                        prev.copy(
+                            satellitesTotal = totalSats,
+                            satellitesUsed = usedSats,
+                            latitude = coord?.latitudeDegrees ?: prev.latitude,
+                            longitude = coord?.longitudeDegrees ?: prev.longitude,
+                            navigation = prev.navigation.copy(
+                                declinationDegrees = declination ?: prev.navigation.declinationDegrees,
+                            ),
                         ),
+                        snapshot.takenAtMillis,
                     )
                 }
             }
@@ -412,6 +416,27 @@ class ObserveTouristDashboardUseCase @Inject constructor(
             }
         }
         return if (result is WeatherResult.Fresh) WEATHER_REFRESH_MS else WEATHER_RETRY_MS
+    }
+
+    private fun withDaylight(state: TouristDashboardState, nowMillis: Long): TouristDashboardState {
+        val lat = state.latitude
+        val lon = state.longitude
+        return if (lat == null || lon == null) {
+            state
+        } else {
+            val daylight = SolarCalculator.calculateDaylight(
+                latitude = lat,
+                longitude = lon,
+                timestampMillis = nowMillis,
+                tripStartedAtMillis = state.trip.startedAtMillis,
+            )
+            state.copy(
+                sunriseMillis = daylight.sunriseMillis,
+                sunsetMillis = daylight.sunsetMillis,
+                isDaylight = daylight.isDaylight,
+                daylight = daylight,
+            )
+        }
     }
 
     /** A per-subscription holder; local to one collection of the dashboard flow, never exposed. */

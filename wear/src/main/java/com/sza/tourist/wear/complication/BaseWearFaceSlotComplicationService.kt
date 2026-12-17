@@ -17,6 +17,7 @@ import com.sza.tourist.wear.MainActivity
 import com.sza.tourist.wear.R
 import com.sza.tourist.wear.data.wear.WatchBatteryReportSender
 import com.sza.tourist.wear.domain.capability.WearRestrictedCapabilities
+import com.sza.tourist.wear.domain.capability.offersTouristProgram
 import com.sza.tourist.wear.domain.model.WearDestinationId
 import com.sza.tourist.wear.domain.model.WearFaceSlots
 import com.sza.tourist.wear.domain.model.WearFaceSystemItem
@@ -68,6 +69,9 @@ abstract class BaseWearFaceSlotComplicationService : SuspendingComplicationDataS
     @Inject
     lateinit var watchBatteryReportSender: Lazy<WatchBatteryReportSender>
 
+    @Inject
+    lateinit var hikingBuilder: Lazy<WearHikingComplicationDataBuilder>
+
     /** 1-based, as the wire keys are. */
     protected abstract val slot: Int
 
@@ -94,6 +98,11 @@ abstract class BaseWearFaceSlotComplicationService : SuspendingComplicationDataS
             is WearFaceSlotPlan.ScreenOff -> screenOffData(plan)
             is WearFaceSlotPlan.Battery -> batteryData(plan)
             WearFaceSlotPlan.Date -> dateData()
+            is WearFaceSlotPlan.Hiking -> if (capabilities.offersTouristProgram()) {
+                withContext(Dispatchers.IO) { hikingBuilder.get() }.build(plan.reading, tapRequestCode)
+            } else {
+                NoDataComplicationData()
+            }
         }
     }
 
@@ -107,6 +116,7 @@ abstract class BaseWearFaceSlotComplicationService : SuspendingComplicationDataS
             is WearFaceSlotPlan.ScreenOff -> plan.icon
             is WearFaceSlotPlan.Battery -> plan.icon
             WearFaceSlotPlan.Date -> null
+            is WearFaceSlotPlan.Hiking -> WearHikingReadingFormatter.iconOf(plan.reading)
         }
         return shortText(PREVIEW_TEXT, getString(R.string.app_name), icon, tapIntent = null)
     }

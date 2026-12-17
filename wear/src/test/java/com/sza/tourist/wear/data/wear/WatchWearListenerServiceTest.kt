@@ -1,15 +1,19 @@
 package com.sza.tourist.wear.data.wear
 
 import com.google.android.gms.wearable.MessageEvent
+import com.sza.tourist.wear.data.tourist.WearTouristTilesReceiver
 import com.sza.tourist.wear.domain.capability.WearRestrictedCapabilities
 import com.sza.tourist.wear.domain.model.SosMode
 import com.sza.tourist.wear.domain.sos.SosSyncBus
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -28,6 +32,7 @@ class WatchWearListenerServiceTest {
 
     private val bus = SosSyncBus()
     private val responder: SettingsPushResponder = mockk(relaxed = true)
+    private val touristTilesReceiver: WearTouristTilesReceiver = mockk(relaxed = true)
     private var launches = 0
 
     @Before
@@ -121,11 +126,29 @@ class WatchWearListenerServiceTest {
         verify(exactly = 0) { responder.respond(any()) }
     }
 
-    private fun serviceOffering(takeoverPrograms: Boolean): WatchWearListenerService =
+    @Test
+    fun `the tourist tiles data item is handed to the tiles receiver`() = runTest {
+        val service = serviceOffering(takeoverPrograms = true, testScope = this)
+        val payload = byteArrayOf(4, 5, 6)
+
+        service.dispatchDataItem(WearDataLayerPaths.TOURIST_TILES_FROM_PHONE, payload)
+        advanceUntilIdle()
+
+        coVerify(exactly = 1) { touristTilesReceiver.handle(payload) }
+    }
+
+    private fun serviceOffering(
+        takeoverPrograms: Boolean,
+        testScope: TestScope? = null,
+    ): WatchWearListenerService =
         WatchWearListenerService().also { service ->
             service.lazySosSyncBus = dagger.Lazy { bus }
             service.capabilities = FakeCapabilities(takeoverPrograms)
             service.settingsPushResponder = dagger.Lazy { responder }
+            service.touristTilesReceiver = dagger.Lazy { touristTilesReceiver }
+            if (testScope != null) {
+                service.applicationScope = testScope
+            }
             service.launchSos = { launches++ }
         }
 
